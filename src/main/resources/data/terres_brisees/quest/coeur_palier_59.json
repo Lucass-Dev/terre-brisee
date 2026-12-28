@@ -1,0 +1,42 @@
+{
+  "template": "terres_brisees:coeur_village_6",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      59
+    ]
+  },
+  "category": "main",
+  "order": 59,
+  "description": {
+    "key": "quest.terres_brisees.coeur_village.description",
+    "args": [
+      "@building.terres_brisees.cartographe",
+      59
+    ]
+  },
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:cartographe",
+      "level": 3
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:nether_wart",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 59
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 10
+    }
+  ]
+}

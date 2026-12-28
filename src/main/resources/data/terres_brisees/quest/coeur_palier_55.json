@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_6",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      55
+    ]
+  },
+  "category": "main",
+  "order": 55,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.blaze_rod",
+      "@entity.minecraft.piglin",
+      55
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:blaze_rod",
+      "count": 8
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:piglin",
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 55
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 10
+    }
+  ]
+}

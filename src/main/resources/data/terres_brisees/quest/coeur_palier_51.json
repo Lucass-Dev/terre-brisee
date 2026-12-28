@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_6",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      51
+    ]
+  },
+  "category": "main",
+  "order": 51,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.quartz",
+      "@entity.minecraft.blaze",
+      51
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:quartz",
+      "count": 48
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:blaze",
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 51
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 10
+    }
+  ]
+}

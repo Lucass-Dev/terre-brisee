@@ -1,0 +1,118 @@
+{
+  "quest": {
+    "title": {
+      "key": "quest.terres_brisees.coeur_palier",
+      "args": [
+        "${level}"
+      ]
+    },
+    "category": "main",
+    "order": "${level}",
+    "description": {
+      "key": "quest.terres_brisees.coeur_palier.description",
+      "args": [
+        "${item_name}",
+        "${mob_name}",
+        "${level}"
+      ]
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "item": "${item}",
+        "count": "${count}"
+      },
+      {
+        "type": "kill",
+        "entity": "${mob}",
+        "count": "${kills}"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "unlock_schematic",
+        "building": "terres_brisees:coeur",
+        "level": "${level}"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:gold_ingot",
+        "count": 9
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "terres_brisees:coeur_palier_41",
+      "params": {
+        "level": 41,
+        "item": "minecraft:prismarine_shard",
+        "item_name": "@item.minecraft.prismarine_shard",
+        "count": 24,
+        "mob": "minecraft:drowned",
+        "mob_name": "@entity.minecraft.drowned",
+        "kills": 11
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_42",
+      "params": {
+        "level": 42,
+        "item": "minecraft:prismarine_crystals",
+        "item_name": "@item.minecraft.prismarine_crystals",
+        "count": 12,
+        "mob": "minecraft:guardian",
+        "mob_name": "@entity.minecraft.guardian",
+        "kills": 11
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_44",
+      "params": {
+        "level": 44,
+        "item": "minecraft:ink_sac",
+        "item_name": "@item.minecraft.ink_sac",
+        "count": 16,
+        "mob": "minecraft:witch",
+        "mob_name": "@entity.minecraft.witch",
+        "kills": 2
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_45",
+      "params": {
+        "level": 45,
+        "item": "minecraft:cod",
+        "item_name": "@item.minecraft.cod",
+        "count": 24,
+        "mob": "minecraft:bogged",
+        "mob_name": "@entity.minecraft.bogged",
+        "kills": 11
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_47",
+      "params": {
+        "level": 47,
+        "item": "minecraft:kelp",
+        "item_name": "@block.minecraft.kelp",
+        "count": 48,
+        "mob": "minecraft:zombie",
+        "mob_name": "@entity.minecraft.zombie",
+        "kills": 11
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_48",
+      "params": {
+        "level": 48,
+        "item": "minecraft:nautilus_shell",
+        "item_name": "@item.minecraft.nautilus_shell",
+        "count": 1,
+        "mob": "minecraft:drowned",
+        "mob_name": "@entity.minecraft.drowned",
+        "kills": 11
+      }
+    }
+  ]
+}

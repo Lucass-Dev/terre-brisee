@@ -1,0 +1,118 @@
+{
+  "quest": {
+    "title": {
+      "key": "quest.terres_brisees.coeur_palier",
+      "args": [
+        "${level}"
+      ]
+    },
+    "category": "main",
+    "order": "${level}",
+    "description": {
+      "key": "quest.terres_brisees.coeur_palier.description",
+      "args": [
+        "${item_name}",
+        "${mob_name}",
+        "${level}"
+      ]
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "item": "${item}",
+        "count": "${count}"
+      },
+      {
+        "type": "kill",
+        "entity": "${mob}",
+        "count": "${kills}"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "unlock_schematic",
+        "building": "terres_brisees:coeur",
+        "level": "${level}"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:gold_ingot",
+        "count": 10
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "terres_brisees:coeur_palier_51",
+      "params": {
+        "level": 51,
+        "item": "minecraft:quartz",
+        "item_name": "@item.minecraft.quartz",
+        "count": 48,
+        "mob": "minecraft:blaze",
+        "mob_name": "@entity.minecraft.blaze",
+        "kills": 12
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_52",
+      "params": {
+        "level": 52,
+        "item": "minecraft:glowstone_dust",
+        "item_name": "@item.minecraft.glowstone_dust",
+        "count": 32,
+        "mob": "minecraft:wither_skeleton",
+        "mob_name": "@entity.minecraft.wither_skeleton",
+        "kills": 12
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_54",
+      "params": {
+        "level": 54,
+        "item": "minecraft:nether_wart",
+        "item_name": "@item.minecraft.nether_wart",
+        "count": 24,
+        "mob": "minecraft:ghast",
+        "mob_name": "@entity.minecraft.ghast",
+        "kills": 2
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_55",
+      "params": {
+        "level": 55,
+        "item": "minecraft:blaze_rod",
+        "item_name": "@item.minecraft.blaze_rod",
+        "count": 8,
+        "mob": "minecraft:piglin",
+        "mob_name": "@entity.minecraft.piglin",
+        "kills": 12
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_57",
+      "params": {
+        "level": 57,
+        "item": "minecraft:magma_cream",
+        "item_name": "@item.minecraft.magma_cream",
+        "count": 12,
+        "mob": "minecraft:zombified_piglin",
+        "mob_name": "@entity.minecraft.zombified_piglin",
+        "kills": 12
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_58",
+      "params": {
+        "level": 58,
+        "item": "minecraft:ghast_tear",
+        "item_name": "@item.minecraft.ghast_tear",
+        "count": 2,
+        "mob": "minecraft:blaze",
+        "mob_name": "@entity.minecraft.blaze",
+        "kills": 12
+      }
+    }
+  ]
+}

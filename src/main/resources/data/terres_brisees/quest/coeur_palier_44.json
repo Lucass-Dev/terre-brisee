@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_5",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      44
+    ]
+  },
+  "category": "main",
+  "order": 44,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.ink_sac",
+      "@entity.minecraft.witch",
+      44
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:ink_sac",
+      "count": 16
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:witch",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 44
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 9
+    }
+  ]
+}

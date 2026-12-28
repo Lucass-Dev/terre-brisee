@@ -523,5 +523,17 @@
   "quest.terres_brisees.coeur_palier_40": "Le gardien des braises",
   "quest.terres_brisees.coeur_palier_40.description": "Le cadran solaire ne s’éveille qu’au contact des flammes du Nether.",
   "book.terres_brisees.etape_4.title": "Palier 40 du Cœur",
-  "book.terres_brisees.etape_4.text": "Le palier 40 du Cœur est révélé. Chaque palier réclame davantage de cristaux du Cœur, taillés dans des éclats de n’importe quelle couleur."
+  "book.terres_brisees.etape_4.text": "Le palier 40 du Cœur est révélé. Chaque palier réclame davantage de cristaux du Cœur, taillés dans des éclats de n’importe quelle couleur.",
+  "stage.terres_brisees.mairie.6": "Enceinte fortifiée",
+  "stage.terres_brisees.mairie.7": "Galeries de cuivre",
+  "stage.terres_brisees.coeur.6": "Observatoire",
+  "stage.terres_brisees.coeur.7": "Forge des braises",
+  "quest.terres_brisees.coeur_palier_50": "L’œil des abysses",
+  "quest.terres_brisees.coeur_palier_50.description": "Un grand gardien veille sur le secret des marées. Affrontez-le au fond de l’océan.",
+  "book.terres_brisees.etape_5.title": "Palier 50 du Cœur",
+  "book.terres_brisees.etape_5.text": "Le palier 50 du Cœur est révélé. Chaque palier réclame davantage de cristaux du Cœur, taillés dans des éclats de n’importe quelle couleur.",
+  "quest.terres_brisees.coeur_palier_60": "La brute des forteresses",
+  "quest.terres_brisees.coeur_palier_60.description": "Une brute piglin garde la lentille de l’observatoire.",
+  "book.terres_brisees.etape_6.title": "Palier 60 du Cœur",
+  "book.terres_brisees.etape_6.text": "Le palier 60 du Cœur est révélé. Chaque palier réclame davantage de cristaux du Cœur, taillés dans des éclats de n’importe quelle couleur."
 }

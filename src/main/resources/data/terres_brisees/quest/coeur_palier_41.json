@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_5",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      41
+    ]
+  },
+  "category": "main",
+  "order": 41,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.prismarine_shard",
+      "@entity.minecraft.drowned",
+      41
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:prismarine_shard",
+      "count": 24
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:drowned",
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 41
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 9
+    }
+  ]
+}

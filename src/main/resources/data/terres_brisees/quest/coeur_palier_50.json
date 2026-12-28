@@ -1,0 +1,38 @@
+{
+  "title": "quest.terres_brisees.coeur_palier_50",
+  "description": "quest.terres_brisees.coeur_palier_50.description",
+  "category": "main",
+  "order": 50,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "#minecraft:is_deep_ocean"
+    },
+    {
+      "type": "defeat_boss",
+      "entity": "minecraft:elder_guardian",
+      "count": 1
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:heart_of_the_sea",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 50
+    },
+    {
+      "type": "unlock_page",
+      "page": "terres_brisees:etape_5"
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 3
+    }
+  ]
+}

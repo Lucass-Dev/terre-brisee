@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_6",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      57
+    ]
+  },
+  "category": "main",
+  "order": 57,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.magma_cream",
+      "@entity.minecraft.zombified_piglin",
+      57
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:magma_cream",
+      "count": 12
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:zombified_piglin",
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 57
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 10
+    }
+  ]
+}

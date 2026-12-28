@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_5",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      47
+    ]
+  },
+  "category": "main",
+  "order": 47,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@block.minecraft.kelp",
+      "@entity.minecraft.zombie",
+      47
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:kelp",
+      "count": 48
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:zombie",
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 47
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 9
+    }
+  ]
+}

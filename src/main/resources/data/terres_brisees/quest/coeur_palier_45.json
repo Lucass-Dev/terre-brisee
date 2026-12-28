@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_5",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      45
+    ]
+  },
+  "category": "main",
+  "order": 45,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.cod",
+      "@entity.minecraft.bogged",
+      45
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:cod",
+      "count": 24
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:bogged",
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 45
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 9
+    }
+  ]
+}

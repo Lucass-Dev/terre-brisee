@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_5",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      42
+    ]
+  },
+  "category": "main",
+  "order": 42,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.prismarine_crystals",
+      "@entity.minecraft.guardian",
+      42
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:prismarine_crystals",
+      "count": 12
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:guardian",
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 42
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 9
+    }
+  ]
+}

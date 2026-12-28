@@ -1,0 +1,38 @@
+{
+  "title": "quest.terres_brisees.coeur_palier_60",
+  "description": "quest.terres_brisees.coeur_palier_60.description",
+  "category": "main",
+  "order": 60,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "#minecraft:is_nether"
+    },
+    {
+      "type": "defeat_boss",
+      "entity": "minecraft:piglin_brute",
+      "count": 1
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 60
+    },
+    {
+      "type": "unlock_page",
+      "page": "terres_brisees:etape_6"
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 4
+    }
+  ]
+}

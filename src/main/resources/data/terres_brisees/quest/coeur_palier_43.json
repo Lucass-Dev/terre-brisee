@@ -1,0 +1,41 @@
+{
+  "template": "terres_brisees:coeur_exploration_5",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      43
+    ]
+  },
+  "category": "main",
+  "order": 43,
+  "description": {
+    "key": "quest.terres_brisees.coeur_exploration.description",
+    "args": [
+      "@tag.biome.minecraft.is_deep_ocean",
+      43
+    ]
+  },
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "#minecraft:is_deep_ocean"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:prismarine_shard",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 43
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 9
+    }
+  ]
+}

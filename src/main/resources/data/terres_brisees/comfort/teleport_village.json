@@ -26,6 +26,12 @@
       ],
       "requires_item": "minecraft:compass",
       "cooldown_seconds": 90
+    },
+    {
+      "level": 4,
+      "cost": [],
+      "requires_item": "minecraft:compass",
+      "cooldown_seconds": 60
     }
   ]
 }
