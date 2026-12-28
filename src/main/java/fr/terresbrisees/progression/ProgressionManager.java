@@ -456,15 +456,32 @@ public final class ProgressionManager {
             BlockPos front = site.origin.offset(Schematic.rotate(new BlockPos(fp.getX() / 2, 0, fp.getZ() - 1), fp, site.rotation));
             BlockPos inner = site.origin.offset(Schematic.rotate(new BlockPos(fp.getX() / 2, 0, fp.getZ() - 2), fp, site.rotation));
             BlockPos out = front.offset(front.subtract(inner).multiply(2));
-            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, out.getX(), out.getZ());
-            if (Math.abs(y - out.getY()) > 8) {
-                y = out.getY();
-            }
-            player.teleportTo(level, out.getX() + 0.5, y, out.getZ() + 0.5, java.util.Set.of(), player.getYRot(), player.getXRot(), true);
+            level.getChunkAt(out);
+            BlockPos spot = landing(level, out);
+            player.teleportTo(level, spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, java.util.Set.of(), player.getYRot(), player.getXRot(), true);
+            player.resetFallDistance();
             TerresBrisees.LOGGER.info("Confort {} utilisé par {}", cd.id(), player.getScoreboardName());
             sync(player);
             return;
         }
+    }
+
+    /** The nearest place around {@code at} where a player can stand. */
+    private static BlockPos landing(ServerLevel level, BlockPos at) {
+        for (int d = 0; d <= 8; d++) {
+            for (int dy : d == 0 ? new int[] {0} : new int[] {d, -d}) {
+                BlockPos p = at.above(dy);
+                if (free(level, p) && free(level, p.above()) && !free(level, p.below())) {
+                    return p;
+                }
+            }
+        }
+        int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ());
+        return top > level.getMinY() ? new BlockPos(at.getX(), top, at.getZ()) : at;
+    }
+
+    private static boolean free(ServerLevel level, BlockPos p) {
+        return level.getBlockState(p).getCollisionShape(level, p).isEmpty();
     }
 
     private static final java.util.Set<java.util.UUID> KEEPING = new java.util.HashSet<>();
