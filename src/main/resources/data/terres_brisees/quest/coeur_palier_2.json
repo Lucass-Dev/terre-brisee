@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_palier",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      2
+    ]
+  },
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.coal",
+      "@entity.minecraft.zombie",
+      2
+    ]
+  },
+  "category": "main",
+  "order": 2,
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:coal",
+      "count": 8
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:zombie",
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 2
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:torch",
+      "count": 8
+    }
+  ]
+}

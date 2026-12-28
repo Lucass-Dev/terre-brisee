@@ -1,0 +1,6 @@
+{
+  "segments": [
+    { "item": "minecraft:iron_ingot", "from": 1, "to": 100, "base": 4, "per_level": 1.5, "growth": 1.02, "max": 256 },
+    { "item": "minecraft:gold_ingot", "from": 6, "to": 100, "base": 2, "per_level": 1, "growth": 1.02, "max": 128 }
+  ]
+}

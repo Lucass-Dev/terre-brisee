@@ -1,0 +1,36 @@
+{
+  "name": "building.terres_brisees.coeur",
+  "description": "building.terres_brisees.coeur.description",
+  "footprint": [17, 24, 17],
+  "order": 1,
+  "max_level": 100,
+  "cost_curve": "terres_brisees:coeur",
+  "level_unlock": { "type": "quest" },
+  "require_curve": [
+    { "building": "terres_brisees:mairie", "from": 1, "to": 100, "start": 1, "every": 1, "step": 1 }
+  ],
+  "stages": [
+    {
+      "name": "stage.terres_brisees.coeur.1",
+      "from": 1,
+      "to": 10,
+      "schematic": "terres_brisees:coeur/etape_1",
+      "slices": [
+        [[5, 0, 5, 11, 0, 11], [8, 1, 8, 8, 1, 8]],
+        [[3, 0, 3, 13, 0, 4], [3, 0, 5, 4, 0, 11], [3, 0, 12, 13, 0, 13], [12, 0, 5, 13, 0, 11]],
+        [[4, 1, 4, 4, 4, 4], [4, 1, 12, 4, 4, 12], [12, 1, 4, 12, 4, 4], [12, 1, 12, 12, 4, 12]],
+        [[7, 1, 7, 9, 1, 9], [8, 2, 8, 8, 2, 8]],
+        [[2, 0, 7, 2, 0, 9], [7, 0, 2, 9, 0, 2], [7, 0, 14, 9, 0, 14], [14, 0, 7, 14, 0, 9]],
+        [[4, 5, 4, 12, 5, 4], [4, 5, 5, 4, 5, 11], [4, 5, 12, 12, 5, 12], [12, 5, 5, 12, 5, 11]],
+        [[6, 1, 6, 6, 6, 6], [6, 1, 10, 6, 6, 10], [10, 1, 6, 10, 6, 6], [10, 1, 10, 10, 6, 10]],
+        [[6, 7, 6, 10, 7, 6], [6, 7, 7, 6, 7, 9], [6, 7, 10, 10, 7, 10], [10, 7, 7, 10, 7, 9]],
+        [[8, 3, 8, 8, 6, 8]],
+        [[6, 8, 8, 10, 8, 8], [7, 8, 7, 9, 8, 7], [7, 8, 9, 9, 8, 9], [8, 8, 6, 8, 8, 6], [8, 8, 10, 8, 8, 10], [8, 9, 8, 8, 10, 8]]
+      ]
+    },
+    { "name": "stage.terres_brisees.coeur.2", "from": 11, "to": 20 }
+  ],
+  "levels": [
+    { "level": 10, "cost": [{ "item": "minecraft:amethyst_shard", "count": 32 }, { "item": "minecraft:diamond", "count": 2 }] }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "template": "terres_brisees:coeur_exploration",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      8
+    ]
+  },
+  "description": {
+    "key": "quest.terres_brisees.coeur_exploration.description",
+    "args": [
+      "@tag.biome.minecraft.is_mountain",
+      8
+    ]
+  },
+  "category": "main",
+  "order": 8,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "#minecraft:is_mountain"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:obsidian",
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 8
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:cooked_beef",
+      "count": 8
+    }
+  ]
+}

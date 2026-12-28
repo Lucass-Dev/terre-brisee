@@ -1,0 +1,6 @@
+{
+  "segments": [
+    { "item": "minecraft:copper_ingot", "from": 1, "to": 100, "base": 6, "per_level": 2, "growth": 1.02, "max": 256 },
+    { "item": "minecraft:amethyst_shard", "from": 4, "to": 100, "base": 4, "per_level": 1.5, "growth": 1.02, "max": 192 }
+  ]
+}

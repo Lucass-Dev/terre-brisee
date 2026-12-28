@@ -1,0 +1,41 @@
+{
+  "template": "terres_brisees:coeur_exploration",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      5
+    ]
+  },
+  "description": {
+    "key": "quest.terres_brisees.coeur_exploration.description",
+    "args": [
+      "@tag.biome.minecraft.is_beach",
+      5
+    ]
+  },
+  "category": "main",
+  "order": 5,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "#minecraft:is_beach"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:lapis_lazuli",
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 5
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:cooked_beef",
+      "count": 8
+    }
+  ]
+}

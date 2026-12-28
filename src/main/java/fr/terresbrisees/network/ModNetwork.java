@@ -1,6 +1,7 @@
 package fr.terresbrisees.network;
 
 import fr.terresbrisees.building.BuildingManager;
+import fr.terresbrisees.progression.ProgressionManager;
 import java.util.function.BiConsumer;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -13,11 +14,22 @@ public final class ModNetwork {
     private ModNetwork() {}
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar r = event.registrar("2");
+        PayloadRegistrar r = event.registrar("3");
         r.playToClient(Payloads.Content.TYPE, Payloads.Content.CODEC);
         r.playToClient(Payloads.Sites.TYPE, Payloads.Sites.CODEC);
         r.playToClient(Payloads.StorageView.TYPE, Payloads.StorageView.CODEC);
         r.playToClient(Payloads.Refunds.TYPE, Payloads.Refunds.CODEC);
+        r.playToClient(Payloads.Progress.TYPE, Payloads.Progress.CODEC);
+        r.playToClient(Payloads.SchematicData.TYPE, Payloads.SchematicData.CODEC);
+        toServer(r, Payloads.RequestSchematic.TYPE, Payloads.RequestSchematic.CODEC,
+                (pl, p) -> BuildingManager.sendSchematic(pl, p.building(), p.level()));
+        toServer(r, Payloads.ProgressAction.TYPE, Payloads.ProgressAction.CODEC, (pl, p) -> {
+            switch (p.kind()) {
+                case ACCEPT -> ProgressionManager.accept(pl, p.id());
+                case DELIVER -> ProgressionManager.deliver(pl, p.id());
+                case TELEPORT -> ProgressionManager.teleport(pl, p.id());
+            }
+        });
         toServer(r, Payloads.Place.TYPE, Payloads.Place.CODEC, (pl, p) -> BuildingManager.place(pl, p.building(), p.origin(), p.rotation()));
         toServer(r, Payloads.Move.TYPE, Payloads.Move.CODEC, (pl, p) -> BuildingManager.move(pl, p.building(), p.origin(), p.rotation()));
         toServer(r, Payloads.Action.TYPE, Payloads.Action.CODEC, BuildingManager::handle);

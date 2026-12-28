@@ -5,6 +5,8 @@ Le fichier produit est un .nbt de structure Minecraft ordinaire. Il peut être
 remplacé par un schéma enregistré en jeu avec un bloc de structure.
 """
 import gzip
+import json
+import re
 import io
 import struct
 from pathlib import Path
@@ -171,29 +173,272 @@ def door(x, y, z, name="oak_door"):
     put(x, y + 1, z, name, facing="north", half="upper", hinge="left", open="false", powered="false")
 
 
-write("mairie/niveau_1", (SX, SY, SZ))
+# Mairie, première grande étape : la maison de départ entourée d'ajouts successifs.
+MAIRIE = (21, 20, 17)
+OX, OZ = 5, 4
+core = dict(blocks)
+blocks.clear()
+for (x, y, z), v in core.items():
+    blocks[(x + OX, y, z + OZ)] = v
 
-# Mairie II : soubassement en pierre taillée, perron élargi, mobilier
-replace("cobblestone", "stone_bricks")
-replace("crafting_table", "cartography_table")
+
+# Chaque niveau d'une grande étape est décrit par les blocs qu'il ajoute.
+# Ces positions deviennent les régions « slices » de l'étape dans le JSON du bâtiment.
+steps = []
+seen = {}
+
+
+def step():
+    added = [p for p, v in blocks.items() if seen.get(p) != v]
+    steps.append(added)
+    seen.clear()
+    seen.update(blocks)
+
+
+def regions(points):
+    pts = set(points)
+    runs = {}
+    for y, z in sorted({(p[1], p[2]) for p in pts}):
+        xs = sorted(p[0] for p in pts if p[1] == y and p[2] == z)
+        a = b = xs[0]
+        for x in xs[1:] + [None]:
+            if x is not None and x == b + 1:
+                b = x
+                continue
+            runs.setdefault((y, a, b), []).append(z)
+            a = b = x
+    flat = {}
+    for (y, a, b), zs in runs.items():
+        zs.sort()
+        c = d = zs[0]
+        for z in zs[1:] + [None]:
+            if z is not None and z == d + 1:
+                d = z
+                continue
+            flat.setdefault((a, b, c, d), []).append(y)
+            c = d = z
+    out = []
+    for (a, b, c, d), ys in flat.items():
+        ys.sort()
+        e = f = ys[0]
+        for y in ys[1:] + [None]:
+            if y is not None and y == f + 1:
+                f = y
+                continue
+            out.append([a, e, c, b, f, d])
+            e = f = y
+    return sorted(out, key=lambda r: (r[1], r[0], r[2]))
+
+
+def write_slices(building):
+    path = Path(__file__).resolve().parent.parent / "src/main/resources/data/terres_brisees/building" / (building + ".json")
+    text = path.read_text(encoding="utf-8")
+    body = ",\n".join("        [" + ", ".join(json.dumps(r) for r in regions(st)) + "]" for st in steps)
+    new = re.sub(r'"slices": \[\n.*?\n?      \]', '"slices": [\n' + body + '\n      ]', text, flags=re.S)
+    assert new != text or body in text
+    path.write_text(new, encoding="utf-8")
+    print(building, "blocs par niveau :", [len(st) for st in steps])
+    steps.clear()
+    seen.clear()
+
+
+def m(x, y, z, name, **props):
+    put(x + OX, y, z + OZ, name, **props)
+
+
+def ms(x, y, z, name, facing, half="bottom"):
+    stairs(x + OX, y, z + OZ, name, facing, half)
+
+
+step()
+# 2 : perron et parvis
+for x in range(2, 9):
+    for z in (9, 10):
+        m(x, 0, z, "stone_bricks")
 for x in (4, 6):
-    stairs(x, 0, 8, "stone_brick_stairs", "north")
+    ms(x, 0, 8, "stone_brick_stairs", "north")
+step()
+# 3 : mobilier intérieur
 for x in (3, 7):
-    put(x, 1, 2, "bookshelf")
-    put(x, 2, 2, "bookshelf")
-del blocks[(8, 3, 6)]
-put(8, 1, 6, "barrel", facing="up", open="false")
-write("mairie/niveau_2", (SX, SY, SZ))
+    m(x, 1, 2, "bookshelf")
+    m(x, 2, 2, "bookshelf")
+m(8, 1, 5, "barrel", facing="up", open="false")
+m(2, 1, 5, "cartography_table")
+for x in range(2, 9):
+    for z in range(4, 7):
+        if (x, z) not in ((2, 5), (8, 5)):
+            m(x, 1, z, "red_carpet")
+step()
+# 4 : aile ouest
+def wing(x0, x1):
+    for x in range(x0, x1 + 1):
+        for z in range(2, 7):
+            m(x, 0, z, "stone_bricks")
+    for y in range(1, 4):
+        for x in range(x0, x1 + 1):
+            for z in range(2, 7):
+                edge = z in (2, 6) or x == (x0 if x0 < 0 else x1)
+                if not edge:
+                    continue
+                if z in (2, 6) and x == (x0 if x0 < 0 else x1):
+                    m(x, y, z, "oak_log", axis="y")
+                elif y == 2 and z == 4:
+                    m(x, y, z, "glass")
+                else:
+                    m(x, y, z, "oak_planks")
+    for x in range(x0, x1 + 1):
+        for z in range(2, 7):
+            m(x, 4, z, "spruce_slab", type="bottom", waterlogged="false")
 
-# Mairie III : toit en briques, cheminée, cloche
-replace("spruce_stairs", "brick_stairs")
-for x in range(0, 11):
-    put(x, 9, 4, "brick_slab", type="bottom", waterlogged="false")
-for y in range(1, 11):
-    put(8, y, 3, "bricks")
-del blocks[(5, 3, 8)]
-put(5, 3, 8, "bell", attachment="ceiling", facing="north", powered="false")
-write("mairie/niveau_3", (SX, SY, SZ))
+
+wing(-4, -1)
+for y in (1, 2, 3):
+    m(0, y, 2, "oak_planks")
+    m(0, y, 6, "oak_planks")
+for z in range(2, 7):
+    m(0, 0, z, "stone_bricks")
+    m(0, 4, z, "spruce_slab", type="bottom", waterlogged="false")
+step()
+# 5 : aile est
+wing(11, 14)
+for y in (1, 2, 3):
+    m(10, y, 2, "oak_planks")
+    m(10, y, 6, "oak_planks")
+for z in range(2, 7):
+    m(10, 0, z, "stone_bricks")
+    m(10, 4, z, "spruce_slab", type="bottom", waterlogged="false")
+step()
+# 6 : annexe arrière
+for x in range(2, 9):
+    for z in range(-4, 0):
+        m(x, 0, z, "stone_bricks")
+        m(x, 4, z, "spruce_slab", type="bottom", waterlogged="false")
+for y in range(1, 4):
+    for x in range(2, 9):
+        m(x, y, -4, "glass" if y == 2 and x in (4, 5, 6) else "oak_planks")
+    for z in range(-3, 0):
+        m(2, y, z, "oak_planks")
+        m(8, y, z, "oak_planks")
+for z in (0,):
+    for x in range(2, 9):
+        m(x, 0, z, "stone_bricks")
+        m(x, 4, z, "spruce_slab", type="bottom", waterlogged="false")
+    for y in range(1, 4):
+        m(2, y, z, "oak_planks")
+        m(8, y, z, "oak_planks")
+step()
+# 7 : lampadaires du parvis
+for x in (1, 9):
+    for y in range(0, 3):
+        fence(x + OX, y, 10 + OZ)
+    m(x, 3, 10, "lantern", hanging="false", waterlogged="false")
+for x in range(3, 8):
+    m(x, 0, 11, "cobblestone")
+    m(x, 0, 12, "cobblestone")
+step()
+# 8 : base du beffroi
+for x in range(3, 8):
+    for z in range(2, 7):
+        if x in (3, 7) or z in (2, 6):
+            # Le beffroi repose sur le toit.
+            roof = 5 + min(z, 8 - z)
+            for y in range(roof + 1, 11):
+                m(x, y, z, "stone_bricks")
+step()
+# 9 : étage du beffroi
+for x in (3, 7):
+    for z in (2, 6):
+        for y in (11, 12):
+            m(x, y, z, "oak_log", axis="y")
+for x in range(3, 8):
+    for z in range(2, 7):
+        m(x, 13, z, "spruce_planks")
+m(5, 12, 4, "lantern", hanging="true", waterlogged="false")
+step()
+# 10 : flèche du beffroi
+for x in range(3, 8):
+    ms(x, 14, 2, "brick_stairs", "south")
+    ms(x, 14, 6, "brick_stairs", "north")
+for z in range(3, 6):
+    ms(3, 14, z, "brick_stairs", "east")
+    ms(7, 14, z, "brick_stairs", "west")
+for x in range(4, 7):
+    for z in range(3, 6):
+        m(x, 14, z, "bricks")
+m(5, 15, 4, "chiseled_stone_bricks")
+m(5, 16, 4, "lantern", hanging="false", waterlogged="false")
+step()
+write("mairie/etape_1", MAIRIE)
+write_slices("mairie")
+
+
+# Cœur du monde, première grande étape : un socle monumental qui s'élève palier après palier.
+blocks.clear()
+C = 8
+
+
+def ring(r, y, name, **props):
+    for x in range(C - r, C + r + 1):
+        for z in range(C - r, C + r + 1):
+            if abs(x - C) == r or abs(z - C) == r:
+                put(x, y, z, name, **props)
+
+
+def disc(r, y, name, **props):
+    for x in range(C - r, C + r + 1):
+        for z in range(C - r, C + r + 1):
+            put(x, y, z, name, **props)
+
+
+# 1 : fondations
+disc(3, 0, "stone_bricks")
+put(C, 1, C, "chiseled_stone_bricks")
+step()
+# 2 : plateforme
+ring(4, 0, "polished_andesite")
+ring(5, 0, "stone_bricks")
+step()
+# 3 : piliers d'angle
+for dx in (-4, 4):
+    for dz in (-4, 4):
+        for y in range(1, 5):
+            put(C + dx, y, C + dz, "stone_bricks")
+step()
+# 4 : autel central
+disc(1, 1, "polished_andesite")
+put(C, 2, C, "amethyst_block")
+step()
+# 5 : marches
+for i in range(-1, 2):
+    stairs(C + i, 0, C + 6, "stone_brick_stairs", "north")
+    stairs(C + i, 0, C - 6, "stone_brick_stairs", "south")
+    stairs(C + 6, 0, C + i, "stone_brick_stairs", "west")
+    stairs(C - 6, 0, C + i, "stone_brick_stairs", "east")
+step()
+# 6 : arches
+ring(4, 5, "stone_bricks")
+step()
+# 7 : colonnes intérieures
+for dx, dz in ((-2, -2), (2, -2), (-2, 2), (2, 2)):
+    for y in range(1, 7):
+        put(C + dx, y, C + dz, "waxed_copper_block")
+step()
+# 8 : couronne
+ring(2, 7, "waxed_cut_copper")
+step()
+# 9 : cristal
+for y in range(3, 7):
+    put(C, y, C, "amethyst_block")
+step()
+# 10 : sommet
+disc(1, 8, "waxed_cut_copper")
+for dx, dz in ((-2, 0), (2, 0), (0, -2), (0, 2)):
+    put(C + dx, 8, C + dz, "waxed_cut_copper")
+put(C, 9, C, "glowstone")
+put(C, 10, C, "waxed_lightning_rod", facing="up", powered="false", waterlogged="false")
+step()
+write("coeur/etape_1", (17, 24, 17))
+write_slices("coeur")
 
 
 def hall(w, d, h, floor, wall, pillar, roof):
@@ -249,3 +494,40 @@ for y in range(5, 8):
     put(1, y, 1, "bricks")
 put(1, 4, 1, "bricks")
 write("forge/niveau_2", (7, 8, 7))
+
+
+# Cartographe
+hall(7, 7, 3, "oak_planks", "birch_planks", "oak_log", "oak_slab")
+put(1, 1, 1, "cartography_table")
+put(5, 1, 1, "bookshelf")
+put(3, 1, 1, "lectern", facing="south", has_book="false", powered="false")
+put(1, 2, 6, "glass")
+put(5, 2, 6, "glass")
+write("cartographe/niveau_1", (7, 9, 7))
+for x in range(2, 5):
+    for z in range(2, 5):
+        put(x, 4, z, "oak_planks")
+        if x != 3 or z != 3:
+            put(x, 5, z, "glass")
+        put(x, 6, z, "oak_slab", type="bottom", waterlogged="false")
+put(3, 7, 3, "lantern", hanging="false", waterlogged="false")
+put(3, 6, 3, "oak_planks")
+put(1, 1, 3, "bookshelf")
+write("cartographe/niveau_2", (7, 9, 7))
+
+# Tour d'alchimie
+hall(7, 7, 3, "stone_bricks", "mossy_stone_bricks", "spruce_log", "spruce_slab")
+put(1, 1, 1, "cauldron")
+put(2, 1, 1, "brewing_stand", has_bottle_0="false", has_bottle_1="false", has_bottle_2="false")
+put(5, 1, 1, "barrel", facing="up", open="false")
+put(1, 2, 6, "glass")
+put(5, 2, 6, "glass")
+write("tour_alchimie/niveau_1", (7, 10, 7))
+for x in range(1, 6):
+    for z in range(1, 6):
+        put(x, 4, z, "spruce_planks")
+        if x in (1, 5) or z in (1, 5):
+            for y in (5, 6):
+                put(x, y, z, "glass" if (x == 3 or z == 3) and y == 6 else "mossy_stone_bricks")
+        put(x, 7, z, "spruce_slab", type="bottom", waterlogged="false")
+write("tour_alchimie/niveau_2", (7, 10, 7))

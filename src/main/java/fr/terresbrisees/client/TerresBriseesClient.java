@@ -50,6 +50,8 @@ public final class TerresBriseesClient {
         event.register(Payloads.Content.TYPE, (p, ctx) -> ClientState.setContent(p.content()));
         event.register(Payloads.Sites.TYPE, (p, ctx) -> ClientState.apply(p));
         event.register(Payloads.StorageView.TYPE, (p, ctx) -> ClientState.setStorage(p));
+        event.register(Payloads.Progress.TYPE, (p, ctx) -> ClientState.setProgress(p));
+        event.register(Payloads.SchematicData.TYPE, (p, ctx) -> ClientState.setSchematic(p));
         event.register(Payloads.Refunds.TYPE, (p, ctx) -> ClientState.setRefunds(p.refunds()));
     }
 

@@ -1,0 +1,45 @@
+{
+  "name": "building.terres_brisees.tour_alchimie",
+  "description": "building.terres_brisees.tour_alchimie.description",
+  "footprint": [
+    7,
+    10,
+    7
+  ],
+  "order": 5,
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:tour_alchimie/niveau_1",
+      "unlock": {
+        "type": "action",
+        "action": "craft",
+        "item": "minecraft:cauldron",
+        "count": 1,
+        "requires": [
+          {
+            "building": "terres_brisees:mairie",
+            "level": 3
+          }
+        ],
+        "hint": "building.terres_brisees.tour_alchimie.hint"
+      }
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:tour_alchimie/niveau_2",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 4
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 4
+        }
+      ]
+    }
+  ]
+}

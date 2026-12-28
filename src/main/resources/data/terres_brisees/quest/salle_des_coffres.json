@@ -1,0 +1,25 @@
+{
+  "title": "quest.terres_brisees.salle_des_coffres",
+  "description": "quest.terres_brisees.salle_des_coffres.description",
+  "category": "side",
+  "order": 100,
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:chest",
+      "count": 4
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:barrel",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:salle_des_coffres",
+      "level": 1
+    }
+  ]
+}

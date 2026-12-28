@@ -7,6 +7,7 @@ import fr.terresbrisees.data.MoveCost;
 import fr.terresbrisees.data.Schematic;
 import fr.terresbrisees.data.StorageDefinition;
 import fr.terresbrisees.network.Payloads;
+import fr.terresbrisees.progression.ProgressionManager;
 import fr.terresbrisees.storage.Refund;
 import fr.terresbrisees.storage.Storage;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -69,6 +70,10 @@ public final class BuildingManager {
         bus.addListener(EventPriority.LOWEST, BuildingManager::onPlayerPlace);
     }
 
+    public static MinecraftServer server() {
+        return server;
+    }
+
     public static WorldState state() {
         return state;
     }
@@ -80,6 +85,7 @@ public final class BuildingManager {
         for (Site site : state.sites.values()) {
             TerresBrisees.LOGGER.info("Bâtiment restauré : {}", describe(site));
         }
+        ProgressionManager.refresh();
     }
 
     private static void onStopped(ServerStoppedEvent event) {
@@ -95,6 +101,10 @@ public final class BuildingManager {
         PacketDistributor.sendToAllPlayers(new Payloads.Content(ContentLoader.get()));
         PacketDistributor.sendToAllPlayers(fullSites());
         syncStorage();
+        ProgressionManager.refresh();
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            ProgressionManager.sync(p);
+        }
     }
 
     private static void rebindAll() {
@@ -157,6 +167,7 @@ public final class BuildingManager {
         PacketDistributor.sendToPlayer(player, fullSites());
         PacketDistributor.sendToPlayer(player, storageView());
         syncRefunds(player);
+        ProgressionManager.sync(player);
         if (state.bookRecipients.add(player.getUUID())) {
             state.setDirty();
             giveBook(player);
@@ -288,8 +299,15 @@ public final class BuildingManager {
     }
 
     private static boolean available(BuildingDefinition def) {
-        BuildingDefinition.Level first = def.first();
-        return first.unlockedAtStart() || (first.unlock() != null && met(first.unlock()));
+        return ProgressionManager.unlocked(def, def.first());
+    }
+
+    public static void sendSchematic(ServerPlayer player, Identifier id, int level) {
+        BuildingDefinition def = ContentLoader.get().buildings().get(id);
+        BuildingDefinition.Level lv = def == null ? null : def.level(level);
+        if (lv != null) {
+            PacketDistributor.sendToPlayer(player, new Payloads.SchematicData(id, level, lv.schematic()));
+        }
     }
 
     private static boolean checkRequirements(ServerPlayer player, BuildingDefinition.Level lv) {
@@ -401,6 +419,10 @@ public final class BuildingManager {
             error(player, "max_level");
             return;
         }
+        if (!ProgressionManager.unlocked(site.definition, next)) {
+            error(player, "level_locked", next.level());
+            return;
+        }
         if (!checkRequirements(player, next)) {
             return;
         }
@@ -483,6 +505,7 @@ public final class BuildingManager {
         syncStorage();
         TerresBrisees.LOGGER.info("Bâtiment validé par {} : {}", player.getScoreboardName(), describe(site));
         broadcast(msg("validated", player.getScoreboardName(), name(site.building), site.level).withStyle(ChatFormatting.GREEN));
+        ProgressionManager.refresh();
         if (!salvage.isEmpty()) {
             Refund refund = new Refund(state.nextRefund++, player.getUUID(), site.building, false, salvage);
             state.refunds.add(refund);
@@ -502,7 +525,7 @@ public final class BuildingManager {
         lines.add(new Refund.Line(stack.copyWithCount(1), count));
     }
 
-    private static boolean pay(ServerPlayer player, List<BuildingDefinition.Cost> costs) {
+    public static boolean pay(ServerPlayer player, List<BuildingDefinition.Cost> costs) {
         if (player.hasInfiniteMaterials()) {
             return true;
         }
@@ -530,7 +553,7 @@ public final class BuildingManager {
         return n;
     }
 
-    private static void consume(Inventory inv, Item item, int amount) {
+    public static void consume(Inventory inv, Item item, int amount) {
         for (int i = 0; i < inv.getContainerSize() && amount > 0; i++) {
             ItemStack s = inv.getItem(i);
             if (s.is(item)) {
@@ -1144,7 +1167,7 @@ public final class BuildingManager {
         return text.isEmpty() ? "vide" : text;
     }
 
-    private static Component name(Identifier id) {
+    public static Component name(Identifier id) {
         BuildingDefinition d = ContentLoader.get().buildings().get(id);
         return d == null ? Component.literal(id.toString()) : Component.translatable(d.name());
     }

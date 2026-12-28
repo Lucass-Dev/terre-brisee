@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_palier",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      9
+    ]
+  },
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.gold_ingot",
+      "@entity.minecraft.creeper",
+      9
+    ]
+  },
+  "category": "main",
+  "order": 9,
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:gold_ingot",
+      "count": 12
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:creeper",
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 9
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:torch",
+      "count": 22
+    }
+  ]
+}

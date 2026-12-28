@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_palier",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      7
+    ]
+  },
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.redstone",
+      "@entity.minecraft.skeleton",
+      7
+    ]
+  },
+  "category": "main",
+  "order": 7,
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:redstone",
+      "count": 23
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:skeleton",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 7
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:torch",
+      "count": 18
+    }
+  ]
+}

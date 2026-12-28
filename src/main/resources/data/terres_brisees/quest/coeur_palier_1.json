@@ -1,0 +1,33 @@
+{
+  "title": "quest.terres_brisees.coeur_palier_1",
+  "description": "quest.terres_brisees.coeur_palier_1.description",
+  "category": "main",
+  "order": 1,
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:amethyst_shard",
+      "count": 8
+    },
+    {
+      "type": "visit_biome",
+      "biome": "#minecraft:is_forest"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 1
+    },
+    {
+      "type": "unlock_page",
+      "page": "terres_brisees:coeur"
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:bread",
+      "count": 8
+    }
+  ]
+}

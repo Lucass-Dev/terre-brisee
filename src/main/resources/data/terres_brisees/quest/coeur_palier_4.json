@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_palier",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      4
+    ]
+  },
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.wheat",
+      "@entity.minecraft.spider",
+      4
+    ]
+  },
+  "category": "main",
+  "order": 4,
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:wheat",
+      "count": 14
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:spider",
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 4
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:torch",
+      "count": 12
+    }
+  ]
+}

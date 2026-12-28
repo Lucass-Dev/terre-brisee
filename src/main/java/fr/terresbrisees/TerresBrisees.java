@@ -39,6 +39,7 @@ public final class TerresBrisees {
         bus.addListener(ModCommands::register);
         BuildingManager.register(bus);
         Protection.register(bus);
+        fr.terresbrisees.progression.ProgressionManager.register(bus);
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {

@@ -1,0 +1,35 @@
+{
+  "name": "building.terres_brisees.cartographe",
+  "description": "building.terres_brisees.cartographe.description",
+  "footprint": [
+    7,
+    9,
+    7
+  ],
+  "order": 4,
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:cartographe/niveau_1",
+      "unlock": {
+        "type": "quest"
+      }
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:cartographe/niveau_2",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 3
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 8
+        }
+      ]
+    }
+  ]
+}

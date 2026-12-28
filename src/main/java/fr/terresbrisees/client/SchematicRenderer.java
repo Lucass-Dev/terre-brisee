@@ -97,11 +97,14 @@ public final class SchematicRenderer {
                 if (s.origin().distSqr(mc.player.blockPosition()) > RANGE * RANGE) {
                     continue;
                 }
+                if (ClientState.schematic(def, def.level(s.level())) == null) {
+                    continue;
+                }
                 CACHE.put(s.building(), build(level, def, def.level(s.level()), s.origin(), s.rotation(), false));
             }
         }
         BuildingDefinition def = Placement.definition();
-        if (def != null && Placement.origin() != null) {
+        if (def != null && Placement.origin() != null && ClientState.schematic(def, Placement.level()) != null) {
             String key = def.id() + "|" + Placement.level().level() + "|" + Placement.origin().asLong() + "|" + Placement.rotation();
             if (!key.equals(previewKey)) {
                 previewKey = key;

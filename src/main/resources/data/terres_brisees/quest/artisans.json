@@ -1,0 +1,35 @@
+{
+  "title": "quest.terres_brisees.artisans",
+  "description": "quest.terres_brisees.artisans.description",
+  "category": "side",
+  "order": 102,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 1
+    }
+  ],
+  "after": [
+    "terres_brisees:salle_des_coffres"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:forge",
+      "level": 1
+    },
+    {
+      "type": "build",
+      "building": "terres_brisees:salle_des_coffres",
+      "level": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 12
+    }
+  ]
+}

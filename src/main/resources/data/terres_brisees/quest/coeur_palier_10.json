@@ -1,0 +1,38 @@
+{
+  "title": "quest.terres_brisees.coeur_palier_10",
+  "description": "quest.terres_brisees.coeur_palier_10.description",
+  "category": "main",
+  "order": 10,
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "#minecraft:village"
+    },
+    {
+      "type": "defeat_boss",
+      "entity": "minecraft:evoker",
+      "count": 1
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:diamond",
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 10
+    },
+    {
+      "type": "unlock_page",
+      "page": "terres_brisees:premiere_etape"
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 2
+    }
+  ]
+}

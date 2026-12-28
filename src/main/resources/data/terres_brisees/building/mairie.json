@@ -1,26 +1,40 @@
 {
   "name": "building.terres_brisees.mairie",
   "description": "building.terres_brisees.mairie.description",
-  "footprint": [11, 11, 9],
+  "footprint": [21, 20, 17],
+  "order": 0,
+  "max_level": 100,
+  "cost_curve": "terres_brisees:mairie",
+  "require_curve": [
+    { "building": "terres_brisees:coeur", "from": 2, "to": 100, "start": 1, "every": 1, "step": 1 },
+    { "building": "terres_brisees:forge", "from": 3, "to": 100, "start": 1, "every": 4, "step": 1, "max": 2 },
+    { "building": "terres_brisees:cartographe", "from": 5, "to": 100, "start": 1, "every": 4, "step": 1, "max": 2 }
+  ],
+  "opens_quest_pattern": "terres_brisees:coeur_palier_{level}",
+  "stages": [
+    {
+      "name": "stage.terres_brisees.mairie.1",
+      "from": 1,
+      "to": 10,
+      "schematic": "terres_brisees:mairie/etape_1",
+      "slices": [
+        [[6, 0, 5, 14, 0, 11], [10, 0, 12, 10, 0, 12], [6, 1, 5, 14, 5, 5], [6, 1, 6, 7, 1, 6], [6, 1, 7, 6, 1, 10], [6, 1, 11, 14, 5, 11], [9, 1, 6, 11, 1, 6], [10, 1, 7, 10, 1, 7], [13, 1, 6, 14, 1, 6], [14, 1, 7, 14, 1, 10], [6, 2, 6, 6, 2, 10], [14, 2, 6, 14, 2, 10], [6, 3, 6, 6, 3, 9], [6, 3, 10, 7, 3, 10], [9, 3, 12, 11, 3, 12], [13, 3, 10, 14, 3, 10], [14, 3, 6, 14, 3, 9], [6, 4, 6, 6, 6, 10], [10, 4, 12, 10, 4, 12], [14, 4, 6, 14, 6, 10], [5, 5, 4, 15, 5, 4], [5, 5, 12, 15, 5, 12], [5, 6, 5, 15, 6, 5], [5, 6, 11, 15, 6, 11], [5, 7, 6, 15, 7, 6], [5, 7, 10, 15, 7, 10], [6, 7, 7, 6, 7, 9], [14, 7, 7, 14, 7, 9], [5, 8, 7, 15, 8, 9], [5, 9, 8, 15, 9, 8]],
+        [[7, 0, 13, 13, 0, 14], [9, 0, 12, 9, 0, 12], [11, 0, 12, 11, 0, 12]],
+        [[7, 1, 8, 13, 1, 10], [8, 1, 6, 8, 2, 6], [12, 1, 6, 12, 2, 6]],
+        [[1, 0, 6, 5, 0, 10], [1, 1, 6, 5, 3, 6], [1, 1, 7, 1, 3, 9], [1, 1, 10, 5, 3, 10], [1, 4, 6, 5, 4, 10]],
+        [[15, 0, 6, 19, 0, 10], [15, 1, 6, 19, 3, 6], [15, 1, 10, 19, 3, 10], [19, 1, 7, 19, 3, 9], [15, 4, 6, 19, 4, 10]],
+        [[7, 0, 0, 13, 0, 4], [7, 1, 0, 13, 3, 0], [7, 1, 1, 7, 3, 4], [13, 1, 1, 13, 3, 4], [7, 4, 0, 13, 4, 4]],
+        [[6, 0, 14, 6, 3, 14], [8, 0, 15, 12, 0, 16], [14, 0, 14, 14, 3, 14]],
+        [[8, 8, 6, 12, 10, 6], [8, 8, 10, 12, 10, 10], [8, 9, 7, 8, 9, 7], [8, 9, 9, 8, 9, 9], [12, 9, 7, 12, 9, 7], [12, 9, 9, 12, 9, 9], [8, 10, 7, 8, 10, 9], [12, 10, 7, 12, 10, 9]],
+        [[8, 11, 6, 8, 12, 6], [8, 11, 10, 8, 12, 10], [12, 11, 6, 12, 12, 6], [12, 11, 10, 12, 12, 10], [10, 12, 8, 10, 12, 8], [8, 13, 6, 12, 13, 10]],
+        [[8, 14, 6, 12, 14, 10], [10, 15, 8, 10, 16, 8]]
+      ]
+    },
+    { "name": "stage.terres_brisees.mairie.2", "from": 11, "to": 20 }
+  ],
   "levels": [
-    {
-      "level": 1,
-      "schematic": "terres_brisees:mairie/niveau_1",
-      "offset": [0, 0, 0],
-      "unlock": { "type": "start" },
-      "cost": "terres_brisees:mairie_niveau_1"
-    },
-    {
-      "level": 2,
-      "schematic": "terres_brisees:mairie/niveau_2",
-      "requires": [{ "building": "terres_brisees:forge", "level": 1 }],
-      "cost": "terres_brisees:mairie_niveau_2"
-    },
-    {
-      "level": 3,
-      "schematic": "terres_brisees:mairie/niveau_3",
-      "requires": [{ "building": "terres_brisees:forge", "level": 2 }],
-      "cost": "terres_brisees:mairie_niveau_3"
-    }
+    { "level": 1, "unlock": { "type": "start" }, "cost": [{ "item": "minecraft:iron_ingot", "count": 4 }], "opens_quest": "terres_brisees:salle_des_coffres" },
+    { "level": 2, "opens_quest": "terres_brisees:cartographe" },
+    { "level": 10, "cost": [{ "item": "minecraft:iron_ingot", "count": 32 }, { "item": "minecraft:gold_ingot", "count": 8 }] }
   ]
 }

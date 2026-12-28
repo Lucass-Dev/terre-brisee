@@ -4,7 +4,13 @@ import fr.terresbrisees.TerresBrisees;
 import fr.terresbrisees.data.BuildingDefinition;
 import fr.terresbrisees.data.ContentLoader;
 import fr.terresbrisees.network.Payloads;
+import fr.terresbrisees.data.Schematic;
+import fr.terresbrisees.progression.ProgressState;
+import java.util.ArrayDeque;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.Set;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,8 +27,15 @@ public final class ClientState {
 
     private ClientState() {}
 
+    public static Payloads.Progress progress = new Payloads.Progress(List.of(), List.of(), List.of(), List.of(), Map.of());
+    public static long progressTime;
+    private static final Set<String> REQUESTED = new HashSet<>();
+    private static final ArrayDeque<BuildingDefinition.Level> LOADED = new ArrayDeque<>();
+
     public static void setContent(ContentLoader.Content c) {
         content = c;
+        REQUESTED.clear();
+        LOADED.clear();
         revision++;
     }
 
@@ -78,8 +91,65 @@ public final class ClientState {
     }
 
     public static boolean available(BuildingDefinition d) {
-        BuildingDefinition.Level first = d.first();
-        return first.unlockedAtStart() || (first.unlock() != null && met(first.unlock()));
+        return unlocked(d, d.first());
+    }
+
+    public static boolean unlocked(BuildingDefinition d, BuildingDefinition.Level lv) {
+        return switch (lv.unlock().kind()) {
+            case START -> true;
+            case NONE -> lv != d.first();
+            case BUILDING -> met(lv.unlock().building());
+            case QUEST, ACTION -> progress.schematics().contains(ProgressState.key(d.id(), lv.level()));
+        };
+    }
+
+    /** The level's schematic, requesting it from the server when it is not here yet. */
+    public static Schematic schematic(BuildingDefinition d, BuildingDefinition.Level lv) {
+        Schematic s = lv.schematic();
+        if (s == null && REQUESTED.add(ProgressState.key(d.id(), lv.level()))) {
+            ClientPacketDistributor.sendToServer(new Payloads.RequestSchematic(d.id(), lv.level()));
+        }
+        return s;
+    }
+
+    public static void setSchematic(Payloads.SchematicData data) {
+        BuildingDefinition d = building(data.building());
+        BuildingDefinition.Level lv = d == null ? null : d.level(data.level());
+        if (lv == null) {
+            return;
+        }
+        lv.ref().set(data.schematic());
+        LOADED.addLast(lv);
+        while (LOADED.size() > 12) {
+            BuildingDefinition.Level old = LOADED.removeFirst();
+            old.ref().drop();
+            for (BuildingDefinition b : content.buildings().values()) {
+                if (b.level(old.level()) == old) {
+                    REQUESTED.remove(ProgressState.key(b.id(), old.level()));
+                }
+            }
+        }
+        revision++;
+    }
+
+    public static void setProgress(Payloads.Progress p) {
+        progress = p;
+        progressTime = System.currentTimeMillis();
+        revision++;
+    }
+
+    public static Payloads.QuestView quest(Identifier id) {
+        for (Payloads.QuestView q : progress.quests()) {
+            if (q.id().equals(id)) {
+                return q;
+            }
+        }
+        return null;
+    }
+
+    public static boolean progressionOpen() {
+        var pr = content.progression();
+        return pr != null && met(pr.unlock());
     }
 
     public static void clear() {
@@ -87,6 +157,9 @@ public final class ClientState {
         SITES.clear();
         storage = new Payloads.StorageView(0, 0, List.of());
         refunds = List.of();
+        progress = new Payloads.Progress(List.of(), List.of(), List.of(), List.of(), Map.of());
+        REQUESTED.clear();
+        LOADED.clear();
         revision++;
     }
 }

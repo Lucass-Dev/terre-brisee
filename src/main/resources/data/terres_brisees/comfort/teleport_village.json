@@ -1,0 +1,10 @@
+{
+  "type": "teleport_village",
+  "name": "comfort.terres_brisees.teleport_village",
+  "description": "comfort.terres_brisees.teleport_village.description",
+  "building": "terres_brisees:cartographe",
+  "destination": "terres_brisees:mairie",
+  "tiers": [
+    { "level": 2, "cost": [{ "item": "minecraft:redstone", "count": 2 }], "requires_item": "minecraft:compass", "cooldown_seconds": 120 }
+  ]
+}

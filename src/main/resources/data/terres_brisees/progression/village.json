@@ -1,0 +1,5 @@
+{
+  "unlock": { "building": "terres_brisees:mairie", "level": 1 },
+  "tracks": ["terres_brisees:mairie", "terres_brisees:coeur"],
+  "slice_size": 10
+}

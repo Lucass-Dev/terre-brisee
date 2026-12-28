@@ -1,0 +1,64 @@
+{
+  "quest": {
+    "title": {
+      "key": "quest.terres_brisees.coeur_palier",
+      "args": [
+        "${level}"
+      ]
+    },
+    "description": {
+      "key": "quest.terres_brisees.coeur_exploration.description",
+      "args": [
+        "${biome_name}",
+        "${level}"
+      ]
+    },
+    "category": "main",
+    "order": "${level}",
+    "objectives": [
+      {
+        "type": "visit_biome",
+        "biome": "${biome}"
+      },
+      {
+        "type": "collect",
+        "item": "${item}",
+        "count": "${count}"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "unlock_schematic",
+        "building": "terres_brisees:coeur",
+        "level": "${level}"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:cooked_beef",
+        "count": 8
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "terres_brisees:coeur_palier_5",
+      "params": {
+        "level": 5,
+        "biome": "#minecraft:is_beach",
+        "biome_name": "@tag.biome.minecraft.is_beach",
+        "item": "minecraft:lapis_lazuli",
+        "count": 12
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_8",
+      "params": {
+        "level": 8,
+        "biome": "#minecraft:is_mountain",
+        "biome_name": "@tag.biome.minecraft.is_mountain",
+        "item": "minecraft:obsidian",
+        "count": 6
+      }
+    }
+  ]
+}

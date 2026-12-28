@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_palier",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      3
+    ]
+  },
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.leather",
+      "@entity.minecraft.skeleton",
+      3
+    ]
+  },
+  "category": "main",
+  "order": 3,
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:leather",
+      "count": 11
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:skeleton",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 3
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:torch",
+      "count": 10
+    }
+  ]
+}

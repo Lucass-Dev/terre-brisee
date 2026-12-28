@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_palier",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      6
+    ]
+  },
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.iron_ingot",
+      "@entity.minecraft.zombie",
+      6
+    ]
+  },
+  "category": "main",
+  "order": 6,
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:iron_ingot",
+      "count": 20
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:zombie",
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 6
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:torch",
+      "count": 16
+    }
+  ]
+}

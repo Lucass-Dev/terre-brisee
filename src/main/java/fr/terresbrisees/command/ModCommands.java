@@ -6,6 +6,8 @@ import fr.terresbrisees.TerresBrisees;
 import fr.terresbrisees.building.BuildingManager;
 import fr.terresbrisees.building.Site;
 import fr.terresbrisees.building.WorldState;
+import fr.terresbrisees.data.ContentLoader;
+import fr.terresbrisees.progression.ProgressionManager;
 import java.util.function.BiFunction;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -45,6 +47,25 @@ public final class ModCommands {
                             state.refunds.stream().mapToInt(r -> r.total()).sum());
                     return state.sites.size();
                 }))
+                .then(Commands.literal("progression").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
+                    reply(ctx.getSource(), "quests", ProgressionManager.describe());
+                    reply(ctx.getSource(), "schematics", ProgressionManager.schematicsText());
+                    reply(ctx.getSource(), "comforts", ProgressionManager.comfortsText());
+                    return 1;
+                }))
+                .then(Commands.literal("terminer_quete").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("quete", IdentifierArgument.id())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggestResource(ContentLoader.get().quests().keySet(), b))
+                                .executes(ctx -> {
+                                    Identifier id = IdentifierArgument.getId(ctx, "quete");
+                                    if (!ContentLoader.get().quests().containsKey(id) && id.getNamespace().equals(Identifier.DEFAULT_NAMESPACE)) {
+                                        id = TerresBrisees.id(id.getPath());
+                                    }
+                                    if (!ProgressionManager.forceComplete(id)) {
+                                        return fail(ctx.getSource(), "quest_unavailable", id.toString());
+                                    }
+                                    return 1;
+                                })))
                 .then(admin("deverrouiller", (src, s) -> {
                     if (!s.completed) {
                         return fail(src, "not_completed");

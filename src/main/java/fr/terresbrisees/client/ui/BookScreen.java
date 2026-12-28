@@ -6,7 +6,15 @@ import fr.terresbrisees.client.HudPreferences;
 import fr.terresbrisees.client.Placement;
 import fr.terresbrisees.data.BookPage;
 import fr.terresbrisees.data.BuildingDefinition;
+import fr.terresbrisees.data.ComfortDefinition;
+import fr.terresbrisees.data.ProgressionDefinition;
+import fr.terresbrisees.data.QuestDefinition;
 import fr.terresbrisees.data.Schematic;
+import fr.terresbrisees.progression.ProgressState;
+import fr.terresbrisees.progression.ProgressionManager;
+import java.util.HashSet;
+import java.util.Set;
+import net.minecraft.core.registries.BuiltInRegistries;
 import fr.terresbrisees.data.StorageDefinition;
 import fr.terresbrisees.network.Payloads;
 import java.util.ArrayList;
@@ -27,7 +35,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 public class BookScreen extends BaseScreen {
-    private enum Tab { STORY, BUILDINGS, STORAGE }
+    private enum Tab { STORY, BUILDINGS, QUESTS, PROGRESS, STORAGE }
 
     private static Tab lastTab = Tab.STORY;
     private static int lastPage;
@@ -54,22 +62,48 @@ public class BookScreen extends BaseScreen {
 
     @Override
     protected void draw(GuiGraphicsExtractor g) {
-        int w = Math.min(420, width - 16);
-        int h = Math.min(250, height - 16);
+        int w = Math.min(480, width - 16);
+        int h = Math.min(290, height - 16);
         int x = (width - w) / 2;
         int y = (height - h) / 2;
         window(g, x, y, w, h);
-        int tw = (w - 2) / 3;
-        tab(g, x + 1, y + 21, tw, 18, t("tab.story"), tab == Tab.STORY, () -> select(Tab.STORY));
-        tab(g, x + 1 + tw, y + 21, tw, 18, t("tab.buildings"), tab == Tab.BUILDINGS, () -> select(Tab.BUILDINGS));
-        Component storageLabel = ClientState.refunds.isEmpty() ? t("tab.storage") : t("tab.storage_pending", ClientState.refunds.size());
-        tab(g, x + 1 + 2 * tw, y + 21, w - 2 - 2 * tw, 18, storageLabel, tab == Tab.STORAGE, () -> select(Tab.STORAGE));
+        boolean progressOpen = ClientState.progressionOpen();
+        if (tab == Tab.PROGRESS && !progressOpen) {
+            tab = Tab.BUILDINGS;
+        }
+        List<Tab> tabs = new ArrayList<>(List.of(Tab.STORY, Tab.BUILDINGS, Tab.QUESTS));
+        if (progressOpen) {
+            tabs.add(Tab.PROGRESS);
+        }
+        tabs.add(Tab.STORAGE);
+        int tw = (w - 2) / tabs.size();
+        for (int i = 0; i < tabs.size(); i++) {
+            Tab t = tabs.get(i);
+            int tx = x + 1 + i * tw;
+            int ww = i == tabs.size() - 1 ? x + w - 1 - tx : tw;
+            tab(g, tx, y + 21, ww, 18, tabLabel(t), tab == t, () -> select(t));
+        }
         int cx = x + 10, cy = y + 48, cw = w - 20, ch = h - 56;
         switch (tab) {
             case STORY -> drawStory(g, cx, cy, cw, ch);
             case BUILDINGS -> drawBuildings(g, cx, cy, cw, ch);
+            case QUESTS -> drawQuests(g, cx, cy, cw, ch);
+            case PROGRESS -> drawProgress(g, cx, cy, cw, ch);
             case STORAGE -> drawStorage(g, cx, cy, cw, ch);
         }
+    }
+
+    private static Component tabLabel(Tab t) {
+        return switch (t) {
+            case STORY -> t("tab.story");
+            case BUILDINGS -> t("tab.buildings");
+            case QUESTS -> {
+                long n = ClientState.progress.quests().stream().filter(q -> q.status() != ProgressState.Status.DONE).count();
+                yield n == 0 ? t("tab.quests") : t("tab.quests_count", n);
+            }
+            case PROGRESS -> t("tab.progress");
+            case STORAGE -> ClientState.refunds.isEmpty() ? t("tab.storage") : t("tab.storage_pending", ClientState.refunds.size());
+        };
     }
 
     private void select(Tab next) {
@@ -81,6 +115,9 @@ public class BookScreen extends BaseScreen {
     private List<BookPage> pages() {
         List<BookPage> out = new ArrayList<>();
         for (BookPage p : ClientState.content.pages()) {
+            if (p.locked() && !ClientState.progress.pages().contains(p.id())) {
+                continue;
+            }
             if (p.requiredBuilding() != null) {
                 Payloads.SiteView s = ClientState.SITES.get(p.requiredBuilding());
                 if (s == null || s.effectiveLevel() < p.requiredLevel()) {
@@ -120,8 +157,7 @@ public class BookScreen extends BaseScreen {
 
     private void drawBuildings(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         List<BuildingDefinition> list = ClientState.content.buildings().values().stream()
-                .filter(d -> ClientState.available(d) || ClientState.SITES.containsKey(d.id()))
-                .sorted(Comparator.comparing((BuildingDefinition d) -> !d.first().unlockedAtStart())).toList();
+                .filter(d -> ClientState.available(d) || ClientState.SITES.containsKey(d.id()) || hinted(d)).toList();
         if (list.isEmpty()) {
             g.text(font, t("no_buildings"), x, y, Theme.MUTED, false);
             return;
@@ -139,7 +175,8 @@ public class BookScreen extends BaseScreen {
             }
             g.text(font, Theme.fit(font, Component.translatable(d.name()).getString(), lw - 10), x + 6, ly + 4, Theme.TEXT, false);
             Payloads.SiteView s = ClientState.SITES.get(d.id());
-            g.text(font, Theme.fit(font, status(s).getString(), lw - 10), x + 6, ly + 15, statusColor(s), false);
+            Component st = s == null && !ClientState.available(d) ? t("status.locked") : status(s);
+            g.text(font, Theme.fit(font, st.getString(), lw - 10), x + 6, ly + 15, statusColor(s), false);
             clickable(x, ly, lw, 26, () -> {
                 selected = d.id();
                 scroll = 0;
@@ -168,6 +205,11 @@ public class BookScreen extends BaseScreen {
         }
 
         int actionY = y + h - 18;
+        if (site == null && !ClientState.available(def)) {
+            maxScroll = 0;
+            Theme.paragraph(g, font, lockReason(def, lv), dx, cy, dw, Theme.ACCENT);
+            return;
+        }
         if (site != null && site.completed()) {
             drawCompleted(g, def, site, lv, dx, cy, dw, actionY);
             return;
@@ -198,7 +240,13 @@ public class BookScreen extends BaseScreen {
             bottom -= 34;
             drawVote(g, site, dx, bottom, dw);
         }
-        List<Payloads.Material> materials = site == null ? sorted(lv.schematic().materials()) : site.remaining();
+        List<Payloads.Material> materials;
+        if (site == null) {
+            Schematic sc = ClientState.schematic(def, lv);
+            materials = sc == null ? List.of() : sorted(sc.materials());
+        } else {
+            materials = site.remaining();
+        }
         drawPlan(g, t(site == null ? "materials" : "remaining"), materials, lv, dx, cy, dw, bottom);
 
         if (site == null) {
@@ -219,6 +267,30 @@ public class BookScreen extends BaseScreen {
         button(g, bx + bw + 4, actionY, dx + dw - (bx + bw + 4), 18, t("validate"), site.ready(), () -> confirm(def, level));
     }
 
+    /** Locked buildings whose way to unlock is already known are listed too. */
+    private static boolean hinted(BuildingDefinition d) {
+        var u = d.first().unlock();
+        var a = u.action();
+        if (a != null) {
+            return a.requires().stream().allMatch(ClientState::met);
+        }
+        if (u.kind() != BuildingDefinition.UnlockKind.QUEST) {
+            return false;
+        }
+        for (Payloads.QuestView v : ClientState.progress.quests()) {
+            QuestDefinition q = ClientState.content.quests().get(v.id());
+            if (q == null || v.status() == ProgressState.Status.DONE) {
+                continue;
+            }
+            for (QuestDefinition.Reward r : q.rewards()) {
+                if (r.kind() == QuestDefinition.RewardKind.UNLOCK_SCHEMATIC && r.target().equals(d.id()) && r.count() == d.first().level()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private void drawCompleted(GuiGraphicsExtractor g, BuildingDefinition def, Payloads.SiteView site,
             BuildingDefinition.Level lv, int dx, int cy, int dw, int actionY) {
         Identifier id = def.id();
@@ -227,29 +299,54 @@ public class BookScreen extends BaseScreen {
         int bw = (dw - 4) / 2;
         button(g, dx, actionY, bw, 18, t("move"), true, () -> startPlacement(id, true));
         if (next == null) {
-            g.text(font, t("max_level"), dx, cy, Theme.MUTED, false);
+            g.text(font, t(site.level() < def.maxLevel() ? "next_slice" : "max_level"), dx, cy, Theme.MUTED, false);
             button(g, dx + bw + 4, actionY, dw - bw - 4, 18, t("upgrade"), false, () -> {});
             return;
         }
         g.text(font, t("next_level", next.level()), dx, cy, Theme.ACCENT, false);
         cy += 11;
+        boolean unlocked = ClientState.unlocked(def, next);
+        if (!unlocked) {
+            g.text(font, Theme.fit(font, lockReason(def, next).getString(), dw), dx, cy, Theme.BAD, false);
+            cy += 11;
+        }
         cy = drawRequirements(g, next, dx, cy, dw);
-        drawPlan(g, t("upgrade_materials"), sorted(upgradeMaterials(lv, next)), next, dx, cy, dw, actionY);
-        boolean ok = next.requires().stream().allMatch(ClientState::met);
+        Schematic from = ClientState.schematic(def, lv), to = ClientState.schematic(def, next);
+        drawPlan(g, t("upgrade_materials"), from == null || to == null ? List.of() : sorted(upgradeMaterials(from, to)),
+                next, dx, cy, dw, actionY);
+        boolean ok = unlocked && next.requires().stream().allMatch(ClientState::met);
         button(g, dx + bw + 4, actionY, dw - bw - 4, 18, t("upgrade_to", next.level()), ok, () -> minecraft.setScreen(
                 new ConfirmScreen(this, t("confirm_upgrade_title"),
                         t("confirm_upgrade", Component.translatable(def.name()), next.level()), t("confirm"),
                         () -> act(Payloads.ActionKind.UPGRADE, id))));
     }
 
-    private static Map<Item, Integer> upgradeMaterials(BuildingDefinition.Level from, BuildingDefinition.Level to) {
+    private static Map<Item, Integer> upgradeMaterials(Schematic from, Schematic to) {
         Map<BlockPos, BlockState> old = new HashMap<>();
-        for (Schematic.Entry e : from.schematic().blocks()) {
+        for (Schematic.Entry e : from.blocks()) {
             old.put(e.pos(), e.state());
         }
-        List<Schematic.Entry> added = to.schematic().blocks().stream()
+        List<Schematic.Entry> added = to.blocks().stream()
                 .filter(e -> !old.containsKey(e.pos()) || !Schematic.matches(e.state(), old.get(e.pos()))).toList();
-        return new Schematic(to.schematic().size(), added).materials();
+        return new Schematic(to.size(), added).materials();
+    }
+
+    private static Component lockReason(BuildingDefinition def, BuildingDefinition.Level lv) {
+        var u = lv.unlock();
+        if (u.action() != null) {
+            return u.action().hint().isEmpty() ? t("locked_action") : Component.translatable(u.action().hint());
+        }
+        if (u.building() != null) {
+            return t("requires", ClientState.name(u.building().building()), u.building().level());
+        }
+        for (QuestDefinition q : ClientState.content.quests().values()) {
+            for (QuestDefinition.Reward r : q.rewards()) {
+                if (r.kind() == QuestDefinition.RewardKind.UNLOCK_SCHEMATIC && r.target().equals(def.id()) && r.count() == lv.level()) {
+                    return t("locked_quest", ProgressionManager.text(q.title()));
+                }
+            }
+        }
+        return t("locked_level");
     }
 
     private static List<Payloads.Material> sorted(Map<Item, Integer> m) {
@@ -289,8 +386,12 @@ public class BookScreen extends BaseScreen {
                 g.item(stack, kx, ky);
                 int have = BuildingManager.count(minecraft.player.getInventory(), c.item());
                 boolean ok = have >= c.count() || minecraft.player.hasInfiniteMaterials();
-                String text = Theme.fit(font, c.count() + " × " + stack.getHoverName().getString(), dx + dw - kx - 18);
+                String amount = lv.cost().size() > 1 ? String.valueOf(c.count()) : c.count() + " × " + stack.getHoverName().getString();
+                String text = Theme.fit(font, amount, dx + dw - kx - 18);
                 g.text(font, text, kx + 18, ky + 4, ok ? Theme.GOOD : Theme.BAD, false);
+                if (hovered(kx, ky, 18 + font.width(text), 16)) {
+                    g.setTooltipForNextFrame(font, Component.literal(c.count() + " × ").append(stack.getHoverName()), mouseX, mouseY);
+                }
                 kx += 24 + font.width(text);
             }
         }
@@ -326,6 +427,305 @@ public class BookScreen extends BaseScreen {
 
     private static void act(Payloads.ActionKind kind, Identifier id) {
         ClientPacketDistributor.sendToServer(new Payloads.Action(kind, id));
+    }
+
+    private Identifier selectedQuest;
+    private int listScroll;
+
+    private void drawQuests(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+        maxScroll = 0;
+        List<Payloads.QuestView> quests = ClientState.progress.quests().stream()
+                .filter(q -> ClientState.content.quests().containsKey(q.id()))
+                .sorted(Comparator.comparingInt((Payloads.QuestView q) -> q.status() == ProgressState.Status.DONE ? 1 : 0)
+                        .thenComparingInt(q -> ClientState.content.quests().get(q.id()).order()))
+                .toList();
+        if (quests.isEmpty()) {
+            Theme.paragraph(g, font, t("no_quests"), x, y, w, Theme.MUTED);
+            return;
+        }
+        Payloads.QuestView view = quests.stream().filter(q -> q.id().equals(selectedQuest)).findFirst().orElse(quests.getFirst());
+        selectedQuest = view.id();
+        int lw = 140;
+        int rows = h / 26;
+        listScroll = Math.clamp(listScroll, 0, Math.max(0, quests.size() - rows));
+        for (int i = 0; i < rows && listScroll + i < quests.size(); i++) {
+            Payloads.QuestView q = quests.get(listScroll + i);
+            QuestDefinition d = ClientState.content.quests().get(q.id());
+            int ly = y + i * 26;
+            boolean sel = q.id().equals(selectedQuest);
+            g.fill(x, ly, x + lw, ly + 24, sel ? Theme.PANEL_LIGHT : Theme.PANEL);
+            if (sel) {
+                g.fill(x, ly, x + 2, ly + 24, Theme.ACCENT);
+            }
+            g.text(font, Theme.fit(font, ProgressionManager.text(d.title()).getString(), lw - 10), x + 6, ly + 3, Theme.TEXT, false);
+            g.text(font, questStatus(q.status()), x + 6, ly + 13, q.status() == ProgressState.Status.DONE ? Theme.GOOD : Theme.ACCENT, false);
+            clickable(x, ly, lw, 24, () -> selectedQuest = q.id());
+        }
+
+        QuestDefinition def = ClientState.content.quests().get(view.id());
+        int dx = x + lw + 10, dw = w - lw - 10;
+        int cy = Theme.paragraph(g, font, ProgressionManager.text(def.title()), dx, y, dw, Theme.ACCENT);
+        g.text(font, t("quest_category." + def.category()), dx, cy, Theme.MUTED, false);
+        cy += 13;
+        if (!def.description().key().isEmpty()) {
+            cy = Theme.paragraph(g, font, ProgressionManager.text(def.description()), dx, cy, dw, Theme.TEXT) + 4;
+        }
+        g.text(font, t("objectives"), dx, cy, Theme.ACCENT, false);
+        cy += 12;
+        boolean canDeliver = false;
+        for (int i = 0; i < def.objectives().size(); i++) {
+            QuestDefinition.Objective o = def.objectives().get(i);
+            int done = view.status() == ProgressState.Status.DONE ? o.goal() : view.get(i);
+            boolean ok = done >= o.goal();
+            String count = done + "/" + o.goal();
+            g.text(font, Theme.fit(font, objective(o).getString(), dw - font.width(count) - 8), dx, cy, ok ? Theme.GOOD : Theme.TEXT, false);
+            g.text(font, count, dx + dw - font.width(count), cy, ok ? Theme.GOOD : Theme.ACCENT, false);
+            cy += 11;
+            if (!ok && o.kind() == QuestDefinition.ObjectiveKind.COLLECT
+                    && BuildingManager.count(minecraft.player.getInventory(), BuiltInRegistries.ITEM.getValue(o.id())) > 0) {
+                canDeliver = true;
+            }
+        }
+        cy += 4;
+        g.text(font, t("rewards"), dx, cy, Theme.ACCENT, false);
+        cy += 12;
+        for (QuestDefinition.Reward r : def.rewards()) {
+            g.text(font, Theme.fit(font, reward(r).getString(), dw), dx, cy, Theme.TEXT, false);
+            cy += 11;
+        }
+        int by = y + h - 18;
+        Identifier id = def.id();
+        if (view.status() == ProgressState.Status.OPEN) {
+            button(g, dx, by, dw, 18, t("accept_quest"), true, () -> progressAction(Payloads.ProgressKind.ACCEPT, id));
+        } else if (view.status() == ProgressState.Status.ACTIVE
+                && def.objectives().stream().anyMatch(o -> o.kind() == QuestDefinition.ObjectiveKind.COLLECT)) {
+            button(g, dx, by, dw, 18, t("deliver"), canDeliver, () -> progressAction(Payloads.ProgressKind.DELIVER, id));
+        }
+    }
+
+    private static void progressAction(Payloads.ProgressKind kind, Identifier id) {
+        ClientPacketDistributor.sendToServer(new Payloads.ProgressAction(kind, id));
+    }
+
+    private static Component questStatus(ProgressState.Status s) {
+        return t("quest_status." + s.name().toLowerCase(java.util.Locale.ROOT));
+    }
+
+    private static Component objective(QuestDefinition.Objective o) {
+        return switch (o.kind()) {
+            case COLLECT -> t("objective.collect", o.count(), new ItemStack(BuiltInRegistries.ITEM.getValue(o.id())).getHoverName());
+            case KILL -> t("objective.kill", o.count(), BuiltInRegistries.ENTITY_TYPE.getValue(o.id()).getDescription());
+            case DEFEAT_BOSS -> t("objective.defeat_boss", BuiltInRegistries.ENTITY_TYPE.getValue(o.id()).getDescription());
+            case VISIT_BIOME -> t("objective.visit_biome", place("biome", o));
+            case FIND_STRUCTURE -> t("objective.find_structure", place("structure", o));
+            case BUILD -> t("objective.build", ClientState.name(o.id()), o.count());
+        };
+    }
+
+    private static Component place(String kind, QuestDefinition.Objective o) {
+        Identifier id = o.id();
+        String key = o.tag() ? "tag." + kind + "." + id.getNamespace() + "." + id.getPath() : kind + "." + id.getNamespace() + "." + id.getPath();
+        if (kind.equals("structure")) {
+            key = "structure.terres_brisees." + id.getPath();
+        }
+        return Component.translatableWithFallback(key, id.getPath().replace('_', ' '));
+    }
+
+    private static Component reward(QuestDefinition.Reward r) {
+        return switch (r.kind()) {
+            case UNLOCK_SCHEMATIC -> t("reward.schematic", ClientState.name(r.target()), r.count());
+            case GIVE_ITEM -> t("reward.item", r.count(), new ItemStack(BuiltInRegistries.ITEM.getValue(r.target())).getHoverName());
+            case UNLOCK_PAGE -> t("reward.page");
+        };
+    }
+
+    private Identifier track;
+    private final Set<Integer> expanded = new HashSet<>();
+
+    private void drawProgress(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+        ProgressionDefinition pr = ClientState.content.progression();
+        List<BuildingDefinition> tracks = pr.tracks().stream().map(ClientState::building).filter(java.util.Objects::nonNull).toList();
+        if (tracks.isEmpty()) {
+            return;
+        }
+        BuildingDefinition def = tracks.stream().filter(d -> d.id().equals(track)).findFirst().orElse(tracks.getFirst());
+        if (!def.id().equals(track)) {
+            selectTrack(def, pr);
+        }
+        int done = 0, total = 0;
+        for (BuildingDefinition d : tracks) {
+            done += ClientState.levelOf(d.id());
+            total += d.maxLevel();
+        }
+        long questsDone = ClientState.progress.quests().stream().filter(q -> q.status() == ProgressState.Status.DONE).count();
+        int percent = total == 0 ? 0 : done * 100 / total;
+        g.text(font, t("progress_total", percent, questsDone), x, y, Theme.TEXT, false);
+        Theme.progress(g, x, y + 11, w, 4, done, total);
+
+        int top = y + 22;
+        int tw = (w - 4 * (tracks.size() - 1)) / tracks.size();
+        for (int i = 0; i < tracks.size(); i++) {
+            BuildingDefinition d = tracks.get(i);
+            tab(g, x + i * (tw + 4), top, tw, 16, t("progress_track", Component.translatable(d.name()), ClientState.levelOf(d.id()), d.maxLevel()),
+                    d == def, () -> selectTrack(d, pr));
+        }
+        top += 22;
+        int lw = 150;
+        int bottom = y + h;
+        // Collapsible slices.
+        List<int[]> rows = new ArrayList<>();
+        int slices = (def.maxLevel() + pr.sliceSize() - 1) / pr.sliceSize();
+        for (int s = 0; s < slices; s++) {
+            rows.add(new int[] {s, -1});
+            if (expanded.contains(s)) {
+                for (int l = s * pr.sliceSize() + 1; l <= Math.min(def.maxLevel(), (s + 1) * pr.sliceSize()); l++) {
+                    rows.add(new int[] {s, l});
+                }
+            }
+        }
+        int visible = (bottom - top) / 12;
+        maxScroll = Math.max(0, rows.size() - visible);
+        scroll = Math.clamp(scroll, 0, maxScroll);
+        int current = ClientState.levelOf(def.id());
+        for (int i = 0; i < visible && scroll + i < rows.size(); i++) {
+            int[] r = rows.get(scroll + i);
+            int ry = top + i * 12;
+            int from = r[0] * pr.sliceSize() + 1, to = Math.min(def.maxLevel(), from + pr.sliceSize() - 1);
+            if (r[1] < 0) {
+                boolean open = expanded.contains(r[0]);
+                g.fill(x, ry, x + lw, ry + 11, hovered(x, ry, lw, 11) ? Theme.PANEL_LIGHT : Theme.PANEL);
+                int color = current >= to ? Theme.GOOD : current >= from - 1 ? Theme.ACCENT : Theme.MUTED;
+                BuildingDefinition.Stage st = def.stageAt(from);
+                String label = (open ? "- " : "+ ") + from + "–" + to + (st != null && !st.name().isEmpty() ? " " + Component.translatable(st.name()).getString() : "");
+                g.text(font, Theme.fit(font, label, lw - 6), x + 3, ry + 2, color, false);
+                int s = r[0];
+                clickable(x, ry, lw, 11, () -> {
+                    if (!expanded.remove(s)) {
+                        expanded.add(s);
+                    }
+                });
+            } else {
+                int l = r[1];
+                BuildingDefinition.Level lv = def.level(l);
+                int color = l <= current ? Theme.GOOD : lv == null ? Theme.DISABLED : l == current + 1 ? Theme.ACCENT : Theme.TEXT;
+                String mark = l <= current ? "• " : l == current + 1 ? "> " : "· ";
+                g.text(font, mark + t("level_n", l).getString(), x + 10, ry + 2, color, false);
+                if (lv != null && hovered(x, ry, lw, 11)) {
+                    MutableComponent tip = Component.empty().append(t("level_n", l));
+                    for (var c : lv.cost()) {
+                        tip.append("\n").append(c.count() + " × ").append(new ItemStack(c.item()).getHoverName());
+                    }
+                    for (var q : lv.requires()) {
+                        tip.append("\n").append(t("requires", ClientState.name(q.building()), q.level()));
+                    }
+                    g.setTooltipForNextFrame(font, font.split(tip, 200), mouseX, mouseY);
+                }
+            }
+        }
+
+        int dx = x + lw + 10, dw = w - lw - 10;
+        int cy = top;
+        g.text(font, t("progress_current", current, def.maxLevel()), dx, cy, Theme.ACCENT, false);
+        cy += 12;
+        int nextStage = (current / pr.sliceSize() + 1) * pr.sliceSize();
+        if (current < def.maxLevel()) {
+            BuildingDefinition.Stage st = def.stageAt(Math.min(def.maxLevel(), nextStage));
+            Component stageName = st == null || st.name().isEmpty() ? Component.empty() : Component.literal(" — ").append(Component.translatable(st.name()));
+            g.text(font, Theme.fit(font, t("progress_next_stage", Math.min(def.maxLevel(), nextStage)).copy().append(stageName).getString(), dw), dx, cy, Theme.TEXT, false);
+            cy += 12;
+        }
+        Payloads.SiteView site = ClientState.SITES.get(def.id());
+        BuildingDefinition.Level next = def.next(current);
+        if (next == null) {
+            cy = Theme.paragraph(g, font, t(current < def.maxLevel() ? "next_slice" : "max_level"), dx, cy, dw, Theme.MUTED);
+        } else if (site != null && !site.completed()) {
+            g.text(font, t("progress_in_progress", site.level(), site.done(), site.total()), dx, cy, Theme.ACCENT, false);
+            cy += 12;
+        } else {
+            g.text(font, t("progress_missing", next.level()), dx, cy, Theme.ACCENT, false);
+            cy += 12;
+            boolean any = false;
+            if (!ClientState.unlocked(def, next)) {
+                cy = Theme.paragraph(g, font, lockReason(def, next), dx, cy, dw, Theme.BAD);
+                any = true;
+            }
+            for (var r : next.requires()) {
+                if (!ClientState.met(r)) {
+                    g.text(font, Theme.fit(font, t("requires", ClientState.name(r.building()), r.level()).getString(), dw), dx, cy, Theme.BAD, false);
+                    cy += 11;
+                    any = true;
+                }
+            }
+            List<String> lacking = new ArrayList<>();
+            for (var c : next.cost()) {
+                if (!minecraft.player.hasInfiniteMaterials() && BuildingManager.count(minecraft.player.getInventory(), c.item()) < c.count()) {
+                    lacking.add(c.count() + " × " + new ItemStack(c.item()).getHoverName().getString());
+                }
+            }
+            if (!lacking.isEmpty()) {
+                g.text(font, Theme.fit(font, t("confirm_cost", String.join(", ", lacking)).getString(), dw), dx, cy, Theme.BAD, false);
+                cy += 11;
+                any = true;
+            }
+            if (!any) {
+                g.text(font, t("progress_ready"), dx, cy, Theme.GOOD, false);
+                cy += 11;
+            }
+        }
+        List<ComfortDefinition> comforts = ClientState.content.comforts();
+        if (comforts.isEmpty()) {
+            return;
+        }
+        cy = Math.max(cy + 2, bottom - 11 - comforts.size() * 32 + 2);
+        g.text(font, t("comforts"), dx, cy, Theme.ACCENT, false);
+        cy += 11;
+        for (ComfortDefinition cd : comforts) {
+            if (cy + 30 > bottom) {
+                break;
+            }
+            cy = drawComfort(g, cd, dx, cy, dw) + 2;
+        }
+    }
+
+    private void selectTrack(BuildingDefinition d, ProgressionDefinition pr) {
+        track = d.id();
+        expanded.clear();
+        expanded.add(Math.min(ClientState.levelOf(d.id()), d.maxLevel() - 1) / pr.sliceSize());
+        scroll = 0;
+    }
+
+    private int drawComfort(GuiGraphicsExtractor g, ComfortDefinition cd, int x, int y, int w) {
+        ComfortDefinition.Tier tier = ClientState.progress.comforts().contains(cd.id()) ? cd.tierAt(ClientState.levelOf(cd.building())) : null;
+        Theme.panel(g, x, y, w, 30, Theme.PANEL);
+        g.text(font, Theme.fit(font, Component.translatable(cd.name()).getString(), w - 90), x + 5, y + 4, tier != null ? Theme.GOOD : Theme.MUTED, false);
+        if (hovered(x, y, w - 90, 14)) {
+            g.setTooltipForNextFrame(font, font.split(Component.translatable(cd.description()), 200), mouseX, mouseY);
+        }
+        if (tier == null) {
+            g.text(font, Theme.fit(font, t("requires", ClientState.name(cd.building()), cd.unlockLevel()).getString(), w - 10), x + 5, y + 18, Theme.MUTED, false);
+            return y + 30;
+        }
+        MutableComponent terms = Component.empty();
+        for (var c : tier.cost()) {
+            terms.append(c.count() + " × ").append(new ItemStack(c.item()).getHoverName()).append("  ");
+        }
+        if (tier.requiresItem() != null) {
+            terms.append(t("comfort_needs", new ItemStack(tier.requiresItem()).getHoverName())).append("  ");
+        }
+        if (tier.cooldownSeconds() > 0) {
+            terms.append(t("comfort_cooldown", tier.cooldownSeconds()));
+        }
+        g.text(font, Theme.fit(font, terms.getString(), w - 10), x + 5, y + 18, Theme.TEXT, false);
+        if (cd.kind() == ComfortDefinition.Kind.TELEPORT_VILLAGE) {
+            int left = ClientState.progress.cooldowns().getOrDefault(cd.id(), 0)
+                    - (int) ((System.currentTimeMillis() - ClientState.progressTime) / 1000);
+            Identifier id = cd.id();
+            button(g, x + w - 84, y + 2, 80, 13, left > 0 ? t("seconds", left) : t("teleport"), left <= 0, () -> {
+                progressAction(Payloads.ProgressKind.TELEPORT, id);
+                minecraft.setScreen(null);
+            });
+        }
+        return y + 30;
     }
 
     private String category;
@@ -540,6 +940,10 @@ public class BookScreen extends BaseScreen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
+        if (tab == Tab.QUESTS) {
+            listScroll = Math.max(0, listScroll - (int) Math.signum(sy));
+            return true;
+        }
         scroll = Math.clamp(scroll - (int) Math.signum(sy), 0, maxScroll);
         return true;
     }

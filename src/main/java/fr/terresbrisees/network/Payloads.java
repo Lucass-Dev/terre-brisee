@@ -3,7 +3,12 @@ package fr.terresbrisees.network;
 import fr.terresbrisees.TerresBrisees;
 import fr.terresbrisees.data.BookPage;
 import fr.terresbrisees.data.BuildingDefinition;
+import fr.terresbrisees.data.ComfortDefinition;
 import fr.terresbrisees.data.ContentLoader;
+import fr.terresbrisees.data.ProgressionDefinition;
+import fr.terresbrisees.data.QuestDefinition;
+import fr.terresbrisees.data.SchematicRef;
+import fr.terresbrisees.progression.ProgressState;
 import fr.terresbrisees.data.MoveCost;
 import fr.terresbrisees.data.Schematic;
 import fr.terresbrisees.data.StorageDefinition;
@@ -92,28 +97,60 @@ public final class Payloads {
         return new BuildingDefinition.Requirement(b.readIdentifier(), b.readVarInt());
     }
 
+    private static void writeCost(FriendlyByteBuf b, BuildingDefinition.Cost c) {
+        writeItem(b, c.item());
+        b.writeVarInt(c.count());
+    }
+
+    private static BuildingDefinition.Cost readCost(FriendlyByteBuf b) {
+        return new BuildingDefinition.Cost(readItem(b), b.readVarInt());
+    }
+
+    private static void writeUnlock(FriendlyByteBuf b, BuildingDefinition.Unlock u) {
+        b.writeEnum(u.kind());
+        if (u.building() != null) {
+            writeReq(b, u.building());
+        }
+        if (u.action() != null) {
+            var a = u.action();
+            b.writeEnum(a.kind());
+            b.writeIdentifier(a.target());
+            b.writeVarInt(a.count());
+            writeList(b, a.requires(), Payloads::writeReq);
+            b.writeUtf(a.hint());
+        }
+    }
+
+    private static BuildingDefinition.Unlock readUnlock(FriendlyByteBuf b) {
+        var kind = b.readEnum(BuildingDefinition.UnlockKind.class);
+        return switch (kind) {
+            case BUILDING -> new BuildingDefinition.Unlock(kind, readReq(b), null);
+            case ACTION -> new BuildingDefinition.Unlock(kind, null, new BuildingDefinition.Action(
+                    b.readEnum(BuildingDefinition.ActionKind.class), b.readIdentifier(), b.readVarInt(),
+                    readList(b, Payloads::readReq), b.readUtf()));
+            default -> new BuildingDefinition.Unlock(kind, null, null);
+        };
+    }
+
     private static void writeBuilding(FriendlyByteBuf b, BuildingDefinition d) {
         b.writeIdentifier(d.id());
         b.writeUtf(d.name());
         b.writeUtf(d.description());
         writeVec(b, d.footprint());
+        b.writeVarInt(d.order());
+        b.writeVarInt(d.maxLevel());
+        writeList(b, d.stages(), (c, s) -> {
+            c.writeUtf(s.name());
+            c.writeVarInt(s.from());
+            c.writeVarInt(s.to());
+        });
         writeList(b, d.levels(), (buf, l) -> {
             buf.writeVarInt(l.level());
             buf.writeIdentifier(l.schematicId());
-            buf.writeBoolean(l.unlockedAtStart());
-            buf.writeBoolean(l.unlock() != null);
-            if (l.unlock() != null) {
-                writeReq(buf, l.unlock());
-            }
+            writeUnlock(buf, l.unlock());
             writeList(buf, l.requires(), Payloads::writeReq);
-            writeList(buf, l.cost(), (c, cost) -> {
-                writeItem(c, cost.item());
-                c.writeVarInt(cost.count());
-            });
-            writeList(buf, l.schematic().blocks(), (c, e) -> {
-                c.writeBlockPos(e.pos());
-                c.writeVarInt(Block.getId(e.state()));
-            });
+            writeList(buf, l.cost(), Payloads::writeCost);
+            writeList(buf, l.opensQuests(), FriendlyByteBuf::writeIdentifier);
         });
     }
 
@@ -122,17 +159,12 @@ public final class Payloads {
         String name = b.readUtf();
         String desc = b.readUtf();
         Vec3i fp = readVec(b);
-        List<BuildingDefinition.Level> levels = readList(b, buf -> {
-            int level = buf.readVarInt();
-            Identifier sid = buf.readIdentifier();
-            boolean start = buf.readBoolean();
-            var unlock = buf.readBoolean() ? readReq(buf) : null;
-            var requires = readList(buf, Payloads::readReq);
-            var cost = readList(buf, c -> new BuildingDefinition.Cost(readItem(c), c.readVarInt()));
-            var blocks = readList(buf, c -> new Schematic.Entry(c.readBlockPos(), Block.stateById(c.readVarInt())));
-            return new BuildingDefinition.Level(level, sid, new Schematic(fp, blocks), start, unlock, requires, cost);
-        });
-        return new BuildingDefinition(id, name, desc, fp, levels);
+        int order = b.readVarInt(), max = b.readVarInt();
+        var stages = readList(b, c -> new BuildingDefinition.Stage(c.readUtf(), c.readVarInt(), c.readVarInt()));
+        List<BuildingDefinition.Level> levels = readList(b, buf -> new BuildingDefinition.Level(buf.readVarInt(),
+                buf.readIdentifier(), SchematicRef.remote(), readUnlock(buf), readList(buf, Payloads::readReq),
+                readList(buf, Payloads::readCost), readList(buf, FriendlyByteBuf::readIdentifier)));
+        return new BuildingDefinition(id, name, desc, fp, order, max, stages, levels);
     }
 
     private static void writePage(FriendlyByteBuf b, BookPage p) {
@@ -145,6 +177,7 @@ public final class Payloads {
             b.writeIdentifier(p.requiredBuilding());
             b.writeVarInt(p.requiredLevel());
         }
+        b.writeBoolean(p.locked());
     }
 
     private static BookPage readPage(FriendlyByteBuf b) {
@@ -158,7 +191,68 @@ public final class Payloads {
             req = b.readIdentifier();
             lvl = b.readVarInt();
         }
-        return new BookPage(id, order, title, text, req, lvl);
+        return new BookPage(id, order, title, text, req, lvl, b.readBoolean());
+    }
+
+    private static void writeText(FriendlyByteBuf b, QuestDefinition.Text t) {
+        b.writeUtf(t.key());
+        writeList(b, t.args(), FriendlyByteBuf::writeUtf);
+    }
+
+    private static QuestDefinition.Text readText(FriendlyByteBuf b) {
+        return new QuestDefinition.Text(b.readUtf(), readList(b, FriendlyByteBuf::readUtf));
+    }
+
+    private static void writeQuest(FriendlyByteBuf b, QuestDefinition q) {
+        b.writeIdentifier(q.id());
+        writeText(b, q.title());
+        writeText(b, q.description());
+        b.writeUtf(q.category());
+        b.writeVarInt(q.order());
+        b.writeBoolean(q.autoStart());
+        writeList(b, q.requires(), Payloads::writeReq);
+        writeList(b, q.after(), FriendlyByteBuf::writeIdentifier);
+        writeList(b, q.objectives(), (c, o) -> {
+            c.writeEnum(o.kind());
+            c.writeUtf(o.target());
+            c.writeVarInt(o.count());
+        });
+        writeList(b, q.rewards(), (c, r) -> {
+            c.writeEnum(r.kind());
+            c.writeIdentifier(r.target());
+            c.writeVarInt(r.count());
+        });
+    }
+
+    private static QuestDefinition readQuest(FriendlyByteBuf b) {
+        return new QuestDefinition(b.readIdentifier(), readText(b), readText(b), b.readUtf(), b.readVarInt(), b.readBoolean(),
+                readList(b, Payloads::readReq), readList(b, FriendlyByteBuf::readIdentifier),
+                readList(b, c -> new QuestDefinition.Objective(c.readEnum(QuestDefinition.ObjectiveKind.class), c.readUtf(), c.readVarInt())),
+                readList(b, c -> new QuestDefinition.Reward(c.readEnum(QuestDefinition.RewardKind.class), c.readIdentifier(), c.readVarInt())));
+    }
+
+    private static void writeComfort(FriendlyByteBuf b, ComfortDefinition d) {
+        b.writeIdentifier(d.id());
+        b.writeEnum(d.kind());
+        b.writeUtf(d.name());
+        b.writeUtf(d.description());
+        b.writeIdentifier(d.building());
+        b.writeIdentifier(d.destination());
+        writeList(b, d.tiers(), (c, t) -> {
+            c.writeVarInt(t.level());
+            writeList(c, t.cost(), Payloads::writeCost);
+            c.writeBoolean(t.requiresItem() != null);
+            if (t.requiresItem() != null) {
+                writeItem(c, t.requiresItem());
+            }
+            c.writeVarInt(t.cooldownSeconds());
+        });
+    }
+
+    private static ComfortDefinition readComfort(FriendlyByteBuf b) {
+        return new ComfortDefinition(b.readIdentifier(), b.readEnum(ComfortDefinition.Kind.class), b.readUtf(), b.readUtf(),
+                b.readIdentifier(), b.readIdentifier(), readList(b, c -> new ComfortDefinition.Tier(c.readVarInt(),
+                        readList(c, Payloads::readCost), c.readBoolean() ? readItem(c) : null, c.readVarInt())));
     }
 
     private static void writeStorageDef(FriendlyByteBuf b, StorageDefinition s) {
@@ -209,6 +303,15 @@ public final class Payloads {
             b.writeVarInt(m.per16Blocks());
             b.writeVarInt(m.max());
             writeStorageDef(b, p.content.storage());
+            writeList((FriendlyByteBuf) b, List.copyOf(p.content.quests().values()), Payloads::writeQuest);
+            writeList((FriendlyByteBuf) b, p.content.comforts(), Payloads::writeComfort);
+            ProgressionDefinition pr = p.content.progression();
+            b.writeBoolean(pr != null);
+            if (pr != null) {
+                writeReq(b, pr.unlock());
+                writeList((FriendlyByteBuf) b, pr.tracks(), FriendlyByteBuf::writeIdentifier);
+                b.writeVarInt(pr.sliceSize());
+            }
         }, b -> {
             FriendlyByteBuf f = b;
             Map<Identifier, BuildingDefinition> map = new LinkedHashMap<>();
@@ -217,7 +320,15 @@ public final class Payloads {
             }
             var pages = readList(f, Payloads::readPage);
             var move = new MoveCost(readItem(f), f.readVarInt(), f.readVarInt(), f.readVarInt(), f.readVarInt());
-            return new Content(new ContentLoader.Content(map, pages, move, readStorageDef(f)));
+            var storage = readStorageDef(f);
+            Map<Identifier, QuestDefinition> quests = new LinkedHashMap<>();
+            for (QuestDefinition q : readList(f, Payloads::readQuest)) {
+                quests.put(q.id(), q);
+            }
+            var comforts = readList(f, Payloads::readComfort);
+            ProgressionDefinition pr = f.readBoolean()
+                    ? new ProgressionDefinition(readReq(f), readList(f, FriendlyByteBuf::readIdentifier), f.readVarInt()) : null;
+            return new Content(new ContentLoader.Content(map, pages, move, storage, quests, comforts, pr));
         });
 
         @Override
@@ -460,6 +571,101 @@ public final class Payloads {
 
         @Override
         public Type<Withdraw> type() {
+            return TYPE;
+        }
+    }
+
+    public record QuestView(Identifier id, ProgressState.Status status, List<Integer> progress) {
+        public int get(int i) {
+            return i < progress.size() ? progress.get(i) : 0;
+        }
+    }
+
+    public record Progress(List<QuestView> quests, List<String> schematics, List<Identifier> pages,
+            List<Identifier> comforts, Map<Identifier, Integer> cooldowns) implements CustomPacketPayload {
+        public static final Type<Progress> TYPE = Payloads.type("progress");
+        public static final StreamCodec<RegistryFriendlyByteBuf, Progress> CODEC = codec((rb, p) -> {
+            FriendlyByteBuf b = rb;
+            writeList(b, p.quests, (c, q) -> {
+                c.writeIdentifier(q.id());
+                c.writeEnum(q.status());
+                writeList(c, q.progress(), FriendlyByteBuf::writeVarInt);
+            });
+            writeList(b, p.schematics, FriendlyByteBuf::writeUtf);
+            writeList(b, p.pages, FriendlyByteBuf::writeIdentifier);
+            writeList(b, p.comforts, FriendlyByteBuf::writeIdentifier);
+            writeList(b, List.copyOf(p.cooldowns.entrySet()), (c, e) -> {
+                c.writeIdentifier(e.getKey());
+                c.writeVarInt(e.getValue());
+            });
+        }, rb -> {
+            FriendlyByteBuf b = rb;
+            var quests = readList(b, c -> new QuestView(c.readIdentifier(), c.readEnum(ProgressState.Status.class),
+                    readList(c, FriendlyByteBuf::readVarInt)));
+            var schematics = readList(b, FriendlyByteBuf::readUtf);
+            var pages = readList(b, FriendlyByteBuf::readIdentifier);
+            var comforts = readList(b, FriendlyByteBuf::readIdentifier);
+            Map<Identifier, Integer> cooldowns = new HashMap<>();
+            int n = b.readVarInt();
+            for (int i = 0; i < n; i++) {
+                cooldowns.put(b.readIdentifier(), b.readVarInt());
+            }
+            return new Progress(quests, schematics, pages, comforts, cooldowns);
+        });
+
+        @Override
+        public Type<Progress> type() {
+            return TYPE;
+        }
+    }
+
+    public record RequestSchematic(Identifier building, int level) implements CustomPacketPayload {
+        public static final Type<RequestSchematic> TYPE = Payloads.type("request_schematic");
+        public static final StreamCodec<RegistryFriendlyByteBuf, RequestSchematic> CODEC = codec((b, p) -> {
+            b.writeIdentifier(p.building);
+            b.writeVarInt(p.level);
+        }, b -> new RequestSchematic(b.readIdentifier(), b.readVarInt()));
+
+        @Override
+        public Type<RequestSchematic> type() {
+            return TYPE;
+        }
+    }
+
+    /** One level's blocks, sent only when a client needs them. */
+    public record SchematicData(Identifier building, int level, Schematic schematic) implements CustomPacketPayload {
+        public static final Type<SchematicData> TYPE = Payloads.type("schematic");
+        public static final StreamCodec<RegistryFriendlyByteBuf, SchematicData> CODEC = codec((b, p) -> {
+            b.writeIdentifier(p.building);
+            b.writeVarInt(p.level);
+            writeVec(b, p.schematic.size());
+            writeList((FriendlyByteBuf) b, p.schematic.blocks(), (c, e) -> {
+                c.writeVarInt(e.pos().getX());
+                c.writeVarInt(e.pos().getY());
+                c.writeVarInt(e.pos().getZ());
+                c.writeVarInt(Block.getId(e.state()));
+            });
+        }, b -> new SchematicData(b.readIdentifier(), b.readVarInt(), new Schematic(readVec(b),
+                readList((FriendlyByteBuf) b, c -> new Schematic.Entry(new BlockPos(c.readVarInt(), c.readVarInt(), c.readVarInt()),
+                        Block.stateById(c.readVarInt()))))));
+
+        @Override
+        public Type<SchematicData> type() {
+            return TYPE;
+        }
+    }
+
+    public enum ProgressKind { ACCEPT, DELIVER, TELEPORT }
+
+    public record ProgressAction(ProgressKind kind, Identifier id) implements CustomPacketPayload {
+        public static final Type<ProgressAction> TYPE = Payloads.type("progress_action");
+        public static final StreamCodec<RegistryFriendlyByteBuf, ProgressAction> CODEC = codec((b, p) -> {
+            b.writeEnum(p.kind);
+            b.writeIdentifier(p.id);
+        }, b -> new ProgressAction(b.readEnum(ProgressKind.class), b.readIdentifier()));
+
+        @Override
+        public Type<ProgressAction> type() {
             return TYPE;
         }
     }

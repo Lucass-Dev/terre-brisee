@@ -1,0 +1,29 @@
+{
+  "title": "quest.terres_brisees.cartographe",
+  "description": "quest.terres_brisees.cartographe.description",
+  "category": "side",
+  "order": 101,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "#minecraft:is_river"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:paper",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:cartographe",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:compass",
+      "count": 1
+    }
+  ]
+}
