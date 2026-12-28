@@ -33,7 +33,7 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Blocs de biome ajoutés en 1.4.0 : chaque biome personnalisé fournit un bloc à récolter, taillé en un bloc de construction demandé par les plans des bâtiments.
 - Livre d'aventure en 1.5.0 : chaque section s'ouvre avec le bâtiment qui lui correspond. Les sections encore fermées restent visibles et indiquent le bâtiment à terminer. L'atelier de taille, la maison des vocations et la tour des marées portent les sections qui n'avaient pas de bâtiment.
 - Mondes en 1.6.0 : six biomes nouveaux, douze créatures au modèle propre, donjons et gardiens reconnaissables, donjons d'éclat qui ne se dressent plus dans chaque parcelle, entrée scellée ouverte par une marque de gardien.
-- Matériaux en 1.7.0 : chaque niveau demande un peu plus que le précédent, avec des blocs accessibles à ce stade. Les blocs de biome n'entrent pas au premier niveau d'un bâtiment.
+- Matériaux en 1.7.0 : chaque niveau demande un peu plus que le précédent, avec des blocs accessibles à ce stade. Les blocs de biome, du Nether, de l'End et de l'océan n'entrent pas trop tôt.
 - Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences, depuis le bouton Familiers du livre.
 - Agriculture avancée : aquaculture, champs irrigués, serres, cultures des dimensions, élevage saisonnier et transformation à la ferme, à la serre et à la taverne.
 - État sauvegardé avec le monde.
@@ -167,7 +167,9 @@ Les schémas sont gardés en mémoire sous leur forme compressée : une ressourc
 
 ### Extension 1.7.0
 
-`tools/progress_materials.py` remet la palette d'avant la 1.4.0, puis replace les blocs de biome seulement sur les parties ajoutées à un stade où le joueur peut les récolter. Un niveau suivant garde le bloc déjà demandé sur chaque position déjà bâtie. Le script relève aussi un coût de validation qui baissait d'un niveau au suivant. Relancez-le après `tools/generate_biome_blocks.py`, sinon les blocs de biome reviennent dès les premiers plans.
+`tools/progress_materials.py` remet la palette d'avant la 1.4.0, puis replace les blocs de biome seulement sur les parties ajoutées à un stade où le joueur peut les récolter. Un niveau suivant garde le bloc déjà demandé sur chaque position déjà bâtie, escaliers et dalles compris. Le script relève aussi un coût de validation qui baissait d'un niveau au suivant. Relancez-le après `tools/generate_biome_blocks.py`, sinon les blocs de biome reviennent dès les premiers plans.
+
+`tools/repair_progression.py` retire ensuite les matériaux trop avancés pour le stade du village : pierre du Nether, de l'End, de l'océan ou des grandes profondeurs, quand le bâtiment s'ouvre plus tôt. Un escalier ou une dalle de remplacement garde son orientation.
 
 ## Commandes d'administration
 

@@ -326,8 +326,9 @@ def carry_stages(building, data):
             changed = False
             for pos, state in list(blocks.items()):
                 old = prev.get(pos)
-                if old and not state[1] and not old[1] and old != state:
+                if old and old != state:
                     # La position était déjà bâtie : le niveau suivant ajoute, il ne remplace pas.
+                    # Les escaliers et les dalles ont des propriétés : elles suivent le bloc conservé.
                     blocks[pos] = old
                     changed = True
             if changed:
@@ -349,7 +350,7 @@ def carry_levels(building, data):
             changed = False
             for pos, state in list(blocks.items()):
                 old = prev.get(pos)
-                if old and not state[1] and not old[1] and old != state:
+                if old and old != state:
                     # Garde le bloc déjà demandé, pour que le niveau suivant ajoute sans retirer.
                     blocks[pos] = old
                     changed = True

@@ -11,7 +11,7 @@ Les mods d’autres auteurs ne sont pas inclus dans ces fichiers. L’installati
 
 ## Nouveautés de la version 1.7.0
 
-Les matériaux des bâtiments avancent maintenant avec le village. Le premier niveau demande du bois, de la pierre et les blocs du lieu. Les blocs des biomes arrivent ensuite, en quantité croissante, et un niveau suivant ne coûte pas moins que le précédent. Le détail est dans [nouveautes-1.7.0.md](../nouveautes-1.7.0.md).
+Les matériaux des bâtiments avancent maintenant avec le village. Le premier niveau demande du bois, de la pierre et les blocs du lieu. Les blocs des biomes, et les pierres lointaines, arrivent ensuite, en quantité croissante, et un niveau suivant ne coûte pas moins que le précédent. Le détail est dans [nouveautes-1.7.0.md](../nouveautes-1.7.0.md).
 
 Les mondes créés de 1.0.0 à 1.7.0 restent jouables. Un bâtiment déjà terminé reste terminé. Suivez la section « Mettre à jour » côté serveur, puis faites importer le nouveau `.mrpack` à chaque joueur.
 
