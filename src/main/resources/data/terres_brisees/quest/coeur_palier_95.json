@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_10",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      95
+    ]
+  },
+  "category": "main",
+  "order": 95,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.blaze_rod",
+      "@entity.minecraft.shulker",
+      95
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:blaze_rod",
+      "count": 16
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:shulker",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 95
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 14
+    }
+  ]
+}

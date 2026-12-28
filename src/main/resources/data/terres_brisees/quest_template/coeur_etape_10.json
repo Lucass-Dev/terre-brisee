@@ -1,0 +1,118 @@
+{
+  "quest": {
+    "title": {
+      "key": "quest.terres_brisees.coeur_palier",
+      "args": [
+        "${level}"
+      ]
+    },
+    "category": "main",
+    "order": "${level}",
+    "description": {
+      "key": "quest.terres_brisees.coeur_palier.description",
+      "args": [
+        "${item_name}",
+        "${mob_name}",
+        "${level}"
+      ]
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "item": "${item}",
+        "count": "${count}"
+      },
+      {
+        "type": "kill",
+        "entity": "${mob}",
+        "count": "${kills}"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "unlock_schematic",
+        "building": "terres_brisees:coeur",
+        "level": "${level}"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:gold_ingot",
+        "count": 14
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "terres_brisees:coeur_palier_91",
+      "params": {
+        "level": 91,
+        "item": "minecraft:diamond",
+        "item_name": "@item.minecraft.diamond",
+        "count": 6,
+        "mob": "minecraft:enderman",
+        "mob_name": "@entity.minecraft.enderman",
+        "kills": 16
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_92",
+      "params": {
+        "level": 92,
+        "item": "minecraft:ender_pearl",
+        "item_name": "@item.minecraft.ender_pearl",
+        "count": 16,
+        "mob": "minecraft:wither_skeleton",
+        "mob_name": "@entity.minecraft.wither_skeleton",
+        "kills": 16
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_94",
+      "params": {
+        "level": 94,
+        "item": "minecraft:shulker_shell",
+        "item_name": "@item.minecraft.shulker_shell",
+        "count": 4,
+        "mob": "minecraft:blaze",
+        "mob_name": "@entity.minecraft.blaze",
+        "kills": 16
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_95",
+      "params": {
+        "level": 95,
+        "item": "minecraft:blaze_rod",
+        "item_name": "@item.minecraft.blaze_rod",
+        "count": 16,
+        "mob": "minecraft:shulker",
+        "mob_name": "@entity.minecraft.shulker",
+        "kills": 2
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_97",
+      "params": {
+        "level": 97,
+        "item": "minecraft:ghast_tear",
+        "item_name": "@item.minecraft.ghast_tear",
+        "count": 4,
+        "mob": "minecraft:breeze",
+        "mob_name": "@entity.minecraft.breeze",
+        "kills": 2
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_98",
+      "params": {
+        "level": 98,
+        "item": "minecraft:amethyst_block",
+        "item_name": "@block.minecraft.amethyst_block",
+        "count": 16,
+        "mob": "minecraft:enderman",
+        "mob_name": "@entity.minecraft.enderman",
+        "kills": 16
+      }
+    }
+  ]
+}

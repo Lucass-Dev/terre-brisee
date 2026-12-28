@@ -547,5 +547,15 @@
   "quest.terres_brisees.coeur_palier_80": "Au-delà du portail",
   "quest.terres_brisees.coeur_palier_80.description": "Le Cœur appelle depuis l’End. Franchissez le portail et ouvrez la voie.",
   "book.terres_brisees.etape_8.title": "Palier 80 du Cœur",
-  "book.terres_brisees.etape_8.text": "Le palier 80 du Cœur est révélé. Chaque palier réclame davantage de cristaux du Cœur, taillés dans des éclats de n’importe quelle couleur."
+  "book.terres_brisees.etape_8.text": "Le palier 80 du Cœur est révélé. Chaque palier réclame davantage de cristaux du Cœur, taillés dans des éclats de n’importe quelle couleur.",
+  "stage.terres_brisees.mairie.10": "Capitale des Terres brisées",
+  "stage.terres_brisees.coeur.10": "Réveil du Cœur",
+  "quest.terres_brisees.coeur_palier_90": "Le dernier évocateur",
+  "quest.terres_brisees.coeur_palier_90.description": "Un évocateur veut flétrir le jardin éternel. Arrêtez-le.",
+  "book.terres_brisees.etape_9.title": "Palier 90 du Cœur",
+  "book.terres_brisees.etape_9.text": "Le palier 90 du Cœur est révélé. Chaque palier réclame davantage de cristaux du Cœur, taillés dans des éclats de n’importe quelle couleur.",
+  "quest.terres_brisees.coeur_palier_100": "Le réveil du Cœur",
+  "quest.terres_brisees.coeur_palier_100.description": "Le Cœur du monde est presque entier. Terrassez le Wither pour révéler son dernier palier.",
+  "book.terres_brisees.etape_10.title": "Palier 100 du Cœur",
+  "book.terres_brisees.etape_10.text": "Le dernier palier du Cœur est révélé. Pour l’éveiller, réunissez un éclat de chacune des seize couleurs."
 }

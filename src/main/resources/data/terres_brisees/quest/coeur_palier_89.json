@@ -1,0 +1,42 @@
+{
+  "template": "terres_brisees:coeur_village_9",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      89
+    ]
+  },
+  "category": "main",
+  "order": 89,
+  "description": {
+    "key": "quest.terres_brisees.coeur_village.description",
+    "args": [
+      "@building.terres_brisees.musee",
+      89
+    ]
+  },
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:musee",
+      "level": 3
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:honey_bottle",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 89
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 13
+    }
+  ]
+}

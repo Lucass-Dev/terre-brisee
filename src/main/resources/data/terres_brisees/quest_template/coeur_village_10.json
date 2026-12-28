@@ -1,0 +1,56 @@
+{
+  "quest": {
+    "title": {
+      "key": "quest.terres_brisees.coeur_palier",
+      "args": [
+        "${level}"
+      ]
+    },
+    "category": "main",
+    "order": "${level}",
+    "description": {
+      "key": "quest.terres_brisees.coeur_village.description",
+      "args": [
+        "${bname}",
+        "${level}"
+      ]
+    },
+    "objectives": [
+      {
+        "type": "build",
+        "building": "${building}",
+        "level": "${blevel}"
+      },
+      {
+        "type": "collect",
+        "item": "${item}",
+        "count": "${count}"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "unlock_schematic",
+        "building": "terres_brisees:coeur",
+        "level": "${level}"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:gold_ingot",
+        "count": 14
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "terres_brisees:coeur_palier_99",
+      "params": {
+        "level": 99,
+        "building": "terres_brisees:salle_des_coffres",
+        "blevel": 5,
+        "bname": "@building.terres_brisees.salle_des_coffres",
+        "item": "minecraft:shulker_shell",
+        "count": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "quest": {
+    "title": {
+      "key": "quest.terres_brisees.coeur_palier",
+      "args": [
+        "${level}"
+      ]
+    },
+    "category": "main",
+    "order": "${level}",
+    "description": {
+      "key": "quest.terres_brisees.coeur_palier.description",
+      "args": [
+        "${item_name}",
+        "${mob_name}",
+        "${level}"
+      ]
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "item": "${item}",
+        "count": "${count}"
+      },
+      {
+        "type": "kill",
+        "entity": "${mob}",
+        "count": "${kills}"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "unlock_schematic",
+        "building": "terres_brisees:coeur",
+        "level": "${level}"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:gold_ingot",
+        "count": 13
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "terres_brisees:coeur_palier_81",
+      "params": {
+        "level": 81,
+        "item": "minecraft:emerald",
+        "item_name": "@item.minecraft.emerald",
+        "count": 24,
+        "mob": "minecraft:breeze",
+        "mob_name": "@entity.minecraft.breeze",
+        "kills": 2
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_82",
+      "params": {
+        "level": 82,
+        "item": "minecraft:golden_carrot",
+        "item_name": "@item.minecraft.golden_carrot",
+        "count": 24,
+        "mob": "minecraft:witch",
+        "mob_name": "@entity.minecraft.witch",
+        "kills": 2
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_84",
+      "params": {
+        "level": 84,
+        "item": "minecraft:honey_bottle",
+        "item_name": "@item.minecraft.honey_bottle",
+        "count": 8,
+        "mob": "minecraft:vindicator",
+        "mob_name": "@entity.minecraft.vindicator",
+        "kills": 2
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_85",
+      "params": {
+        "level": 85,
+        "item": "minecraft:glow_berries",
+        "item_name": "@item.minecraft.glow_berries",
+        "count": 24,
+        "mob": "minecraft:pillager",
+        "mob_name": "@entity.minecraft.pillager",
+        "kills": 15
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_87",
+      "params": {
+        "level": 87,
+        "item": "minecraft:echo_shard",
+        "item_name": "@item.minecraft.echo_shard",
+        "count": 1,
+        "mob": "minecraft:phantom",
+        "mob_name": "@entity.minecraft.phantom",
+        "kills": 2
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_88",
+      "params": {
+        "level": 88,
+        "item": "minecraft:bookshelf",
+        "item_name": "@block.minecraft.bookshelf",
+        "count": 8,
+        "mob": "minecraft:breeze",
+        "mob_name": "@entity.minecraft.breeze",
+        "kills": 2
+      }
+    }
+  ]
+}

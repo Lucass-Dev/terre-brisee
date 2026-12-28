@@ -86,6 +86,30 @@
           "count": 2
         }
       ]
+    },
+    {
+      "level": 5,
+      "schematic": "terres_brisees:tour_alchimie/niveau_5",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 90
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 48
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 16
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
     }
   ],
   "max_level": 5

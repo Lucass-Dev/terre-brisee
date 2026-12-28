@@ -36,6 +36,11 @@
       ],
       "requires_item": "minecraft:glass_bottle",
       "cooldown_seconds": 240
+    },
+    {
+      "level": 5,
+      "cost": [],
+      "cooldown_seconds": 120
     }
   ]
 }

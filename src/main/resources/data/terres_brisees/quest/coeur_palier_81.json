@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_9",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      81
+    ]
+  },
+  "category": "main",
+  "order": 81,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.emerald",
+      "@entity.minecraft.breeze",
+      81
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:emerald",
+      "count": 24
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:breeze",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 81
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 13
+    }
+  ]
+}

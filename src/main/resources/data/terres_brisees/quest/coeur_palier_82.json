@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_9",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      82
+    ]
+  },
+  "category": "main",
+  "order": 82,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.golden_carrot",
+      "@entity.minecraft.witch",
+      82
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:golden_carrot",
+      "count": 24
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:witch",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 82
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 13
+    }
+  ]
+}

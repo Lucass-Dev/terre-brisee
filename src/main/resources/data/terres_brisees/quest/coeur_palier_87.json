@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_9",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      87
+    ]
+  },
+  "category": "main",
+  "order": 87,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.echo_shard",
+      "@entity.minecraft.phantom",
+      87
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:echo_shard",
+      "count": 1
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:phantom",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 87
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 13
+    }
+  ]
+}

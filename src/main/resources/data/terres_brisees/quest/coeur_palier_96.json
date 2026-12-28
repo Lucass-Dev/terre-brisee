@@ -1,0 +1,41 @@
+{
+  "template": "terres_brisees:coeur_ruines_10",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      96
+    ]
+  },
+  "category": "main",
+  "order": 96,
+  "description": {
+    "key": "quest.terres_brisees.coeur_ruines.description",
+    "args": [
+      "@structure.terres_brisees.end_city",
+      96
+    ]
+  },
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "minecraft:end_city"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:ender_pearl",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 96
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_10",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      98
+    ]
+  },
+  "category": "main",
+  "order": 98,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@block.minecraft.amethyst_block",
+      "@entity.minecraft.enderman",
+      98
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:amethyst_block",
+      "count": 16
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:enderman",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 98
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 14
+    }
+  ]
+}

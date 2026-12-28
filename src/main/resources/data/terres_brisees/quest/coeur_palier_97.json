@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_10",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      97
+    ]
+  },
+  "category": "main",
+  "order": 97,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.ghast_tear",
+      "@entity.minecraft.breeze",
+      97
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:ghast_tear",
+      "count": 4
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:breeze",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 97
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 14
+    }
+  ]
+}

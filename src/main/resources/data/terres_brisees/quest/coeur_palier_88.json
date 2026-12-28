@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_9",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      88
+    ]
+  },
+  "category": "main",
+  "order": 88,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@block.minecraft.bookshelf",
+      "@entity.minecraft.breeze",
+      88
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:bookshelf",
+      "count": 8
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:breeze",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 88
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 13
+    }
+  ]
+}

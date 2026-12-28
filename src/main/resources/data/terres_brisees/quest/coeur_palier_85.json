@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_9",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      85
+    ]
+  },
+  "category": "main",
+  "order": 85,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.glow_berries",
+      "@entity.minecraft.pillager",
+      85
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:glow_berries",
+      "count": 24
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:pillager",
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 85
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 13
+    }
+  ]
+}
