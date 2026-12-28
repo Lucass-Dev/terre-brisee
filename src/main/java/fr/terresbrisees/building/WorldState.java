@@ -3,6 +3,9 @@ package fr.terresbrisees.building;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import fr.terresbrisees.TerresBrisees;
+import fr.terresbrisees.storage.Refund;
+import fr.terresbrisees.storage.Storage;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -17,12 +20,15 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 
 /** Shared server state, saved with the world. */
 public final class WorldState extends SavedData {
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
 
     public static final Codec<WorldState> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.INT.optionalFieldOf("version", VERSION).forGetter(s -> VERSION),
             Site.CODEC.listOf().optionalFieldOf("sites", List.of()).forGetter(s -> List.copyOf(s.sites.values())),
-            UUIDUtil.CODEC.listOf().optionalFieldOf("book_recipients", List.of()).forGetter(s -> List.copyOf(s.bookRecipients))
+            UUIDUtil.CODEC.listOf().optionalFieldOf("book_recipients", List.of()).forGetter(s -> List.copyOf(s.bookRecipients)),
+            Storage.CODEC.optionalFieldOf("storage").forGetter(s -> java.util.Optional.of(s.storage)),
+            Refund.CODEC.listOf().optionalFieldOf("refunds", List.of()).forGetter(s -> List.copyOf(s.refunds)),
+            Codec.INT.optionalFieldOf("next_refund", 1).forGetter(s -> s.nextRefund)
     ).apply(i, WorldState::new));
 
     public static final SavedDataType<WorldState> TYPE =
@@ -30,10 +36,16 @@ public final class WorldState extends SavedData {
 
     public final Map<Identifier, Site> sites = new LinkedHashMap<>();
     public final Set<UUID> bookRecipients = new HashSet<>();
+    public final Storage storage;
+    public final List<Refund> refunds = new ArrayList<>();
+    public int nextRefund = 1;
 
-    public WorldState() {}
+    public WorldState() {
+        storage = new Storage();
+    }
 
-    private WorldState(int version, List<Site> sites, List<UUID> recipients) {
+    private WorldState(int version, List<Site> sites, List<UUID> recipients, java.util.Optional<Storage> storage,
+            List<Refund> refunds, int nextRefund) {
         if (version > VERSION) {
             TerresBrisees.LOGGER.warn("Sauvegarde au format {} plus récent que {}", version, VERSION);
         }
@@ -41,6 +53,9 @@ public final class WorldState extends SavedData {
             this.sites.put(s.building, s);
         }
         bookRecipients.addAll(recipients);
+        this.storage = storage.orElseGet(Storage::new);
+        this.refunds.addAll(refunds);
+        this.nextRefund = nextRefund;
     }
 
     public static WorldState get(MinecraftServer server) {

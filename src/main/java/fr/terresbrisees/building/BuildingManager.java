@@ -3,29 +3,45 @@ package fr.terresbrisees.building;
 import fr.terresbrisees.TerresBrisees;
 import fr.terresbrisees.data.BuildingDefinition;
 import fr.terresbrisees.data.ContentLoader;
+import fr.terresbrisees.data.MoveCost;
 import fr.terresbrisees.data.Schematic;
+import fr.terresbrisees.data.StorageDefinition;
 import fr.terresbrisees.network.Payloads;
+import fr.terresbrisees.storage.Refund;
+import fr.terresbrisees.storage.Storage;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
 import java.util.stream.Collectors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
@@ -33,13 +49,14 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** Server-side authority for construction sites and completed buildings. */
+/** Server-side authority for construction sites, completed buildings and the storage room. */
 public final class BuildingManager {
     public static final int MAX_PLACE_DISTANCE = 64;
 
     private static MinecraftServer server;
     private static WorldState state;
     private static int ticks;
+    private static boolean tracking = true;
 
     private BuildingManager() {}
 
@@ -48,6 +65,7 @@ public final class BuildingManager {
         bus.addListener(BuildingManager::onStopped);
         bus.addListener(BuildingManager::onTick);
         bus.addListener(BuildingManager::onLogin);
+        bus.addListener(BuildingManager::onLogout);
         bus.addListener(EventPriority.LOWEST, BuildingManager::onPlayerPlace);
     }
 
@@ -76,6 +94,7 @@ public final class BuildingManager {
         rebindAll();
         PacketDistributor.sendToAllPlayers(new Payloads.Content(ContentLoader.get()));
         PacketDistributor.sendToAllPlayers(fullSites());
+        syncStorage();
     }
 
     private static void rebindAll() {
@@ -87,6 +106,10 @@ public final class BuildingManager {
             recount(site, true);
             site.dirty = false;
         }
+        StorageDefinition def = ContentLoader.get().storage();
+        if (def != null) {
+            state.storage.sort(def);
+        }
     }
 
     private static void recount(Site site, boolean loadChunks) {
@@ -97,8 +120,32 @@ public final class BuildingManager {
         for (int i = 0; i < site.positions.length; i++) {
             BlockPos pos = site.positions[i];
             if (loadChunks || level.isLoaded(pos)) {
-                site.update(i, level.getBlockState(pos));
+                track(site, i, level.getBlockState(pos));
             }
+        }
+        for (long key : site.removals.keySet().toLongArray()) {
+            BlockPos pos = BlockPos.of(key);
+            if (loadChunks || level.isLoaded(pos)) {
+                site.updateRemoval(key, level.getBlockState(pos));
+            }
+        }
+        if (!site.contributions.isEmpty()) {
+            var it = site.contributions.long2ObjectEntrySet().iterator();
+            while (it.hasNext()) {
+                int i = site.index.get(it.next().getLongKey());
+                if (i < 0 || site.kept[i]) {
+                    it.remove();
+                    state.setDirty();
+                }
+            }
+        }
+    }
+
+    private static void track(Site site, int i, BlockState actual) {
+        site.update(i, actual);
+        if (!site.done[i] && site.contributions.remove(site.positions[i].asLong()) != null) {
+            site.dirty = true;
+            state.setDirty();
         }
     }
 
@@ -108,10 +155,27 @@ public final class BuildingManager {
         }
         PacketDistributor.sendToPlayer(player, new Payloads.Content(ContentLoader.get()));
         PacketDistributor.sendToPlayer(player, fullSites());
+        PacketDistributor.sendToPlayer(player, storageView());
+        syncRefunds(player);
         if (state.bookRecipients.add(player.getUUID())) {
             state.setDirty();
             giveBook(player);
-            player.sendSystemMessage(Component.translatable("message.terres_brisees.book_received").withStyle(ChatFormatting.GOLD));
+            player.sendSystemMessage(msg("book_received").withStyle(ChatFormatting.GOLD));
+        }
+        markVotes();
+    }
+
+    private static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (state != null) {
+            markVotes();
+        }
+    }
+
+    private static void markVotes() {
+        for (Site site : state.sites.values()) {
+            if (site.vote != null) {
+                site.dirty = true;
+            }
         }
     }
 
@@ -136,6 +200,19 @@ public final class BuildingManager {
                 }
             }
         }
+        if (ticks % 20 == 0) {
+            for (Site site : List.copyOf(state.sites.values())) {
+                if (site.vote != null && site.bound()) {
+                    site.vote.remaining -= 20;
+                    if (site.vote.remaining <= 0) {
+                        endVote(site);
+                    } else {
+                        evaluateVote(site);
+                        site.dirty = true;
+                    }
+                }
+            }
+        }
         if (ticks % 5 == 0) {
             List<Payloads.SiteView> changed = new ArrayList<>();
             for (Site site : state.sites.values()) {
@@ -152,35 +229,101 @@ public final class BuildingManager {
 
     /** Called from the Level mixin after any block change on the server. */
     public static void onBlockChanged(ServerLevel level, BlockPos pos, BlockState now) {
-        if (state == null || state.sites.isEmpty()) {
+        if (!tracking || state == null || state.sites.isEmpty()) {
             return;
         }
         for (Site site : state.sites.values()) {
             if (site.completed || site.dimension != level.dimension() || !site.bounds.isInside(pos)) {
                 continue;
             }
-            int i = site.index.get(pos.asLong());
+            long key = pos.asLong();
+            int i = site.index.get(key);
             if (i >= 0) {
-                site.update(i, now);
+                track(site, i, now);
+            } else if (site.removals.containsKey(key)) {
+                site.updateRemoval(key, now);
             }
         }
     }
 
     private static void onPlayerPlace(BlockEvent.EntityPlaceEvent event) {
-        if (state == null || !(event.getEntity() instanceof ServerPlayer player)) {
+        if (state == null || event.isCanceled() || !(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
+        if (event instanceof BlockEvent.EntityMultiPlaceEvent multi) {
+            for (BlockSnapshot snap : multi.getReplacedBlockSnapshots()) {
+                record(player, snap.getPos(), player.level().getBlockState(snap.getPos()));
+            }
+        } else {
+            record(player, event.getPos(), event.getPlacedBlock());
+        }
+    }
+
+    private static void record(ServerPlayer player, BlockPos pos, BlockState placed) {
         for (Site site : state.sites.values()) {
-            if (site.completed || site.started || site.dimension != player.level().dimension()) {
+            if (site.completed || site.dimension != player.level().dimension()) {
                 continue;
             }
-            int i = site.index.get(event.getPos().asLong());
-            if (i >= 0 && Schematic.matches(site.expected[i], event.getPlacedBlock())) {
+            int i = site.index.get(pos.asLong());
+            if (i >= 0 && !site.kept[i] && Schematic.matches(site.expected[i], placed)) {
                 site.started = true;
+                site.update(i, placed);
+                site.contributions.put(pos.asLong(), player.getUUID());
+                site.names.put(player.getUUID(), player.getScoreboardName());
                 site.dirty = true;
                 state.setDirty();
             }
         }
+    }
+
+    // ---------------------------------------------------------------- requirements
+
+    public static int levelOf(Identifier building) {
+        Site s = state.sites.get(building);
+        return s == null ? 0 : s.effectiveLevel();
+    }
+
+    private static boolean met(BuildingDefinition.Requirement r) {
+        return levelOf(r.building()) >= r.level();
+    }
+
+    private static boolean available(BuildingDefinition def) {
+        BuildingDefinition.Level first = def.first();
+        return first.unlockedAtStart() || (first.unlock() != null && met(first.unlock()));
+    }
+
+    private static boolean checkRequirements(ServerPlayer player, BuildingDefinition.Level lv) {
+        for (var r : lv.requires()) {
+            if (!met(r)) {
+                error(player, "missing_requirement", name(r.building()), r.level());
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // ---------------------------------------------------------------- placement
+
+    private static boolean checkLocation(ServerPlayer player, BuildingDefinition def, BlockPos origin, Rotation rotation, Site self) {
+        ServerLevel level = player.level();
+        BoundingBox box = Site.boundsOf(origin, def.footprint(), rotation);
+        if (box.getCenter().distSqr(player.blockPosition()) > MAX_PLACE_DISTANCE * MAX_PLACE_DISTANCE) {
+            error(player, "too_far");
+            return false;
+        }
+        if (box.minY() < level.getMinY() || box.maxY() > level.getMaxY()
+                || !level.getWorldBorder().isWithinBounds(origin)
+                || !level.getWorldBorder().isWithinBounds(new BlockPos(box.maxX(), box.maxY(), box.maxZ()))) {
+            error(player, "out_of_world");
+            return false;
+        }
+        for (Site other : state.sites.values()) {
+            if (other != self && other.bound() && other.dimension == level.dimension() && other.bounds.intersects(box)) {
+                error(player, "overlap", Component.translatable(other.definition.name()));
+                return false;
+            }
+        }
+        return true;
     }
 
     public static void place(ServerPlayer player, Identifier id, BlockPos origin, Rotation rotation) {
@@ -188,7 +331,7 @@ public final class BuildingManager {
             return;
         }
         BuildingDefinition def = ContentLoader.get().buildings().get(id);
-        if (def == null || !def.first().unlockedAtStart()) {
+        if (def == null || !available(def)) {
             error(player, "unknown_building");
             return;
         }
@@ -197,24 +340,13 @@ public final class BuildingManager {
             error(player, "already_placed", Component.translatable(def.name()));
             return;
         }
+        if (existing == null && !checkRequirements(player, def.first())) {
+            return;
+        }
+        if (!checkLocation(player, def, origin, rotation, existing)) {
+            return;
+        }
         ServerLevel level = player.level();
-        BoundingBox box = Site.boundsOf(origin, def.footprint(), rotation);
-        if (box.getCenter().distSqr(player.blockPosition()) > MAX_PLACE_DISTANCE * MAX_PLACE_DISTANCE) {
-            error(player, "too_far");
-            return;
-        }
-        if (box.minY() < level.getMinY() || box.maxY() > level.getMaxY()
-                || !level.getWorldBorder().isWithinBounds(origin)
-                || !level.getWorldBorder().isWithinBounds(new BlockPos(box.maxX(), box.maxY(), box.maxZ()))) {
-            error(player, "out_of_world");
-            return;
-        }
-        for (Site other : state.sites.values()) {
-            if (other != existing && other.bound() && other.dimension == level.dimension() && other.bounds.intersects(box)) {
-                error(player, "overlap", Component.translatable(other.definition.name()));
-                return;
-            }
-        }
         Site site;
         if (existing != null) {
             site = existing;
@@ -232,48 +364,159 @@ public final class BuildingManager {
         sync(site);
         TerresBrisees.LOGGER.info("Chantier {} : {}", existing != null ? "déplacé" : "ouvert", describe(site));
         TerresBrisees.LOGGER.info("Matériaux restants pour {} : {}", id, materialsText(site));
-        broadcast(Component.translatable(existing != null ? "message.terres_brisees.moved" : "message.terres_brisees.placed",
-                player.getScoreboardName(), Component.translatable(def.name())).withStyle(ChatFormatting.AQUA));
+        broadcast(msg(existing != null ? "moved" : "placed", player.getScoreboardName(), name(id)).withStyle(ChatFormatting.AQUA));
     }
 
     private static boolean canRelocate(Site site, ServerPlayer player) {
-        return !site.completed && !site.started && site.placer.equals(player.getUUID());
+        return !site.completed && !site.started && !site.upgrading() && site.placer.equals(player.getUUID());
     }
 
-    public static void validate(ServerPlayer player, Identifier id) {
+    public static void handle(ServerPlayer player, Payloads.Action action) {
         if (state == null) {
             return;
         }
-        Site site = state.sites.get(id);
-        if (site == null || !site.bound() || site.completed) {
+        Site site = state.sites.get(action.building());
+        if (site == null || !site.bound()) {
+            error(player, "no_site");
+            return;
+        }
+        switch (action.kind()) {
+            case VALIDATE -> validate(player, site);
+            case UPGRADE -> upgrade(player, site);
+            case CANCEL -> requestCancel(player, site);
+            case VOTE_YES -> vote(player, site, true);
+            case VOTE_NO -> vote(player, site, false);
+        }
+    }
+
+    // ---------------------------------------------------------------- upgrades
+
+    private static void upgrade(ServerPlayer player, Site site) {
+        if (!site.completed) {
+            error(player, "no_site");
+            return;
+        }
+        BuildingDefinition.Level next = site.definition.next(site.level);
+        if (next == null) {
+            error(player, "max_level");
+            return;
+        }
+        if (!checkRequirements(player, next)) {
+            return;
+        }
+        ServerLevel level = server.getLevel(site.dimension);
+        if (level == null) {
+            return;
+        }
+        closeMenus(level, site.bounds);
+        int previous = site.level;
+        LongOpenHashSet before = new LongOpenHashSet(site.index.keySet());
+        site.clearWork();
+        site.previousLevel = previous;
+        site.level = next.level();
+        site.completed = false;
+        site.unlocked = false;
+        site.started = true;
+        site.placer = player.getUUID();
+        site.placerName = player.getScoreboardName();
+        site.bind(site.definition);
+        // Replaced blocks of the previous level are held aside so that cancelling can restore them.
+        tracking = false;
+        try {
+            for (long key : before) {
+                int i = site.index.get(key);
+                if (i >= 0 && site.kept[i]) {
+                    continue;
+                }
+                BlockPos pos = BlockPos.of(key);
+                BlockState old = level.getBlockState(pos);
+                if (old.isAir()) {
+                    continue;
+                }
+                site.snapshots.add(new Site.Snapshot(pos, old, Optional.ofNullable(BlockWrites.capture(level, pos))));
+                BlockWrites.write(level, pos, Blocks.AIR.defaultBlockState(), null);
+            }
+        } finally {
+            tracking = true;
+        }
+        recount(site, true);
+        state.setDirty();
+        sync(site);
+        TerresBrisees.LOGGER.info("Amélioration lancée : {} ({} ancien(s) bloc(s) mis de côté)", describe(site), site.snapshots.size());
+        TerresBrisees.LOGGER.info("Matériaux restants pour {} : {}", site.building, materialsText(site));
+        broadcast(msg("upgrade_started", player.getScoreboardName(), name(site.building), site.level).withStyle(ChatFormatting.AQUA));
+    }
+
+    private static void validate(ServerPlayer player, Site site) {
+        if (site.completed) {
             error(player, "no_site");
             return;
         }
         recount(site, true);
         if (!site.ready()) {
-            error(player, "not_ready", site.positions.length - site.doneCount);
+            error(player, "not_ready", site.total() - site.progress());
             return;
         }
-        if (!player.hasInfiniteMaterials()) {
-            Inventory inv = player.getInventory();
-            for (BuildingDefinition.Cost cost : site.levelDefinition.cost()) {
-                if (count(inv, cost.item()) < cost.count()) {
-                    error(player, "missing_cost", cost.count(), new ItemStack(cost.item()).getHoverName());
-                    return;
+        if (!pay(player, site.levelDefinition.cost())) {
+            return;
+        }
+        List<Refund.Line> salvage = new ArrayList<>();
+        ServerLevel level = server.getLevel(site.dimension);
+        if (site.upgrading() && level != null) {
+            for (Site.Snapshot s : site.snapshots) {
+                int n = Schematic.itemCount(s.state());
+                if (n > 0) {
+                    addLine(salvage, new ItemStack(s.state().getBlock().asItem()), n);
                 }
-            }
-            for (BuildingDefinition.Cost cost : site.levelDefinition.cost()) {
-                consume(inv, cost.item(), cost.count());
+                for (ItemStack c : BlockWrites.contents(level, s.pos(), s.state(), s.entity().orElse(null))) {
+                    addLine(salvage, c, c.getCount());
+                }
             }
         }
         site.completed = true;
         site.unlocked = false;
+        site.clearWork();
+        site.bind(site.definition);
+        recount(site, true);
         state.setDirty();
         sync(site);
+        syncStorage();
         TerresBrisees.LOGGER.info("Bâtiment validé par {} : {}", player.getScoreboardName(), describe(site));
-        broadcast(Component.translatable("message.terres_brisees.validated",
-                player.getScoreboardName(), Component.translatable(site.definition.name()), site.level)
-                .withStyle(ChatFormatting.GREEN));
+        broadcast(msg("validated", player.getScoreboardName(), name(site.building), site.level).withStyle(ChatFormatting.GREEN));
+        if (!salvage.isEmpty()) {
+            Refund refund = new Refund(state.nextRefund++, player.getUUID(), site.building, false, salvage);
+            state.refunds.add(refund);
+            syncRefunds(player);
+            player.sendSystemMessage(msg("salvage_ready", refund.total()).withStyle(ChatFormatting.GOLD));
+        }
+    }
+
+    private static void addLine(List<Refund.Line> lines, ItemStack stack, int count) {
+        for (int i = 0; i < lines.size(); i++) {
+            Refund.Line l = lines.get(i);
+            if (ItemStack.isSameItemSameComponents(l.template(), stack)) {
+                lines.set(i, new Refund.Line(l.template(), l.count() + count));
+                return;
+            }
+        }
+        lines.add(new Refund.Line(stack.copyWithCount(1), count));
+    }
+
+    private static boolean pay(ServerPlayer player, List<BuildingDefinition.Cost> costs) {
+        if (player.hasInfiniteMaterials()) {
+            return true;
+        }
+        Inventory inv = player.getInventory();
+        for (BuildingDefinition.Cost cost : costs) {
+            if (count(inv, cost.item()) < cost.count()) {
+                error(player, "missing_cost", cost.count(), new ItemStack(cost.item()).getHoverName());
+                return false;
+            }
+        }
+        for (BuildingDefinition.Cost cost : costs) {
+            consume(inv, cost.item(), cost.count());
+        }
+        return true;
     }
 
     public static int count(Inventory inv, Item item) {
@@ -299,6 +542,501 @@ public final class BuildingManager {
         inv.setChanged();
     }
 
+    // ---------------------------------------------------------------- cancellation
+
+    private static boolean soleContributor(Site site, UUID player) {
+        for (UUID c : site.contributions.values()) {
+            if (!c.equals(player)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static void requestCancel(ServerPlayer player, Site site) {
+        if (site.completed) {
+            error(player, "no_site");
+            return;
+        }
+        recount(site, true);
+        if (site.placer.equals(player.getUUID()) && soleContributor(site, player.getUUID())) {
+            cancel(site);
+            return;
+        }
+        if (site.vote != null) {
+            vote(player, site, true);
+            return;
+        }
+        site.vote = new Vote(player.getScoreboardName());
+        site.vote.ballots.put(player.getUUID(), true);
+        state.setDirty();
+        TerresBrisees.LOGGER.info("Vote d'annulation ouvert par {} pour {}", player.getScoreboardName(), site.building);
+        broadcast(msg("vote_started", player.getScoreboardName(), name(site.building)).withStyle(ChatFormatting.YELLOW));
+        if (!evaluateVote(site)) {
+            sync(site);
+        }
+    }
+
+    private static void vote(ServerPlayer player, Site site, boolean yes) {
+        if (site.vote == null) {
+            error(player, "no_vote");
+            return;
+        }
+        site.vote.ballots.put(player.getUUID(), yes);
+        state.setDirty();
+        TerresBrisees.LOGGER.info("{} vote {} pour l'annulation de {}", player.getScoreboardName(), yes ? "oui" : "non", site.building);
+        if (!evaluateVote(site)) {
+            sync(site);
+        }
+    }
+
+    private record Tally(int yes, int no, int voters) {
+        int needed() {
+            return voters / 2 + 1;
+        }
+    }
+
+    private static Tally tally(Vote vote) {
+        int yes = 0, no = 0;
+        List<ServerPlayer> online = server.getPlayerList().getPlayers();
+        for (ServerPlayer p : online) {
+            Boolean b = vote.ballots.get(p.getUUID());
+            if (b != null) {
+                if (b) {
+                    yes++;
+                } else {
+                    no++;
+                }
+            }
+        }
+        return new Tally(yes, no, online.size());
+    }
+
+    /** Returns true when the vote ended. */
+    private static boolean evaluateVote(Site site) {
+        Tally t = tally(site.vote);
+        if (t.voters() == 0) {
+            return false;
+        }
+        if (t.yes() >= t.needed()) {
+            TerresBrisees.LOGGER.info("Vote d'annulation accepté pour {} ({}/{})", site.building, t.yes(), t.voters());
+            cancel(site);
+            return true;
+        }
+        if (t.voters() - t.no() < t.needed()) {
+            endVote(site);
+            return true;
+        }
+        return false;
+    }
+
+    private static void endVote(Site site) {
+        site.vote = null;
+        state.setDirty();
+        sync(site);
+        TerresBrisees.LOGGER.info("Vote d'annulation rejeté pour {}", site.building);
+        broadcast(msg("vote_failed", name(site.building)).withStyle(ChatFormatting.YELLOW));
+    }
+
+    private static void cancel(Site site) {
+        ServerLevel level = server.getLevel(site.dimension);
+        if (level == null) {
+            return;
+        }
+        closeMenus(level, site.bounds);
+        recount(site, true);
+        boolean refundable = storageCapacity() > 0;
+        Map<UUID, Map<Item, Integer>> owed = new LinkedHashMap<>();
+        for (var e : site.contributions.long2ObjectEntrySet()) {
+            int i = site.index.get(e.getLongKey());
+            if (i < 0 || !site.done[i]) {
+                continue;
+            }
+            int n = Schematic.itemCount(site.expected[i]);
+            if (n > 0) {
+                owed.computeIfAbsent(e.getValue(), k -> new LinkedHashMap<>())
+                        .merge(site.expected[i].getBlock().asItem(), n, Integer::sum);
+            }
+        }
+        Map<UUID, String> names = new HashMap<>(site.names);
+        Identifier id = site.building;
+        boolean upgrade = site.upgrading();
+
+        tracking = false;
+        try {
+            for (int i = 0; i < site.positions.length; i++) {
+                if (site.done[i] && !site.kept[i]) {
+                    BlockWrites.clear(level, site.positions[i]);
+                }
+            }
+            if (upgrade) {
+                for (Site.Snapshot s : site.snapshots) {
+                    BlockState now = level.getBlockState(s.pos());
+                    if (!now.isAir()) {
+                        Protection.bypass(() -> level.destroyBlock(s.pos(), true));
+                    }
+                    BlockWrites.write(level, s.pos(), s.state(), s.entity().orElse(null));
+                }
+            }
+        } finally {
+            tracking = true;
+        }
+
+        if (upgrade) {
+            site.level = site.previousLevel;
+            site.completed = true;
+            site.clearWork();
+            site.bind(site.definition);
+            recount(site, true);
+            sync(site);
+            TerresBrisees.LOGGER.info("Amélioration annulée, niveau précédent restauré : {}", describe(site));
+        } else {
+            remove(site);
+            TerresBrisees.LOGGER.info("Chantier annulé : {}", id);
+        }
+        state.setDirty();
+        broadcast(msg(upgrade ? "upgrade_cancelled" : "cancelled", name(id)).withStyle(ChatFormatting.YELLOW));
+
+        for (var e : owed.entrySet()) {
+            String who = names.getOrDefault(e.getKey(), e.getKey().toString());
+            String text = e.getValue().entrySet().stream()
+                    .map(m -> BuiltInRegistries.ITEM.getKey(m.getKey()).getPath() + " x" + m.getValue())
+                    .collect(Collectors.joining(", "));
+            if (!refundable) {
+                TerresBrisees.LOGGER.info("Ressources perdues pour {} : {}", who, text);
+                continue;
+            }
+            List<Refund.Line> lines = e.getValue().entrySet().stream()
+                    .map(m -> new Refund.Line(new ItemStack(m.getKey()), m.getValue())).toList();
+            Refund refund = new Refund(state.nextRefund++, e.getKey(), id, false, lines);
+            state.refunds.add(refund);
+            TerresBrisees.LOGGER.info("Ressources à rendre à {} : {}", who, text);
+            ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+            if (p != null) {
+                syncRefunds(p);
+                p.sendSystemMessage(msg("refund_ready", refund.total()).withStyle(ChatFormatting.GOLD));
+            }
+        }
+        if (!refundable && !owed.isEmpty()) {
+            broadcast(msg("resources_lost").withStyle(ChatFormatting.RED));
+        }
+    }
+
+    // ---------------------------------------------------------------- refunds
+
+    public static void claim(ServerPlayer player, int id, boolean toStorage) {
+        if (state == null) {
+            return;
+        }
+        Refund refund = state.refunds.stream().filter(r -> r.id == id && r.player.equals(player.getUUID())).findFirst().orElse(null);
+        if (refund == null) {
+            return;
+        }
+        StorageDefinition def = ContentLoader.get().storage();
+        int capacity = storageCapacity();
+        if (toStorage && (def == null || capacity <= 0)) {
+            error(player, "no_storage");
+            return;
+        }
+        List<Refund.Line> left = new ArrayList<>();
+        int delivered = 0;
+        for (Refund.Line line : refund.lines) {
+            int given = toStorage
+                    ? state.storage.insert(def, capacity, line.template(), line.count())
+                    : giveToInventory(player.getInventory(), line.template(), line.count());
+            delivered += given;
+            if (given > 0) {
+                String item = BuiltInRegistries.ITEM.getKey(line.template().getItem()).getPath();
+                if (toStorage) {
+                    TerresBrisees.LOGGER.info("Salle des coffres : {} x{} de {} rangé(s) dans {}", item, given,
+                            player.getScoreboardName(), def.categoryOf(line.template()).id());
+                } else {
+                    TerresBrisees.LOGGER.info("Remboursement : {} x{} rendu(s) à {}", item, given, player.getScoreboardName());
+                }
+            }
+            if (given < line.count()) {
+                left.add(new Refund.Line(line.template(), line.count() - given));
+            }
+        }
+        refund.lines.clear();
+        refund.lines.addAll(left);
+        if (left.isEmpty()) {
+            state.refunds.remove(refund);
+        } else {
+            refund.surplus = true;
+            player.sendSystemMessage(msg("refund_surplus", refund.total()).withStyle(ChatFormatting.YELLOW));
+        }
+        if (delivered > 0) {
+            player.sendSystemMessage(msg(toStorage ? "refund_stored" : "refund_given", delivered).withStyle(ChatFormatting.GREEN));
+        }
+        state.setDirty();
+        syncRefunds(player);
+        if (toStorage) {
+            syncStorage();
+        }
+    }
+
+    /** Adds items to the main inventory only and returns how many fit. */
+    private static int giveToInventory(Inventory inv, ItemStack template, int amount) {
+        int max = template.getMaxStackSize();
+        int given = 0;
+        for (int i = 0; i < Inventory.INVENTORY_SIZE && given < amount; i++) {
+            ItemStack s = inv.getItem(i);
+            if (!s.isEmpty() && ItemStack.isSameItemSameComponents(s, template) && s.getCount() < max) {
+                int n = Math.min(amount - given, max - s.getCount());
+                s.grow(n);
+                given += n;
+            }
+        }
+        for (int i = 0; i < Inventory.INVENTORY_SIZE && given < amount; i++) {
+            if (inv.getItem(i).isEmpty()) {
+                int n = Math.min(amount - given, max);
+                inv.setItem(i, template.copyWithCount(n));
+                given += n;
+            }
+        }
+        inv.setChanged();
+        return given;
+    }
+
+    private static void syncRefunds(ServerPlayer player) {
+        List<Payloads.RefundView> list = state.refunds.stream().filter(r -> r.player.equals(player.getUUID()))
+                .map(r -> new Payloads.RefundView(r.id, r.building, r.surplus,
+                        r.lines.stream().map(l -> new Payloads.Stack(l.template(), l.count())).toList()))
+                .toList();
+        PacketDistributor.sendToPlayer(player, new Payloads.Refunds(list));
+    }
+
+    // ---------------------------------------------------------------- storage
+
+    public static int storageCapacity() {
+        StorageDefinition def = ContentLoader.get().storage();
+        if (def == null || state == null) {
+            return 0;
+        }
+        int lvl = levelOf(def.building());
+        return lvl <= 0 ? 0 : def.capacityAt(lvl);
+    }
+
+    private static Payloads.StorageView storageView() {
+        List<Payloads.Stored> entries = state.storage.entries.stream()
+                .map(e -> new Payloads.Stored(e.category(), new Payloads.Stack(e.template(), e.count()))).toList();
+        return new Payloads.StorageView(state.storage.used(), storageCapacity(), entries);
+    }
+
+    private static void syncStorage() {
+        PacketDistributor.sendToAllPlayers(storageView());
+    }
+
+    public static void deposit(ServerPlayer player, int slot) {
+        if (state == null) {
+            return;
+        }
+        StorageDefinition def = ContentLoader.get().storage();
+        int capacity = storageCapacity();
+        if (def == null || capacity <= 0) {
+            error(player, "no_storage");
+            return;
+        }
+        Inventory inv = player.getInventory();
+        int from = slot < 0 ? Inventory.SELECTION_SIZE : slot;
+        int to = slot < 0 ? Inventory.INVENTORY_SIZE : slot + 1;
+        if (from < 0 || to > Inventory.INVENTORY_SIZE) {
+            return;
+        }
+        boolean full = false;
+        for (int i = from; i < to; i++) {
+            ItemStack s = inv.getItem(i);
+            if (s.isEmpty() || s.is(TerresBrisees.ADVENTURE_BOOK.get())) {
+                continue;
+            }
+            int stored = state.storage.insert(def, capacity, s, s.getCount());
+            if (stored > 0) {
+                TerresBrisees.LOGGER.info("Salle des coffres : {} x{} déposé(s) par {} dans {}",
+                        BuiltInRegistries.ITEM.getKey(s.getItem()).getPath(), stored, player.getScoreboardName(),
+                        def.categoryOf(s).id());
+            }
+            if (stored < s.getCount()) {
+                full = true;
+            }
+            s.shrink(stored);
+        }
+        inv.setChanged();
+        if (full) {
+            error(player, "storage_full");
+        }
+        state.setDirty();
+        syncStorage();
+    }
+
+    public static void withdraw(ServerPlayer player, int index, ItemStack expected, int amount) {
+        if (state == null) {
+            return;
+        }
+        if (storageCapacity() <= 0) {
+            error(player, "no_storage");
+            return;
+        }
+        List<Storage.Entry> entries = state.storage.entries;
+        if (index < 0 || index >= entries.size() || !ItemStack.isSameItemSameComponents(entries.get(index).template(), expected)) {
+            PacketDistributor.sendToPlayer(player, storageView());
+            return;
+        }
+        ItemStack taken = state.storage.extract(index, amount);
+        if (taken.isEmpty()) {
+            return;
+        }
+        int given = giveToInventory(player.getInventory(), taken, taken.getCount());
+        if (given < taken.getCount()) {
+            state.storage.insert(ContentLoader.get().storage(), Integer.MAX_VALUE, taken, taken.getCount() - given);
+            error(player, "inventory_full");
+        }
+        state.setDirty();
+        syncStorage();
+    }
+
+    // ---------------------------------------------------------------- moving
+
+    private record Captured(BlockPos local, BlockState state, CompoundTag entity) {}
+
+    public static double distance(BlockPos from, BlockPos to) {
+        return Math.sqrt(from.distSqr(to));
+    }
+
+    public static void move(ServerPlayer player, Identifier id, BlockPos origin, Rotation rotation) {
+        if (state == null) {
+            return;
+        }
+        Site site = state.sites.get(id);
+        if (site == null || !site.bound() || !site.completed) {
+            error(player, "move_incomplete");
+            return;
+        }
+        ServerLevel level = player.level();
+        if (site.dimension != level.dimension()) {
+            error(player, "move_dimension");
+            return;
+        }
+        if (origin.equals(site.origin) && rotation == site.rotation) {
+            return;
+        }
+        BuildingDefinition def = site.definition;
+        if (!checkLocation(player, def, origin, rotation, site)) {
+            return;
+        }
+        BoundingBox from = site.bounds;
+        BoundingBox to = Site.boundsOf(origin, def.footprint(), rotation);
+        for (BlockPos p : BlockPos.betweenClosed(to.minX(), to.minY(), to.minZ(), to.maxX(), to.maxY(), to.maxZ())) {
+            if (from.isInside(p)) {
+                continue;
+            }
+            BlockState s = level.getBlockState(p);
+            if (!s.isAir() && !s.canBeReplaced()) {
+                error(player, "move_blocked", p.toShortString());
+                return;
+            }
+        }
+        MoveCost cost = ContentLoader.get().moveCost();
+        int price = cost.amount(site.level, distance(site.origin, origin));
+        if (price > 0 && !pay(player, List.of(new BuildingDefinition.Cost(cost.item(), price)))) {
+            return;
+        }
+
+        closeMenus(level, from);
+        Vec3i fp = def.footprint();
+        Rotation inverse = inverse(site.rotation);
+        Rotation delta = rotation.getRotated(inverse);
+        List<Captured> captured = new ArrayList<>();
+        for (int y = 0; y < fp.getY(); y++) {
+            for (int x = 0; x < fp.getX(); x++) {
+                for (int z = 0; z < fp.getZ(); z++) {
+                    BlockPos local = new BlockPos(x, y, z);
+                    BlockPos world = site.origin.offset(Schematic.rotate(local, fp, site.rotation));
+                    BlockState s = level.getBlockState(world);
+                    if (!s.isAir()) {
+                        captured.add(new Captured(local, s, BlockWrites.capture(level, world)));
+                    }
+                }
+            }
+        }
+        List<Entity> entities = level.getEntities((Entity) null, AABB.of(from), e -> !e.isPassenger());
+        BlockPos oldOrigin = site.origin;
+        Rotation oldRotation = site.rotation;
+
+        tracking = false;
+        try {
+            for (Captured c : captured) {
+                BlockWrites.write(level, oldOrigin.offset(Schematic.rotate(c.local(), fp, oldRotation)), Blocks.AIR.defaultBlockState(), null);
+            }
+            for (BlockPos p : BlockPos.betweenClosed(to.minX(), to.minY(), to.minZ(), to.maxX(), to.maxY(), to.maxZ())) {
+                if (!level.getBlockState(p).isAir()) {
+                    BlockWrites.write(level, p.immutable(), Blocks.AIR.defaultBlockState(), null);
+                }
+            }
+            for (Captured c : captured) {
+                BlockPos world = origin.offset(Schematic.rotate(c.local(), fp, rotation));
+                BlockWrites.write(level, world, c.state().rotate(delta), c.entity());
+            }
+        } finally {
+            tracking = true;
+        }
+        for (Entity e : entities) {
+            if (e instanceof net.minecraft.world.entity.decoration.BlockAttachedEntity attached) {
+                Vec3 rel = Vec3.atCenterOf(attached.getPos()).subtract(oldOrigin.getX(), oldOrigin.getY(), oldOrigin.getZ());
+                Vec3 moved = rotateVec(unrotate(rel, fp, oldRotation), fp, rotation).add(origin.getX(), origin.getY(), origin.getZ());
+                attached.setPos(moved.x, moved.y, moved.z);
+                attached.rotate(delta);
+                continue;
+            }
+            Vec3 rel = e.position().subtract(oldOrigin.getX(), oldOrigin.getY(), oldOrigin.getZ());
+            Vec3 local = unrotate(rel, fp, oldRotation);
+            Vec3 moved = rotateVec(local, fp, rotation).add(origin.getX(), origin.getY(), origin.getZ());
+            e.teleportTo(level, moved.x, moved.y, moved.z, java.util.Set.of(), e.rotate(delta), e.getXRot(), false);
+        }
+
+        site.origin = origin.immutable();
+        site.rotation = rotation;
+        site.bind(def);
+        recount(site, true);
+        state.setDirty();
+        sync(site);
+        TerresBrisees.LOGGER.info("Bâtiment déplacé par {} depuis {} pour {} x{} : {}", player.getScoreboardName(),
+                oldOrigin.toShortString(), BuiltInRegistries.ITEM.getKey(cost.item()).getPath(), price, describe(site));
+        broadcast(msg("building_moved", player.getScoreboardName(), name(id)).withStyle(ChatFormatting.AQUA));
+    }
+
+    private static void closeMenus(ServerLevel level, BoundingBox box) {
+        BoundingBox near = box.inflatedBy(8);
+        for (ServerPlayer p : level.players()) {
+            if (p.containerMenu != p.inventoryMenu && near.isInside(p.blockPosition())) {
+                p.closeContainer();
+            }
+        }
+    }
+
+    private static Rotation inverse(Rotation r) {
+        return switch (r) {
+            case CLOCKWISE_90 -> Rotation.COUNTERCLOCKWISE_90;
+            case COUNTERCLOCKWISE_90 -> Rotation.CLOCKWISE_90;
+            default -> r;
+        };
+    }
+
+    private static Vec3 rotateVec(Vec3 p, Vec3i size, Rotation r) {
+        return switch (r) {
+            case NONE -> p;
+            case CLOCKWISE_90 -> new Vec3(size.getZ() - p.z, p.y, p.x);
+            case CLOCKWISE_180 -> new Vec3(size.getX() - p.x, p.y, size.getZ() - p.z);
+            case COUNTERCLOCKWISE_90 -> new Vec3(p.z, p.y, size.getX() - p.x);
+        };
+    }
+
+    private static Vec3 unrotate(Vec3 p, Vec3i size, Rotation r) {
+        return rotateVec(p, Schematic.rotatedSize(size, r), inverse(r));
+    }
+
+    // ---------------------------------------------------------------- admin
+
     public static void setUnlocked(Site site, boolean unlocked) {
         site.unlocked = unlocked;
         state.setDirty();
@@ -310,6 +1048,7 @@ public final class BuildingManager {
         state.sites.remove(site.building);
         state.setDirty();
         PacketDistributor.sendToAllPlayers(new Payloads.Sites(false, List.of(), List.of(site.building)));
+        syncStorage();
         TerresBrisees.LOGGER.info("Bâtiment retiré : {}", site.building);
     }
 
@@ -319,9 +1058,16 @@ public final class BuildingManager {
             return 0;
         }
         int n = 0;
+        for (long key : site.removals.keySet().toLongArray()) {
+            BlockPos pos = BlockPos.of(key);
+            if (level.getBlockState(pos).getBlock() == site.removals.get(key).getBlock()) {
+                BlockWrites.write(level, pos, Blocks.AIR.defaultBlockState(), null);
+                n++;
+            }
+        }
         for (int i = 0; i < site.positions.length; i++) {
             if (!Schematic.matches(site.expected[i], level.getBlockState(site.positions[i]))) {
-                level.setBlock(site.positions[i], site.expected[i], Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                BlockWrites.write(level, site.positions[i], site.expected[i], null);
                 n++;
             }
         }
@@ -331,6 +1077,8 @@ public final class BuildingManager {
         sync(site);
         return n;
     }
+
+    // ---------------------------------------------------------------- sync and text
 
     private static void sync(Site site) {
         site.dirty = false;
@@ -346,15 +1094,29 @@ public final class BuildingManager {
                 .map(e -> new Payloads.Material(e.getKey(), e.getValue()))
                 .sorted(Comparator.comparingInt(Payloads.Material::count).reversed())
                 .toList();
-        return new Payloads.SiteView(s.building, s.level, s.dimension, s.origin, s.rotation, s.placer, s.placerName,
-                s.completed, s.unlocked, s.started, s.doneCount, s.positions.length, remaining);
+        Map<UUID, Integer> counts = new LinkedHashMap<>();
+        for (UUID u : s.contributions.values()) {
+            counts.merge(u, 1, Integer::sum);
+        }
+        List<Payloads.Contributor> contributors = counts.entrySet().stream()
+                .map(e -> new Payloads.Contributor(e.getKey(), s.names.getOrDefault(e.getKey(), "?"), e.getValue()))
+                .sorted(Comparator.comparingInt(Payloads.Contributor::blocks).reversed()).toList();
+        Payloads.VoteView vote = null;
+        if (s.vote != null) {
+            Tally t = tally(s.vote);
+            vote = new Payloads.VoteView(s.vote.initiator, t.yes(), t.no(), t.needed(), s.vote.remaining / 20, Map.copyOf(s.vote.ballots));
+        }
+        return new Payloads.SiteView(s.building, s.level, s.previousLevel, s.dimension, s.origin, s.rotation, s.placer,
+                s.placerName, s.completed, s.unlocked, s.started, s.progress(), s.total(), s.pendingRemovals.size(),
+                remaining, contributors, vote);
     }
 
     public static String describe(Site s) {
-        String status = !s.completed ? "chantier en cours" : s.unlocked ? "terminé, déverrouillé" : "terminé, verrouillé";
+        String status = s.upgrading() ? "amélioration en cours depuis le niveau " + s.previousLevel
+                : !s.completed ? "chantier en cours" : s.unlocked ? "terminé, déverrouillé" : "terminé, verrouillé";
         return s.building + " niveau " + s.level + " [" + status + "] en " + s.origin.toShortString()
                 + " (" + s.rotation.getSerializedName() + "), posé par " + s.placerName
-                + ", " + s.doneCount + "/" + s.positions.length + " blocs";
+                + ", " + s.progress() + "/" + s.total() + " blocs";
     }
 
     public static String materialsText(Site s) {
@@ -365,11 +1127,37 @@ public final class BuildingManager {
         return text.isEmpty() ? "aucun" : text;
     }
 
+    public static String contributionsText(Site s) {
+        Map<UUID, Integer> counts = new LinkedHashMap<>();
+        for (UUID u : s.contributions.values()) {
+            counts.merge(u, 1, Integer::sum);
+        }
+        String text = counts.entrySet().stream().map(e -> s.names.getOrDefault(e.getKey(), "?") + " x" + e.getValue())
+                .collect(Collectors.joining(", "));
+        return text.isEmpty() ? "aucune" : text;
+    }
+
+    public static String storageText() {
+        String text = state.storage.entries.stream()
+                .map(e -> e.category() + "/" + BuiltInRegistries.ITEM.getKey(e.template().getItem()).getPath() + " x" + e.count())
+                .collect(Collectors.joining(", "));
+        return text.isEmpty() ? "vide" : text;
+    }
+
+    private static Component name(Identifier id) {
+        BuildingDefinition d = ContentLoader.get().buildings().get(id);
+        return d == null ? Component.literal(id.toString()) : Component.translatable(d.name());
+    }
+
+    private static net.minecraft.network.chat.MutableComponent msg(String key, Object... args) {
+        return Component.translatable("message.terres_brisees." + key, args);
+    }
+
     private static void broadcast(Component message) {
         server.getPlayerList().broadcastSystemMessage(message, false);
     }
 
     private static void error(ServerPlayer player, String key, Object... args) {
-        player.sendSystemMessage(Component.translatable("message.terres_brisees." + key, args).withStyle(ChatFormatting.RED));
+        player.sendSystemMessage(msg(key, args).withStyle(ChatFormatting.RED));
     }
 }

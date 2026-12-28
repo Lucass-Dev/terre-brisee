@@ -1,0 +1,18 @@
+{
+  "name": "building.terres_brisees.salle_des_coffres",
+  "description": "building.terres_brisees.salle_des_coffres.description",
+  "footprint": [9, 7, 7],
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:salle_des_coffres/niveau_1",
+      "unlock": { "type": "building", "building": "terres_brisees:mairie", "level": 1 }
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:salle_des_coffres/niveau_2",
+      "requires": [{ "building": "terres_brisees:mairie", "level": 2 }],
+      "cost": "terres_brisees:salle_des_coffres_niveau_2"
+    }
+  ]
+}

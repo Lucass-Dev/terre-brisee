@@ -38,14 +38,26 @@ public final class Protection {
         bus.addListener(EventPriority.LOWEST, Protection::onExplosion);
     }
 
+    private static boolean bypassing;
+
+    /** Runs the mod's own block writes without protection. */
+    static void bypass(Runnable action) {
+        boolean before = bypassing;
+        bypassing = true;
+        try {
+            action.run();
+        } finally {
+            bypassing = before;
+        }
+    }
+
     private static Site siteAt(LevelAccessor accessor, BlockPos pos) {
         WorldState state = BuildingManager.state();
-        if (state == null || state.sites.isEmpty() || !(accessor instanceof ServerLevel level)) {
+        if (bypassing || state == null || state.sites.isEmpty() || !(accessor instanceof ServerLevel level)) {
             return null;
         }
         for (Site site : state.sites.values()) {
-            if (site.isProtected() && site.dimension == level.dimension() && site.bounds.isInside(pos)
-                    && site.index.get(pos.asLong()) >= 0) {
+            if (site.dimension == level.dimension() && site.lockedAt(pos) != null) {
                 return site;
             }
         }
@@ -59,7 +71,7 @@ public final class Protection {
     /** Whether replacing the block at pos with next would break the protection. */
     public static boolean forbids(LevelAccessor level, BlockPos pos, BlockState next) {
         Site site = siteAt(level, pos);
-        return site != null && !Schematic.matches(site.expected[site.index.get(pos.asLong())], next);
+        return site != null && !Schematic.matches(site.lockedAt(pos), next);
     }
 
     private static void onBreak(BreakBlockEvent event) {
@@ -115,6 +127,7 @@ public final class Protection {
     private static void onMob(LivingDestroyBlockEvent event) {
         if (isLocked(event.getEntity().level(), event.getPos())) {
             event.setCanceled(true);
+            note(event.getEntity().level(), "destruction par " + event.getEntity().getType().toShortString(), event.getPos());
         }
     }
 
@@ -125,7 +138,7 @@ public final class Protection {
         }
         boolean near = false;
         for (Site site : state.sites.values()) {
-            if (site.isProtected() && site.dimension == level.dimension()
+            if (site.hasProtection() && site.dimension == level.dimension()
                     && site.bounds.inflatedBy(13).isInside(event.getPos())) {
                 near = true;
                 break;
@@ -136,6 +149,7 @@ public final class Protection {
         }
         if (isLocked(level, event.getPos()) || isLocked(level, event.getFaceOffsetPos())) {
             event.setCanceled(true);
+            note(level, "piston", event.getPos());
             return;
         }
         PistonStructureResolver resolver = event.getStructureHelper();
@@ -143,15 +157,27 @@ public final class Protection {
             for (BlockPos p : resolver.getToPush()) {
                 if (isLocked(level, p)) {
                     event.setCanceled(true);
+                    note(level, "piston", p);
                     return;
                 }
             }
             for (BlockPos p : resolver.getToDestroy()) {
                 if (isLocked(level, p)) {
                     event.setCanceled(true);
+                    note(level, "piston", p);
                     return;
                 }
             }
+        }
+    }
+
+    private static long lastNote;
+
+    private static void note(net.minecraft.world.level.Level level, String cause, BlockPos pos) {
+        long now = level.getGameTime();
+        if (now - lastNote > 100 || now < lastNote) {
+            lastNote = now;
+            TerresBrisees.LOGGER.info("Protection : {} bloqué en {}", cause, pos.toShortString());
         }
     }
 

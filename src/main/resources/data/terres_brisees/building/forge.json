@@ -1,0 +1,18 @@
+{
+  "name": "building.terres_brisees.forge",
+  "description": "building.terres_brisees.forge.description",
+  "footprint": [7, 8, 7],
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:forge/niveau_1",
+      "unlock": { "type": "building", "building": "terres_brisees:mairie", "level": 1 }
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:forge/niveau_2",
+      "requires": [{ "building": "terres_brisees:mairie", "level": 2 }],
+      "cost": "terres_brisees:forge_niveau_2"
+    }
+  ]
+}

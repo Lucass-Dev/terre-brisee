@@ -102,10 +102,10 @@ public final class SchematicRenderer {
         }
         BuildingDefinition def = Placement.definition();
         if (def != null && Placement.origin() != null) {
-            String key = def.id() + "|" + Placement.origin().asLong() + "|" + Placement.rotation();
+            String key = def.id() + "|" + Placement.level().level() + "|" + Placement.origin().asLong() + "|" + Placement.rotation();
             if (!key.equals(previewKey)) {
                 previewKey = key;
-                preview = build(level, def, def.first(), Placement.origin(), Placement.rotation(), true);
+                preview = build(level, def, Placement.level(), Placement.origin(), Placement.rotation(), true);
             }
         } else {
             preview = null;

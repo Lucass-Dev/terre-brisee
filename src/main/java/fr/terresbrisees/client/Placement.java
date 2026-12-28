@@ -1,12 +1,16 @@
 package fr.terresbrisees.client;
 
+import fr.terresbrisees.building.BuildingManager;
+import fr.terresbrisees.client.ui.ConfirmScreen;
 import fr.terresbrisees.data.BuildingDefinition;
 import fr.terresbrisees.data.Schematic;
 import fr.terresbrisees.network.Payloads;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -18,11 +22,17 @@ public final class Placement {
     private static Rotation rotation = Rotation.NONE;
     private static BlockPos origin;
     private static int heightOffset;
+    private static boolean moving;
 
     private Placement() {}
 
     public static void start(Identifier id) {
+        start(id, false);
+    }
+
+    public static void start(Identifier id, boolean move) {
         building = id;
+        moving = move;
         heightOffset = 0;
         Payloads.SiteView existing = ClientState.SITES.get(id);
         if (existing != null) {
@@ -71,12 +81,41 @@ public final class Placement {
         origin = null;
     }
 
+    public static boolean moving() {
+        return moving;
+    }
+
+    public static BuildingDefinition.Level level() {
+        BuildingDefinition def = definition();
+        Payloads.SiteView s = ClientState.SITES.get(building);
+        BuildingDefinition.Level lv = moving && s != null ? def.level(s.level()) : null;
+        return lv == null ? def.first() : lv;
+    }
+
+    public static int movePrice() {
+        Payloads.SiteView s = ClientState.SITES.get(building);
+        if (s == null || origin == null) {
+            return 0;
+        }
+        return ClientState.content.moveCost().amount(s.level(), BuildingManager.distance(s.origin(), origin));
+    }
+
     public static void confirm() {
         update();
-        if (building != null && origin != null) {
-            ClientPacketDistributor.sendToServer(new Payloads.Place(building, origin, rotation));
-            cancel();
+        if (building == null || origin == null) {
+            return;
         }
+        if (moving) {
+            Payloads.Move move = new Payloads.Move(building, origin, rotation);
+            Component msg = Component.translatable("gui.terres_brisees.confirm_move", ClientState.name(building),
+                    movePrice(), new ItemStack(ClientState.content.moveCost().item()).getHoverName());
+            cancel();
+            Minecraft.getInstance().setScreen(new ConfirmScreen(null, Component.translatable("gui.terres_brisees.confirm_move_title"),
+                    msg, Component.translatable("gui.terres_brisees.confirm"), () -> ClientPacketDistributor.sendToServer(move)));
+            return;
+        }
+        ClientPacketDistributor.sendToServer(new Payloads.Place(building, origin, rotation));
+        cancel();
     }
 
     public static void update() {

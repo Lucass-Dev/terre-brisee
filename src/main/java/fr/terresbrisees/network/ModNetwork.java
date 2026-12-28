@@ -1,6 +1,10 @@
 package fr.terresbrisees.network;
 
 import fr.terresbrisees.building.BuildingManager;
+import java.util.function.BiConsumer;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
@@ -9,17 +13,24 @@ public final class ModNetwork {
     private ModNetwork() {}
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar r = event.registrar("1");
+        PayloadRegistrar r = event.registrar("2");
         r.playToClient(Payloads.Content.TYPE, Payloads.Content.CODEC);
         r.playToClient(Payloads.Sites.TYPE, Payloads.Sites.CODEC);
-        r.playToServer(Payloads.Place.TYPE, Payloads.Place.CODEC, (p, ctx) -> {
+        r.playToClient(Payloads.StorageView.TYPE, Payloads.StorageView.CODEC);
+        r.playToClient(Payloads.Refunds.TYPE, Payloads.Refunds.CODEC);
+        toServer(r, Payloads.Place.TYPE, Payloads.Place.CODEC, (pl, p) -> BuildingManager.place(pl, p.building(), p.origin(), p.rotation()));
+        toServer(r, Payloads.Move.TYPE, Payloads.Move.CODEC, (pl, p) -> BuildingManager.move(pl, p.building(), p.origin(), p.rotation()));
+        toServer(r, Payloads.Action.TYPE, Payloads.Action.CODEC, BuildingManager::handle);
+        toServer(r, Payloads.ClaimRefund.TYPE, Payloads.ClaimRefund.CODEC, (pl, p) -> BuildingManager.claim(pl, p.id(), p.toStorage()));
+        toServer(r, Payloads.Deposit.TYPE, Payloads.Deposit.CODEC, (pl, p) -> BuildingManager.deposit(pl, p.slot()));
+        toServer(r, Payloads.Withdraw.TYPE, Payloads.Withdraw.CODEC, (pl, p) -> BuildingManager.withdraw(pl, p.index(), p.expected(), p.amount()));
+    }
+
+    private static <T extends CustomPacketPayload> void toServer(PayloadRegistrar r, CustomPacketPayload.Type<T> type,
+            StreamCodec<RegistryFriendlyByteBuf, T> codec, BiConsumer<ServerPlayer, T> handler) {
+        r.playToServer(type, codec, (p, ctx) -> {
             if (ctx.player() instanceof ServerPlayer player) {
-                BuildingManager.place(player, p.building(), p.origin(), p.rotation());
-            }
-        });
-        r.playToServer(Payloads.Validate.TYPE, Payloads.Validate.CODEC, (p, ctx) -> {
-            if (ctx.player() instanceof ServerPlayer player) {
-                BuildingManager.validate(player, p.building());
+                handler.accept(player, p);
             }
         });
     }

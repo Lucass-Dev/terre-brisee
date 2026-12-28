@@ -9,6 +9,18 @@
       "offset": [0, 0, 0],
       "unlock": { "type": "start" },
       "cost": "terres_brisees:mairie_niveau_1"
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:mairie/niveau_2",
+      "requires": [{ "building": "terres_brisees:forge", "level": 1 }],
+      "cost": "terres_brisees:mairie_niveau_2"
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:mairie/niveau_3",
+      "requires": [{ "building": "terres_brisees:forge", "level": 2 }],
+      "cost": "terres_brisees:mairie_niveau_3"
     }
   ]
 }

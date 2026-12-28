@@ -5,8 +5,14 @@ Prototype du modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.13
 ## Contenu du prototype
 
 - Livre d'aventure remis à la première connexion. `/terres_brisees livre` le rend s'il est perdu.
-- Schéma de la mairie niveau 1, placé depuis le livre et visible par tous les joueurs.
-- HUD des matériaux restants, masquable avec la touche `H`.
+- Mairie (niveaux 1 à 3), salle des coffres et forge (niveaux 1 et 2). La salle des coffres et la forge se débloquent quand la mairie est construite.
+- Schémas placés depuis le livre et visibles par tous les joueurs. Plusieurs bâtiments peuvent être en chantier en même temps.
+- HUD des matériaux restants. `H` l'affiche ou le masque, `J` change le chantier suivi. Le suivi se règle aussi chantier par chantier dans le livre.
+- Améliorations calculées par différence avec le niveau précédent. Seuls les emplacements modifiés sont ouverts.
+- Abandon d'un chantier par son poseur s'il est le seul contributeur, sinon par un vote à la majorité des joueurs connectés.
+- Registre des blocs posés par chaque joueur. Avec une salle des coffres, chacun récupère ses blocs ou les y envoie.
+- Déplacement d'un bâtiment terminé avec son niveau et son contenu, contre un coût qui dépend de la distance et du niveau.
+- Salle des coffres : stockage commun trié par catégorie, accessible depuis le livre.
 - Validation du chantier après confirmation, puis protection des blocs de structure.
 - État sauvegardé avec le monde.
 
@@ -32,11 +38,14 @@ Les fichiers de `src/main/resources/data/terres_brisees/` définissent le conten
 | Dossier | Contenu |
 |---|---|
 | `building/` | Bâtiments, emprise et niveaux |
-| `cost/` | Coûts supplémentaires payés à la validation |
+| `cost/` | Coûts supplémentaires payés à la validation, et barème de déplacement dans `deplacement.json` |
 | `structure/` | Schémas au format `.nbt` vanilla |
 | `book/` | Pages du livre |
+| `storage/` | Capacité et catégories de tri de la salle des coffres |
 
 Le dossier `config/terres_brisees/datapack/` est chargé comme datapack prioritaire. Un fichier placé dans `data/terres_brisees/` à l'intérieur remplace celui du mod après un `/reload`.
+
+Les schémas de test sont produits par `tools/generate_schematics.py`.
 
 ## Commandes d'administration
 

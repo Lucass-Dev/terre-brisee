@@ -25,6 +25,7 @@ import org.lwjgl.glfw.GLFW;
 public final class TerresBriseesClient {
     private static final KeyMapping.Category CATEGORY = new KeyMapping.Category(TerresBrisees.id("main"));
     public static final KeyMapping TOGGLE_HUD = key("toggle_hud", GLFW.GLFW_KEY_H);
+    public static final KeyMapping NEXT_SITE = key("next_site", GLFW.GLFW_KEY_J);
     public static final KeyMapping ROTATE = key("rotate", GLFW.GLFW_KEY_R);
 
     private static KeyMapping key(String name, int code) {
@@ -48,11 +49,14 @@ public final class TerresBriseesClient {
     private static void payloads(RegisterClientPayloadHandlersEvent event) {
         event.register(Payloads.Content.TYPE, (p, ctx) -> ClientState.setContent(p.content()));
         event.register(Payloads.Sites.TYPE, (p, ctx) -> ClientState.apply(p));
+        event.register(Payloads.StorageView.TYPE, (p, ctx) -> ClientState.setStorage(p));
+        event.register(Payloads.Refunds.TYPE, (p, ctx) -> ClientState.setRefunds(p.refunds()));
     }
 
     private static void keys(RegisterKeyMappingsEvent event) {
         event.registerCategory(CATEGORY);
         event.register(TOGGLE_HUD);
+        event.register(NEXT_SITE);
         event.register(ROTATE);
     }
 
@@ -66,8 +70,18 @@ public final class TerresBriseesClient {
             return;
         }
         while (TOGGLE_HUD.consumeClick()) {
-            MaterialHud.visible = !MaterialHud.visible;
-            mc.player.sendOverlayMessage(Component.translatable(MaterialHud.visible ? "hud.terres_brisees.shown" : "hud.terres_brisees.hidden"));
+            HudPreferences.toggleVisible();
+            mc.player.sendOverlayMessage(Component.translatable(HudPreferences.visible() ? "hud.terres_brisees.shown" : "hud.terres_brisees.hidden"));
+        }
+        while (NEXT_SITE.consumeClick()) {
+            var sites = MaterialHud.activeSites();
+            if (sites.isEmpty()) {
+                mc.player.sendOverlayMessage(Component.translatable("hud.terres_brisees.no_sites"));
+                continue;
+            }
+            var lone = HudPreferences.cycle(sites);
+            mc.player.sendOverlayMessage(lone == null ? Component.translatable("hud.terres_brisees.follow_all")
+                    : Component.translatable("hud.terres_brisees.follow_one", ClientState.name(lone)));
         }
         while (ROTATE.consumeClick()) {
             if (Placement.active()) {

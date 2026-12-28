@@ -37,8 +37,12 @@ public final class ModCommands {
                         ctx.getSource().sendSuccess(() -> Component.literal(BuildingManager.describe(s)), false);
                         if (!s.completed) {
                             reply(ctx.getSource(), "remaining", BuildingManager.materialsText(s));
+                            reply(ctx.getSource(), "contributions", BuildingManager.contributionsText(s));
                         }
                     }
+                    reply(ctx.getSource(), "storage", state.storage.used(), BuildingManager.storageCapacity(), BuildingManager.storageText());
+                    reply(ctx.getSource(), "refunds", state.refunds.size(),
+                            state.refunds.stream().mapToInt(r -> r.total()).sum());
                     return state.sites.size();
                 }))
                 .then(admin("deverrouiller", (src, s) -> {

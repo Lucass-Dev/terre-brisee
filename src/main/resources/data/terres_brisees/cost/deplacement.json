@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:iron_ingot",
+  "base": 2,
+  "per_level": 2,
+  "per_16_blocks": 1,
+  "max": 64
+}
