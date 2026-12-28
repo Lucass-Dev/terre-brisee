@@ -24,7 +24,7 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Éclats blanc (Paradis), noir (Enfers souterrains), orange (Nether) et violet (End), avec leurs donjons, leurs boss et des boussoles limitées à leur dimension.
 - Éclats rouge, bleu, jaune, rose, bleu clair, marron, cyan, gris, magenta, vert clair et gris clair dans leurs propres biomes de la surface. Les 16 éclats sont jouables dans n'importe quel ordre.
 - La difficulté et le butin des boss augmentent avec le nombre d'autres couleurs d'éclats obtenues.
-- Activités secondaires dans l'onglet Activités du livre : factions représentées par des PNJ devant la mairie, métiers complémentaires, contrats de chasse et boss optionnels à invoquer.
+- Activités secondaires dans l'onglet Activités du livre : factions représentées par des PNJ devant la mairie (impossibles à blesser ou à tuer, comme les gardes du village), métiers complémentaires, contrats de chasse et boss optionnels à invoquer.
 - Boss final après le palier 100 du Cœur, collections du musée, salles secrètes, succès serveur, pourcentage de complétion et fin secrète à 100 %.
 - Onze bâtiments ajoutés en 1.1.0, sur 20 niveaux : taverne, marché, caserne, alchimiste, serre des cendres, laboratoire, verrerie, bibliothèque, observatoire, école des arcanes et sanctuaire des fragments. Leurs services s'ouvrent depuis le bouton Ateliers du livre ou par un clic droit sur leur poste de travail.
 - Certains paliers des bâtiments secondaires exigent une quête terminée ou un trésor trouvé dans les coffres des donjons et des structures.

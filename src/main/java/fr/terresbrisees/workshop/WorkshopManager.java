@@ -87,7 +87,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Runs the services of the secondary buildings on the server. */
 public final class WorkshopManager {
-    private static final String GUARD_TAG = "terres_brisees.garde.";
+    public static final String GUARD_TAG = "terres_brisees.garde.";
     public static final String COMPASS_TIER = "terres_brisees_accord";
 
     private static int ticks;

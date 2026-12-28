@@ -1,7 +1,9 @@
 package fr.terresbrisees.building;
 
 import fr.terresbrisees.TerresBrisees;
+import fr.terresbrisees.activity.ActivityManager;
 import fr.terresbrisees.data.Schematic;
+import fr.terresbrisees.workshop.WorkshopManager;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -10,18 +12,23 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.piston.PistonStructureResolver;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
+import net.neoforged.neoforge.event.entity.EntityStruckByLightningEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDestroyBlockEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.event.level.PistonEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 
-/** Locks the structural blocks of completed buildings while leaving them usable. */
+/** Locks the structural blocks of completed buildings while leaving them usable, and keeps the village characters alive. */
 public final class Protection {
     private static final Map<UUID, Long> LAST_WARNING = new HashMap<>();
 
@@ -36,6 +43,30 @@ public final class Protection {
         bus.addListener(EventPriority.HIGHEST, Protection::onMob);
         bus.addListener(EventPriority.HIGHEST, Protection::onPiston);
         bus.addListener(EventPriority.LOWEST, Protection::onExplosion);
+        bus.addListener(EventPriority.LOWEST, Protection::onDamageCheck);
+        bus.addListener(Protection::onLightning);
+    }
+
+    /** Faction NPCs and village guards, including those saved by older versions. */
+    private static boolean villageCharacter(Entity entity) {
+        return entity.entityTags().stream()
+                .anyMatch(t -> t.startsWith(ActivityManager.NPC_TAG) || t.startsWith(WorkshopManager.GUARD_TAG));
+    }
+
+    private static void onDamageCheck(EntityInvulnerabilityCheckEvent event) {
+        DamageSource source = event.getSource();
+        // The invulnerable flag alone lets creative players through. Only /kill and the void, which have no attacker, still apply.
+        boolean operator = source.getEntity() == null && source.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
+        if (!operator && villageCharacter(event.getEntity())) {
+            event.setInvulnerable(true);
+        }
+    }
+
+    private static void onLightning(EntityStruckByLightningEvent event) {
+        // Lightning turns a villager into a witch without dealing damage first.
+        if (villageCharacter(event.getEntity())) {
+            event.setCanceled(true);
+        }
     }
 
     private static boolean bypassing;

@@ -62,7 +62,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Runs factions, hunting contracts and optional bosses on the server. */
 public final class ActivityManager {
-    private static final String NPC_TAG = "terres_brisees.faction.";
+    public static final String NPC_TAG = "terres_brisees.faction.";
     /** An optional boss left alone this long disappears, so that it can be summoned again. */
     private static final long BOSS_TIMEOUT = 30 * 60;
 

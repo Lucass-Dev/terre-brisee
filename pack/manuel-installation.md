@@ -15,6 +15,8 @@ Les métiers deviennent des **vocations**, avec six nouvelles **classes**. Chacu
 
 Corrigé : en solo, dans un monde tout juste créé, un clic ne posait pas le schéma (`zip file closed` dans le journal).
 
+Les personnages du village (représentants des factions devant la mairie et gardes) ne peuvent plus être blessés ni tués, ni par un joueur, même en mode Créatif, ni par un monstre ou la foudre. La commande `/kill` d’un opérateur les retire toujours.
+
 Les mondes créés en 1.0.0, 1.1.0 et 1.2.0 restent jouables. Un joueur qui avait déjà pratiqué un métier le garde et ne choisit que sa classe. Suivez la section « Mettre à jour » côté serveur, puis faites importer le nouveau `.mrpack` à chaque joueur.
 
 - [Partie serveur](#partie-serveur)
