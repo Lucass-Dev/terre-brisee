@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.sanctuaire_des_fragments",
+  "description": "quest.terres_brisees.sanctuaire_des_fragments.description",
+  "category": "side",
+  "order": 180,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 30
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:quartz_block",
+      "count": 16
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:amethyst_shard",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:sanctuaire_des_fragments",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "type": "break",
+  "targets": [
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "#minecraft:flowers",
+    "#minecraft:leaves",
+    "minecraft:grass_block",
+    "minecraft:dirt",
+    "minecraft:sand",
+    "minecraft:red_sand",
+    "minecraft:snow_block",
+    "minecraft:snow",
+    "minecraft:netherrack",
+    "minecraft:stone",
+    "minecraft:podzol",
+    "minecraft:coarse_dirt",
+    "minecraft:mycelium",
+    "minecraft:moss_block",
+    "minecraft:mud",
+    "minecraft:rooted_dirt"
+  ],
+  "chance": 0.08,
+  "item": "terres_brisees:graines_baie_braise",
+  "count": 1,
+  "biomes": [
+    "terres_brisees:braises_orange",
+    "terres_brisees:bois_d_automne",
+    "terres_brisees:fosses_ardentes"
+  ],
+  "requires": {
+    "building": "terres_brisees:ferme",
+    "level": 1
+  }
+}

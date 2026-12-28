@@ -855,6 +855,109 @@ public final class Payloads {
         }
     }
 
+    // ------------------------------------------------------------------ workshops
+
+    public record WorkshopContent(List<fr.terresbrisees.data.Activities.Source> sources) implements CustomPacketPayload {
+        public static final Type<WorkshopContent> TYPE = Payloads.type("workshop_content");
+        public static final StreamCodec<RegistryFriendlyByteBuf, WorkshopContent> CODEC = codec((b, p) -> writeList(b, p.sources, (bb, s) -> {
+            bb.writeUtf(s.kind());
+            bb.writeIdentifier(s.id());
+            bb.writeUtf(s.json(), 1 << 18);
+        }), b -> new WorkshopContent(readList(b, bb -> new fr.terresbrisees.data.Activities.Source(bb.readUtf(), bb.readIdentifier(),
+                bb.readUtf(1 << 18)))));
+
+        @Override
+        public Type<WorkshopContent> type() {
+            return TYPE;
+        }
+    }
+
+    private static void writeStrInts(FriendlyByteBuf b, Map<String, Integer> m) {
+        b.writeVarInt(m.size());
+        m.forEach((k, v) -> {
+            b.writeUtf(k);
+            b.writeVarInt(v);
+        });
+    }
+
+    private static Map<String, Integer> readStrInts(FriendlyByteBuf b) {
+        int n = b.readVarInt();
+        Map<String, Integer> m = new HashMap<>();
+        for (int i = 0; i < n; i++) {
+            m.put(b.readUtf(), b.readVarInt());
+        }
+        return m;
+    }
+
+    /** Cooldowns and growth are seconds left when the view was sent. Prices are keyed by service. */
+    public record WorkshopView(List<String> research, List<Identifier> exhibited, int guards, int alarm, List<String> known,
+            Map<String, Integer> cooldowns, Map<String, Integer> done, String attuned, Map<String, Integer> growing,
+            Map<String, Integer> prices, Map<String, Integer> trends, long day) implements CustomPacketPayload {
+        public static final WorkshopView EMPTY = new WorkshopView(List.of(), List.of(), 0, 0, List.of(), Map.of(), Map.of(), "",
+                Map.of(), Map.of(), Map.of(), 0);
+        public static final Type<WorkshopView> TYPE = Payloads.type("workshop_view");
+        public static final StreamCodec<RegistryFriendlyByteBuf, WorkshopView> CODEC = codec((b, p) -> {
+            writeList(b, p.research, FriendlyByteBuf::writeUtf);
+            writeList(b, p.exhibited, FriendlyByteBuf::writeIdentifier);
+            b.writeVarInt(p.guards);
+            b.writeVarInt(p.alarm);
+            writeList(b, p.known, FriendlyByteBuf::writeUtf);
+            writeStrInts(b, p.cooldowns);
+            writeStrInts(b, p.done);
+            b.writeUtf(p.attuned);
+            writeStrInts(b, p.growing);
+            writeStrInts(b, p.prices);
+            writeStrInts(b, p.trends);
+            b.writeVarLong(p.day);
+        }, b -> new WorkshopView(readList(b, FriendlyByteBuf::readUtf), readList(b, FriendlyByteBuf::readIdentifier), b.readVarInt(),
+                b.readVarInt(), readList(b, FriendlyByteBuf::readUtf), readStrInts(b), readStrInts(b), b.readUtf(), readStrInts(b),
+                readStrInts(b), readStrInts(b), b.readVarLong()));
+
+        @Override
+        public Type<WorkshopView> type() {
+            return TYPE;
+        }
+    }
+
+    /** The outcome of a workshop service, shown in the workshop screen. */
+    public record WorkshopResult(Identifier workshop, net.minecraft.network.chat.Component text) implements CustomPacketPayload {
+        public static final Type<WorkshopResult> TYPE = Payloads.type("workshop_result");
+        public static final StreamCodec<RegistryFriendlyByteBuf, WorkshopResult> CODEC = codec((b, p) -> {
+            b.writeIdentifier(p.workshop);
+            net.minecraft.network.chat.ComponentSerialization.TRUSTED_STREAM_CODEC.encode(b, p.text);
+        }, b -> new WorkshopResult(b.readIdentifier(), net.minecraft.network.chat.ComponentSerialization.TRUSTED_STREAM_CODEC.decode(b)));
+
+        @Override
+        public Type<WorkshopResult> type() {
+            return TYPE;
+        }
+    }
+
+    public record OpenWorkshop(Identifier workshop) implements CustomPacketPayload {
+        public static final Type<OpenWorkshop> TYPE = Payloads.type("open_workshop");
+        public static final StreamCodec<RegistryFriendlyByteBuf, OpenWorkshop> CODEC = codec((b, p) -> b.writeIdentifier(p.workshop),
+                b -> new OpenWorkshop(b.readIdentifier()));
+
+        @Override
+        public Type<OpenWorkshop> type() {
+            return TYPE;
+        }
+    }
+
+    /** An empty service only asks for a fresh view. */
+    public record WorkshopAction(Identifier workshop, String service) implements CustomPacketPayload {
+        public static final Type<WorkshopAction> TYPE = Payloads.type("workshop_action");
+        public static final StreamCodec<RegistryFriendlyByteBuf, WorkshopAction> CODEC = codec((b, p) -> {
+            b.writeIdentifier(p.workshop);
+            b.writeUtf(p.service, 256);
+        }, b -> new WorkshopAction(b.readIdentifier(), b.readUtf(256)));
+
+        @Override
+        public Type<WorkshopAction> type() {
+            return TYPE;
+        }
+    }
+
     public enum CompletionKind { DONATE, DONATE_ALL, ENTER_ARENA, LEAVE_ARENA }
 
     public record CompletionAction(CompletionKind kind, Identifier id, String entry) implements CustomPacketPayload {

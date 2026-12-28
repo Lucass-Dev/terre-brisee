@@ -1,0 +1,17 @@
+{
+  "item": "terres_brisees:antidote_majeur",
+  "power": "cure",
+  "amount": 8,
+  "effects": [
+    {
+      "effect": "minecraft:resistance",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    {
+      "effect": "minecraft:absorption",
+      "seconds": 120,
+      "amplifier": 0
+    }
+  ]
+}

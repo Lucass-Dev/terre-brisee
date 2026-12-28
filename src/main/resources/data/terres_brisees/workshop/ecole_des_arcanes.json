@@ -1,0 +1,343 @@
+{
+  "building": "terres_brisees:ecole_des_arcanes",
+  "description": "workshop.terres_brisees.ecole_des_arcanes",
+  "icon": "terres_brisees:essence_arcanique",
+  "order": 9,
+  "station": [9, 1, 3],
+  "services": [
+    {
+      "id": "essence",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ecole_des_arcanes.essence",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 4
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "savoir_lumiere",
+      "type": "learn",
+      "name": "workshop.terres_brisees.ecole_des_arcanes.savoir_lumiere",
+      "level": 1,
+      "description": "workshop.terres_brisees.ecole_des_arcanes.savoir_lumiere.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 2
+        },
+        {
+          "item": "minecraft:book",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:enchanted_book",
+      "effects": [
+        {
+          "effect": "minecraft:luck",
+          "seconds": 120,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "baguette_lumiere",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ecole_des_arcanes.baguette_lumiere",
+      "level": 1,
+      "description": "workshop.terres_brisees.ecole_des_arcanes.baguette_lumiere.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 4
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 4
+        },
+        {
+          "item": "minecraft:stick",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:baguette_lumiere",
+          "count": 1
+        }
+      ],
+      "unlock": "ecole_des_arcanes/savoir_lumiere"
+    },
+    {
+      "id": "savoir_rappel",
+      "type": "learn",
+      "name": "workshop.terres_brisees.ecole_des_arcanes.savoir_rappel",
+      "level": 3,
+      "description": "workshop.terres_brisees.ecole_des_arcanes.savoir_rappel.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 4
+        },
+        {
+          "item": "minecraft:book",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:enchanted_book",
+      "effects": [
+        {
+          "effect": "minecraft:luck",
+          "seconds": 120,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "orbe_rappel",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ecole_des_arcanes.orbe_rappel",
+      "level": 3,
+      "description": "workshop.terres_brisees.ecole_des_arcanes.orbe_rappel.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 6
+        },
+        {
+          "item": "minecraft:ender_pearl",
+          "count": 2
+        },
+        {
+          "item": "minecraft:compass",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:orbe_rappel",
+          "count": 1
+        }
+      ],
+      "unlock": "ecole_des_arcanes/savoir_rappel"
+    },
+    {
+      "id": "savoir_bond",
+      "type": "learn",
+      "name": "workshop.terres_brisees.ecole_des_arcanes.savoir_bond",
+      "level": 6,
+      "description": "workshop.terres_brisees.ecole_des_arcanes.savoir_bond.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 6
+        },
+        {
+          "item": "minecraft:book",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:enchanted_book",
+      "effects": [
+        {
+          "effect": "minecraft:luck",
+          "seconds": 120,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "sceptre_bond",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ecole_des_arcanes.sceptre_bond",
+      "level": 6,
+      "description": "workshop.terres_brisees.ecole_des_arcanes.sceptre_bond.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 8
+        },
+        {
+          "item": "minecraft:ender_pearl",
+          "count": 4
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:sceptre_bond",
+          "count": 1
+        }
+      ],
+      "unlock": "ecole_des_arcanes/savoir_bond"
+    },
+    {
+      "id": "savoir_garde",
+      "type": "learn",
+      "name": "workshop.terres_brisees.ecole_des_arcanes.savoir_garde",
+      "level": 10,
+      "description": "workshop.terres_brisees.ecole_des_arcanes.savoir_garde.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 8
+        },
+        {
+          "item": "minecraft:book",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:enchanted_book",
+      "effects": [
+        {
+          "effect": "minecraft:luck",
+          "seconds": 120,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "talisman_garde",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ecole_des_arcanes.talisman_garde",
+      "level": 10,
+      "description": "workshop.terres_brisees.ecole_des_arcanes.talisman_garde.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 10
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 4
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:talisman_garde",
+          "count": 1
+        }
+      ],
+      "unlock": "ecole_des_arcanes/savoir_garde"
+    },
+    {
+      "id": "savoir_tempete",
+      "type": "learn",
+      "name": "workshop.terres_brisees.ecole_des_arcanes.savoir_tempete",
+      "level": 15,
+      "description": "workshop.terres_brisees.ecole_des_arcanes.savoir_tempete.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 10
+        },
+        {
+          "item": "minecraft:book",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:enchanted_book",
+      "effects": [
+        {
+          "effect": "minecraft:luck",
+          "seconds": 120,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "grimoire_tempete",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ecole_des_arcanes.grimoire_tempete",
+      "level": 15,
+      "description": "workshop.terres_brisees.ecole_des_arcanes.grimoire_tempete.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 12
+        },
+        {
+          "item": "terres_brisees:noyau_instable",
+          "count": 1
+        },
+        {
+          "item": "minecraft:book",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:grimoire_tempete",
+          "count": 1
+        }
+      ],
+      "unlock": "ecole_des_arcanes/savoir_tempete"
+    },
+    {
+      "id": "etude_tempete",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ecole_des_arcanes.etude_tempete",
+      "level": 15,
+      "description": "workshop.terres_brisees.ecole_des_arcanes.etude_tempete.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_eclat",
+          "count": 6
+        },
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:noyau_instable",
+          "count": 1
+        }
+      ],
+      "unlock": "laboratoire/recherche_tempete"
+    },
+    {
+      "id": "essence_concentree",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ecole_des_arcanes.essence_concentree",
+      "level": 20,
+      "description": "workshop.terres_brisees.ecole_des_arcanes.essence_concentree.desc",
+      "cost": [
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 8
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 8
+        }
+      ]
+    }
+  ]
+}

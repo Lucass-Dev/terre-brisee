@@ -1,0 +1,9 @@
+{
+  "order": 27,
+  "title": "book.terres_brisees.batiment_bibliotheque.title",
+  "text": "book.terres_brisees.batiment_bibliotheque.text",
+  "requires": {
+    "building": "terres_brisees:bibliotheque",
+    "level": 1
+  }
+}

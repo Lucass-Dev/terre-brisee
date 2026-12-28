@@ -1,0 +1,20 @@
+{
+  "type": "break",
+  "targets": [
+    "#minecraft:coal_ores",
+    "#minecraft:iron_ores",
+    "#minecraft:copper_ores",
+    "#minecraft:gold_ores",
+    "#minecraft:redstone_ores",
+    "#minecraft:lapis_ores",
+    "#minecraft:diamond_ores",
+    "#minecraft:emerald_ores"
+  ],
+  "chance": 0.03,
+  "item": "terres_brisees:objet_inconnu",
+  "count": 1,
+  "requires": {
+    "building": "terres_brisees:mairie",
+    "level": 15
+  }
+}

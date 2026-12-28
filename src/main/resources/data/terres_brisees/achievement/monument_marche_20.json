@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_marche_20",
+  "description": "achievement.terres_brisees.monument_marche_20.description",
+  "category": "monument",
+  "icon": "terres_brisees:denier",
+  "order": 40,
+  "type": "building",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/monument_marche_20",
+  "target": "terres_brisees:marche"
+}

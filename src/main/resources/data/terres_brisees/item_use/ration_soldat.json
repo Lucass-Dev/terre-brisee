@@ -1,0 +1,11 @@
+{
+  "item": "terres_brisees:ration_soldat",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:resistance",
+      "seconds": 60,
+      "amplifier": 0
+    }
+  ]
+}

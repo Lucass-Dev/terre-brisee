@@ -59,6 +59,12 @@ public final class ModCommands {
                             ctx.getSource().sendSuccess(() -> Component.literal(fr.terresbrisees.activity.ActivityManager.describe(player)), false);
                             return 1;
                         })))
+                .then(Commands.literal("ateliers").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player()).executes(ctx -> {
+                            ServerPlayer player = net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "joueur");
+                            ctx.getSource().sendSuccess(() -> Component.literal(fr.terresbrisees.workshop.WorkshopManager.describe(player)), false);
+                            return 1;
+                        })))
                 .then(Commands.literal("completion").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
                     ctx.getSource().sendSuccess(() -> Component.literal(fr.terresbrisees.completion.CompletionManager.describe()), false);
                     return 1;

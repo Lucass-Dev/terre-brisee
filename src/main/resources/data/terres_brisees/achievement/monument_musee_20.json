@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_musee_20",
+  "description": "achievement.terres_brisees.monument_musee_20.description",
+  "category": "monument",
+  "icon": "minecraft:item_frame",
+  "order": 55,
+  "type": "building",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/monument_musee_20",
+  "target": "terres_brisees:musee"
+}

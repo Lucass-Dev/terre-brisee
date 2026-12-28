@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_bibliotheque_20",
+  "description": "achievement.terres_brisees.monument_bibliotheque_20.description",
+  "category": "monument",
+  "icon": "terres_brisees:chronique_avant",
+  "order": 46,
+  "type": "building",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/monument_bibliotheque_20",
+  "target": "terres_brisees:bibliotheque"
+}

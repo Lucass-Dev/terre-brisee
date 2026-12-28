@@ -1,0 +1,9 @@
+{
+  "order": 20,
+  "title": "book.terres_brisees.batiment_taverne.title",
+  "text": "book.terres_brisees.batiment_taverne.text",
+  "requires": {
+    "building": "terres_brisees:taverne",
+    "level": 1
+  }
+}

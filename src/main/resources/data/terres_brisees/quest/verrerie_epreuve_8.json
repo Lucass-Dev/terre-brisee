@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.verrerie_epreuve_8",
+  "description": "quest.terres_brisees.verrerie_epreuve_8.description",
+  "category": "side",
+  "order": 428,
+  "requires": [
+    {
+      "building": "terres_brisees:verrerie",
+      "level": 7
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "#minecraft:ruined_portal"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:quartz",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:verrerie",
+      "level": 8
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

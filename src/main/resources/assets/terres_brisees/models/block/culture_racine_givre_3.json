@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "terres_brisees:block/culture_racine_givre_3"
+  }
+}

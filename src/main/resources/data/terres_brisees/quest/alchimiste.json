@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.alchimiste",
+  "description": "quest.terres_brisees.alchimiste.description",
+  "category": "side",
+  "order": 173,
+  "requires": [
+    {
+      "building": "terres_brisees:tour_alchimie",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:glass_bottle",
+      "count": 8
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:nether_wart",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:alchimiste",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

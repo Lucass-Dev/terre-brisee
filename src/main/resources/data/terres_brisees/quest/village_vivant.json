@@ -1,0 +1,40 @@
+{
+  "title": "quest.terres_brisees.village_vivant",
+  "description": "quest.terres_brisees.village_vivant.description",
+  "category": "side",
+  "order": 192,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 8
+    }
+  ],
+  "after": [
+    "terres_brisees:artisans"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:taverne",
+      "level": 1
+    },
+    {
+      "type": "build",
+      "building": "terres_brisees:marche",
+      "level": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 32
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:emerald",
+      "count": 8
+    }
+  ]
+}

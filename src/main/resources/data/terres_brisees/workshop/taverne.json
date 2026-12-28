@@ -1,0 +1,501 @@
+{
+  "building": "terres_brisees:taverne",
+  "description": "workshop.terres_brisees.taverne",
+  "icon": "terres_brisees:biere_braise",
+  "order": 0,
+  "station": [8, 1, 3],
+  "settings": {
+    "cooldown_per_level": 0.96
+  },
+  "services": [
+    {
+      "id": "repos",
+      "type": "rest",
+      "name": "workshop.terres_brisees.taverne.repos",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.repos.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 4
+        }
+      ],
+      "icon": "minecraft:red_bed",
+      "cooldown_seconds": 300,
+      "effects": [
+        {
+          "effect": "minecraft:regeneration",
+          "seconds": 30,
+          "amplifier": 0
+        },
+        {
+          "effect": "minecraft:absorption",
+          "seconds": 120,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "rumeur",
+      "type": "rumor",
+      "name": "workshop.terres_brisees.taverne.rumeur",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.rumeur.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 3
+        }
+      ],
+      "icon": "minecraft:paper",
+      "cooldown_seconds": 60
+    },
+    {
+      "id": "ragout",
+      "type": "craft",
+      "name": "workshop.terres_brisees.taverne.ragout",
+      "level": 1,
+      "cost": [
+        {
+          "item": "terres_brisees:ble_cendres",
+          "count": 3
+        },
+        {
+          "item": "minecraft:bowl",
+          "count": 1
+        },
+        {
+          "item": "minecraft:beef",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:ragout_cendres",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "biere",
+      "type": "craft",
+      "name": "workshop.terres_brisees.taverne.biere",
+      "level": 3,
+      "cost": [
+        {
+          "item": "terres_brisees:baie_braise",
+          "count": 2
+        },
+        {
+          "item": "minecraft:wheat",
+          "count": 2
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:biere_braise",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "tarte",
+      "type": "craft",
+      "name": "workshop.terres_brisees.taverne.tarte",
+      "level": 6,
+      "cost": [
+        {
+          "item": "terres_brisees:fleur_petales",
+          "count": 2
+        },
+        {
+          "item": "minecraft:sugar",
+          "count": 1
+        },
+        {
+          "item": "minecraft:egg",
+          "count": 1
+        },
+        {
+          "item": "minecraft:wheat",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:tarte_petales",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "givre",
+      "type": "craft",
+      "name": "workshop.terres_brisees.taverne.givre",
+      "level": 10,
+      "cost": [
+        {
+          "item": "terres_brisees:racine_givre",
+          "count": 2
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:chope_givre",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "contrat_pain",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.contrat_pain",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.contrat_pain.desc",
+      "cost": [
+        {
+          "item": "minecraft:bread",
+          "count": 16
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 12
+        }
+      ],
+      "icon": "minecraft:bread",
+      "faction": "terres_brisees:moissonneurs",
+      "reputation": 7,
+      "group": "contrats"
+    },
+    {
+      "id": "contrat_bois",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.contrat_bois",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.contrat_bois.desc",
+      "cost": [
+        {
+          "item": "minecraft:coal",
+          "count": 16
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 12
+        }
+      ],
+      "icon": "minecraft:coal",
+      "faction": "terres_brisees:artisans",
+      "reputation": 7,
+      "group": "contrats"
+    },
+    {
+      "id": "contrat_fleches",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.contrat_fleches",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.contrat_fleches.desc",
+      "cost": [
+        {
+          "item": "minecraft:arrow",
+          "count": 32
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 12
+        }
+      ],
+      "icon": "minecraft:arrow",
+      "faction": "terres_brisees:gardiens",
+      "reputation": 7,
+      "group": "contrats"
+    },
+    {
+      "id": "contrat_ragout",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.contrat_ragout",
+      "level": 3,
+      "description": "workshop.terres_brisees.taverne.contrat_ragout.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:ragout_cendres",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 24
+        }
+      ],
+      "icon": "terres_brisees:ragout_cendres",
+      "faction": "terres_brisees:moissonneurs",
+      "reputation": 9,
+      "group": "contrats"
+    },
+    {
+      "id": "contrat_biere",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.contrat_biere",
+      "level": 3,
+      "description": "workshop.terres_brisees.taverne.contrat_biere.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:biere_braise",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 24
+        }
+      ],
+      "icon": "terres_brisees:biere_braise",
+      "faction": "terres_brisees:arpenteurs",
+      "reputation": 9,
+      "group": "contrats"
+    },
+    {
+      "id": "contrat_tarte",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.contrat_tarte",
+      "level": 6,
+      "description": "workshop.terres_brisees.taverne.contrat_tarte.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:tarte_petales",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 32
+        }
+      ],
+      "icon": "terres_brisees:tarte_petales",
+      "faction": "terres_brisees:gardiens",
+      "reputation": 11,
+      "group": "contrats"
+    },
+    {
+      "id": "contrat_givre",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.contrat_givre",
+      "level": 10,
+      "description": "workshop.terres_brisees.taverne.contrat_givre.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:chope_givre",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 36
+        }
+      ],
+      "icon": "terres_brisees:chope_givre",
+      "faction": "terres_brisees:artisans",
+      "reputation": 13,
+      "group": "contrats"
+    },
+    {
+      "id": "contrat_festin",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.contrat_festin",
+      "level": 15,
+      "description": "workshop.terres_brisees.taverne.contrat_festin.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:ragout_cendres",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:biere_braise",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:tarte_petales",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 80
+        }
+      ],
+      "icon": "terres_brisees:ragout_cendres",
+      "faction": "terres_brisees:moissonneurs",
+      "reputation": 15,
+      "group": "contrats"
+    },
+    {
+      "id": "tournee_gardiens",
+      "type": "round",
+      "name": "workshop.terres_brisees.taverne.tournee_gardiens",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.tournee_gardiens.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 10
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:sceau_gardiens",
+      "faction": "terres_brisees:gardiens",
+      "reputation": 8,
+      "cooldown_seconds": 600
+    },
+    {
+      "id": "tournee_moissonneurs",
+      "type": "round",
+      "name": "workshop.terres_brisees.taverne.tournee_moissonneurs",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.tournee_moissonneurs.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 10
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:epices_moissonneurs",
+      "faction": "terres_brisees:moissonneurs",
+      "reputation": 8,
+      "cooldown_seconds": 600
+    },
+    {
+      "id": "tournee_artisans",
+      "type": "round",
+      "name": "workshop.terres_brisees.taverne.tournee_artisans",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.tournee_artisans.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 10
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:rouage_artisans",
+      "faction": "terres_brisees:artisans",
+      "reputation": 8,
+      "cooldown_seconds": 600
+    },
+    {
+      "id": "tournee_arpenteurs",
+      "type": "round",
+      "name": "workshop.terres_brisees.taverne.tournee_arpenteurs",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.tournee_arpenteurs.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 10
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:etoffe_arpenteurs",
+      "faction": "terres_brisees:arpenteurs",
+      "reputation": 8,
+      "cooldown_seconds": 600
+    },
+    {
+      "id": "banquet",
+      "type": "rest",
+      "name": "workshop.terres_brisees.taverne.banquet",
+      "level": 15,
+      "description": "workshop.terres_brisees.taverne.banquet.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 20
+        },
+        {
+          "item": "terres_brisees:epices_moissonneurs",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:cake",
+      "cooldown_seconds": 900,
+      "effects": [
+        {
+          "effect": "minecraft:strength",
+          "seconds": 120,
+          "amplifier": 0
+        },
+        {
+          "effect": "minecraft:resistance",
+          "seconds": 120,
+          "amplifier": 0
+        },
+        {
+          "effect": "minecraft:absorption",
+          "seconds": 180,
+          "amplifier": 1
+        }
+      ]
+    },
+    {
+      "id": "contrat_couronne",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.contrat_couronne",
+      "level": 20,
+      "description": "workshop.terres_brisees.taverne.contrat_couronne.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:ragout_cendres",
+          "count": 6
+        },
+        {
+          "item": "terres_brisees:tarte_petales",
+          "count": 6
+        },
+        {
+          "item": "terres_brisees:chope_givre",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 128
+        }
+      ],
+      "icon": "terres_brisees:ragout_cendres",
+      "faction": "terres_brisees:gardiens",
+      "reputation": 20,
+      "group": "contrats"
+    }
+  ]
+}

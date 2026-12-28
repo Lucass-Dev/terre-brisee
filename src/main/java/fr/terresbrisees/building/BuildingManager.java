@@ -173,6 +173,7 @@ public final class BuildingManager {
         fr.terresbrisees.shard.DungeonManager.onLogin(player);
         fr.terresbrisees.activity.ActivityManager.onLogin(player);
         fr.terresbrisees.completion.CompletionManager.onLogin(player);
+        fr.terresbrisees.workshop.WorkshopManager.onLogin(player);
         if (state.bookRecipients.add(player.getUUID())) {
             state.setDirty();
             giveBook(player);
@@ -431,6 +432,7 @@ public final class BuildingManager {
         }
         if (!ProgressionManager.unlocked(site.definition, next)) {
             error(player, "level_locked", next.level());
+            TerresBrisees.LOGGER.info("Amélioration refusée pour {} niveau {} : schéma verrouillé", site.building, next.level());
             return;
         }
         if (!checkRequirements(player, next)) {

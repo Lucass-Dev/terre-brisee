@@ -1,0 +1,265 @@
+{
+  "building": "terres_brisees:bibliotheque",
+  "description": "workshop.terres_brisees.bibliotheque",
+  "icon": "terres_brisees:chronique_avant",
+  "order": 7,
+  "station": [8, 1, 2],
+  "services": [
+    {
+      "id": "recopier",
+      "type": "craft",
+      "name": "workshop.terres_brisees.bibliotheque.recopier",
+      "level": 1,
+      "description": "workshop.terres_brisees.bibliotheque.recopier.desc",
+      "cost": [
+        {
+          "item": "minecraft:paper",
+          "count": 8
+        },
+        {
+          "item": "minecraft:ink_sac",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 1
+        }
+      ],
+      "cooldown_seconds": 180
+    },
+    {
+      "id": "chronique_avant",
+      "type": "lore",
+      "name": "workshop.terres_brisees.bibliotheque.chronique_avant",
+      "level": 1,
+      "description": "workshop.terres_brisees.bibliotheque.chronique_avant.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 3
+        },
+        {
+          "item": "minecraft:book",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:chronique_avant",
+          "count": 1
+        }
+      ],
+      "target": "terres_brisees:chronique_avant"
+    },
+    {
+      "id": "chronique_fracture",
+      "type": "lore",
+      "name": "workshop.terres_brisees.bibliotheque.chronique_fracture",
+      "level": 1,
+      "description": "workshop.terres_brisees.bibliotheque.chronique_fracture.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 4
+        },
+        {
+          "item": "minecraft:book",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:chronique_fracture",
+          "count": 1
+        }
+      ],
+      "target": "terres_brisees:chronique_fracture"
+    },
+    {
+      "id": "chronique_factions",
+      "type": "lore",
+      "name": "workshop.terres_brisees.bibliotheque.chronique_factions",
+      "level": 3,
+      "description": "workshop.terres_brisees.bibliotheque.chronique_factions.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 5
+        },
+        {
+          "item": "minecraft:book",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:chronique_factions",
+          "count": 1
+        }
+      ],
+      "target": "terres_brisees:chronique_factions"
+    },
+    {
+      "id": "chronique_gardiens",
+      "type": "lore",
+      "name": "workshop.terres_brisees.bibliotheque.chronique_gardiens",
+      "level": 6,
+      "description": "workshop.terres_brisees.bibliotheque.chronique_gardiens.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 6
+        },
+        {
+          "item": "minecraft:book",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:chronique_gardiens",
+          "count": 1
+        }
+      ],
+      "target": "terres_brisees:chronique_gardiens"
+    },
+    {
+      "id": "chronique_arcanes",
+      "type": "lore",
+      "name": "workshop.terres_brisees.bibliotheque.chronique_arcanes",
+      "level": 10,
+      "description": "workshop.terres_brisees.bibliotheque.chronique_arcanes.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 7
+        },
+        {
+          "item": "minecraft:book",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:chronique_arcanes",
+          "count": 1
+        }
+      ],
+      "target": "terres_brisees:chronique_arcanes"
+    },
+    {
+      "id": "chronique_coeur",
+      "type": "lore",
+      "name": "workshop.terres_brisees.bibliotheque.chronique_coeur",
+      "level": 15,
+      "description": "workshop.terres_brisees.bibliotheque.chronique_coeur.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 8
+        },
+        {
+          "item": "minecraft:book",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:chronique_coeur",
+          "count": 1
+        }
+      ],
+      "target": "terres_brisees:chronique_coeur"
+    },
+    {
+      "id": "etude",
+      "type": "craft",
+      "name": "workshop.terres_brisees.bibliotheque.etude",
+      "level": 3,
+      "description": "workshop.terres_brisees.bibliotheque.etude.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:experience_bottle",
+          "count": 8
+        }
+      ],
+      "cooldown_seconds": 120
+    },
+    {
+      "id": "essence",
+      "type": "craft",
+      "name": "workshop.terres_brisees.bibliotheque.essence",
+      "level": 6,
+      "cost": [
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 3
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "etoffe",
+      "type": "craft",
+      "name": "workshop.terres_brisees.bibliotheque.etoffe",
+      "level": 10,
+      "cost": [
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 4
+        },
+        {
+          "item": "minecraft:leather",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:etoffe_arpenteurs",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "reliure",
+      "type": "craft",
+      "name": "workshop.terres_brisees.bibliotheque.reliure",
+      "level": 20,
+      "description": "workshop.terres_brisees.bibliotheque.reliure.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 4
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:experience_bottle",
+          "count": 32
+        }
+      ],
+      "cooldown_seconds": 300
+    }
+  ]
+}

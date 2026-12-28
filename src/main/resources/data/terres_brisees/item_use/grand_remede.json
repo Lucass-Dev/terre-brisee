@@ -1,0 +1,12 @@
+{
+  "item": "terres_brisees:grand_remede",
+  "power": "heal",
+  "amount": 20,
+  "effects": [
+    {
+      "effect": "minecraft:regeneration",
+      "seconds": 15,
+      "amplifier": 1
+    }
+  ]
+}

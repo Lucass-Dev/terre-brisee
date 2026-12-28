@@ -1,0 +1,11 @@
+{
+  "item": "terres_brisees:ragout_cendres",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:regeneration",
+      "seconds": 10,
+      "amplifier": 0
+    }
+  ]
+}

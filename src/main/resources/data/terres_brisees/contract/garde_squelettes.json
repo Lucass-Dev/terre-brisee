@@ -1,0 +1,26 @@
+{
+  "name": "activity.terres_brisees.contract.garde_squelettes",
+  "description": "activity.terres_brisees.contract.garde_squelettes.desc",
+  "order": 21,
+  "requires": [
+    {
+      "building": "terres_brisees:caserne",
+      "level": 1
+    }
+  ],
+  "target": "minecraft:skeleton",
+  "count": 10,
+  "reward": [
+    {
+      "item": "terres_brisees:insigne",
+      "count": 1
+    },
+    {
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ],
+  "cooldown_seconds": 300,
+  "faction": "terres_brisees:gardiens",
+  "reputation": 10
+}

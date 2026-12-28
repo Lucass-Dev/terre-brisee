@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.musee_epreuve_10",
+  "description": "quest.terres_brisees.musee_epreuve_10.description",
+  "category": "side",
+  "order": 630,
+  "requires": [
+    {
+      "building": "terres_brisees:musee",
+      "level": 9
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "minecraft:desert_pyramid"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:gold_ingot",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:musee",
+      "level": 10
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.laboratoire",
+  "description": "quest.terres_brisees.laboratoire.description",
+  "category": "side",
+  "order": 175,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 15
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:objet_inconnu",
+      "count": 1
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:redstone",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:laboratoire",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

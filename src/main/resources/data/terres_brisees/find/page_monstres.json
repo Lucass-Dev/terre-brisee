@@ -1,0 +1,24 @@
+{
+  "type": "kill",
+  "targets": [
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "minecraft:spider",
+    "minecraft:creeper",
+    "minecraft:husk",
+    "minecraft:stray",
+    "minecraft:drowned",
+    "minecraft:witch",
+    "minecraft:enderman",
+    "minecraft:pillager",
+    "minecraft:blaze",
+    "minecraft:wither_skeleton"
+  ],
+  "chance": 0.1,
+  "item": "terres_brisees:page_dechiree",
+  "count": 1,
+  "requires": {
+    "building": "terres_brisees:mairie",
+    "level": 20
+  }
+}

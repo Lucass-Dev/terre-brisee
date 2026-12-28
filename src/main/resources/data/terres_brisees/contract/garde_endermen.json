@@ -1,0 +1,26 @@
+{
+  "name": "activity.terres_brisees.contract.garde_endermen",
+  "description": "activity.terres_brisees.contract.garde_endermen.desc",
+  "order": 24,
+  "requires": [
+    {
+      "building": "terres_brisees:caserne",
+      "level": 6
+    }
+  ],
+  "target": "minecraft:enderman",
+  "count": 6,
+  "reward": [
+    {
+      "item": "terres_brisees:insigne",
+      "count": 2
+    },
+    {
+      "item": "terres_brisees:denier",
+      "count": 28
+    }
+  ],
+  "cooldown_seconds": 300,
+  "faction": "terres_brisees:gardiens",
+  "reputation": 14
+}

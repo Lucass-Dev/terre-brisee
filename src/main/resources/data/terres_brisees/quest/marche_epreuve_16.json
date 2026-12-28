@@ -1,0 +1,37 @@
+{
+  "title": "quest.terres_brisees.marche_epreuve_16",
+  "description": "quest.terres_brisees.marche_epreuve_16.description",
+  "category": "side",
+  "order": 336,
+  "requires": [
+    {
+      "building": "terres_brisees:marche",
+      "level": 15
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:sceau_donjon",
+      "count": 1
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:gold_ingot",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:marche",
+      "level": 16
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

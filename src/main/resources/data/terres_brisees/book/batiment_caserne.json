@@ -1,0 +1,9 @@
+{
+  "order": 22,
+  "title": "book.terres_brisees.batiment_caserne.title",
+  "text": "book.terres_brisees.batiment_caserne.text",
+  "requires": {
+    "building": "terres_brisees:caserne",
+    "level": 1
+  }
+}

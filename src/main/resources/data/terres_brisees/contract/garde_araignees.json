@@ -1,0 +1,26 @@
+{
+  "name": "activity.terres_brisees.contract.garde_araignees",
+  "description": "activity.terres_brisees.contract.garde_araignees.desc",
+  "order": 23,
+  "requires": [
+    {
+      "building": "terres_brisees:caserne",
+      "level": 3
+    }
+  ],
+  "target": "minecraft:spider",
+  "count": 10,
+  "reward": [
+    {
+      "item": "terres_brisees:insigne",
+      "count": 2
+    },
+    {
+      "item": "terres_brisees:denier",
+      "count": 22
+    }
+  ],
+  "cooldown_seconds": 300,
+  "faction": "terres_brisees:gardiens",
+  "reputation": 12
+}

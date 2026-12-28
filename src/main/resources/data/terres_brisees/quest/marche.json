@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.marche",
+  "description": "quest.terres_brisees.marche.description",
+  "category": "side",
+  "order": 171,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 8
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:emerald",
+      "count": 8
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:white_wool",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:marche",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

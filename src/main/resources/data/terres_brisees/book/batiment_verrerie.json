@@ -1,0 +1,9 @@
+{
+  "order": 26,
+  "title": "book.terres_brisees.batiment_verrerie.title",
+  "text": "book.terres_brisees.batiment_verrerie.text",
+  "requires": {
+    "building": "terres_brisees:verrerie",
+    "level": 1
+  }
+}

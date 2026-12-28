@@ -1,0 +1,418 @@
+{
+  "building": "terres_brisees:laboratoire",
+  "description": "workshop.terres_brisees.laboratoire",
+  "icon": "terres_brisees:lentille_analyse",
+  "order": 5,
+  "station": [8, 1, 2],
+  "settings": {
+    "chance_per_level": 0.02
+  },
+  "services": [
+    {
+      "id": "identifier",
+      "type": "identify",
+      "name": "workshop.terres_brisees.laboratoire.identifier",
+      "level": 1,
+      "description": "workshop.terres_brisees.laboratoire.identifier.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:objet_inconnu",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:objet_inconnu",
+      "loot": [
+        {
+          "item": "terres_brisees:lentille_analyse",
+          "count": 1,
+          "weight": 3
+        },
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 2,
+          "weight": 3
+        },
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 2,
+          "weight": 3
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 12,
+          "weight": 3
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1,
+          "weight": 1
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 4,
+          "weight": 2
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 6,
+          "weight": 2
+        },
+        {
+          "item": "minecraft:golden_apple",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "lentille",
+      "type": "craft",
+      "name": "workshop.terres_brisees.laboratoire.lentille",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:glass",
+          "count": 4
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 2
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:lentille_analyse",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "broyer",
+      "type": "craft",
+      "name": "workshop.terres_brisees.laboratoire.broyer",
+      "level": 1,
+      "description": "workshop.terres_brisees.laboratoire.broyer.desc",
+      "output": [
+        {
+          "item": "terres_brisees:poussiere_eclat",
+          "count": 4
+        }
+      ],
+      "shards": 1
+    },
+    {
+      "id": "recherche_remede",
+      "type": "research",
+      "name": "workshop.terres_brisees.laboratoire.recherche_remede",
+      "level": 1,
+      "description": "workshop.terres_brisees.laboratoire.recherche_remede.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:lentille_analyse",
+          "count": 1
+        },
+        {
+          "item": "minecraft:glistering_melon_slice",
+          "count": 2
+        }
+      ],
+      "icon": "minecraft:writable_book"
+    },
+    {
+      "id": "experience_eclat",
+      "type": "experiment",
+      "name": "workshop.terres_brisees.laboratoire.experience_eclat",
+      "level": 1,
+      "description": "workshop.terres_brisees.laboratoire.experience_eclat.desc",
+      "cost": [
+        {
+          "item": "minecraft:redstone",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:noyau_instable",
+          "count": 1
+        }
+      ],
+      "shards": 1,
+      "failure": [
+        {
+          "item": "terres_brisees:poussiere_eclat",
+          "count": 1
+        }
+      ],
+      "chance": 0.5,
+      "effects": [
+        {
+          "effect": "minecraft:nausea",
+          "seconds": 8,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "recherche_antidote",
+      "type": "research",
+      "name": "workshop.terres_brisees.laboratoire.recherche_antidote",
+      "level": 3,
+      "description": "workshop.terres_brisees.laboratoire.recherche_antidote.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:lentille_analyse",
+          "count": 1
+        },
+        {
+          "item": "minecraft:spider_eye",
+          "count": 4
+        },
+        {
+          "item": "minecraft:honey_bottle",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:writable_book"
+    },
+    {
+      "id": "recherche_prisme",
+      "type": "research",
+      "name": "workshop.terres_brisees.laboratoire.recherche_prisme",
+      "level": 3,
+      "description": "workshop.terres_brisees.laboratoire.recherche_prisme.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:lentille_analyse",
+          "count": 2
+        },
+        {
+          "item": "minecraft:amethyst_block",
+          "count": 2
+        }
+      ],
+      "icon": "minecraft:writable_book"
+    },
+    {
+      "id": "experience_noyau",
+      "type": "experiment",
+      "name": "workshop.terres_brisees.laboratoire.experience_noyau",
+      "level": 6,
+      "description": "workshop.terres_brisees.laboratoire.experience_noyau.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:noyau_instable",
+          "count": 1
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:cristal_du_coeur",
+          "count": 16
+        }
+      ],
+      "failure": [
+        {
+          "item": "terres_brisees:poussiere_eclat",
+          "count": 2
+        }
+      ],
+      "chance": 0.55,
+      "effects": [
+        {
+          "effect": "minecraft:weakness",
+          "seconds": 20,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "recherche_accord",
+      "type": "research",
+      "name": "workshop.terres_brisees.laboratoire.recherche_accord",
+      "level": 6,
+      "description": "workshop.terres_brisees.laboratoire.recherche_accord.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:lentille_analyse",
+          "count": 2
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 4
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 8
+        }
+      ],
+      "icon": "minecraft:writable_book"
+    },
+    {
+      "id": "identifier_lot",
+      "type": "identify",
+      "name": "workshop.terres_brisees.laboratoire.identifier_lot",
+      "level": 10,
+      "description": "workshop.terres_brisees.laboratoire.identifier_lot.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:objet_inconnu",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:lentille_analyse",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:lentille_analyse",
+      "loot": [
+        {
+          "item": "minecraft:diamond",
+          "count": 2,
+          "weight": 2
+        },
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 6,
+          "weight": 3
+        },
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 5,
+          "weight": 2
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 40,
+          "weight": 2
+        },
+        {
+          "item": "minecraft:echo_shard",
+          "count": 1,
+          "weight": 1
+        },
+        {
+          "item": "minecraft:netherite_scrap",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "recherche_tempete",
+      "type": "research",
+      "name": "workshop.terres_brisees.laboratoire.recherche_tempete",
+      "level": 10,
+      "description": "workshop.terres_brisees.laboratoire.recherche_tempete.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:lentille_analyse",
+          "count": 3
+        },
+        {
+          "item": "terres_brisees:noyau_instable",
+          "count": 1
+        },
+        {
+          "item": "minecraft:lightning_rod",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:writable_book"
+    },
+    {
+      "id": "experience_ultime",
+      "type": "experiment",
+      "name": "workshop.terres_brisees.laboratoire.experience_ultime",
+      "level": 15,
+      "description": "workshop.terres_brisees.laboratoire.experience_ultime.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:noyau_instable",
+          "count": 1
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:noyau_instable",
+          "count": 3
+        },
+        {
+          "item": "terres_brisees:cristal_du_coeur",
+          "count": 24
+        }
+      ],
+      "shards": 2,
+      "failure": [
+        {
+          "item": "terres_brisees:poussiere_eclat",
+          "count": 4
+        }
+      ],
+      "chance": 0.7,
+      "effects": [
+        {
+          "effect": "minecraft:blindness",
+          "seconds": 5,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "analyse_fine",
+      "type": "identify",
+      "name": "workshop.terres_brisees.laboratoire.analyse_fine",
+      "level": 20,
+      "description": "workshop.terres_brisees.laboratoire.analyse_fine.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:objet_inconnu",
+          "count": 3
+        },
+        {
+          "item": "terres_brisees:lentille_analyse",
+          "count": 2
+        }
+      ],
+      "icon": "terres_brisees:lentille_analyse",
+      "loot": [
+        {
+          "item": "minecraft:diamond",
+          "count": 4,
+          "weight": 3
+        },
+        {
+          "item": "minecraft:netherite_scrap",
+          "count": 2,
+          "weight": 2
+        },
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 12,
+          "weight": 3
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 96,
+          "weight": 2
+        },
+        {
+          "item": "minecraft:totem_of_undying",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

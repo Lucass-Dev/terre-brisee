@@ -1,0 +1,35 @@
+{
+  "title": "quest.terres_brisees.ecole_des_arcanes",
+  "description": "quest.terres_brisees.ecole_des_arcanes.description",
+  "category": "side",
+  "order": 179,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 25
+    }
+  ],
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "terres_brisees:vallee_arcanique"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:lapis_lazuli",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:ecole_des_arcanes",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

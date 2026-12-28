@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.verrerie_epreuve_16",
+  "description": "quest.terres_brisees.verrerie_epreuve_16.description",
+  "category": "side",
+  "order": 436,
+  "requires": [
+    {
+      "building": "terres_brisees:verrerie",
+      "level": 15
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "minecraft:fortress"
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:sceau_donjon",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:verrerie",
+      "level": 16
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

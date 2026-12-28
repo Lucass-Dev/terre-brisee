@@ -9,6 +9,7 @@ import fr.terresbrisees.progression.ProgressState;
 import fr.terresbrisees.shard.ShardState;
 import fr.terresbrisees.storage.Refund;
 import fr.terresbrisees.storage.Storage;
+import fr.terresbrisees.workshop.WorkshopState;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -24,7 +25,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 
 /** Shared server state, saved with the world. */
 public final class WorldState extends SavedData {
-    public static final int VERSION = 6;
+    public static final int VERSION = 7;
 
     public static final Codec<WorldState> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.INT.optionalFieldOf("version", VERSION).forGetter(s -> VERSION),
@@ -36,7 +37,8 @@ public final class WorldState extends SavedData {
             ProgressState.CODEC.optionalFieldOf("progress").forGetter(s -> java.util.Optional.of(s.progress)),
             ShardState.CODEC.optionalFieldOf("shards").forGetter(s -> java.util.Optional.of(s.shards)),
             ActivityState.CODEC.optionalFieldOf("activities").forGetter(s -> java.util.Optional.of(s.activities)),
-            CompletionState.CODEC.optionalFieldOf("completion").forGetter(s -> java.util.Optional.of(s.completion))
+            CompletionState.CODEC.optionalFieldOf("completion").forGetter(s -> java.util.Optional.of(s.completion)),
+            WorkshopState.CODEC.optionalFieldOf("workshops").forGetter(s -> java.util.Optional.of(s.workshops))
     ).apply(i, WorldState::new));
 
     public static final SavedDataType<WorldState> TYPE =
@@ -51,6 +53,7 @@ public final class WorldState extends SavedData {
     public final ShardState shards;
     public final ActivityState activities;
     public final CompletionState completion;
+    public final WorkshopState workshops;
 
     public WorldState() {
         storage = new Storage();
@@ -58,10 +61,11 @@ public final class WorldState extends SavedData {
         shards = new ShardState();
         activities = new ActivityState();
         completion = new CompletionState();
+        workshops = new WorkshopState();
     }
 
     private WorldState(int version, List<Site> sites, List<UUID> recipients, java.util.Optional<Storage> storage,
-            List<Refund> refunds, int nextRefund, java.util.Optional<ProgressState> progress, java.util.Optional<ShardState> shards, java.util.Optional<ActivityState> activities, java.util.Optional<CompletionState> completion) {
+            List<Refund> refunds, int nextRefund, java.util.Optional<ProgressState> progress, java.util.Optional<ShardState> shards, java.util.Optional<ActivityState> activities, java.util.Optional<CompletionState> completion, java.util.Optional<WorkshopState> workshops) {
         if (version > VERSION) {
             TerresBrisees.LOGGER.warn("Sauvegarde au format {} plus récent que {}", version, VERSION);
         }
@@ -76,6 +80,7 @@ public final class WorldState extends SavedData {
         this.shards = shards.orElseGet(ShardState::new);
         this.activities = activities.orElseGet(ActivityState::new);
         this.completion = completion.orElseGet(CompletionState::new);
+        this.workshops = workshops.orElseGet(WorkshopState::new);
     }
 
     public static WorldState get(MinecraftServer server) {

@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_alchimiste_20",
+  "description": "achievement.terres_brisees.monument_alchimiste_20.description",
+  "category": "monument",
+  "icon": "terres_brisees:remede",
+  "order": 42,
+  "type": "building",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/monument_alchimiste_20",
+  "target": "terres_brisees:alchimiste"
+}

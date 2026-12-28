@@ -33,12 +33,12 @@ public class ShardCompassItem extends Item {
         this.color = color;
     }
 
-    private GlobalPos target(ServerLevel level, ShardDefinition def) {
+    private GlobalPos target(ServerLevel level, ShardDefinition def, int tier) {
         GlobalPos t = def == null || locked(def) ? null : DungeonManager.target(def);
         if (t == null || t.dimension() == level.dimension()) {
             return t;
         }
-        if (def.compass().dimensionOnly()) {
+        if (def.compass().dimensionOnly() && tier < 2) {
             return null;
         }
         ServerLevel other = level.getServer().getLevel(t.dimension());
@@ -62,7 +62,7 @@ public class ShardCompassItem extends Item {
         if (owner.tickCount % 20 != 0 && !stale) {
             return;
         }
-        LodestoneTracker next = new LodestoneTracker(Optional.ofNullable(target(level, DungeonManager.byColor(color))), false);
+        LodestoneTracker next = new LodestoneTracker(Optional.ofNullable(target(level, DungeonManager.byColor(color), fr.terresbrisees.workshop.WorkshopManager.compassTier(stack))), false);
         if (!Objects.equals(stack.get(DataComponents.LODESTONE_TRACKER), next)) {
             stack.set(DataComponents.LODESTONE_TRACKER, next);
         }
@@ -73,7 +73,8 @@ public class ShardCompassItem extends Item {
         if (level instanceof ServerLevel server && player instanceof ServerPlayer sp) {
             ShardDefinition def = DungeonManager.byColor(color);
             GlobalPos real = def == null ? null : DungeonManager.target(def);
-            GlobalPos t = target(server, def);
+            int tier = fr.terresbrisees.workshop.WorkshopManager.compassTier(player.getItemInHand(hand));
+            GlobalPos t = target(server, def, tier);
             Component msg;
             if (def != null && locked(def)) {
                 var r = def.compass().requires();
@@ -91,6 +92,10 @@ public class ShardCompassItem extends Item {
                         : "message.terres_brisees.compass_far", Component.translatable(def.dungeon().name()), dist);
             }
             sp.sendOverlayMessage(msg);
+            if (tier > 0 && real != null && !locked(def)) {
+                fr.terresbrisees.workshop.WorkshopManager.compassBonus(sp, def, real, t == null ? real : t, tier);
+                sp.getCooldowns().addCooldown(sp.getItemInHand(hand), 100);
+            }
         }
         return InteractionResult.SUCCESS;
     }
@@ -98,5 +103,9 @@ public class ShardCompassItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
         out.accept(Component.translatable("tooltip.terres_brisees.compass").withStyle(ChatFormatting.GRAY));
+        int tier = fr.terresbrisees.workshop.WorkshopManager.compassTier(stack);
+        if (tier > 0) {
+            out.accept(Component.translatable("tooltip.terres_brisees.compass_tier", tier).withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
     }
 }

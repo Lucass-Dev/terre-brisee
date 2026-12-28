@@ -5,7 +5,7 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 ## Contenu
 
 - Livre d'aventure remis à la première connexion. `/terres_brisees livre` le rend s'il est perdu.
-- Mairie et Cœur du monde sur 100 niveaux, et salle des coffres, forge, cartographe, tour d'alchimie, ferme et musée sur 5 niveaux.
+- Mairie et Cœur du monde sur 100 niveaux, et salle des coffres, forge, cartographe, tour d'alchimie, ferme et musée sur 20 niveaux.
 - Chaque niveau de la mairie ouvre une quête qui débloque le palier correspondant du Cœur du monde. La mairie suivante demande le palier précédent du Cœur.
 - Quêtes partagées par tout le serveur, à accepter et suivre dans le livre. La salle des coffres et le cartographe s'obtiennent par une quête, la forge en portant un fourneau et la tour d'alchimie en fabriquant un chaudron.
 - Interface de progression ouverte par la mairie : niveau actuel, prochaine grande étape, prérequis manquants et tranches de 10 niveaux.
@@ -26,6 +26,8 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - La difficulté et le butin des boss augmentent avec le nombre d'autres couleurs d'éclats obtenues.
 - Activités secondaires dans l'onglet Activités du livre : factions représentées par des PNJ devant la mairie, métiers complémentaires, contrats de chasse et boss optionnels à invoquer.
 - Boss final après le palier 100 du Cœur, collections du musée, salles secrètes, succès serveur, pourcentage de complétion et fin secrète à 100 %.
+- Onze bâtiments ajoutés en 1.1.0, sur 20 niveaux : taverne, marché, caserne, alchimiste, serre des cendres, laboratoire, verrerie, bibliothèque, observatoire, école des arcanes et sanctuaire des fragments. Leurs services s'ouvrent depuis le bouton Ateliers du livre ou par un clic droit sur leur poste de travail.
+- Certains paliers des bâtiments secondaires exigent une quête terminée ou un trésor trouvé dans les coffres des donjons et des structures.
 - État sauvegardé avec le monde.
 
 ## Installation
@@ -88,6 +90,10 @@ Les fichiers de `src/main/resources/data/terres_brisees/` définissent le conten
 | `achievement/` | Succès serveur |
 | `advancement/serveur/` | Succès Minecraft associés aux succès serveur |
 | `storage/` | Capacité et catégories de tri de la salle des coffres |
+| `workshop/` | Ateliers des bâtiments de la 1.1.0 : poste, réglages et services |
+| `item_use/` | Effets des objets de la 1.1.0 |
+| `find/` | Objets trouvés par hasard en cassant des blocs ou en tuant des créatures |
+| `loot_modifiers/` | Trésors ajoutés aux coffres des donjons et des structures |
 
 Le dossier `config/terres_brisees/datapack/` est chargé comme datapack prioritaire. Un fichier placé dans `data/terres_brisees/` à l'intérieur remplace celui du mod après un `/reload`.
 
@@ -115,7 +121,15 @@ La section `boss` d'un boss optionnel reprend le format de celle des éclats.
 
 `tools/generate_completion.py` produit le combat final, les collections du musée, les salles secrètes et les succès serveur.
 Le pourcentage de complétion compte à parts égales chaque quête, chaque boss, chaque salle secrète, chaque pièce du musée et chaque succès serveur. La fin secrète se débloque à 100 % et n'entre pas dans ce calcul.
-Un succès serveur a un `type` parmi `structure`, `building`, `kill`, `collection`, `secret_rooms`, `shards`, `optional_bosses`, `reputation`, `profession`, `contracts`, `quests` et `final_boss`, avec `target` et `count`.
+Un succès serveur a un `type` parmi `structure`, `building`, `kill`, `collection`, `secret_rooms`, `shards`, `optional_bosses`, `reputation`, `profession`, `contracts`, `quests`, `final_boss` et `workshop`, avec `target` et `count`. Pour `workshop`, `target` est un compteur d'atelier : un type de service, `atelier_<bâtiment>`, `experiment_ok`, `exhibited_max` ou `harvest`.
+
+### Ateliers
+
+`tools/generate_extension.py` produit les onze bâtiments de la 1.1.0, leurs plans (`tools/extension_plans.py`), leurs objets et textures (`tools/generate_extension_assets.py`), leurs ateliers, quêtes, pages et succès, ainsi que les niveaux 6 à 20 des bâtiments secondaires (`tools/secondary_tiers.py`).
+Un atelier a un `building`, un `station` (position du poste dans le schéma), des `settings`, des `tables` par niveau et une liste de `services`.
+Chaque service a un `id`, un `type`, un `level`, et selon le cas `cost`, `shards` (éclats de n'importe quelle couleur), `output`, `requires`, `unlock` (recherche ou savoir requis, sous la forme `atelier/service`), `cooldown_seconds`, `faction`, `reputation`, `min_reputation`, `effects`, `target`, `price`, `seconds` et `group`.
+Les quêtes refusent aussi les objets dérivés des éclats.
+Un palier conditionné utilise soit un `unlock` de type `quest` débloqué par une récompense `unlock_schematic`, soit un trésor (`plan_ancien`, `sceau_donjon`, `cle_architecte`) dans son `cost`.
 
 ## Commandes d'administration
 
@@ -123,6 +137,7 @@ Un succès serveur a un `type` parmi `structure`, `building`, `kill`, `collectio
 - `/terres_brisees progression`
 - `/terres_brisees eclats`
 - `/terres_brisees activites <joueur>`
+- `/terres_brisees ateliers <joueur>`
 - `/terres_brisees completion`
 - `/terres_brisees achever <quetes|boss|salles|musee|succes> [sauf <element>]`
 - `/terres_brisees niveau <batiment> <niveau>`

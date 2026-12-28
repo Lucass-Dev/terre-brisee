@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.forge_epreuve_10",
+  "description": "quest.terres_brisees.forge_epreuve_10.description",
+  "category": "side",
+  "order": 550,
+  "requires": [
+    {
+      "building": "terres_brisees:forge",
+      "level": 9
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "#minecraft:mineshaft"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:raw_iron",
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:forge",
+      "level": 10
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

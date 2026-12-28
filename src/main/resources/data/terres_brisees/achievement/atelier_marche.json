@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.atelier_marche",
+  "description": "achievement.terres_brisees.atelier_marche.description",
+  "category": "challenge",
+  "icon": "terres_brisees:denier",
+  "order": 58,
+  "type": "workshop",
+  "count": 50,
+  "advancement": "terres_brisees:serveur/atelier_marche",
+  "target": "atelier_marche"
+}

@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.observatoire_epreuve_8",
+  "description": "quest.terres_brisees.observatoire_epreuve_8.description",
+  "category": "side",
+  "order": 468,
+  "requires": [
+    {
+      "building": "terres_brisees:observatoire",
+      "level": 7
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "minecraft:desert_pyramid"
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:carte_celeste",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:observatoire",
+      "level": 8
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

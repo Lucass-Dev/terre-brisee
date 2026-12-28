@@ -7,6 +7,7 @@ import fr.terresbrisees.network.Payloads;
 import fr.terresbrisees.data.Schematic;
 import fr.terresbrisees.progression.ProgressState;
 import java.util.ArrayDeque;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Set;
@@ -185,7 +186,39 @@ public final class ClientState {
         revision++;
     }
 
+    public static fr.terresbrisees.data.Workshops workshops = fr.terresbrisees.data.Workshops.EMPTY;
+    public static Payloads.WorkshopView workshop = Payloads.WorkshopView.EMPTY;
+    public static long workshopTime;
+    public static final Map<Identifier, Component> RESULTS = new HashMap<>();
+
+    public static void setWorkshops(Payloads.WorkshopContent c) {
+        workshops = fr.terresbrisees.data.WorkshopLoader.parse(c.sources());
+        revision++;
+    }
+
+    public static void setWorkshop(Payloads.WorkshopView v) {
+        workshop = v;
+        workshopTime = System.currentTimeMillis();
+        revision++;
+    }
+
+    public static int workshopLeft(int seconds) {
+        return seconds <= 0 ? 0 : (int) Math.max(0, seconds - (System.currentTimeMillis() - workshopTime) / 1000);
+    }
+
+    public static fr.terresbrisees.data.Workshops.Workshop workshopOf(Identifier building) {
+        for (var w : workshops.workshops().values()) {
+            if (w.building().equals(building)) {
+                return w;
+            }
+        }
+        return null;
+    }
+
     public static void clear() {
+        workshops = fr.terresbrisees.data.Workshops.EMPTY;
+        workshop = Payloads.WorkshopView.EMPTY;
+        RESULTS.clear();
         completion = fr.terresbrisees.data.Completion.EMPTY;
         completed = Payloads.CompletionView.EMPTY;
         activities = fr.terresbrisees.data.Activities.EMPTY;

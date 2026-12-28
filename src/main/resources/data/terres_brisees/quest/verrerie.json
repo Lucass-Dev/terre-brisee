@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.verrerie",
+  "description": "quest.terres_brisees.verrerie.description",
+  "category": "side",
+  "order": 176,
+  "requires": [
+    {
+      "building": "terres_brisees:forge",
+      "level": 2
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:sand",
+      "count": 32
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:coal",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:verrerie",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

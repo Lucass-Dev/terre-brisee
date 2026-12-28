@@ -1,0 +1,16 @@
+{
+  "item": "terres_brisees:infusion_terre",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:haste",
+      "seconds": 300,
+      "amplifier": 1
+    },
+    {
+      "effect": "minecraft:resistance",
+      "seconds": 300,
+      "amplifier": 0
+    }
+  ]
+}

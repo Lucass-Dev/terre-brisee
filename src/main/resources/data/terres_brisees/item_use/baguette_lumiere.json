@@ -1,0 +1,13 @@
+{
+  "item": "terres_brisees:baguette_lumiere",
+  "power": "light",
+  "radius": 24,
+  "cooldown_seconds": 10,
+  "effects": [
+    {
+      "effect": "minecraft:night_vision",
+      "seconds": 120,
+      "amplifier": 0
+    }
+  ]
+}

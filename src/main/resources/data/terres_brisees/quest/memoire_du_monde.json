@@ -1,0 +1,40 @@
+{
+  "title": "quest.terres_brisees.memoire_du_monde",
+  "description": "quest.terres_brisees.memoire_du_monde.description",
+  "category": "side",
+  "order": 193,
+  "requires": [
+    {
+      "building": "terres_brisees:musee",
+      "level": 1
+    }
+  ],
+  "after": [
+    "terres_brisees:musee"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:bibliotheque",
+      "level": 1
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:chronique_avant",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:experience_bottle",
+      "count": 16
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 32
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "order": 24,
+  "title": "book.terres_brisees.batiment_serre_des_cendres.title",
+  "text": "book.terres_brisees.batiment_serre_des_cendres.text",
+  "requires": {
+    "building": "terres_brisees:serre_des_cendres",
+    "level": 1
+  }
+}

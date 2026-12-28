@@ -1,0 +1,282 @@
+{
+  "building": "terres_brisees:caserne",
+  "description": "workshop.terres_brisees.caserne",
+  "icon": "terres_brisees:banniere_garde",
+  "order": 2,
+  "station": [9, 1, 2],
+  "tables": {
+    "guards": [1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 7, 7, 7, 8, 8],
+    "defense_radius": [24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 53, 56, 59, 62, 65, 68, 71, 74, 77, 80]
+  },
+  "settings": {
+    "alarm_damage": 3
+  },
+  "services": [
+    {
+      "id": "banniere",
+      "type": "craft",
+      "name": "workshop.terres_brisees.caserne.banniere",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:red_wool",
+          "count": 4
+        },
+        {
+          "item": "minecraft:stick",
+          "count": 4
+        },
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:banniere_garde",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "garde",
+      "type": "guard",
+      "name": "workshop.terres_brisees.caserne.garde",
+      "level": 1,
+      "description": "workshop.terres_brisees.caserne.garde.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:banniere_garde",
+          "count": 1
+        },
+        {
+          "item": "minecraft:iron_block",
+          "count": 2
+        }
+      ],
+      "icon": "terres_brisees:banniere_garde"
+    },
+    {
+      "id": "alarme",
+      "type": "alarm",
+      "name": "workshop.terres_brisees.caserne.alarme",
+      "level": 1,
+      "description": "workshop.terres_brisees.caserne.alarme.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 5
+        }
+      ],
+      "icon": "minecraft:bell",
+      "seconds": 60,
+      "cooldown_seconds": 300,
+      "effects": [
+        {
+          "effect": "minecraft:strength",
+          "seconds": 60,
+          "amplifier": 0
+        },
+        {
+          "effect": "minecraft:resistance",
+          "seconds": 60,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "ration",
+      "type": "craft",
+      "name": "workshop.terres_brisees.caserne.ration",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:bread",
+          "count": 3
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:ration_soldat",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "garde_zombies",
+      "type": "hunt",
+      "name": "workshop.terres_brisees.caserne.garde_zombies",
+      "level": 1,
+      "description": "workshop.terres_brisees.caserne.garde_zombies.desc",
+      "icon": "minecraft:zombie_spawn_egg",
+      "target": "terres_brisees:garde_zombies"
+    },
+    {
+      "id": "garde_squelettes",
+      "type": "hunt",
+      "name": "workshop.terres_brisees.caserne.garde_squelettes",
+      "level": 1,
+      "description": "workshop.terres_brisees.caserne.garde_squelettes.desc",
+      "icon": "minecraft:skeleton_spawn_egg",
+      "target": "terres_brisees:garde_squelettes"
+    },
+    {
+      "id": "garde_creepers",
+      "type": "hunt",
+      "name": "workshop.terres_brisees.caserne.garde_creepers",
+      "level": 3,
+      "description": "workshop.terres_brisees.caserne.garde_creepers.desc",
+      "icon": "minecraft:creeper_spawn_egg",
+      "target": "terres_brisees:garde_creepers"
+    },
+    {
+      "id": "garde_araignees",
+      "type": "hunt",
+      "name": "workshop.terres_brisees.caserne.garde_araignees",
+      "level": 3,
+      "description": "workshop.terres_brisees.caserne.garde_araignees.desc",
+      "icon": "minecraft:spider_spawn_egg",
+      "target": "terres_brisees:garde_araignees"
+    },
+    {
+      "id": "garde_endermen",
+      "type": "hunt",
+      "name": "workshop.terres_brisees.caserne.garde_endermen",
+      "level": 6,
+      "description": "workshop.terres_brisees.caserne.garde_endermen.desc",
+      "icon": "minecraft:enderman_spawn_egg",
+      "target": "terres_brisees:garde_endermen"
+    },
+    {
+      "id": "garde_sorcieres",
+      "type": "hunt",
+      "name": "workshop.terres_brisees.caserne.garde_sorcieres",
+      "level": 10,
+      "description": "workshop.terres_brisees.caserne.garde_sorcieres.desc",
+      "icon": "minecraft:witch_spawn_egg",
+      "target": "terres_brisees:garde_sorcieres"
+    },
+    {
+      "id": "garde_pillards",
+      "type": "hunt",
+      "name": "workshop.terres_brisees.caserne.garde_pillards",
+      "level": 10,
+      "description": "workshop.terres_brisees.caserne.garde_pillards.desc",
+      "icon": "minecraft:pillager_spawn_egg",
+      "target": "terres_brisees:garde_pillards"
+    },
+    {
+      "id": "garde_ravageur",
+      "type": "hunt",
+      "name": "workshop.terres_brisees.caserne.garde_ravageur",
+      "level": 15,
+      "description": "workshop.terres_brisees.caserne.garde_ravageur.desc",
+      "icon": "minecraft:ravager_spawn_egg",
+      "target": "terres_brisees:garde_ravageur"
+    },
+    {
+      "id": "insigne_armure",
+      "type": "craft",
+      "name": "workshop.terres_brisees.caserne.insigne_armure",
+      "level": 6,
+      "description": "workshop.terres_brisees.caserne.insigne_armure.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:insigne",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:diamond_chestplate",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "insigne_epee",
+      "type": "craft",
+      "name": "workshop.terres_brisees.caserne.insigne_epee",
+      "level": 3,
+      "cost": [
+        {
+          "item": "terres_brisees:insigne",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:diamond_sword",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "sceau",
+      "type": "craft",
+      "name": "workshop.terres_brisees.caserne.sceau",
+      "level": 10,
+      "cost": [
+        {
+          "item": "terres_brisees:insigne",
+          "count": 2
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:sceau_gardiens",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "insigne_netherite",
+      "type": "craft",
+      "name": "workshop.terres_brisees.caserne.insigne_netherite",
+      "level": 15,
+      "cost": [
+        {
+          "item": "terres_brisees:insigne",
+          "count": 16
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:netherite_ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "rations_campagne",
+      "type": "craft",
+      "name": "workshop.terres_brisees.caserne.rations_campagne",
+      "level": 20,
+      "description": "workshop.terres_brisees.caserne.rations_campagne.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:ble_cendres",
+          "count": 6
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:ration_soldat",
+          "count": 12
+        }
+      ]
+    }
+  ]
+}

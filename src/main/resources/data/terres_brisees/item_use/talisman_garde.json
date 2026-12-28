@@ -1,0 +1,18 @@
+{
+  "item": "terres_brisees:talisman_garde",
+  "power": "ward",
+  "radius": 10,
+  "cooldown_seconds": 60,
+  "effects": [
+    {
+      "effect": "minecraft:resistance",
+      "seconds": 30,
+      "amplifier": 0
+    },
+    {
+      "effect": "minecraft:absorption",
+      "seconds": 60,
+      "amplifier": 1
+    }
+  ]
+}

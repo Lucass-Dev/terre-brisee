@@ -1,0 +1,16 @@
+{
+  "item": "terres_brisees:infusion_eau",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:water_breathing",
+      "seconds": 300,
+      "amplifier": 0
+    },
+    {
+      "effect": "minecraft:dolphins_grace",
+      "seconds": 300,
+      "amplifier": 0
+    }
+  ]
+}

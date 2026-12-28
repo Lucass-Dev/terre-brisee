@@ -1,0 +1,229 @@
+{
+  "building": "terres_brisees:verrerie",
+  "description": "workshop.terres_brisees.verrerie",
+  "icon": "terres_brisees:prisme",
+  "order": 6,
+  "station": [8, 1, 2],
+  "services": [
+    {
+      "id": "cristal",
+      "type": "craft",
+      "name": "workshop.terres_brisees.verrerie.cristal",
+      "level": 1,
+      "description": "workshop.terres_brisees.verrerie.cristal.desc",
+      "cost": [
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:cristal_du_coeur",
+          "count": 12
+        }
+      ],
+      "shards": 1
+    },
+    {
+      "id": "verre",
+      "type": "craft",
+      "name": "workshop.terres_brisees.verrerie.verre",
+      "level": 1,
+      "description": "workshop.terres_brisees.verrerie.verre.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_eclat",
+          "count": 1
+        },
+        {
+          "item": "minecraft:glass",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:verre_eclat",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "verre_brut",
+      "type": "craft",
+      "name": "workshop.terres_brisees.verrerie.verre_brut",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:glass",
+          "count": 16
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:verre_eclat",
+          "count": 24
+        }
+      ],
+      "shards": 1
+    },
+    {
+      "id": "teinte",
+      "type": "craft",
+      "name": "workshop.terres_brisees.verrerie.teinte",
+      "level": 3,
+      "cost": [
+        {
+          "item": "minecraft:glass",
+          "count": 2
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:tinted_glass",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "prisme",
+      "type": "craft",
+      "name": "workshop.terres_brisees.verrerie.prisme",
+      "level": 3,
+      "cost": [
+        {
+          "item": "terres_brisees:verre_eclat",
+          "count": 8
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:prisme",
+          "count": 1
+        }
+      ],
+      "unlock": "laboratoire/recherche_prisme"
+    },
+    {
+      "id": "cristal_raffine",
+      "type": "craft",
+      "name": "workshop.terres_brisees.verrerie.cristal_raffine",
+      "level": 6,
+      "cost": [
+        {
+          "item": "minecraft:amethyst_block",
+          "count": 2
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:cristal_du_coeur",
+          "count": 32
+        }
+      ],
+      "shards": 1
+    },
+    {
+      "id": "lentilles",
+      "type": "craft",
+      "name": "workshop.terres_brisees.verrerie.lentilles",
+      "level": 6,
+      "cost": [
+        {
+          "item": "minecraft:glass",
+          "count": 8
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:lentille_analyse",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "cristal_poussiere",
+      "type": "craft",
+      "name": "workshop.terres_brisees.verrerie.cristal_poussiere",
+      "level": 10,
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_eclat",
+          "count": 2
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:cristal_du_coeur",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "grand_cristal",
+      "type": "craft",
+      "name": "workshop.terres_brisees.verrerie.grand_cristal",
+      "level": 15,
+      "cost": [
+        {
+          "item": "terres_brisees:prisme",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:noyau_instable",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:cristal_du_coeur",
+          "count": 64
+        }
+      ],
+      "shards": 1
+    },
+    {
+      "id": "prismes_jumeaux",
+      "type": "craft",
+      "name": "workshop.terres_brisees.verrerie.prismes_jumeaux",
+      "level": 20,
+      "description": "workshop.terres_brisees.verrerie.prismes_jumeaux.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:verre_eclat",
+          "count": 12
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:prisme",
+          "count": 2
+        }
+      ]
+    }
+  ]
+}

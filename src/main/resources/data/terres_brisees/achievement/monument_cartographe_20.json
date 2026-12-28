@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_cartographe_20",
+  "description": "achievement.terres_brisees.monument_cartographe_20.description",
+  "category": "monument",
+  "icon": "minecraft:compass",
+  "order": 52,
+  "type": "building",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/monument_cartographe_20",
+  "target": "terres_brisees:cartographe"
+}

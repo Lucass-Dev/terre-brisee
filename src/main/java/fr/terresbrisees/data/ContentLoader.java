@@ -77,6 +77,7 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
         event.addListener(TerresBrisees.id("content"), new ContentLoader());
         event.addListener(TerresBrisees.id("activities"), new ActivityLoader());
         event.addListener(TerresBrisees.id("completion"), new CompletionLoader());
+        event.addListener(TerresBrisees.id("workshops"), new WorkshopLoader());
     }
 
     interface Parser<T> {
@@ -572,7 +573,8 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
 
     private static boolean isShard(Identifier id) {
         if (shardItems.contains(id) || id.getNamespace().equals(TerresBrisees.MOD_ID)
-                && (id.getPath().startsWith("eclat") || id.getPath().equals("cristal_du_coeur"))) {
+                && (id.getPath().startsWith("eclat") || id.getPath().equals("cristal_du_coeur")
+                || fr.terresbrisees.workshop.ExtensionItems.SHARD_DERIVED.contains(id.getPath()))) {
             return true;
         }
         try {

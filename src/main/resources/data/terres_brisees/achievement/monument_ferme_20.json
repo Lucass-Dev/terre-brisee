@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_ferme_20",
+  "description": "achievement.terres_brisees.monument_ferme_20.description",
+  "category": "monument",
+  "icon": "minecraft:wheat",
+  "order": 54,
+  "type": "building",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/monument_ferme_20",
+  "target": "terres_brisees:ferme"
+}

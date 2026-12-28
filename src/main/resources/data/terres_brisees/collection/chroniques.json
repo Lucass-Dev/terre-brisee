@@ -1,0 +1,58 @@
+{
+  "name": "collection.terres_brisees.chroniques",
+  "description": "collection.terres_brisees.chroniques.description",
+  "icon": "terres_brisees:chronique_fracture",
+  "order": 4,
+  "requires": {
+    "building": "terres_brisees:bibliotheque",
+    "level": 1
+  },
+  "entries": [
+    {
+      "id": "chronique_avant",
+      "item": "terres_brisees:chronique_avant",
+      "hint": "collection.terres_brisees.chroniques.chronique_avant.hint",
+      "text": "book.terres_brisees.chronique_avant.text"
+    },
+    {
+      "id": "chronique_fracture",
+      "item": "terres_brisees:chronique_fracture",
+      "hint": "collection.terres_brisees.chroniques.chronique_fracture.hint",
+      "text": "book.terres_brisees.chronique_fracture.text"
+    },
+    {
+      "id": "chronique_factions",
+      "item": "terres_brisees:chronique_factions",
+      "hint": "collection.terres_brisees.chroniques.chronique_factions.hint",
+      "text": "book.terres_brisees.chronique_factions.text"
+    },
+    {
+      "id": "chronique_gardiens",
+      "item": "terres_brisees:chronique_gardiens",
+      "hint": "collection.terres_brisees.chroniques.chronique_gardiens.hint",
+      "text": "book.terres_brisees.chronique_gardiens.text"
+    },
+    {
+      "id": "chronique_arcanes",
+      "item": "terres_brisees:chronique_arcanes",
+      "hint": "collection.terres_brisees.chroniques.chronique_arcanes.hint",
+      "text": "book.terres_brisees.chronique_arcanes.text"
+    },
+    {
+      "id": "chronique_coeur",
+      "item": "terres_brisees:chronique_coeur",
+      "hint": "collection.terres_brisees.chroniques.chronique_coeur.hint",
+      "text": "book.terres_brisees.chronique_coeur.text"
+    }
+  ],
+  "reward": [
+    {
+      "item": "minecraft:diamond",
+      "count": 4
+    },
+    {
+      "item": "terres_brisees:denier",
+      "count": 64
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "building": "terres_brisees:observatoire",
+  "description": "workshop.terres_brisees.observatoire",
+  "icon": "terres_brisees:astrolabe",
+  "order": 8,
+  "station": [8, 1, 4],
+  "settings": {
+    "cooldown_per_level": 0.95
+  },
+  "services": [
+    {
+      "id": "ciel",
+      "type": "sky",
+      "name": "workshop.terres_brisees.observatoire.ciel",
+      "level": 1,
+      "description": "workshop.terres_brisees.observatoire.ciel.desc",
+      "cost": [
+        {
+          "item": "minecraft:paper",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:carte_celeste",
+          "count": 1
+        }
+      ],
+      "cooldown_seconds": 180
+    },
+    {
+      "id": "eclats",
+      "type": "shards",
+      "name": "workshop.terres_brisees.observatoire.eclats",
+      "level": 1,
+      "description": "workshop.terres_brisees.observatoire.eclats.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:eclat_violet",
+      "cooldown_seconds": 60
+    },
+    {
+      "id": "astrolabe",
+      "type": "craft",
+      "name": "workshop.terres_brisees.observatoire.astrolabe",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 4
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 4
+        },
+        {
+          "item": "minecraft:compass",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:astrolabe",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "indice",
+      "type": "clue",
+      "name": "workshop.terres_brisees.observatoire.indice",
+      "level": 3,
+      "description": "workshop.terres_brisees.observatoire.indice.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:carte_celeste",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 8
+        }
+      ],
+      "icon": "minecraft:filled_map",
+      "cooldown_seconds": 240
+    },
+    {
+      "id": "veille",
+      "type": "craft",
+      "name": "workshop.terres_brisees.observatoire.veille",
+      "level": 6,
+      "description": "workshop.terres_brisees.observatoire.veille.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:carte_celeste",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 3
+        }
+      ],
+      "cooldown_seconds": 300
+    },
+    {
+      "id": "rouage",
+      "type": "craft",
+      "name": "workshop.terres_brisees.observatoire.rouage",
+      "level": 10,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 8
+        },
+        {
+          "item": "minecraft:redstone",
+          "count": 8
+        },
+        {
+          "item": "terres_brisees:carte_celeste",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:rouage_artisans",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "lunette",
+      "type": "clue",
+      "name": "workshop.terres_brisees.observatoire.lunette",
+      "level": 15,
+      "description": "workshop.terres_brisees.observatoire.lunette.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:prisme",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:objet_inconnu",
+          "count": 3
+        }
+      ],
+      "icon": "minecraft:spyglass",
+      "cooldown_seconds": 600
+    },
+    {
+      "id": "atlas",
+      "type": "craft",
+      "name": "workshop.terres_brisees.observatoire.atlas",
+      "level": 20,
+      "description": "workshop.terres_brisees.observatoire.atlas.desc",
+      "cost": [
+        {
+          "item": "minecraft:paper",
+          "count": 8
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:carte_celeste",
+          "count": 4
+        }
+      ],
+      "cooldown_seconds": 300
+    }
+  ]
+}

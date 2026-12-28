@@ -1,0 +1,304 @@
+{
+  "building": "terres_brisees:serre_des_cendres",
+  "description": "workshop.terres_brisees.serre_des_cendres",
+  "icon": "terres_brisees:ble_cendres",
+  "order": 4,
+  "station": [8, 1, 2],
+  "tables": {
+    "plots": [1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4]
+  },
+  "settings": {
+    "grow_per_level": 0.94
+  },
+  "services": [
+    {
+      "id": "fertiliser",
+      "type": "fertilize",
+      "name": "workshop.terres_brisees.serre_des_cendres.fertiliser",
+      "level": 1,
+      "description": "workshop.terres_brisees.serre_des_cendres.fertiliser.desc",
+      "cost": [
+        {
+          "item": "minecraft:bone_meal",
+          "count": 8
+        }
+      ],
+      "icon": "minecraft:bone_meal",
+      "cooldown_seconds": 60
+    },
+    {
+      "id": "semence_ble_cendres",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.semence_ble_cendres",
+      "level": 1,
+      "description": "workshop.terres_brisees.serre_des_cendres.semence_ble_cendres.desc",
+      "cost": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 4
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:graines_ble_cendres",
+          "count": 2
+        }
+      ],
+      "cooldown_seconds": 120
+    },
+    {
+      "id": "bac_ble_cendres",
+      "type": "grow",
+      "name": "workshop.terres_brisees.serre_des_cendres.bac_ble_cendres",
+      "level": 1,
+      "description": "workshop.terres_brisees.serre_des_cendres.bac_ble_cendres.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:graines_ble_cendres",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:ble_cendres",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:graines_ble_cendres",
+          "count": 2
+        }
+      ],
+      "seconds": 120
+    },
+    {
+      "id": "semence_baie_braise",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.semence_baie_braise",
+      "level": 3,
+      "description": "workshop.terres_brisees.serre_des_cendres.semence_baie_braise.desc",
+      "cost": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 4
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:graines_baie_braise",
+          "count": 2
+        }
+      ],
+      "cooldown_seconds": 120
+    },
+    {
+      "id": "bac_baie_braise",
+      "type": "grow",
+      "name": "workshop.terres_brisees.serre_des_cendres.bac_baie_braise",
+      "level": 3,
+      "description": "workshop.terres_brisees.serre_des_cendres.bac_baie_braise.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:graines_baie_braise",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:baie_braise",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:graines_baie_braise",
+          "count": 2
+        }
+      ],
+      "seconds": 150
+    },
+    {
+      "id": "semence_fleur_petales",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.semence_fleur_petales",
+      "level": 6,
+      "description": "workshop.terres_brisees.serre_des_cendres.semence_fleur_petales.desc",
+      "cost": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 4
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:graines_fleur_petales",
+          "count": 2
+        }
+      ],
+      "cooldown_seconds": 120
+    },
+    {
+      "id": "bac_fleur_petales",
+      "type": "grow",
+      "name": "workshop.terres_brisees.serre_des_cendres.bac_fleur_petales",
+      "level": 6,
+      "description": "workshop.terres_brisees.serre_des_cendres.bac_fleur_petales.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:graines_fleur_petales",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:fleur_petales",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:graines_fleur_petales",
+          "count": 2
+        }
+      ],
+      "seconds": 180
+    },
+    {
+      "id": "semence_racine_givre",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.semence_racine_givre",
+      "level": 10,
+      "description": "workshop.terres_brisees.serre_des_cendres.semence_racine_givre.desc",
+      "cost": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 4
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 10
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:graines_racine_givre",
+          "count": 2
+        }
+      ],
+      "cooldown_seconds": 120
+    },
+    {
+      "id": "bac_racine_givre",
+      "type": "grow",
+      "name": "workshop.terres_brisees.serre_des_cendres.bac_racine_givre",
+      "level": 10,
+      "description": "workshop.terres_brisees.serre_des_cendres.bac_racine_givre.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:graines_racine_givre",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:racine_givre",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:graines_racine_givre",
+          "count": 2
+        }
+      ],
+      "seconds": 210
+    },
+    {
+      "id": "epices",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.epices",
+      "level": 15,
+      "cost": [
+        {
+          "item": "terres_brisees:ble_cendres",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:baie_braise",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:fleur_petales",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:racine_givre",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:epices_moissonneurs",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "semences_rares",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.semences_rares",
+      "level": 20,
+      "description": "workshop.terres_brisees.serre_des_cendres.semences_rares.desc",
+      "cost": [
+        {
+          "item": "minecraft:bone_meal",
+          "count": 16
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 20
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:graines_ble_cendres",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:graines_baie_braise",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:graines_fleur_petales",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:graines_racine_givre",
+          "count": 4
+        }
+      ],
+      "cooldown_seconds": 300
+    }
+  ]
+}

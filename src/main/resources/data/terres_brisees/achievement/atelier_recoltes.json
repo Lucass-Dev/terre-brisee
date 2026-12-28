@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.atelier_recoltes",
+  "description": "achievement.terres_brisees.atelier_recoltes.description",
+  "category": "challenge",
+  "icon": "terres_brisees:ble_cendres",
+  "order": 62,
+  "type": "workshop",
+  "count": 50,
+  "advancement": "terres_brisees:serveur/atelier_recoltes",
+  "target": "harvest"
+}

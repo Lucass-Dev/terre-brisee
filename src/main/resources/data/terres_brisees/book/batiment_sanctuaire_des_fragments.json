@@ -1,0 +1,9 @@
+{
+  "order": 30,
+  "title": "book.terres_brisees.batiment_sanctuaire_des_fragments.title",
+  "text": "book.terres_brisees.batiment_sanctuaire_des_fragments.text",
+  "requires": {
+    "building": "terres_brisees:sanctuaire_des_fragments",
+    "level": 1
+  }
+}

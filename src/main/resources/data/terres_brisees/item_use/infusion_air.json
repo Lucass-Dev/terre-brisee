@@ -1,0 +1,16 @@
+{
+  "item": "terres_brisees:infusion_air",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:speed",
+      "seconds": 300,
+      "amplifier": 1
+    },
+    {
+      "effect": "minecraft:jump_boost",
+      "seconds": 300,
+      "amplifier": 1
+    }
+  ]
+}

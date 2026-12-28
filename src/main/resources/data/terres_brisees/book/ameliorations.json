@@ -1,0 +1,9 @@
+{
+  "order": 19,
+  "title": "book.terres_brisees.ameliorations.title",
+  "text": "book.terres_brisees.ameliorations.text",
+  "requires": {
+    "building": "terres_brisees:mairie",
+    "level": 1
+  }
+}

@@ -41,6 +41,21 @@
       "level": 5,
       "cost": [],
       "cooldown_seconds": 120
+    },
+    {
+      "level": 10,
+      "cost": [],
+      "cooldown_seconds": 90
+    },
+    {
+      "level": 15,
+      "cost": [],
+      "cooldown_seconds": 60
+    },
+    {
+      "level": 20,
+      "cost": [],
+      "cooldown_seconds": 30
     }
   ]
 }

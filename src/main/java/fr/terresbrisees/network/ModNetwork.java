@@ -14,7 +14,12 @@ public final class ModNetwork {
     private ModNetwork() {}
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar r = event.registrar("6");
+        PayloadRegistrar r = event.registrar("7");
+        r.playToClient(Payloads.WorkshopContent.TYPE, Payloads.WorkshopContent.CODEC);
+        r.playToClient(Payloads.WorkshopView.TYPE, Payloads.WorkshopView.CODEC);
+        r.playToClient(Payloads.WorkshopResult.TYPE, Payloads.WorkshopResult.CODEC);
+        r.playToClient(Payloads.OpenWorkshop.TYPE, Payloads.OpenWorkshop.CODEC);
+        toServer(r, Payloads.WorkshopAction.TYPE, Payloads.WorkshopAction.CODEC, fr.terresbrisees.workshop.WorkshopManager::handle);
         r.playToClient(Payloads.Content.TYPE, Payloads.Content.CODEC);
         r.playToClient(Payloads.Sites.TYPE, Payloads.Sites.CODEC);
         r.playToClient(Payloads.StorageView.TYPE, Payloads.StorageView.CODEC);

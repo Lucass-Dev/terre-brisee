@@ -1,0 +1,9 @@
+{
+  "order": 29,
+  "title": "book.terres_brisees.batiment_ecole_des_arcanes.title",
+  "text": "book.terres_brisees.batiment_ecole_des_arcanes.text",
+  "requires": {
+    "building": "terres_brisees:ecole_des_arcanes",
+    "level": 1
+  }
+}

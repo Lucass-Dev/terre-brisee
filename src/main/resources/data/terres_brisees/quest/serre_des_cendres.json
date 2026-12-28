@@ -1,0 +1,35 @@
+{
+  "title": "quest.terres_brisees.serre_des_cendres",
+  "description": "quest.terres_brisees.serre_des_cendres.description",
+  "category": "side",
+  "order": 174,
+  "requires": [
+    {
+      "building": "terres_brisees:ferme",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "terres_brisees:terres_ecarlates"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:bone_meal",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:serre_des_cendres",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

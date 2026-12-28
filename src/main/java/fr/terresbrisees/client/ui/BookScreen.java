@@ -92,10 +92,18 @@ public class BookScreen extends BaseScreen {
         int x = (width - w) / 2;
         int y = (height - h) / 2;
         window(g, x, y, w, h);
+        int right = x + w - 4;
         if (ClientState.completion.finale() != null) {
             Component label = t("completion_button", fr.terresbrisees.completion.CompletionManager.percent(ClientState.completed.parts()));
             int bw = font.width(label) + 12;
-            button(g, x + w - bw - 4, y + 3, bw, 14, label, true, () -> minecraft.setScreen(new CompletionScreen(this)));
+            right -= bw;
+            button(g, right, y + 3, bw, 14, label, true, () -> minecraft.setScreen(new CompletionScreen(this)));
+            right -= 4;
+        }
+        if (!ClientState.workshops.workshops().isEmpty()) {
+            Component label = t("workshop.button");
+            int bw = font.width(label) + 12;
+            button(g, right - bw, y + 3, bw, 14, label, true, () -> minecraft.setScreen(new WorkshopScreen(this, null)));
         }
         boolean progressOpen = ClientState.progressionOpen();
         if (tab == Tab.PROGRESS && !progressOpen) {
@@ -192,6 +200,9 @@ public class BookScreen extends BaseScreen {
         lastPage = page;
     }
 
+    private static int buildingScroll;
+    private int listRight;
+
     private void drawBuildings(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         List<BuildingDefinition> list = ClientState.content.buildings().values().stream()
                 .filter(d -> ClientState.available(d) || ClientState.SITES.containsKey(d.id()) || hinted(d)).toList();
@@ -203,8 +214,18 @@ public class BookScreen extends BaseScreen {
         selected = def.id();
 
         int lw = 108;
-        int ly = y;
-        for (BuildingDefinition d : list) {
+        int rows = Math.max(1, (h + 2) / 28);
+        buildingScroll = Math.clamp(buildingScroll, 0, Math.max(0, list.size() - rows));
+        listRight = x + lw + 5;
+        if (list.size() > rows) {
+            int track = rows * 28 - 2, bar = Math.max(12, track * rows / list.size());
+            int top = y + (track - bar) * buildingScroll / (list.size() - rows);
+            g.fill(x + lw + 2, y, x + lw + 5, y + track, Theme.PANEL);
+            g.fill(x + lw + 2, top, x + lw + 5, top + bar, Theme.ACCENT);
+        }
+        for (int i = 0; i < rows && buildingScroll + i < list.size(); i++) {
+            BuildingDefinition d = list.get(buildingScroll + i);
+            int ly = y + i * 28;
             boolean sel = d.id().equals(selected);
             g.fill(x, ly, x + lw, ly + 26, sel ? Theme.PANEL_LIGHT : Theme.PANEL);
             if (sel) {
@@ -218,7 +239,6 @@ public class BookScreen extends BaseScreen {
                 selected = d.id();
                 scroll = 0;
             });
-            ly += 28;
         }
 
         int dx = x + lw + 10, dw = w - lw - 10;
@@ -228,7 +248,14 @@ public class BookScreen extends BaseScreen {
             lv = def.first();
         }
         Identifier id = def.id();
-        g.text(font, t("building_level", Component.translatable(def.name()), lv.level()), dx, y, Theme.ACCENT, false);
+        var workshop = ClientState.workshopOf(id);
+        boolean opens = workshop != null && site != null && site.completed();
+        g.text(font, Theme.fit(font, t("building_level", Component.translatable(def.name()), lv.level()).getString(), opens ? dw - 96 : dw),
+                dx, y, Theme.ACCENT, false);
+        if (opens) {
+            Identifier wid = workshop.id();
+            button(g, dx + dw - 90, y - 3, 90, 13, t("workshop.open"), true, () -> minecraft.setScreen(new WorkshopScreen(this, wid)));
+        }
         if (site != null && !site.completed()) {
             boolean follow = HudPreferences.follows(id);
             button(g, dx + dw - 78, y - 3, 78, 13, t(follow ? "following" : "not_following"), true, () -> HudPreferences.toggle(id));
@@ -284,6 +311,7 @@ public class BookScreen extends BaseScreen {
         } else {
             materials = site.remaining();
         }
+        cy = drawTreasures(g, lv, dx, cy, dw);
         drawPlan(g, t(site == null ? "materials" : "remaining"), materials, lv, dx, cy, dw, bottom);
 
         if (site == null) {
@@ -348,6 +376,7 @@ public class BookScreen extends BaseScreen {
             cy += 11;
         }
         cy = drawRequirements(g, next, dx, cy, dw);
+        cy = drawTreasures(g, next, dx, cy, dw);
         Schematic from = ClientState.schematic(def, lv), to = ClientState.schematic(def, next);
         drawPlan(g, t("upgrade_materials"), from == null || to == null ? List.of() : plan(from, to),
                 next, dx, cy, dw, actionY);
@@ -356,6 +385,25 @@ public class BookScreen extends BaseScreen {
                 new ConfirmScreen(this, t("confirm_upgrade_title"),
                         t("confirm_upgrade", Component.translatable(def.name()), next.level()), t("confirm"),
                         () -> act(Payloads.ActionKind.UPGRADE, id))));
+    }
+
+    private int drawTreasures(GuiGraphicsExtractor g, BuildingDefinition.Level lv, int dx, int cy, int dw) {
+        for (BuildingDefinition.Cost c : lv.cost()) {
+            if (fr.terresbrisees.workshop.ExtensionItems.treasure(c.item())) {
+                boolean ok = BuildingManager.count(minecraft.player.getInventory(), c.item()) >= c.count();
+                Component line = t("treasure", c.count(), new ItemStack(c.item()).getHoverName());
+                g.text(font, Theme.fit(font, line.getString(), dw), dx, cy, ok ? Theme.GOOD : Theme.BAD, false);
+                if (hovered(dx, cy, dw, 10)) {
+                    g.setTooltipForNextFrame(font, font.split(source(c.item()), 220), mouseX, mouseY);
+                }
+                cy += 11;
+            }
+        }
+        return cy;
+    }
+
+    private static Component source(Item item) {
+        return Component.translatable(item.getDescriptionId().replace("item.", "tooltip."));
     }
 
     private Schematic planFrom, planTo;
@@ -481,7 +529,11 @@ public class BookScreen extends BaseScreen {
                 String text = Theme.fit(font, amount, dx + dw - kx - 18);
                 g.text(font, text, kx + 18, ky + 4, ok ? Theme.GOOD : Theme.BAD, false);
                 if (hovered(kx, ky, 18 + font.width(text), 16)) {
-                    g.setTooltipForNextFrame(font, Component.literal(c.count() + " × ").append(stack.getHoverName()), mouseX, mouseY);
+                    MutableComponent tip = Component.literal(c.count() + " × ").append(stack.getHoverName());
+                    if (fr.terresbrisees.workshop.ExtensionItems.treasure(c.item())) {
+                        tip.append("\n").append(source(c.item()).copy().withStyle(net.minecraft.ChatFormatting.GRAY));
+                    }
+                    g.setTooltipForNextFrame(font, font.split(tip, 220), mouseX, mouseY);
                 }
                 kx += 22 + font.width(text);
             }
@@ -1076,6 +1128,10 @@ public class BookScreen extends BaseScreen {
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
         if (tab == Tab.ACTIVITIES) {
             activities.scroll(-(int) Math.signum(sy));
+            return true;
+        }
+        if (tab == Tab.BUILDINGS && mx < listRight) {
+            buildingScroll = Math.max(0, buildingScroll - (int) Math.signum(sy));
             return true;
         }
         if (tab == Tab.QUESTS) {

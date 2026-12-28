@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.atelier_taverne",
+  "description": "achievement.terres_brisees.atelier_taverne.description",
+  "category": "challenge",
+  "icon": "terres_brisees:biere_braise",
+  "order": 59,
+  "type": "workshop",
+  "count": 10,
+  "advancement": "terres_brisees:serveur/atelier_taverne",
+  "target": "contract"
+}

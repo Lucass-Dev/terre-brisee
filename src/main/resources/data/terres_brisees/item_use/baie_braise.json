@@ -1,0 +1,11 @@
+{
+  "item": "terres_brisees:baie_braise",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:fire_resistance",
+      "seconds": 10,
+      "amplifier": 0
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.collection_chroniques",
+  "description": "achievement.terres_brisees.collection_chroniques.description",
+  "category": "challenge",
+  "icon": "terres_brisees:chronique_coeur",
+  "order": 64,
+  "type": "collection",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/collection_chroniques",
+  "target": "terres_brisees:chroniques"
+}

@@ -1,0 +1,673 @@
+{
+  "building": "terres_brisees:sanctuaire_des_fragments",
+  "description": "workshop.terres_brisees.sanctuaire_des_fragments",
+  "icon": "terres_brisees:poussiere_accord",
+  "order": 10,
+  "station": [8, 1, 8],
+  "tables": {
+    "slots": [3, 4, 4, 5, 6, 6, 7, 8, 8, 9, 10, 11, 11, 12, 13, 13, 14, 15, 15, 16]
+  },
+  "settings": {
+    "harmony": 8
+  },
+  "attunements": {
+    "blanc": {
+      "effect": "minecraft:slow_falling",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "orange": {
+      "effect": "minecraft:fire_resistance",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "magenta": {
+      "effect": "minecraft:luck",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "bleu_clair": {
+      "effect": "minecraft:speed",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "jaune": {
+      "effect": "minecraft:haste",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "vert_clair": {
+      "effect": "minecraft:jump_boost",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "rose": {
+      "effect": "minecraft:regeneration",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "gris": {
+      "effect": "minecraft:resistance",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "gris_clair": {
+      "effect": "minecraft:night_vision",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "cyan": {
+      "effect": "minecraft:water_breathing",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "violet": {
+      "effect": "minecraft:slow_falling",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "bleu": {
+      "effect": "minecraft:dolphins_grace",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "marron": {
+      "effect": "minecraft:haste",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "vert": {
+      "effect": "minecraft:health_boost",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "rouge": {
+      "effect": "minecraft:strength",
+      "seconds": 60,
+      "amplifier": 0
+    },
+    "noir": {
+      "effect": "minecraft:night_vision",
+      "seconds": 60,
+      "amplifier": 0
+    }
+  },
+  "services": [
+    {
+      "id": "poussiere",
+      "type": "craft",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.poussiere",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 4
+        }
+      ],
+      "shards": 1
+    },
+    {
+      "id": "poussiere_fine",
+      "type": "craft",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.poussiere_fine",
+      "level": 3,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.poussiere_fine.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_eclat",
+          "count": 2
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 4
+        }
+      ],
+      "unlock": "laboratoire/recherche_accord"
+    },
+    {
+      "id": "boussole",
+      "type": "compass",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.boussole",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.boussole.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 2
+        }
+      ],
+      "icon": "terres_brisees:boussole_violet"
+    },
+    {
+      "id": "exhibit_blanc",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_blanc",
+      "level": 1,
+      "icon": "terres_brisees:eclat_blanc",
+      "target": "terres_brisees:blanc"
+    },
+    {
+      "id": "retrieve_blanc",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_blanc",
+      "level": 1,
+      "icon": "terres_brisees:eclat_blanc",
+      "target": "terres_brisees:blanc"
+    },
+    {
+      "id": "attune_blanc",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_blanc",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_blanc.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_blanc",
+      "target": "terres_brisees:blanc"
+    },
+    {
+      "id": "exhibit_orange",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_orange",
+      "level": 1,
+      "icon": "terres_brisees:eclat_orange",
+      "target": "terres_brisees:orange"
+    },
+    {
+      "id": "retrieve_orange",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_orange",
+      "level": 1,
+      "icon": "terres_brisees:eclat_orange",
+      "target": "terres_brisees:orange"
+    },
+    {
+      "id": "attune_orange",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_orange",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_orange.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_orange",
+      "target": "terres_brisees:orange"
+    },
+    {
+      "id": "exhibit_magenta",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_magenta",
+      "level": 1,
+      "icon": "terres_brisees:eclat_magenta",
+      "target": "terres_brisees:magenta"
+    },
+    {
+      "id": "retrieve_magenta",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_magenta",
+      "level": 1,
+      "icon": "terres_brisees:eclat_magenta",
+      "target": "terres_brisees:magenta"
+    },
+    {
+      "id": "attune_magenta",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_magenta",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_magenta.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_magenta",
+      "target": "terres_brisees:magenta"
+    },
+    {
+      "id": "exhibit_bleu_clair",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_bleu_clair",
+      "level": 1,
+      "icon": "terres_brisees:eclat_bleu_clair",
+      "target": "terres_brisees:bleu_clair"
+    },
+    {
+      "id": "retrieve_bleu_clair",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_bleu_clair",
+      "level": 1,
+      "icon": "terres_brisees:eclat_bleu_clair",
+      "target": "terres_brisees:bleu_clair"
+    },
+    {
+      "id": "attune_bleu_clair",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_bleu_clair",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_bleu_clair.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_bleu_clair",
+      "target": "terres_brisees:bleu_clair"
+    },
+    {
+      "id": "exhibit_jaune",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_jaune",
+      "level": 1,
+      "icon": "terres_brisees:eclat_jaune",
+      "target": "terres_brisees:jaune"
+    },
+    {
+      "id": "retrieve_jaune",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_jaune",
+      "level": 1,
+      "icon": "terres_brisees:eclat_jaune",
+      "target": "terres_brisees:jaune"
+    },
+    {
+      "id": "attune_jaune",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_jaune",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_jaune.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_jaune",
+      "target": "terres_brisees:jaune"
+    },
+    {
+      "id": "exhibit_vert_clair",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_vert_clair",
+      "level": 1,
+      "icon": "terres_brisees:eclat_vert_clair",
+      "target": "terres_brisees:vert_clair"
+    },
+    {
+      "id": "retrieve_vert_clair",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_vert_clair",
+      "level": 1,
+      "icon": "terres_brisees:eclat_vert_clair",
+      "target": "terres_brisees:vert_clair"
+    },
+    {
+      "id": "attune_vert_clair",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_vert_clair",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_vert_clair.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_vert_clair",
+      "target": "terres_brisees:vert_clair"
+    },
+    {
+      "id": "exhibit_rose",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_rose",
+      "level": 1,
+      "icon": "terres_brisees:eclat_rose",
+      "target": "terres_brisees:rose"
+    },
+    {
+      "id": "retrieve_rose",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_rose",
+      "level": 1,
+      "icon": "terres_brisees:eclat_rose",
+      "target": "terres_brisees:rose"
+    },
+    {
+      "id": "attune_rose",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_rose",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_rose.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_rose",
+      "target": "terres_brisees:rose"
+    },
+    {
+      "id": "exhibit_gris",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_gris",
+      "level": 1,
+      "icon": "terres_brisees:eclat_gris",
+      "target": "terres_brisees:gris"
+    },
+    {
+      "id": "retrieve_gris",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_gris",
+      "level": 1,
+      "icon": "terres_brisees:eclat_gris",
+      "target": "terres_brisees:gris"
+    },
+    {
+      "id": "attune_gris",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_gris",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_gris.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_gris",
+      "target": "terres_brisees:gris"
+    },
+    {
+      "id": "exhibit_gris_clair",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_gris_clair",
+      "level": 1,
+      "icon": "terres_brisees:eclat_gris_clair",
+      "target": "terres_brisees:gris_clair"
+    },
+    {
+      "id": "retrieve_gris_clair",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_gris_clair",
+      "level": 1,
+      "icon": "terres_brisees:eclat_gris_clair",
+      "target": "terres_brisees:gris_clair"
+    },
+    {
+      "id": "attune_gris_clair",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_gris_clair",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_gris_clair.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_gris_clair",
+      "target": "terres_brisees:gris_clair"
+    },
+    {
+      "id": "exhibit_cyan",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_cyan",
+      "level": 1,
+      "icon": "terres_brisees:eclat_cyan",
+      "target": "terres_brisees:cyan"
+    },
+    {
+      "id": "retrieve_cyan",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_cyan",
+      "level": 1,
+      "icon": "terres_brisees:eclat_cyan",
+      "target": "terres_brisees:cyan"
+    },
+    {
+      "id": "attune_cyan",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_cyan",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_cyan.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_cyan",
+      "target": "terres_brisees:cyan"
+    },
+    {
+      "id": "exhibit_violet",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_violet",
+      "level": 1,
+      "icon": "terres_brisees:eclat_violet",
+      "target": "terres_brisees:violet"
+    },
+    {
+      "id": "retrieve_violet",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_violet",
+      "level": 1,
+      "icon": "terres_brisees:eclat_violet",
+      "target": "terres_brisees:violet"
+    },
+    {
+      "id": "attune_violet",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_violet",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_violet.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_violet",
+      "target": "terres_brisees:violet"
+    },
+    {
+      "id": "exhibit_bleu",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_bleu",
+      "level": 1,
+      "icon": "terres_brisees:eclat_bleu",
+      "target": "terres_brisees:bleu"
+    },
+    {
+      "id": "retrieve_bleu",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_bleu",
+      "level": 1,
+      "icon": "terres_brisees:eclat_bleu",
+      "target": "terres_brisees:bleu"
+    },
+    {
+      "id": "attune_bleu",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_bleu",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_bleu.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_bleu",
+      "target": "terres_brisees:bleu"
+    },
+    {
+      "id": "exhibit_marron",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_marron",
+      "level": 1,
+      "icon": "terres_brisees:eclat_marron",
+      "target": "terres_brisees:marron"
+    },
+    {
+      "id": "retrieve_marron",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_marron",
+      "level": 1,
+      "icon": "terres_brisees:eclat_marron",
+      "target": "terres_brisees:marron"
+    },
+    {
+      "id": "attune_marron",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_marron",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_marron.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_marron",
+      "target": "terres_brisees:marron"
+    },
+    {
+      "id": "exhibit_vert",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_vert",
+      "level": 1,
+      "icon": "terres_brisees:eclat_vert",
+      "target": "terres_brisees:vert"
+    },
+    {
+      "id": "retrieve_vert",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_vert",
+      "level": 1,
+      "icon": "terres_brisees:eclat_vert",
+      "target": "terres_brisees:vert"
+    },
+    {
+      "id": "attune_vert",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_vert",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_vert.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_vert",
+      "target": "terres_brisees:vert"
+    },
+    {
+      "id": "exhibit_rouge",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_rouge",
+      "level": 1,
+      "icon": "terres_brisees:eclat_rouge",
+      "target": "terres_brisees:rouge"
+    },
+    {
+      "id": "retrieve_rouge",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_rouge",
+      "level": 1,
+      "icon": "terres_brisees:eclat_rouge",
+      "target": "terres_brisees:rouge"
+    },
+    {
+      "id": "attune_rouge",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_rouge",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_rouge.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_rouge",
+      "target": "terres_brisees:rouge"
+    },
+    {
+      "id": "exhibit_noir",
+      "type": "exhibit",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.exhibit_noir",
+      "level": 1,
+      "icon": "terres_brisees:eclat_noir",
+      "target": "terres_brisees:noir"
+    },
+    {
+      "id": "retrieve_noir",
+      "type": "retrieve",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.retrieve_noir",
+      "level": 1,
+      "icon": "terres_brisees:eclat_noir",
+      "target": "terres_brisees:noir"
+    },
+    {
+      "id": "attune_noir",
+      "type": "attune",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.attune_noir",
+      "level": 1,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.attune_noir.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:eclat_noir",
+      "target": "terres_brisees:noir"
+    },
+    {
+      "id": "poussiere_abondante",
+      "type": "craft",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.poussiere_abondante",
+      "level": 20,
+      "description": "workshop.terres_brisees.sanctuaire_des_fragments.poussiere_abondante.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_eclat",
+          "count": 2
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:poussiere_accord",
+          "count": 8
+        }
+      ]
+    }
+  ]
+}

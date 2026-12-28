@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.atelier_garde",
+  "description": "achievement.terres_brisees.atelier_garde.description",
+  "category": "challenge",
+  "icon": "terres_brisees:banniere_garde",
+  "order": 63,
+  "type": "workshop",
+  "count": 4,
+  "advancement": "terres_brisees:serveur/atelier_garde",
+  "target": "guard"
+}

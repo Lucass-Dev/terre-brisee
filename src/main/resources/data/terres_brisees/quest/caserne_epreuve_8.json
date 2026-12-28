@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.caserne_epreuve_8",
+  "description": "quest.terres_brisees.caserne_epreuve_8.description",
+  "category": "side",
+  "order": 348,
+  "requires": [
+    {
+      "building": "terres_brisees:caserne",
+      "level": 7
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "minecraft:pillager_outpost"
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:pillager",
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:caserne",
+      "level": 8
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "quest.terres_brisees.observatoire_20",
+  "description": "quest.terres_brisees.observatoire_20.description",
+  "category": "side",
+  "order": 217,
+  "requires": [
+    {
+      "building": "terres_brisees:observatoire",
+      "level": 10
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:observatoire",
+      "level": 20
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 128
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:netherite_scrap",
+      "count": 2
+    }
+  ]
+}

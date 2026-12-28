@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "terres_brisees:item/sceptre_bond"
+  }
+}

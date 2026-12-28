@@ -1,0 +1,37 @@
+{
+  "title": "quest.terres_brisees.oeil_du_cartographe",
+  "description": "quest.terres_brisees.oeil_du_cartographe.description",
+  "category": "side",
+  "order": 194,
+  "requires": [
+    {
+      "building": "terres_brisees:cartographe",
+      "level": 2
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:observatoire",
+      "level": 1
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:carte_celeste",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:map",
+      "count": 8
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 24
+    }
+  ]
+}

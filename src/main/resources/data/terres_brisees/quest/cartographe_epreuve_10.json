@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.cartographe_epreuve_10",
+  "description": "quest.terres_brisees.cartographe_epreuve_10.description",
+  "category": "side",
+  "order": 570,
+  "requires": [
+    {
+      "building": "terres_brisees:cartographe",
+      "level": 9
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "#minecraft:shipwreck"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:map",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:cartographe",
+      "level": 10
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

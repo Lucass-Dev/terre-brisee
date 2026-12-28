@@ -1,0 +1,362 @@
+{
+  "building": "terres_brisees:alchimiste",
+  "description": "workshop.terres_brisees.alchimiste",
+  "icon": "terres_brisees:remede",
+  "order": 3,
+  "station": [8, 1, 2],
+  "settings": {
+    "yield_bonus": 0.25,
+    "yield_bonus_max": 5
+  },
+  "services": [
+    {
+      "id": "remede",
+      "type": "craft",
+      "name": "workshop.terres_brisees.alchimiste.remede",
+      "level": 1,
+      "description": "workshop.terres_brisees.alchimiste.remede.desc",
+      "cost": [
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 2
+        },
+        {
+          "item": "minecraft:glistering_melon_slice",
+          "count": 1
+        },
+        {
+          "item": "minecraft:sugar",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:remede",
+          "count": 2
+        }
+      ],
+      "requires": [
+        {
+          "building": "terres_brisees:tour_alchimie",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "antidote",
+      "type": "craft",
+      "name": "workshop.terres_brisees.alchimiste.antidote",
+      "level": 1,
+      "description": "workshop.terres_brisees.alchimiste.antidote.desc",
+      "cost": [
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 2
+        },
+        {
+          "item": "minecraft:spider_eye",
+          "count": 1
+        },
+        {
+          "item": "minecraft:honey_bottle",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:antidote",
+          "count": 2
+        }
+      ],
+      "requires": [
+        {
+          "building": "terres_brisees:tour_alchimie",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "grand_remede",
+      "type": "craft",
+      "name": "workshop.terres_brisees.alchimiste.grand_remede",
+      "level": 3,
+      "description": "workshop.terres_brisees.alchimiste.grand_remede.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:remede",
+          "count": 2
+        },
+        {
+          "item": "minecraft:golden_carrot",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:ble_cendres",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:grand_remede",
+          "count": 1
+        }
+      ],
+      "requires": [
+        {
+          "building": "terres_brisees:tour_alchimie",
+          "level": 2
+        }
+      ],
+      "unlock": "laboratoire/recherche_remede"
+    },
+    {
+      "id": "infusion_feu",
+      "type": "craft",
+      "name": "workshop.terres_brisees.alchimiste.infusion_feu",
+      "level": 3,
+      "description": "workshop.terres_brisees.alchimiste.infusion_feu.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_eclat",
+          "count": 1
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:baie_braise",
+          "count": 2
+        },
+        {
+          "item": "minecraft:magma_cream",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:infusion_feu",
+          "count": 1
+        }
+      ],
+      "requires": [
+        {
+          "building": "terres_brisees:tour_alchimie",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "infusion_eau",
+      "type": "craft",
+      "name": "workshop.terres_brisees.alchimiste.infusion_eau",
+      "level": 6,
+      "description": "workshop.terres_brisees.alchimiste.infusion_eau.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_eclat",
+          "count": 1
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:racine_givre",
+          "count": 2
+        },
+        {
+          "item": "minecraft:kelp",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:infusion_eau",
+          "count": 1
+        }
+      ],
+      "requires": [
+        {
+          "building": "terres_brisees:tour_alchimie",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "antidote_majeur",
+      "type": "craft",
+      "name": "workshop.terres_brisees.alchimiste.antidote_majeur",
+      "level": 6,
+      "description": "workshop.terres_brisees.alchimiste.antidote_majeur.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:antidote",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:fleur_petales",
+          "count": 2
+        },
+        {
+          "item": "minecraft:ghast_tear",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:antidote_majeur",
+          "count": 1
+        }
+      ],
+      "requires": [
+        {
+          "building": "terres_brisees:tour_alchimie",
+          "level": 2
+        }
+      ],
+      "unlock": "laboratoire/recherche_antidote"
+    },
+    {
+      "id": "infusion_terre",
+      "type": "craft",
+      "name": "workshop.terres_brisees.alchimiste.infusion_terre",
+      "level": 10,
+      "description": "workshop.terres_brisees.alchimiste.infusion_terre.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_eclat",
+          "count": 1
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:ble_cendres",
+          "count": 3
+        },
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:infusion_terre",
+          "count": 1
+        }
+      ],
+      "requires": [
+        {
+          "building": "terres_brisees:tour_alchimie",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "infusion_air",
+      "type": "craft",
+      "name": "workshop.terres_brisees.alchimiste.infusion_air",
+      "level": 15,
+      "description": "workshop.terres_brisees.alchimiste.infusion_air.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poussiere_eclat",
+          "count": 1
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:fleur_petales",
+          "count": 2
+        },
+        {
+          "item": "minecraft:phantom_membrane",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:infusion_air",
+          "count": 1
+        }
+      ],
+      "requires": [
+        {
+          "building": "terres_brisees:tour_alchimie",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "distiller",
+      "type": "craft",
+      "name": "workshop.terres_brisees.alchimiste.distiller",
+      "level": 3,
+      "description": "workshop.terres_brisees.alchimiste.distiller.desc",
+      "cost": [
+        {
+          "item": "minecraft:blaze_powder",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:poussiere_eclat",
+          "count": 3
+        }
+      ],
+      "shards": 1,
+      "requires": [
+        {
+          "building": "terres_brisees:tour_alchimie",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "reserve",
+      "type": "craft",
+      "name": "workshop.terres_brisees.alchimiste.reserve",
+      "level": 20,
+      "description": "workshop.terres_brisees.alchimiste.reserve.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:grand_remede",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:antidote_majeur",
+          "count": 1
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:fleur_petales",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:grand_remede",
+          "count": 3
+        },
+        {
+          "item": "terres_brisees:antidote_majeur",
+          "count": 3
+        }
+      ],
+      "requires": [
+        {
+          "building": "terres_brisees:tour_alchimie",
+          "level": 15
+        }
+      ]
+    }
+  ]
+}

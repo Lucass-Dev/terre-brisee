@@ -1,0 +1,37 @@
+{
+  "title": "quest.terres_brisees.marche_3",
+  "description": "quest.terres_brisees.marche_3.description",
+  "category": "side",
+  "order": 182,
+  "requires": [
+    {
+      "building": "terres_brisees:marche",
+      "level": 1
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:marche",
+      "level": 3
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:denier",
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 48
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:diamond",
+      "count": 2
+    }
+  ]
+}

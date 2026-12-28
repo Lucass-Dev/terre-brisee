@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.caserne",
+  "description": "quest.terres_brisees.caserne.description",
+  "category": "side",
+  "order": 172,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 10
+    }
+  ],
+  "objectives": [
+    {
+      "type": "kill",
+      "entity": "minecraft:zombie",
+      "count": 10
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:iron_sword",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:caserne",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

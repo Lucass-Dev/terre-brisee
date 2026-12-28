@@ -1,0 +1,14 @@
+{
+  "type": "break",
+  "targets": [
+    "#minecraft:lapis_ores",
+    "minecraft:amethyst_cluster"
+  ],
+  "chance": 0.25,
+  "item": "terres_brisees:essence_arcanique",
+  "count": 1,
+  "requires": {
+    "building": "terres_brisees:mairie",
+    "level": 25
+  }
+}

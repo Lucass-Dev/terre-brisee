@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.marche_epreuve_8",
+  "description": "quest.terres_brisees.marche_epreuve_8.description",
+  "category": "side",
+  "order": 328,
+  "requires": [
+    {
+      "building": "terres_brisees:marche",
+      "level": 7
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "#minecraft:shipwreck"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:emerald",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:marche",
+      "level": 8
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

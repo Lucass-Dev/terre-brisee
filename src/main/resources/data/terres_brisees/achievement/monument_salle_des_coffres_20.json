@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_salle_des_coffres_20",
+  "description": "achievement.terres_brisees.monument_salle_des_coffres_20.description",
+  "category": "monument",
+  "icon": "minecraft:chest",
+  "order": 50,
+  "type": "building",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/monument_salle_des_coffres_20",
+  "target": "terres_brisees:salle_des_coffres"
+}

@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.bibliotheque",
+  "description": "quest.terres_brisees.bibliotheque.description",
+  "category": "side",
+  "order": 177,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 20
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:page_dechiree",
+      "count": 3
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:book",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:bibliotheque",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

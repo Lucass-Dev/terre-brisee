@@ -34,6 +34,7 @@ public final class TerresBriseesClient {
 
     public TerresBriseesClient(IEventBus modBus) {
         AdventureBookItem.clientOpener = () -> Minecraft.getInstance().setScreen(new BookScreen());
+        fr.terresbrisees.workshop.WorkshopItem.clientDefs = () -> ClientState.workshops;
         modBus.addListener(TerresBriseesClient::payloads);
         modBus.addListener(TerresBriseesClient::keys);
         modBus.addListener(TerresBriseesClient::layers);
@@ -69,6 +70,11 @@ public final class TerresBriseesClient {
                 mc.setScreen(new fr.terresbrisees.client.ui.EndingScreen(p.secret(), mc.screen instanceof fr.terresbrisees.client.ui.CompletionScreen ? mc.screen : null));
             }
         });
+        event.register(Payloads.WorkshopContent.TYPE, (p, ctx) -> ClientState.setWorkshops(p));
+        event.register(Payloads.WorkshopView.TYPE, (p, ctx) -> ClientState.setWorkshop(p));
+        event.register(Payloads.WorkshopResult.TYPE, (p, ctx) -> ClientState.RESULTS.put(p.workshop(), p.text()));
+        event.register(Payloads.OpenWorkshop.TYPE, (p, ctx) -> Minecraft.getInstance().setScreen(
+                new fr.terresbrisees.client.ui.WorkshopScreen(null, p.workshop())));
         event.register(Payloads.Refunds.TYPE, (p, ctx) -> ClientState.setRefunds(p.refunds()));
     }
 

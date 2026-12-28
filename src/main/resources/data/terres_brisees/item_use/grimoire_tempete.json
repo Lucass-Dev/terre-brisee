@@ -1,0 +1,7 @@
+{
+  "item": "terres_brisees:grimoire_tempete",
+  "power": "storm",
+  "radius": 12,
+  "amount": 10,
+  "cooldown_seconds": 20
+}

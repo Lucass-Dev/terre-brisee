@@ -1,0 +1,37 @@
+{
+  "title": "quest.terres_brisees.caserne_3",
+  "description": "quest.terres_brisees.caserne_3.description",
+  "category": "side",
+  "order": 183,
+  "requires": [
+    {
+      "building": "terres_brisees:caserne",
+      "level": 1
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:caserne",
+      "level": 3
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:insigne",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 48
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:diamond",
+      "count": 2
+    }
+  ]
+}

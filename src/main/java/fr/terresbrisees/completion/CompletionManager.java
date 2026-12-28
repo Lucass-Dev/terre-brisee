@@ -342,6 +342,7 @@ public final class CompletionManager {
             case CONTRACTS -> w.activities.players.values().stream().flatMap(p -> p.contractsDone.values().stream()).mapToInt(Integer::intValue).sum();
             case QUESTS -> questsDone();
             case FINAL_BOSS -> w.completion.finale == CompletionState.Finale.DONE ? 1 : 0;
+            case WORKSHOP -> w.workshops.counters.getOrDefault(a.target(), 0);
         };
     }
 

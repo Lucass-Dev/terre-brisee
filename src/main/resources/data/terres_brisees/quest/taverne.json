@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.taverne",
+  "description": "quest.terres_brisees.taverne.description",
+  "category": "side",
+  "order": 170,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 5
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:cooked_beef",
+      "count": 12
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:barrel",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:taverne",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

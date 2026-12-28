@@ -214,7 +214,7 @@ public final class ActivityManager {
         dirty();
     }
 
-    private static void addReputation(ServerPlayer player, Identifier id, int gain) {
+    public static void addReputation(ServerPlayer player, Identifier id, int gain) {
         Faction f = defs().factions().get(id);
         if (f == null || gain <= 0) {
             return;
@@ -829,7 +829,7 @@ public final class ActivityManager {
 
     // ------------------------------------------------------------------ helpers
 
-    private static void give(ServerPlayer player, List<Cost> items) {
+    public static void give(ServerPlayer player, List<Cost> items) {
         for (Cost c : items) {
             int left = c.count();
             while (left > 0) {
@@ -846,7 +846,7 @@ public final class ActivityManager {
         return st.getCount() + " x " + BuiltInRegistries.ITEM.getKey(st.getItem());
     }
 
-    private static String text(List<Cost> items) {
+    public static String text(List<Cost> items) {
         return items.isEmpty() ? "rien" : items.stream().map(c -> c.count() + " x " + BuiltInRegistries.ITEM.getKey(c.item()))
                 .collect(Collectors.joining(", "));
     }

@@ -1,0 +1,9 @@
+{
+  "order": 23,
+  "title": "book.terres_brisees.batiment_alchimiste.title",
+  "text": "book.terres_brisees.batiment_alchimiste.text",
+  "requires": {
+    "building": "terres_brisees:alchimiste",
+    "level": 1
+  }
+}

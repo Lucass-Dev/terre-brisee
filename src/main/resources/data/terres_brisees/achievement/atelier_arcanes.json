@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.atelier_arcanes",
+  "description": "achievement.terres_brisees.atelier_arcanes.description",
+  "category": "challenge",
+  "icon": "terres_brisees:grimoire_tempete",
+  "order": 60,
+  "type": "workshop",
+  "count": 5,
+  "advancement": "terres_brisees:serveur/atelier_arcanes",
+  "target": "learn"
+}

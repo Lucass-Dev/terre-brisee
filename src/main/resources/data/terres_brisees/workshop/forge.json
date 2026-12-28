@@ -1,0 +1,135 @@
+{
+  "building": "terres_brisees:forge",
+  "description": "workshop.terres_brisees.forge",
+  "icon": "minecraft:anvil",
+  "order": 12,
+  "services": [
+    {
+      "id": "affiner_fer",
+      "type": "craft",
+      "name": "workshop.terres_brisees.forge.affiner_fer",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:raw_iron",
+          "count": 8
+        },
+        {
+          "item": "minecraft:coal",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "id": "affiner_or",
+      "type": "craft",
+      "name": "workshop.terres_brisees.forge.affiner_or",
+      "level": 6,
+      "cost": [
+        {
+          "item": "minecraft:raw_gold",
+          "count": 8
+        },
+        {
+          "item": "minecraft:coal",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "id": "armure",
+      "type": "craft",
+      "name": "workshop.terres_brisees.forge.armure",
+      "level": 10,
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 40
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:iron_helmet",
+          "count": 1
+        },
+        {
+          "item": "minecraft:iron_chestplate",
+          "count": 1
+        },
+        {
+          "item": "minecraft:iron_leggings",
+          "count": 1
+        },
+        {
+          "item": "minecraft:iron_boots",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "outils",
+      "type": "craft",
+      "name": "workshop.terres_brisees.forge.outils",
+      "level": 15,
+      "cost": [
+        {
+          "item": "minecraft:diamond",
+          "count": 6
+        },
+        {
+          "item": "minecraft:stick",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:diamond_pickaxe",
+          "count": 1
+        },
+        {
+          "item": "minecraft:diamond_axe",
+          "count": 1
+        },
+        {
+          "item": "minecraft:diamond_shovel",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "netherite",
+      "type": "craft",
+      "name": "workshop.terres_brisees.forge.netherite",
+      "level": 20,
+      "cost": [
+        {
+          "item": "minecraft:netherite_scrap",
+          "count": 3
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:netherite_ingot",
+          "count": 1
+        }
+      ],
+      "cooldown_seconds": 600
+    }
+  ]
+}

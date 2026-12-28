@@ -1,0 +1,9 @@
+{
+  "order": 28,
+  "title": "book.terres_brisees.batiment_observatoire.title",
+  "text": "book.terres_brisees.batiment_observatoire.text",
+  "requires": {
+    "building": "terres_brisees:observatoire",
+    "level": 1
+  }
+}

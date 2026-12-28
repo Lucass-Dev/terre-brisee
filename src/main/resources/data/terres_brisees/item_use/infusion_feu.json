@@ -1,0 +1,16 @@
+{
+  "item": "terres_brisees:infusion_feu",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:strength",
+      "seconds": 300,
+      "amplifier": 0
+    },
+    {
+      "effect": "minecraft:fire_resistance",
+      "seconds": 300,
+      "amplifier": 0
+    }
+  ]
+}

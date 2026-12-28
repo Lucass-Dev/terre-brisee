@@ -1,0 +1,6 @@
+{
+  "item": "terres_brisees:orbe_rappel",
+  "power": "recall",
+  "destination": "terres_brisees:mairie",
+  "cooldown_seconds": 120
+}

@@ -1,0 +1,9 @@
+{
+  "order": 21,
+  "title": "book.terres_brisees.batiment_marche.title",
+  "text": "book.terres_brisees.batiment_marche.text",
+  "requires": {
+    "building": "terres_brisees:marche",
+    "level": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.atelier_recherches",
+  "description": "achievement.terres_brisees.atelier_recherches.description",
+  "category": "challenge",
+  "icon": "terres_brisees:lentille_analyse",
+  "order": 56,
+  "type": "workshop",
+  "count": 5,
+  "advancement": "terres_brisees:serveur/atelier_recherches",
+  "target": "research"
+}

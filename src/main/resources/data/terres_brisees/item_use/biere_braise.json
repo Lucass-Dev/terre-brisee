@@ -1,0 +1,11 @@
+{
+  "item": "terres_brisees:biere_braise",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:strength",
+      "seconds": 60,
+      "amplifier": 0
+    }
+  ]
+}

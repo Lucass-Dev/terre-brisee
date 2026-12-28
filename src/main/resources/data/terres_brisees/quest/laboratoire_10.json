@@ -1,0 +1,32 @@
+{
+  "title": "quest.terres_brisees.laboratoire_10",
+  "description": "quest.terres_brisees.laboratoire_10.description",
+  "category": "side",
+  "order": 210,
+  "requires": [
+    {
+      "building": "terres_brisees:laboratoire",
+      "level": 5
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:laboratoire",
+      "level": 10
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 64
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:diamond",
+      "count": 3
+    }
+  ]
+}

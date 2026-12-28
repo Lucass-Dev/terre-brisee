@@ -1,0 +1,37 @@
+{
+  "title": "quest.terres_brisees.observatoire_epreuve_16",
+  "description": "quest.terres_brisees.observatoire_epreuve_16.description",
+  "category": "side",
+  "order": 476,
+  "requires": [
+    {
+      "building": "terres_brisees:observatoire",
+      "level": 15
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:sceau_donjon",
+      "count": 1
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:amethyst_shard",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:observatoire",
+      "level": 16
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

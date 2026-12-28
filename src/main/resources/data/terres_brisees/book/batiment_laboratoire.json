@@ -1,0 +1,9 @@
+{
+  "order": 25,
+  "title": "book.terres_brisees.batiment_laboratoire.title",
+  "text": "book.terres_brisees.batiment_laboratoire.text",
+  "requires": {
+    "building": "terres_brisees:laboratoire",
+    "level": 1
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "building": "terres_brisees:ferme",
+  "description": "workshop.terres_brisees.ferme",
+  "icon": "minecraft:wheat",
+  "order": 15,
+  "services": [
+    {
+      "id": "pain",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.pain",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:wheat",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:bread",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "repas",
+      "type": "rest",
+      "name": "workshop.terres_brisees.ferme.repas",
+      "level": 6,
+      "description": "workshop.terres_brisees.ferme.repas.desc",
+      "cost": [
+        {
+          "item": "minecraft:wheat",
+          "count": 8
+        },
+        {
+          "item": "minecraft:carrot",
+          "count": 4
+        }
+      ],
+      "icon": "minecraft:bread",
+      "cooldown_seconds": 300,
+      "effects": [
+        {
+          "effect": "minecraft:haste",
+          "seconds": 120,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "compost",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.compost",
+      "level": 10,
+      "cost": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 16
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:bone_meal",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "id": "carottes",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.carottes",
+      "level": 15,
+      "cost": [
+        {
+          "item": "minecraft:carrot",
+          "count": 8
+        },
+        {
+          "item": "minecraft:gold_nugget",
+          "count": 32
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:golden_carrot",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "moisson",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.moisson",
+      "level": 20,
+      "description": "workshop.terres_brisees.ferme.moisson.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 20
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:wheat",
+          "count": 32
+        },
+        {
+          "item": "minecraft:carrot",
+          "count": 32
+        },
+        {
+          "item": "minecraft:potato",
+          "count": 32
+        },
+        {
+          "item": "minecraft:hay_block",
+          "count": 4
+        }
+      ],
+      "cooldown_seconds": 600
+    }
+  ]
+}

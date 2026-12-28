@@ -1,0 +1,26 @@
+{
+  "name": "activity.terres_brisees.contract.garde_pillards",
+  "description": "activity.terres_brisees.contract.garde_pillards.desc",
+  "order": 26,
+  "requires": [
+    {
+      "building": "terres_brisees:caserne",
+      "level": 10
+    }
+  ],
+  "target": "minecraft:pillager",
+  "count": 12,
+  "reward": [
+    {
+      "item": "terres_brisees:insigne",
+      "count": 3
+    },
+    {
+      "item": "terres_brisees:denier",
+      "count": 34
+    }
+  ],
+  "cooldown_seconds": 300,
+  "faction": "terres_brisees:gardiens",
+  "reputation": 16
+}

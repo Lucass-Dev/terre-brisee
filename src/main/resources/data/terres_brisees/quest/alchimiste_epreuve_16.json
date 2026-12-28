@@ -1,0 +1,37 @@
+{
+  "title": "quest.terres_brisees.alchimiste_epreuve_16",
+  "description": "quest.terres_brisees.alchimiste_epreuve_16.description",
+  "category": "side",
+  "order": 376,
+  "requires": [
+    {
+      "building": "terres_brisees:alchimiste",
+      "level": 15
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:sceau_donjon",
+      "count": 1
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:ghast_tear",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:alchimiste",
+      "level": 16
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

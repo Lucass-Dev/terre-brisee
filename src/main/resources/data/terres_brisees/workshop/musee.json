@@ -1,0 +1,138 @@
+{
+  "building": "terres_brisees:musee",
+  "description": "workshop.terres_brisees.musee",
+  "icon": "minecraft:item_frame",
+  "order": 16,
+  "services": [
+    {
+      "id": "vitrine",
+      "type": "craft",
+      "name": "workshop.terres_brisees.musee.vitrine",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:glass",
+          "count": 4
+        },
+        {
+          "item": "minecraft:leather",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:item_frame",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "expertise",
+      "type": "identify",
+      "name": "workshop.terres_brisees.musee.expertise",
+      "level": 6,
+      "description": "workshop.terres_brisees.musee.expertise.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:objet_inconnu",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:objet_inconnu",
+      "loot": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 20,
+          "weight": 3
+        },
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 3,
+          "weight": 3
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 6,
+          "weight": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "visite",
+      "type": "rest",
+      "name": "workshop.terres_brisees.musee.visite",
+      "level": 10,
+      "description": "workshop.terres_brisees.musee.visite.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 8
+        }
+      ],
+      "icon": "minecraft:painting",
+      "cooldown_seconds": 300,
+      "effects": [
+        {
+          "effect": "minecraft:luck",
+          "seconds": 120,
+          "amplifier": 0
+        },
+        {
+          "effect": "minecraft:speed",
+          "seconds": 60,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "antiquaire",
+      "type": "craft",
+      "name": "workshop.terres_brisees.musee.antiquaire",
+      "level": 15,
+      "cost": [
+        {
+          "item": "terres_brisees:objet_inconnu",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 48
+        }
+      ]
+    },
+    {
+      "id": "don",
+      "type": "craft",
+      "name": "workshop.terres_brisees.musee.don",
+      "level": 20,
+      "cost": [
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 6
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 20
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:experience_bottle",
+          "count": 32
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ],
+      "cooldown_seconds": 600
+    }
+  ]
+}

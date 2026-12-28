@@ -1,0 +1,566 @@
+{
+  "building": "terres_brisees:marche",
+  "description": "workshop.terres_brisees.marche",
+  "icon": "terres_brisees:denier",
+  "order": 1,
+  "station": [9, 1, 1],
+  "currency": "terres_brisees:denier",
+  "settings": {
+    "daily_swing": 0.25,
+    "spread": 0.2,
+    "edge_per_level": 0.008,
+    "pressure_step": 5,
+    "pressure_max": 50,
+    "pressure_decay_seconds": 120
+  },
+  "services": [
+    {
+      "id": "vendre_wheat",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_wheat",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.vendre_wheat.desc",
+      "cost": [
+        {
+          "item": "minecraft:wheat",
+          "count": 16
+        }
+      ],
+      "icon": "minecraft:wheat",
+      "price": 6
+    },
+    {
+      "id": "acheter_wheat",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_wheat",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.acheter_wheat.desc",
+      "output": [
+        {
+          "item": "minecraft:wheat",
+          "count": 16
+        }
+      ],
+      "icon": "minecraft:wheat",
+      "price": 6
+    },
+    {
+      "id": "vendre_iron_ingot",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_iron_ingot",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.vendre_iron_ingot.desc",
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 4
+        }
+      ],
+      "icon": "minecraft:iron_ingot",
+      "price": 12
+    },
+    {
+      "id": "acheter_iron_ingot",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_iron_ingot",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.acheter_iron_ingot.desc",
+      "output": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 4
+        }
+      ],
+      "icon": "minecraft:iron_ingot",
+      "price": 12
+    },
+    {
+      "id": "vendre_oak_log",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_oak_log",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.vendre_oak_log.desc",
+      "cost": [
+        {
+          "item": "minecraft:oak_log",
+          "count": 16
+        }
+      ],
+      "icon": "minecraft:oak_log",
+      "price": 6
+    },
+    {
+      "id": "acheter_oak_log",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_oak_log",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.acheter_oak_log.desc",
+      "output": [
+        {
+          "item": "minecraft:oak_log",
+          "count": 16
+        }
+      ],
+      "icon": "minecraft:oak_log",
+      "price": 6
+    },
+    {
+      "id": "vendre_ble_cendres",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_ble_cendres",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.vendre_ble_cendres.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:ble_cendres",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:ble_cendres",
+      "price": 14
+    },
+    {
+      "id": "acheter_ble_cendres",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_ble_cendres",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.acheter_ble_cendres.desc",
+      "output": [
+        {
+          "item": "terres_brisees:ble_cendres",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:ble_cendres",
+      "price": 14
+    },
+    {
+      "id": "vendre_baie_braise",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_baie_braise",
+      "level": 3,
+      "description": "workshop.terres_brisees.marche.vendre_baie_braise.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:baie_braise",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:baie_braise",
+      "price": 16
+    },
+    {
+      "id": "acheter_baie_braise",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_baie_braise",
+      "level": 3,
+      "description": "workshop.terres_brisees.marche.acheter_baie_braise.desc",
+      "output": [
+        {
+          "item": "terres_brisees:baie_braise",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:baie_braise",
+      "price": 16
+    },
+    {
+      "id": "vendre_gold_ingot",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_gold_ingot",
+      "level": 3,
+      "description": "workshop.terres_brisees.marche.vendre_gold_ingot.desc",
+      "cost": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 4
+        }
+      ],
+      "icon": "minecraft:gold_ingot",
+      "price": 16
+    },
+    {
+      "id": "acheter_gold_ingot",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_gold_ingot",
+      "level": 3,
+      "description": "workshop.terres_brisees.marche.acheter_gold_ingot.desc",
+      "output": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 4
+        }
+      ],
+      "icon": "minecraft:gold_ingot",
+      "price": 16
+    },
+    {
+      "id": "vendre_fleur_petales",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_fleur_petales",
+      "level": 6,
+      "description": "workshop.terres_brisees.marche.vendre_fleur_petales.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:fleur_petales",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:fleur_petales",
+      "price": 18
+    },
+    {
+      "id": "acheter_fleur_petales",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_fleur_petales",
+      "level": 6,
+      "description": "workshop.terres_brisees.marche.acheter_fleur_petales.desc",
+      "output": [
+        {
+          "item": "terres_brisees:fleur_petales",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:fleur_petales",
+      "price": 18
+    },
+    {
+      "id": "vendre_racine_givre",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_racine_givre",
+      "level": 6,
+      "description": "workshop.terres_brisees.marche.vendre_racine_givre.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:racine_givre",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:racine_givre",
+      "price": 20
+    },
+    {
+      "id": "acheter_racine_givre",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_racine_givre",
+      "level": 6,
+      "description": "workshop.terres_brisees.marche.acheter_racine_givre.desc",
+      "output": [
+        {
+          "item": "terres_brisees:racine_givre",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:racine_givre",
+      "price": 20
+    },
+    {
+      "id": "vendre_diamond",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_diamond",
+      "level": 10,
+      "description": "workshop.terres_brisees.marche.vendre_diamond.desc",
+      "cost": [
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:diamond",
+      "price": 40
+    },
+    {
+      "id": "acheter_diamond",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_diamond",
+      "level": 10,
+      "description": "workshop.terres_brisees.marche.acheter_diamond.desc",
+      "output": [
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:diamond",
+      "price": 40
+    },
+    {
+      "id": "vendre_emerald",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_emerald",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.vendre_emerald.desc",
+      "cost": [
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        }
+      ],
+      "icon": "minecraft:emerald",
+      "price": 16
+    },
+    {
+      "id": "acheter_emerald",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_emerald",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.acheter_emerald.desc",
+      "output": [
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        }
+      ],
+      "icon": "minecraft:emerald",
+      "price": 16
+    },
+    {
+      "id": "vendre_sceau_gardiens",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_sceau_gardiens",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.vendre_sceau_gardiens.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:sceau_gardiens",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:sceau_gardiens",
+      "price": 24,
+      "faction": "terres_brisees:gardiens",
+      "min_reputation": 30
+    },
+    {
+      "id": "acheter_sceau_gardiens",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_sceau_gardiens",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.acheter_sceau_gardiens.desc",
+      "output": [
+        {
+          "item": "terres_brisees:sceau_gardiens",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:sceau_gardiens",
+      "price": 24,
+      "faction": "terres_brisees:gardiens",
+      "min_reputation": 30
+    },
+    {
+      "id": "vendre_epices_moissonneurs",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_epices_moissonneurs",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.vendre_epices_moissonneurs.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:epices_moissonneurs",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:epices_moissonneurs",
+      "price": 24,
+      "faction": "terres_brisees:moissonneurs",
+      "min_reputation": 30
+    },
+    {
+      "id": "acheter_epices_moissonneurs",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_epices_moissonneurs",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.acheter_epices_moissonneurs.desc",
+      "output": [
+        {
+          "item": "terres_brisees:epices_moissonneurs",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:epices_moissonneurs",
+      "price": 24,
+      "faction": "terres_brisees:moissonneurs",
+      "min_reputation": 30
+    },
+    {
+      "id": "vendre_rouage_artisans",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_rouage_artisans",
+      "level": 3,
+      "description": "workshop.terres_brisees.marche.vendre_rouage_artisans.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:rouage_artisans",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:rouage_artisans",
+      "price": 24,
+      "faction": "terres_brisees:artisans",
+      "min_reputation": 30
+    },
+    {
+      "id": "acheter_rouage_artisans",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_rouage_artisans",
+      "level": 3,
+      "description": "workshop.terres_brisees.marche.acheter_rouage_artisans.desc",
+      "output": [
+        {
+          "item": "terres_brisees:rouage_artisans",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:rouage_artisans",
+      "price": 24,
+      "faction": "terres_brisees:artisans",
+      "min_reputation": 30
+    },
+    {
+      "id": "vendre_etoffe_arpenteurs",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_etoffe_arpenteurs",
+      "level": 3,
+      "description": "workshop.terres_brisees.marche.vendre_etoffe_arpenteurs.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:etoffe_arpenteurs",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:etoffe_arpenteurs",
+      "price": 24,
+      "faction": "terres_brisees:arpenteurs",
+      "min_reputation": 30
+    },
+    {
+      "id": "acheter_etoffe_arpenteurs",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_etoffe_arpenteurs",
+      "level": 3,
+      "description": "workshop.terres_brisees.marche.acheter_etoffe_arpenteurs.desc",
+      "output": [
+        {
+          "item": "terres_brisees:etoffe_arpenteurs",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:etoffe_arpenteurs",
+      "price": 24,
+      "faction": "terres_brisees:arpenteurs",
+      "min_reputation": 30
+    },
+    {
+      "id": "acheter_objet_inconnu",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_objet_inconnu",
+      "level": 3,
+      "description": "workshop.terres_brisees.marche.acheter_objet_inconnu.desc",
+      "output": [
+        {
+          "item": "terres_brisees:objet_inconnu",
+          "count": 1
+        }
+      ],
+      "price": 20,
+      "faction": "terres_brisees:arpenteurs",
+      "min_reputation": 80,
+      "reputation": 1
+    },
+    {
+      "id": "acheter_page",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_page",
+      "level": 6,
+      "description": "workshop.terres_brisees.marche.acheter_page.desc",
+      "output": [
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 2
+        }
+      ],
+      "price": 18,
+      "faction": "terres_brisees:arpenteurs",
+      "min_reputation": 30
+    },
+    {
+      "id": "acheter_essence",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_essence",
+      "level": 10,
+      "description": "workshop.terres_brisees.marche.acheter_essence.desc",
+      "output": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 2
+        }
+      ],
+      "price": 24,
+      "faction": "terres_brisees:artisans",
+      "min_reputation": 80
+    },
+    {
+      "id": "acheter_totem",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_totem",
+      "level": 15,
+      "description": "workshop.terres_brisees.marche.acheter_totem.desc",
+      "output": [
+        {
+          "item": "minecraft:totem_of_undying",
+          "count": 1
+        }
+      ],
+      "price": 200,
+      "faction": "terres_brisees:gardiens",
+      "min_reputation": 160,
+      "cooldown_seconds": 1800
+    },
+    {
+      "id": "acheter_graines",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_graines",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.acheter_graines.desc",
+      "output": [
+        {
+          "item": "terres_brisees:graines_ble_cendres",
+          "count": 4
+        }
+      ],
+      "price": 10,
+      "faction": "terres_brisees:moissonneurs",
+      "min_reputation": 30
+    },
+    {
+      "id": "vendre_netherite_scrap",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.vendre_netherite_scrap",
+      "level": 20,
+      "description": "workshop.terres_brisees.marche.vendre_netherite_scrap.desc",
+      "cost": [
+        {
+          "item": "minecraft:netherite_scrap",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:netherite_scrap",
+      "price": 120
+    },
+    {
+      "id": "acheter_netherite_scrap",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.acheter_netherite_scrap",
+      "level": 20,
+      "description": "workshop.terres_brisees.marche.acheter_netherite_scrap.desc",
+      "output": [
+        {
+          "item": "minecraft:netherite_scrap",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:netherite_scrap",
+      "price": 120
+    }
+  ]
+}

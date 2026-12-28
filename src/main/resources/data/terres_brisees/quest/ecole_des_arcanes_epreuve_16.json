@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.ecole_des_arcanes_epreuve_16",
+  "description": "quest.terres_brisees.ecole_des_arcanes_epreuve_16.description",
+  "category": "side",
+  "order": 496,
+  "requires": [
+    {
+      "building": "terres_brisees:ecole_des_arcanes",
+      "level": 15
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "minecraft:bastion_remnant"
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:sceau_donjon",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:ecole_des_arcanes",
+      "level": 16
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    }
+  ]
+}

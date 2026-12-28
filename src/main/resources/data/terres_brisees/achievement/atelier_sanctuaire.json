@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.atelier_sanctuaire",
+  "description": "achievement.terres_brisees.atelier_sanctuaire.description",
+  "category": "challenge",
+  "icon": "terres_brisees:eclat_violet",
+  "order": 61,
+  "type": "workshop",
+  "count": 8,
+  "advancement": "terres_brisees:serveur/atelier_sanctuaire",
+  "target": "exhibited_max"
+}

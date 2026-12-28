@@ -1,0 +1,6 @@
+{
+  "item": "terres_brisees:sceptre_bond",
+  "power": "blink",
+  "radius": 10,
+  "cooldown_seconds": 3
+}

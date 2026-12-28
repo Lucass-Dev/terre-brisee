@@ -86,6 +86,10 @@ public final class TerresBrisees {
         return SHARDS.get(c).get();
     }
 
+    static {
+        fr.terresbrisees.workshop.ExtensionItems.register(ITEMS, BLOCKS);
+    }
+
     public TerresBrisees(IEventBus modBus) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
@@ -108,6 +112,7 @@ public final class TerresBrisees {
         DungeonManager.register(bus);
         fr.terresbrisees.activity.ActivityManager.register(bus);
         fr.terresbrisees.completion.CompletionManager.register(bus);
+        fr.terresbrisees.workshop.WorkshopManager.register(bus);
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -118,10 +123,12 @@ public final class TerresBrisees {
             SHARDS.values().forEach(i -> event.accept(i.get()));
             RELICS.values().forEach(i -> event.accept(i.get()));
             JOURNAL_PAGES.values().forEach(i -> event.accept(i.get()));
+            fr.terresbrisees.workshop.ExtensionItems.ALL.forEach(i -> event.accept(i.get()));
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(HEART_CRYSTAL_ITEM.get());
             event.accept(PARADISE_PORTAL_ITEM.get());
             event.accept(HELLS_PORTAL_ITEM.get());
+            event.accept(fr.terresbrisees.workshop.ExtensionItems.SHARD_GLASS_ITEM.get());
         }
     }
 
