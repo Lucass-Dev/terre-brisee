@@ -392,7 +392,7 @@ def disc(r, y, name, **props):
 
 # 1 : fondations
 disc(3, 0, "stone_bricks")
-put(C, 1, C, "chiseled_stone_bricks")
+put(C, 0, C, "chiseled_stone_bricks")
 step()
 # 2 : plateforme
 ring(4, 0, "polished_andesite")
