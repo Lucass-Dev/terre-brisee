@@ -106,9 +106,9 @@ public class ShardBoss extends Monster implements GeoEntity {
         set(Attributes.ARMOR, b.armor() + colors * 0.5);
     }
 
-    /** Brings an idle boss up to date when more colors have been obtained since it appeared. */
+    /** Brings an unhurt boss up to date when more colors have been obtained since it appeared. */
     public void rescale(ShardDefinition def, int now) {
-        if (now == colors || getTarget() != null || enraged() || getHealth() < getMaxHealth()) {
+        if (now == colors || enraged() || getHealth() < getMaxHealth()) {
             return;
         }
         colors = now;
