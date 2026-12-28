@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:compass",
+    "minecraft:map",
+    "minecraft:pink_dye",
+    "minecraft:pink_petals"
+  ],
+  "result": {
+    "id": "terres_brisees:boussole_rose"
+  }
+}

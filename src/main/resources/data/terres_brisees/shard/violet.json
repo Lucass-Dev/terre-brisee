@@ -120,7 +120,7 @@
     "scaling": {
       "health": 0.12,
       "damage": 0.06,
-      "loot_rolls": 0.25
+      "loot_rolls": 0.5
     },
     "enrage_at": 0.5,
     "slam": {
@@ -132,6 +132,12 @@
     "minions": 3,
     "on_hit_effect": "minecraft:slowness",
     "shards": 1,
-    "loot_table": "terres_brisees:boss/violet"
+    "loot_table": "terres_brisees:boss/violet",
+    "ability": {
+      "type": "blink",
+      "interval": 150,
+      "power": 6,
+      "radius": 3
+    }
   }
 }

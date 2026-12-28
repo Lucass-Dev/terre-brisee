@@ -462,6 +462,12 @@ public class BookScreen extends BaseScreen {
             clickable(x, ly, lw, 24, () -> selectedQuest = q.id());
         }
 
+        if (quests.size() > rows) {
+            int track = rows * 26 - 2, bar = Math.max(12, track * rows / quests.size());
+            int top = y + (track - bar) * listScroll / (quests.size() - rows);
+            g.fill(x + lw + 2, y, x + lw + 5, y + track, Theme.PANEL);
+            g.fill(x + lw + 2, top, x + lw + 5, top + bar, Theme.ACCENT);
+        }
         QuestDefinition def = ClientState.content.quests().get(view.id());
         int dx = x + lw + 10, dw = w - lw - 10;
         int cy = Theme.paragraph(g, font, ProgressionManager.text(def.title()), dx, y, dw, Theme.ACCENT);

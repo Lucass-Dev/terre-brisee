@@ -430,8 +430,13 @@ public final class DungeonManager {
             }
             if (!d.populated && nearby) {
                 populate(level, def, d);
-            } else if (d.populated && nearby && boss(level, def, d) == null) {
-                spawnBoss(level, def, d);
+            } else if (d.populated && nearby) {
+                ShardBoss b = boss(level, def, d);
+                if (b == null) {
+                    spawnBoss(level, def, d);
+                } else {
+                    b.rescale(def, otherColors(def));
+                }
             }
         }
     }
@@ -509,7 +514,8 @@ public final class DungeonManager {
         boss.setup(def, others);
         boss.addTag(tag(def.id()));
         level.addFreshEntity(boss);
-        TerresBrisees.LOGGER.info("Boss apparu : {} ({} PV, {} autre(s) couleur(s) obtenue(s))", def.id(), (int) boss.getMaxHealth(), others);
+        TerresBrisees.LOGGER.info("Boss apparu : {} ({} PV, {} dégâts, {} autre(s) couleur(s) obtenue(s))", def.id(), (int) boss.getMaxHealth(),
+                String.format(java.util.Locale.ROOT, "%.1f", boss.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)), others);
     }
 
     /** Colors obtained besides this one, so that replaying a dungeon never raises its own difficulty. */
@@ -552,7 +558,8 @@ public final class DungeonManager {
         if (s == null) {
             return;
         }
-        int colors = otherColors(def);
+        int colors = boss.colors();
+        int rolls = 0;
         ItemEntity drop = boss.spawnAtLocation(level, new ItemStack(TerresBrisees.shard(def.color()), def.boss().shards()));
         if (drop != null) {
             drop.setUnlimitedLifetime();
@@ -562,7 +569,8 @@ public final class DungeonManager {
             LootTable table = server().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, def.boss().lootTable()));
             LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, boss.position())
                     .create(LootContextParamSets.CHEST);
-            int rolls = 1 + (int) Math.floor(colors * def.boss().scaling().lootRolls());
+            double extra = colors * def.boss().scaling().lootRolls();
+            rolls = 1 + (int) Math.floor(extra) + (level.getRandom().nextDouble() < extra - Math.floor(extra) ? 1 : 0);
             for (int i = 0; i < rolls; i++) {
                 table.getRandomItems(params, stack -> boss.spawnAtLocation(level, stack));
             }
@@ -574,7 +582,7 @@ public final class DungeonManager {
             d.runs++;
             d.emptySeconds = 0;
         }
-        TerresBrisees.LOGGER.info("Boss vaincu : {} (victoire n°{}), éclat lâché x{}", def.id(), wins, def.boss().shards());
+        TerresBrisees.LOGGER.info("Boss vaincu : {} (victoire n°{}), éclat lâché x{}, {} tirage(s) de butin", def.id(), wins, def.boss().shards(), rolls);
         server().getPlayerList().broadcastSystemMessage(Component.translatable("message.terres_brisees.boss_defeated",
                 Component.translatable(def.boss().name())).withStyle(ChatFormatting.GOLD), false);
         if (s.obtained.add(def.id())) {

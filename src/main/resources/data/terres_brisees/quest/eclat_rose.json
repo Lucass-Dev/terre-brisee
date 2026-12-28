@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.eclat_rose",
+  "description": "quest.terres_brisees.eclat_rose.description",
+  "category": "side",
+  "order": 147,
+  "after": [
+    "terres_brisees:boussole_rose"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "terres_brisees:jardins_de_petales"
+    },
+    {
+      "type": "defeat_boss",
+      "shard": "terres_brisees:rose"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ]
+}

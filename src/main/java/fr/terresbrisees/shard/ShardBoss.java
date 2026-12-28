@@ -64,6 +64,9 @@ public class ShardBoss extends Monster implements GeoEntity {
     private int colors;
     private int slamTimer = 60;
     private int windup;
+    private int abilityTimer = 100;
+    private int strikeTimer;
+    private net.minecraft.world.phys.Vec3 strikeAt;
     private boolean defeated;
 
     public ShardBoss(EntityType<? extends ShardBoss> type, Level level) {
@@ -89,14 +92,33 @@ public class ShardBoss extends Monster implements GeoEntity {
         entityData.set(MODEL, b.model().toString());
         entityData.set(TEXTURE, b.texture().toString());
         set(Attributes.SCALE, b.scale());
-        set(Attributes.MAX_HEALTH, b.health() * (1 + b.scaling().health() * colors));
-        set(Attributes.ATTACK_DAMAGE, b.damage() * damageFactor(b));
-        set(Attributes.MOVEMENT_SPEED, b.speed());
-        set(Attributes.ARMOR, b.armor());
+        applyStats(b);
         setHealth(getMaxHealth());
         setCustomName(Component.translatable(b.name()));
         setHomeTo(blockPosition(), 10);
         updateBar(def);
+    }
+
+    private void applyStats(ShardDefinition.Boss b) {
+        set(Attributes.MAX_HEALTH, b.health() * (1 + b.scaling().health() * colors));
+        set(Attributes.ATTACK_DAMAGE, b.damage() * damageFactor(b) * (enraged() ? 1.2 : 1));
+        set(Attributes.MOVEMENT_SPEED, b.speed() * (enraged() ? 1.25 : 1));
+        set(Attributes.ARMOR, b.armor() + colors * 0.5);
+    }
+
+    /** Brings an idle boss up to date when more colors have been obtained since it appeared. */
+    public void rescale(ShardDefinition def, int now) {
+        if (now == colors || getTarget() != null || enraged() || getHealth() < getMaxHealth()) {
+            return;
+        }
+        colors = now;
+        applyStats(def.boss());
+        setHealth(getMaxHealth());
+        TerresBrisees.LOGGER.info("Boss renforcé : {} ({} PV, {} autre(s) couleur(s) obtenue(s))", def.id(), (int) getMaxHealth(), colors);
+    }
+
+    public int colors() {
+        return colors;
     }
 
     private double damageFactor(ShardDefinition.Boss b) {
@@ -186,6 +208,9 @@ public class ShardBoss extends Monster implements GeoEntity {
             setTarget(null);
         }
         LivingEntity target = getTarget();
+        if (b.ability() != null) {
+            tickAbility(level, def, target);
+        }
         if (windup > 0) {
             getNavigation().stop();
             level.sendParticles(ParticleTypes.CRIT, getX(), getY() + 0.2, getZ(), 8, b.slamRadius() / 2, 0.1, b.slamRadius() / 2, 0.05);
@@ -194,9 +219,124 @@ public class ShardBoss extends Monster implements GeoEntity {
             }
         } else if (target != null && b.slamInterval() > 0 && --slamTimer <= 0 && distanceTo(target) < b.slamRadius() + 2) {
             windup = SLAM_WINDUP;
-            slamTimer = enraged() ? b.slamInterval() / 2 : b.slamInterval();
+            slamTimer = (int) ((enraged() ? b.slamInterval() / 2 : b.slamInterval()) * Math.max(0.6, 1 - colors * 0.025));
             triggerAnim("action", "slam");
             playSound(SoundEvents.RAVAGER_ROAR, 1.2f, 1.1f);
+        }
+    }
+
+    private void tickAbility(ServerLevel level, ShardDefinition def, LivingEntity target) {
+        ShardDefinition.Boss b = def.boss();
+        ShardDefinition.Ability a = b.ability();
+        var dust = new net.minecraft.core.particles.DustParticleOptions(def.color().rgb, 2.0f);
+        if (strikeTimer > 0) {
+            level.sendParticles(dust, strikeAt.x, strikeAt.y + 0.2, strikeAt.z, 10, a.radius() / 2, 0.1, a.radius() / 2, 0);
+            if (--strikeTimer == 0) {
+                level.sendParticles(dust, strikeAt.x, strikeAt.y + 1, strikeAt.z, 60, a.radius() / 2, 1, a.radius() / 2, 0);
+                playSound(SoundEvents.EVOKER_CAST_SPELL, 1.2f, 0.8f);
+                hurtAround(level, def, strikeAt, a.radius(), a.power());
+            }
+            return;
+        }
+        if (target == null || !target.isAlive() || windup > 0 || distanceTo(target) > 20 || --abilityTimer > 0) {
+            return;
+        }
+        abilityTimer = (int) (a.interval() * (enraged() ? 0.7 : 1) * Math.max(0.6, 1 - colors * 0.025));
+        level.sendParticles(dust, getX(), getY() + getBbHeight() / 2, getZ(), 30, 0.8, 1, 0.8, 0);
+        triggerAnim("action", "slam");
+        var to = target.position().subtract(position());
+        switch (a.kind()) {
+            case LEAP -> {
+                var dir = new net.minecraft.world.phys.Vec3(to.x, 0, to.z).normalize();
+                setDeltaMovement(dir.x * 1.1, 0.7, dir.z * 1.1);
+                playSound(SoundEvents.RAVAGER_ROAR, 1.0f, 1.4f);
+                strikeAt = target.position();
+                strikeTimer = 15;
+            }
+            case BLINK -> {
+                var look = target.getLookAngle();
+                randomTeleport(target.getX() - look.x * 2, target.getY(), target.getZ() - look.z * 2, true);
+                playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0f, 0.8f);
+                hurtAround(level, def, position(), a.radius(), a.power());
+            }
+            case PULL -> {
+                for (Player p : players(level, position(), a.radius())) {
+                    var pull = position().subtract(p.position()).normalize().scale(1.0);
+                    p.setDeltaMovement(pull.x, 0.4, pull.z);
+                    p.hurtMarked = true;
+                }
+                playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 1.0f, 0.7f);
+                strikeAt = position();
+                strikeTimer = 20;
+            }
+            case NOVA -> {
+                strikeAt = position();
+                strikeTimer = 20;
+                playSound(SoundEvents.EVOKER_PREPARE_ATTACK, 1.0f, 0.8f);
+            }
+            case STRIKE -> {
+                strikeAt = target.position();
+                strikeTimer = 25;
+                playSound(SoundEvents.EVOKER_PREPARE_ATTACK, 1.0f, 1.2f);
+            }
+            case HEAL -> {
+                if (getHealth() >= getMaxHealth()) {
+                    abilityTimer = 40;
+                    break;
+                }
+                heal((float) (getMaxHealth() * a.power()));
+                level.sendParticles(ParticleTypes.HEART, getX(), getY() + getBbHeight(), getZ(), 8, 0.8, 0.4, 0.8, 0);
+                playSound(SoundEvents.EVOKER_CAST_SPELL, 1.0f, 1.3f);
+            }
+            case SUMMON -> {
+                if (b.minion() != null && level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, getBoundingBox().inflate(20)).size() < 12) {
+                    for (int i = 0; i < (int) a.power() + colors / 5; i++) {
+                        var m = DungeonManager.spawnMob(level, def, b.minion(), blockPosition());
+                        if (m != null) {
+                            m.setTarget(target);
+                        }
+                    }
+                    playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 1.0f, 1.0f);
+                }
+            }
+            case VOLLEY -> {
+                for (Player p : players(level, position(), a.radius())) {
+                    if (!hasLineOfSight(p)) {
+                        continue;
+                    }
+                    var d = p.position().subtract(position());
+                    for (int i = 1; i < 10; i++) {
+                        var at = position().add(d.scale(i / 10.0));
+                        level.sendParticles(dust, at.x, at.y + 1.2, at.z, 3, 0.1, 0.1, 0.1, 0);
+                    }
+                    hit(level, def, p, a.power());
+                }
+                playSound(SoundEvents.BLAZE_SHOOT, 1.0f, 1.0f);
+            }
+        }
+    }
+
+    private static java.util.List<Player> players(ServerLevel level, net.minecraft.world.phys.Vec3 at, double r) {
+        return level.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(at, at).inflate(r, 3, r),
+                p -> !p.isCreative() && !p.isSpectator() && p.position().distanceTo(at) <= r + 0.5);
+    }
+
+    private void hurtAround(ServerLevel level, ShardDefinition def, net.minecraft.world.phys.Vec3 at, double r, double power) {
+        for (Player p : players(level, at, r)) {
+            hit(level, def, p, power);
+        }
+    }
+
+    private void hit(ServerLevel level, ShardDefinition def, Player p, double power) {
+        if (p.hurtServer(level, damageSources().mobAttack(this), (float) (power * damageFactor(def.boss())))) {
+            effect(def, p);
+        }
+    }
+
+    private void effect(ShardDefinition def, LivingEntity l) {
+        if (def.boss().onHitEffect() != null) {
+            BuiltInRegistries.MOB_EFFECT.get(def.boss().onHitEffect())
+                    .ifPresent(e -> l.addEffect(new MobEffectInstance(e, 80 + colors * 10, colors >= 8 ? 1 : 0), this));
         }
     }
 
@@ -238,9 +378,8 @@ public class ShardBoss extends Monster implements GeoEntity {
         triggerAnim("action", "attack");
         boolean hit = super.doHurtTarget(level, target);
         ShardDefinition def = shard == null ? null : DungeonManager.definition(shard);
-        if (hit && def != null && def.boss().onHitEffect() != null && target instanceof LivingEntity l) {
-            BuiltInRegistries.MOB_EFFECT.get(def.boss().onHitEffect())
-                    .ifPresent(e -> l.addEffect(new MobEffectInstance(e, 80 + colors * 10, colors >= 8 ? 1 : 0), this));
+        if (hit && def != null && target instanceof LivingEntity l) {
+            effect(def, l);
         }
         return hit;
     }

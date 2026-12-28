@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.eclat_bleu",
+  "description": "quest.terres_brisees.eclat_bleu.description",
+  "category": "side",
+  "order": 143,
+  "after": [
+    "terres_brisees:boussole_bleu"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "terres_brisees:foret_azur"
+    },
+    {
+      "type": "defeat_boss",
+      "shard": "terres_brisees:bleu"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ]
+}

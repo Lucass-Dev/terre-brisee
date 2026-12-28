@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.eclat_jaune",
+  "description": "quest.terres_brisees.eclat_jaune.description",
+  "category": "side",
+  "order": 145,
+  "after": [
+    "terres_brisees:boussole_jaune"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "terres_brisees:dunes_dorees"
+    },
+    {
+      "type": "defeat_boss",
+      "shard": "terres_brisees:jaune"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ]
+}

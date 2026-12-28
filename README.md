@@ -22,6 +22,8 @@ Prototype du modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.13
 - Un éclat de n'importe quelle couleur et quatre éclats d'améthyste donnent huit cristaux du Cœur, posés dans le Cœur du monde à partir du palier 5 en quantités croissantes.
 - Dimensions du Paradis et des Enfers souterrains, accessibles par des portails à fabriquer, et Nether et End adaptés avec un nouveau biome chacun.
 - Éclats blanc (Paradis), noir (Enfers souterrains), orange (Nether) et violet (End), avec leurs donjons, leurs boss et des boussoles limitées à leur dimension.
+- Éclats rouge, bleu, jaune et rose dans leurs propres biomes de la surface.
+- La difficulté et le butin des boss augmentent avec le nombre d'autres couleurs d'éclats obtenues.
 - État sauvegardé avec le monde.
 
 ## Développement
@@ -76,8 +78,10 @@ Les 16 objets `eclat_<couleur>` et `boussole_<couleur>` existent déjà. Pour re
 Le boss est une entité commune réglée par la section `boss`. Son modèle GeckoLib va dans `assets/terres_brisees/geckolib/models/entity/<modèle>.geo.json`, ses animations `idle`, `walk`, `attack` et `slam` dans `geckolib/animations/entity/<modèle>.animation.json` et sa texture dans `textures/entity/<texture>.png`.
 Le champ `all_shards` d'un niveau de bâtiment exige ce nombre d'éclats de chacune des 16 couleurs.
 `compass.dimension_only` limite la boussole à la dimension du donjon. `dungeon.placement` règle l'implantation : `terrain` vaut `surface`, `cave` ou `island`, avec `min_y`, `max_y`, `center`, `foundation` et `path`.
+`boss.ability` ajoute une capacité propre au boss : `type` vaut `leap`, `blink`, `pull`, `nova`, `strike`, `heal`, `summon` ou `volley`, avec `interval` en ticks, `power` et `radius`.
 Au démarrage, seul l'emplacement de chaque donjon est calculé. Le schéma est posé quand un joueur s'en approche.
 `tools/generate_shard_assets.py`, `tools/generate_boss.py` et `tools/generate_dimensions.py` produisent les textures, les modèles des boss et les données des dimensions.
+`tools/generate_overworld_shards.py <vague>` produit les éclats de la surface décrits dans `tools/shards_overworld.py`, avec leurs donjons (`tools/generate_dungeons.py`) et leurs boss (`tools/generate_bosses.py`).
 
 ## Commandes d'administration
 

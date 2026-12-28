@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:spike",
+  "config": {
+    "state": {
+      "Name": "minecraft:granite"
+    },
+    "can_place_on": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "minecraft:red_sand",
+        "minecraft:red_terracotta"
+      ]
+    },
+    "can_replace": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "minecraft:red_sand",
+        "minecraft:red_terracotta",
+        "minecraft:terracotta",
+        "minecraft:dirt",
+        "minecraft:stone"
+      ]
+    }
+  }
+}

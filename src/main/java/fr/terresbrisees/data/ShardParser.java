@@ -86,8 +86,17 @@ final class ShardParser {
                 GsonHelper.getAsDouble(slam, "radius", 4), GsonHelper.getAsDouble(slam, "damage", 6),
                 b.has("minion") ? entity(GsonHelper.getAsString(b, "minion")) : null, GsonHelper.getAsInt(b, "minions", 0),
                 effect, Math.max(1, GsonHelper.getAsInt(b, "shards", 1)),
-                b.has("loot_table") ? ref(rm, LOOT, b, "loot_table", "table de butin") : null);
+                b.has("loot_table") ? ref(rm, LOOT, b, "loot_table", "table de butin") : null, ability(b));
         return new ShardDefinition(id, color, dimension, biome, advancement, compass, dungeon, boss);
+    }
+
+    private static ShardDefinition.Ability ability(JsonObject b) {
+        if (!b.has("ability")) {
+            return null;
+        }
+        JsonObject a = GsonHelper.getAsJsonObject(b, "ability");
+        return new ShardDefinition.Ability(ShardDefinition.AbilityKind.valueOf(GsonHelper.getAsString(a, "type").toUpperCase(java.util.Locale.ROOT)),
+                Math.max(20, GsonHelper.getAsInt(a, "interval", 160)), GsonHelper.getAsDouble(a, "power", 6), GsonHelper.getAsDouble(a, "radius", 6));
     }
 
     static PortalDefinition portal(Identifier id, JsonObject o) {

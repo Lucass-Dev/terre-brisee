@@ -109,7 +109,7 @@
     "scaling": {
       "health": 0.12,
       "damage": 0.06,
-      "loot_rolls": 0.25
+      "loot_rolls": 0.5
     },
     "enrage_at": 0.5,
     "slam": {
@@ -121,6 +121,12 @@
     "minions": 2,
     "on_hit_effect": "minecraft:poison",
     "shards": 1,
-    "loot_table": "terres_brisees:boss/vert"
+    "loot_table": "terres_brisees:boss/vert",
+    "ability": {
+      "type": "pull",
+      "interval": 180,
+      "power": 7,
+      "radius": 8
+    }
   }
 }
