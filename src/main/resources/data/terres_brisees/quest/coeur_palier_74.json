@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_8",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      74
+    ]
+  },
+  "category": "main",
+  "order": 74,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.chorus_fruit",
+      "@entity.minecraft.shulker",
+      74
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:chorus_fruit",
+      "count": 24
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:shulker",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 74
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 12
+    }
+  ]
+}

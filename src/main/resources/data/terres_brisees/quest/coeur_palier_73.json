@@ -1,0 +1,41 @@
+{
+  "template": "terres_brisees:coeur_exploration_8",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      73
+    ]
+  },
+  "category": "main",
+  "order": 73,
+  "description": {
+    "key": "quest.terres_brisees.coeur_exploration.description",
+    "args": [
+      "@tag.biome.minecraft.is_end",
+      73
+    ]
+  },
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "#minecraft:is_end"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:ender_pearl",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 73
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 12
+    }
+  ]
+}

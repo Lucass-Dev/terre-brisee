@@ -1,0 +1,38 @@
+{
+  "title": "quest.terres_brisees.coeur_palier_80",
+  "description": "quest.terres_brisees.coeur_palier_80.description",
+  "category": "main",
+  "order": 80,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "#minecraft:is_end"
+    },
+    {
+      "type": "defeat_boss",
+      "entity": "minecraft:shulker",
+      "count": 1
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:diamond",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 80
+    },
+    {
+      "type": "unlock_page",
+      "page": "terres_brisees:etape_8"
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 4
+    }
+  ]
+}

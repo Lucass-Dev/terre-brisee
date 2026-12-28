@@ -25,6 +25,17 @@
       ],
       "requires_item": "minecraft:glass_bottle",
       "cooldown_seconds": 420
+    },
+    {
+      "level": 4,
+      "cost": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 1
+        }
+      ],
+      "requires_item": "minecraft:glass_bottle",
+      "cooldown_seconds": 240
     }
   ]
 }

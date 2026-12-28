@@ -1,0 +1,42 @@
+{
+  "template": "terres_brisees:coeur_village_8",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      79
+    ]
+  },
+  "category": "main",
+  "order": 79,
+  "description": {
+    "key": "quest.terres_brisees.coeur_village.description",
+    "args": [
+      "@building.terres_brisees.forge",
+      79
+    ]
+  },
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:forge",
+      "level": 4
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:chorus_fruit",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 79
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 12
+    }
+  ]
+}

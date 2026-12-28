@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.ferme_5",
+  "description": "quest.terres_brisees.ferme_5.description",
+  "category": "side",
+  "order": 107,
+  "requires": [
+    {
+      "building": "terres_brisees:ferme",
+      "level": 4
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:ferme",
+      "level": 5
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 3
+    }
+  ]
+}

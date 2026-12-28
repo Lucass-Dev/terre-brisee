@@ -43,6 +43,30 @@
           "count": 4
         }
       ]
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:musee/niveau_3",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 65
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 24
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 8
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ]
     }
   ]
 }

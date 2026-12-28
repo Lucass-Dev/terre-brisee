@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_7",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      61
+    ]
+  },
+  "category": "main",
+  "order": 61,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@block.minecraft.crying_obsidian",
+      "@entity.minecraft.blaze",
+      61
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:crying_obsidian",
+      "count": 8
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:blaze",
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 61
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 11
+    }
+  ]
+}

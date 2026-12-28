@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_8",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      71
+    ]
+  },
+  "category": "main",
+  "order": 71,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.ender_pearl",
+      "@entity.minecraft.enderman",
+      71
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:ender_pearl",
+      "count": 16
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:enderman",
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 71
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.forge_5",
+  "description": "quest.terres_brisees.forge_5.description",
+  "category": "side",
+  "order": 108,
+  "requires": [
+    {
+      "building": "terres_brisees:forge",
+      "level": 4
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:forge",
+      "level": 5
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:diamond",
+      "count": 4
+    }
+  ]
+}

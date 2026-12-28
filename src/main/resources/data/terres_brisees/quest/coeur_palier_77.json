@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_8",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      77
+    ]
+  },
+  "category": "main",
+  "order": 77,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@block.minecraft.purpur_block",
+      "@entity.minecraft.phantom",
+      77
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:purpur_block",
+      "count": 16
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:phantom",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 77
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "template": "terres_brisees:coeur_ruines_7",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      66
+    ]
+  },
+  "category": "main",
+  "order": 66,
+  "description": {
+    "key": "quest.terres_brisees.coeur_ruines.description",
+    "args": [
+      "@structure.terres_brisees.bastion_remnant",
+      66
+    ]
+  },
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "minecraft:bastion_remnant"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:magma_block",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 66
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 11
+    }
+  ]
+}

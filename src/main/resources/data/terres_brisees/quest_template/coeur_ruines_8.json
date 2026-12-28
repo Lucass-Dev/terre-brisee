@@ -1,0 +1,54 @@
+{
+  "quest": {
+    "title": {
+      "key": "quest.terres_brisees.coeur_palier",
+      "args": [
+        "${level}"
+      ]
+    },
+    "category": "main",
+    "order": "${level}",
+    "description": {
+      "key": "quest.terres_brisees.coeur_ruines.description",
+      "args": [
+        "${place}",
+        "${level}"
+      ]
+    },
+    "objectives": [
+      {
+        "type": "find_structure",
+        "structure": "${structure}"
+      },
+      {
+        "type": "collect",
+        "item": "${item}",
+        "count": "${count}"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "unlock_schematic",
+        "building": "terres_brisees:coeur",
+        "level": "${level}"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:gold_ingot",
+        "count": 12
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "terres_brisees:coeur_palier_76",
+      "params": {
+        "level": 76,
+        "structure": "minecraft:stronghold",
+        "place": "@structure.terres_brisees.stronghold",
+        "item": "minecraft:end_stone",
+        "count": 48
+      }
+    }
+  ]
+}

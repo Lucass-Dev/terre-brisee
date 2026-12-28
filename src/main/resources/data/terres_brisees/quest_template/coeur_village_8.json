@@ -1,0 +1,56 @@
+{
+  "quest": {
+    "title": {
+      "key": "quest.terres_brisees.coeur_palier",
+      "args": [
+        "${level}"
+      ]
+    },
+    "category": "main",
+    "order": "${level}",
+    "description": {
+      "key": "quest.terres_brisees.coeur_village.description",
+      "args": [
+        "${bname}",
+        "${level}"
+      ]
+    },
+    "objectives": [
+      {
+        "type": "build",
+        "building": "${building}",
+        "level": "${blevel}"
+      },
+      {
+        "type": "collect",
+        "item": "${item}",
+        "count": "${count}"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "unlock_schematic",
+        "building": "terres_brisees:coeur",
+        "level": "${level}"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:gold_ingot",
+        "count": 12
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "terres_brisees:coeur_palier_79",
+      "params": {
+        "level": 79,
+        "building": "terres_brisees:forge",
+        "blevel": 4,
+        "bname": "@building.terres_brisees.forge",
+        "item": "minecraft:chorus_fruit",
+        "count": 24
+      }
+    }
+  ]
+}

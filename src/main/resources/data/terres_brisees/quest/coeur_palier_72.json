@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_8",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      72
+    ]
+  },
+  "category": "main",
+  "order": 72,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@block.minecraft.end_stone",
+      "@entity.minecraft.endermite",
+      72
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:end_stone",
+      "count": 48
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:endermite",
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 72
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:gold_ingot",
+      "count": 12
+    }
+  ]
+}
