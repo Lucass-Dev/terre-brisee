@@ -1,0 +1,123 @@
+{
+  "name": "activity.terres_brisees.profession.fermier",
+  "description": "activity.terres_brisees.profession.fermier.desc",
+  "icon": "minecraft:iron_hoe",
+  "order": 2,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 1
+    }
+  ],
+  "sources": [
+    {
+      "type": "break",
+      "targets": [
+        "minecraft:wheat",
+        "minecraft:carrots",
+        "minecraft:potatoes",
+        "minecraft:beetroots"
+      ],
+      "xp": 3,
+      "mature": true
+    },
+    {
+      "type": "break",
+      "targets": [
+        "minecraft:melon",
+        "minecraft:pumpkin"
+      ],
+      "xp": 4
+    }
+  ],
+  "levels": [
+    {
+      "xp": 0,
+      "bonus": 0
+    },
+    {
+      "xp": 50,
+      "bonus": 0.1,
+      "effect": "minecraft:speed",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:bone_meal",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "xp": 150,
+      "bonus": 0.15,
+      "effect": "minecraft:speed",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:golden_carrot",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "xp": 350,
+      "bonus": 0.2,
+      "effect": "minecraft:speed",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:bone_meal",
+          "count": 32
+        }
+      ]
+    },
+    {
+      "xp": 700,
+      "bonus": 0.25,
+      "effect": "minecraft:speed",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:golden_carrot",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "xp": 1200,
+      "bonus": 0.3,
+      "effect": "minecraft:speed",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:bone_meal",
+          "count": 32
+        }
+      ]
+    },
+    {
+      "xp": 2000,
+      "bonus": 0.4,
+      "effect": "minecraft:speed",
+      "amplifier": 1,
+      "reward": [
+        {
+          "item": "minecraft:golden_carrot",
+          "count": 24
+        }
+      ]
+    },
+    {
+      "xp": 3200,
+      "bonus": 0.5,
+      "effect": "minecraft:speed",
+      "amplifier": 1,
+      "reward": [
+        {
+          "item": "minecraft:bone_meal",
+          "count": 48
+        }
+      ]
+    }
+  ]
+}

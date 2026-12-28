@@ -1,0 +1,26 @@
+{
+  "name": "activity.terres_brisees.contract.poudre_aux_champs",
+  "description": "activity.terres_brisees.contract.poudre_aux_champs.desc",
+  "order": 3,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 5
+    }
+  ],
+  "target": "minecraft:creeper",
+  "count": 4,
+  "reward": [
+    {
+      "item": "minecraft:emerald",
+      "count": 6
+    },
+    {
+      "item": "minecraft:gunpowder",
+      "count": 8
+    }
+  ],
+  "cooldown_seconds": 300,
+  "faction": "terres_brisees:moissonneurs",
+  "reputation": 12
+}

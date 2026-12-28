@@ -95,7 +95,7 @@ public class ShardBoss extends Monster implements GeoEntity {
         applyStats(b);
         setHealth(getMaxHealth());
         setCustomName(Component.translatable(b.name()));
-        setHomeTo(blockPosition(), 10);
+        setHomeTo(blockPosition(), optional() ? 16 : 10);
         updateBar(def);
     }
 
@@ -143,6 +143,17 @@ public class ShardBoss extends Monster implements GeoEntity {
             case VIOLET, NOIR -> BossEvent.BossBarColor.PURPLE;
             default -> BossEvent.BossBarColor.WHITE;
         });
+    }
+
+    public boolean optional() {
+        return getType() == TerresBrisees.OPTIONAL_BOSS.get();
+    }
+
+    private ShardDefinition definition() {
+        if (shard == null) {
+            return null;
+        }
+        return optional() ? fr.terresbrisees.activity.ActivityManager.bossDefinition(shard) : DungeonManager.definition(shard);
     }
 
     public Identifier shard() {
@@ -194,8 +205,13 @@ public class ShardBoss extends Monster implements GeoEntity {
                 }
             }
         }
-        ShardDefinition def = shard == null ? null : DungeonManager.definition(shard);
+        ShardDefinition def = definition();
         if (def == null) {
+            return;
+        }
+        if (optional() && tickCount % 20 == 0 && !fr.terresbrisees.activity.ActivityManager.stillActive(this)) {
+            bar.removeAllPlayers();
+            discard();
             return;
         }
         ShardDefinition.Boss b = def.boss();
@@ -377,7 +393,7 @@ public class ShardBoss extends Monster implements GeoEntity {
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         triggerAnim("action", "attack");
         boolean hit = super.doHurtTarget(level, target);
-        ShardDefinition def = shard == null ? null : DungeonManager.definition(shard);
+        ShardDefinition def = definition();
         if (hit && def != null && target instanceof LivingEntity l) {
             effect(def, l);
         }
@@ -389,8 +405,10 @@ public class ShardBoss extends Monster implements GeoEntity {
         super.die(source);
         if (dead && !defeated && level() instanceof ServerLevel level && shard != null) {
             defeated = true;
-            ShardDefinition def = DungeonManager.definition(shard);
-            if (def != null) {
+            ShardDefinition def = definition();
+            if (def != null && optional()) {
+                fr.terresbrisees.activity.ActivityManager.onBossDefeated(level, this, def);
+            } else if (def != null) {
                 DungeonManager.onBossDefeated(level, this, def);
             }
         }
@@ -434,7 +452,7 @@ public class ShardBoss extends Monster implements GeoEntity {
         shard = id.isEmpty() ? null : Identifier.tryParse(id);
         colors = in.getIntOr("Colors", 0);
         entityData.set(ENRAGED, in.getBooleanOr("Enraged", false));
-        ShardDefinition def = shard == null ? null : DungeonManager.definition(shard);
+        ShardDefinition def = definition();
         if (def != null) {
             entityData.set(MODEL, def.boss().model().toString());
             entityData.set(TEXTURE, def.boss().texture().toString());

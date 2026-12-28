@@ -171,6 +171,7 @@ public final class BuildingManager {
         syncRefunds(player);
         ProgressionManager.sync(player);
         fr.terresbrisees.shard.DungeonManager.onLogin(player);
+        fr.terresbrisees.activity.ActivityManager.onLogin(player);
         if (state.bookRecipients.add(player.getUUID())) {
             state.setDirty();
             giveBook(player);

@@ -65,6 +65,11 @@ final class ShardParser {
                 Math.max(0, GsonHelper.getAsInt(d, "reset_delay_seconds", 5)), placement(d));
 
         JsonObject b = GsonHelper.getAsJsonObject(o, "boss");
+        return new ShardDefinition(id, color, dimension, biome, advancement, compass, dungeon, boss(b, rm));
+    }
+
+    /** Parses a boss. {@code rm} is null on the client, which cannot check the loot table. */
+    static ShardDefinition.Boss boss(JsonObject b, ResourceManager rm) {
         JsonObject s = GsonHelper.getAsJsonObject(b, "scaling", new JsonObject());
         JsonObject slam = GsonHelper.getAsJsonObject(b, "slam", new JsonObject());
         Identifier model = Identifier.parse(GsonHelper.getAsString(b, "model"));
@@ -86,8 +91,9 @@ final class ShardParser {
                 GsonHelper.getAsDouble(slam, "radius", 4), GsonHelper.getAsDouble(slam, "damage", 6),
                 b.has("minion") ? entity(GsonHelper.getAsString(b, "minion")) : null, GsonHelper.getAsInt(b, "minions", 0),
                 effect, Math.max(1, GsonHelper.getAsInt(b, "shards", 1)),
-                b.has("loot_table") ? ref(rm, LOOT, b, "loot_table", "table de butin") : null, ability(b));
-        return new ShardDefinition(id, color, dimension, biome, advancement, compass, dungeon, boss);
+                !b.has("loot_table") ? null : rm == null ? Identifier.parse(GsonHelper.getAsString(b, "loot_table"))
+                        : ref(rm, LOOT, b, "loot_table", "table de butin"), ability(b));
+        return boss;
     }
 
     private static ShardDefinition.Ability ability(JsonObject b) {
@@ -123,7 +129,7 @@ final class ShardParser {
                 block(GsonHelper.getAsString(p, "foundation", "minecraft:dirt")), block(GsonHelper.getAsString(p, "path", "minecraft:grass_block")));
     }
 
-    private static Identifier block(String s) {
+    static Identifier block(String s) {
         Identifier id = Identifier.parse(s);
         if (!BuiltInRegistries.BLOCK.containsKey(id)) {
             throw new IllegalArgumentException("bloc inconnu " + id);

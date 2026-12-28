@@ -94,9 +94,9 @@
       "id": "terres_brisees:coeur_palier_87",
       "params": {
         "level": 87,
-        "item": "minecraft:echo_shard",
-        "item_name": "@item.minecraft.echo_shard",
-        "count": 1,
+        "item": "minecraft:amethyst_shard",
+        "item_name": "@item.minecraft.amethyst_shard",
+        "count": 32,
         "mob": "minecraft:phantom",
         "mob_name": "@entity.minecraft.phantom",
         "kills": 2

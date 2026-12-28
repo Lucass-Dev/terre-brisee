@@ -1,0 +1,26 @@
+{
+  "name": "activity.terres_brisees.contract.carapaces_de_lend",
+  "description": "activity.terres_brisees.contract.carapaces_de_lend.desc",
+  "order": 11,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 60
+    }
+  ],
+  "target": "minecraft:shulker",
+  "count": 3,
+  "reward": [
+    {
+      "item": "minecraft:emerald",
+      "count": 16
+    },
+    {
+      "item": "minecraft:shulker_shell",
+      "count": 2
+    }
+  ],
+  "cooldown_seconds": 300,
+  "faction": "terres_brisees:arpenteurs",
+  "reputation": 25
+}

@@ -1,0 +1,26 @@
+{
+  "name": "activity.terres_brisees.contract.sorcieres_du_marais",
+  "description": "activity.terres_brisees.contract.sorcieres_du_marais.desc",
+  "order": 8,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 20
+    }
+  ],
+  "target": "minecraft:witch",
+  "count": 2,
+  "reward": [
+    {
+      "item": "minecraft:emerald",
+      "count": 8
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 16
+    }
+  ],
+  "cooldown_seconds": 300,
+  "faction": "terres_brisees:arpenteurs",
+  "reputation": 15
+}

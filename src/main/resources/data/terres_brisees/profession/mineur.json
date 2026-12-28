@@ -1,0 +1,136 @@
+{
+  "name": "activity.terres_brisees.profession.mineur",
+  "description": "activity.terres_brisees.profession.mineur.desc",
+  "icon": "minecraft:iron_pickaxe",
+  "order": 0,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 1
+    }
+  ],
+  "sources": [
+    {
+      "type": "break",
+      "targets": [
+        "#minecraft:coal_ores",
+        "#minecraft:copper_ores"
+      ],
+      "xp": 5,
+      "ignore_same_drop": true
+    },
+    {
+      "type": "break",
+      "targets": [
+        "#minecraft:iron_ores",
+        "#minecraft:redstone_ores",
+        "#minecraft:lapis_ores",
+        "minecraft:nether_quartz_ore",
+        "minecraft:nether_gold_ore"
+      ],
+      "xp": 8,
+      "ignore_same_drop": true
+    },
+    {
+      "type": "break",
+      "targets": [
+        "#minecraft:gold_ores",
+        "#minecraft:diamond_ores",
+        "#minecraft:emerald_ores",
+        "minecraft:ancient_debris"
+      ],
+      "xp": 15,
+      "ignore_same_drop": true
+    }
+  ],
+  "levels": [
+    {
+      "xp": 0,
+      "bonus": 0
+    },
+    {
+      "xp": 50,
+      "bonus": 0.1,
+      "effect": "minecraft:haste",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "xp": 150,
+      "bonus": 0.15,
+      "effect": "minecraft:haste",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "xp": 350,
+      "bonus": 0.2,
+      "effect": "minecraft:haste",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "xp": 700,
+      "bonus": 0.25,
+      "effect": "minecraft:haste",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "xp": 1200,
+      "bonus": 0.3,
+      "effect": "minecraft:haste",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "xp": 2000,
+      "bonus": 0.4,
+      "effect": "minecraft:haste",
+      "amplifier": 1,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "xp": 3200,
+      "bonus": 0.5,
+      "effect": "minecraft:haste",
+      "amplifier": 1,
+      "reward": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 12
+        }
+      ]
+    }
+  ]
+}

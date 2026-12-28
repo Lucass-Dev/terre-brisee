@@ -24,6 +24,7 @@ Prototype du modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.13
 - Éclats blanc (Paradis), noir (Enfers souterrains), orange (Nether) et violet (End), avec leurs donjons, leurs boss et des boussoles limitées à leur dimension.
 - Éclats rouge, bleu, jaune, rose, bleu clair, marron, cyan, gris, magenta, vert clair et gris clair dans leurs propres biomes de la surface. Les 16 éclats sont jouables dans n'importe quel ordre.
 - La difficulté et le butin des boss augmentent avec le nombre d'autres couleurs d'éclats obtenues.
+- Activités secondaires dans l'onglet Activités du livre : factions représentées par des PNJ devant la mairie, métiers complémentaires, contrats de chasse et boss optionnels à invoquer.
 - État sauvegardé avec le monde.
 
 ## Développement
@@ -65,6 +66,10 @@ Les fichiers de `src/main/resources/data/terres_brisees/` définissent le conten
 | `advancement/eclats/` | Succès de chaque éclat |
 | `loot_table/` | Butin des donjons et des boss |
 | `recipe/` | Recettes à base d'éclats et de boussoles |
+| `faction/` | Factions : PNJ, rangs de réputation, requêtes et échanges |
+| `profession/` | Métiers : sources d'expérience, niveaux et bonus |
+| `contract/` | Contrats de chasse : cible, récompense et recharge |
+| `optional_boss/` | Boss optionnels : offrande, dimension et réglages du boss |
 | `storage/` | Capacité et catégories de tri de la salle des coffres |
 
 Le dossier `config/terres_brisees/datapack/` est chargé comme datapack prioritaire. Un fichier placé dans `data/terres_brisees/` à l'intérieur remplace celui du mod après un `/reload`.
@@ -83,11 +88,18 @@ Au démarrage, seul l'emplacement de chaque donjon est calculé. Le schéma est 
 `tools/generate_shard_assets.py`, `tools/generate_boss.py` et `tools/generate_dimensions.py` produisent les textures, les modèles des boss et les données des dimensions.
 `tools/generate_overworld_shards.py <vague>` produit les éclats de la surface décrits dans `tools/shards_overworld.py`, avec leurs donjons (`tools/generate_dungeons.py`) et leurs boss (`tools/generate_bosses.py`).
 
+### Activités secondaires
+
+`tools/generate_activities.py` produit les factions, les métiers, les contrats de chasse et les boss optionnels.
+Une source d'expérience de métier a un `type` (`break`, `kill`, `fish`, `craft` ou `smelt`), des `targets` (identifiants ou `#tags`) et un `xp`.
+La section `boss` d'un boss optionnel reprend le format de celle des éclats.
+
 ## Commandes d'administration
 
 - `/terres_brisees etat`
 - `/terres_brisees progression`
 - `/terres_brisees eclats`
+- `/terres_brisees activites <joueur>`
 - `/terres_brisees reinitialiser_donjon <eclat>`
 - `/terres_brisees terminer_quete <quete>`
 - `/terres_brisees deverrouiller <batiment>`

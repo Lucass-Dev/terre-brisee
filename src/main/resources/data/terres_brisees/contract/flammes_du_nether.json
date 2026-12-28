@@ -1,0 +1,26 @@
+{
+  "name": "activity.terres_brisees.contract.flammes_du_nether",
+  "description": "activity.terres_brisees.contract.flammes_du_nether.desc",
+  "order": 9,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 30
+    }
+  ],
+  "target": "minecraft:blaze",
+  "count": 5,
+  "reward": [
+    {
+      "item": "minecraft:emerald",
+      "count": 12
+    },
+    {
+      "item": "minecraft:blaze_rod",
+      "count": 4
+    }
+  ],
+  "cooldown_seconds": 300,
+  "faction": "terres_brisees:arpenteurs",
+  "reputation": 20
+}

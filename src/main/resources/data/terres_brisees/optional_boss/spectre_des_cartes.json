@@ -1,0 +1,74 @@
+{
+  "description": "activity.terres_brisees.boss.spectre_des_cartes.desc",
+  "icon": "minecraft:map",
+  "order": 3,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 30
+    }
+  ],
+  "dimension": "minecraft:the_nether",
+  "color": "violet",
+  "offering": [
+    {
+      "item": "minecraft:blaze_rod",
+      "count": 4
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 4
+    }
+  ],
+  "cooldown_seconds": 600,
+  "village_distance": 48,
+  "faction": "terres_brisees:arpenteurs",
+  "reputation": 35,
+  "loot_preview": [
+    {
+      "item": "minecraft:diamond",
+      "count": 4
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    },
+    {
+      "item": "minecraft:blaze_rod",
+      "count": 6
+    },
+    {
+      "item": "minecraft:totem_of_undying",
+      "count": 1
+    }
+  ],
+  "boss": {
+    "name": "activity.terres_brisees.boss.spectre_des_cartes",
+    "model": "terres_brisees:gardien_optionnel_spectre_des_cartes",
+    "scale": 1.3,
+    "health": 200,
+    "damage": 9,
+    "speed": 0.3,
+    "armor": 6,
+    "scaling": {
+      "health": 0.08,
+      "damage": 0.04,
+      "loot_rolls": 0.25
+    },
+    "enrage_at": 0.5,
+    "slam": {
+      "interval": 140,
+      "radius": 4,
+      "damage": 9
+    },
+    "minion": "minecraft:wither_skeleton",
+    "minions": 2,
+    "loot_table": "terres_brisees:optional_boss/spectre_des_cartes",
+    "ability": {
+      "type": "blink",
+      "interval": 120,
+      "power": 8,
+      "radius": 8
+    }
+  }
+}

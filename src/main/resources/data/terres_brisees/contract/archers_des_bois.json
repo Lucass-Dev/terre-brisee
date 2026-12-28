@@ -1,0 +1,26 @@
+{
+  "name": "activity.terres_brisees.contract.archers_des_bois",
+  "description": "activity.terres_brisees.contract.archers_des_bois.desc",
+  "order": 1,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 1
+    }
+  ],
+  "target": "minecraft:skeleton",
+  "count": 5,
+  "reward": [
+    {
+      "item": "minecraft:emerald",
+      "count": 4
+    },
+    {
+      "item": "minecraft:arrow",
+      "count": 32
+    }
+  ],
+  "cooldown_seconds": 300,
+  "faction": "terres_brisees:gardiens",
+  "reputation": 10
+}

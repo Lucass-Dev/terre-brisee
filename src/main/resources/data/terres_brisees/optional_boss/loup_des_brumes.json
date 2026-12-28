@@ -1,0 +1,74 @@
+{
+  "description": "activity.terres_brisees.boss.loup_des_brumes.desc",
+  "icon": "minecraft:bone",
+  "order": 0,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 1
+    }
+  ],
+  "dimension": "minecraft:overworld",
+  "color": "gris",
+  "offering": [
+    {
+      "item": "minecraft:beef",
+      "count": 8
+    },
+    {
+      "item": "minecraft:bone",
+      "count": 8
+    }
+  ],
+  "cooldown_seconds": 600,
+  "village_distance": 48,
+  "faction": "terres_brisees:gardiens",
+  "reputation": 20,
+  "loot_preview": [
+    {
+      "item": "minecraft:diamond",
+      "count": 2
+    },
+    {
+      "item": "minecraft:emerald",
+      "count": 6
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 8
+    },
+    {
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ],
+  "boss": {
+    "name": "activity.terres_brisees.boss.loup_des_brumes",
+    "model": "terres_brisees:gardien_optionnel_loup_des_brumes",
+    "scale": 1.3,
+    "health": 80,
+    "damage": 5,
+    "speed": 0.32,
+    "armor": 2,
+    "scaling": {
+      "health": 0.08,
+      "damage": 0.04,
+      "loot_rolls": 0.25
+    },
+    "enrage_at": 0.5,
+    "slam": {
+      "interval": 140,
+      "radius": 4,
+      "damage": 5
+    },
+    "minion": "minecraft:zombie",
+    "minions": 1,
+    "loot_table": "terres_brisees:optional_boss/loup_des_brumes",
+    "ability": {
+      "type": "leap",
+      "interval": 120,
+      "power": 6,
+      "radius": 3
+    }
+  }
+}

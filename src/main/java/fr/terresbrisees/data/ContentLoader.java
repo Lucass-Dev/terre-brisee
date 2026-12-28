@@ -75,13 +75,14 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
 
     public static void register(AddServerReloadListenersEvent event) {
         event.addListener(TerresBrisees.id("content"), new ContentLoader());
+        event.addListener(TerresBrisees.id("activities"), new ActivityLoader());
     }
 
-    private interface Parser<T> {
+    interface Parser<T> {
         T parse(Identifier id, JsonObject o) throws IOException;
     }
 
-    private static <T> Map<Identifier, T> load(FileToIdConverter converter, ResourceManager manager, String what, Parser<T> parser) {
+    static <T> Map<Identifier, T> load(FileToIdConverter converter, ResourceManager manager, String what, Parser<T> parser) {
         Map<Identifier, T> out = new LinkedHashMap<>();
         readAll(converter, manager).entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
             try {
@@ -274,13 +275,13 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
         return out;
     }
 
-    private static Item item(String id) {
+    static Item item(String id) {
         Identifier itemId = Identifier.parse(id);
         return BuiltInRegistries.ITEM.getOptional(itemId)
                 .orElseThrow(() -> new IllegalArgumentException("objet inconnu " + itemId));
     }
 
-    private static Identifier entity(String id) {
+    static Identifier entity(String id) {
         Identifier e = Identifier.parse(id);
         if (!BuiltInRegistries.ENTITY_TYPE.containsKey(e)) {
             throw new IllegalArgumentException("créature inconnue " + e);
@@ -288,7 +289,7 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
         return e;
     }
 
-    private static <E extends Enum<E>> E kind(Class<E> type, String value) {
+    static <E extends Enum<E>> E kind(Class<E> type, String value) {
         try {
             return Enum.valueOf(type, value.toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException e) {
@@ -296,11 +297,11 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
         }
     }
 
-    private static JsonArray array(JsonObject o, String key) {
+    static JsonArray array(JsonObject o, String key) {
         return GsonHelper.getAsJsonArray(o, key, new JsonArray());
     }
 
-    private static List<Cost> parseItems(JsonArray items) {
+    static List<Cost> parseItems(JsonArray items) {
         Map<Item, Integer> merged = new LinkedHashMap<>();
         for (JsonElement el : items) {
             JsonObject c = el.getAsJsonObject();
@@ -333,11 +334,11 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
         return new Vec3i(a.get(0).getAsInt(), a.get(1).getAsInt(), a.get(2).getAsInt());
     }
 
-    private static Requirement requirement(JsonObject r) {
+    static Requirement requirement(JsonObject r) {
         return new Requirement(Identifier.parse(GsonHelper.getAsString(r, "building")), GsonHelper.getAsInt(r, "level", 1));
     }
 
-    private static List<Requirement> requirements(JsonObject o, String key) {
+    static List<Requirement> requirements(JsonObject o, String key) {
         List<Requirement> out = new ArrayList<>();
         for (JsonElement r : array(o, key)) {
             out.add(requirement(r.getAsJsonObject()));
@@ -345,7 +346,7 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
         return List.copyOf(out);
     }
 
-    private static void check(Map<Identifier, BuildingDefinition> buildings, Requirement r) {
+    static void check(Map<Identifier, BuildingDefinition> buildings, Requirement r) {
         BuildingDefinition d = buildings.get(r.building());
         if (d == null || d.level(r.level()) == null) {
             throw new IllegalArgumentException("bâtiment inconnu " + r.building() + " niveau " + r.level());

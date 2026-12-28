@@ -53,6 +53,12 @@ public final class ModCommands {
                     reply(ctx.getSource(), "comforts", ProgressionManager.comfortsText());
                     return 1;
                 }))
+                .then(Commands.literal("activites").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player()).executes(ctx -> {
+                            ServerPlayer player = net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "joueur");
+                            ctx.getSource().sendSuccess(() -> Component.literal(fr.terresbrisees.activity.ActivityManager.describe(player)), false);
+                            return 1;
+                        })))
                 .then(Commands.literal("eclats").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
                     var s = BuildingManager.state().shards;
                     String got = s.obtained.stream().map(id -> id.getPath() + " (" + s.victories.getOrDefault(id, 0) + ")")

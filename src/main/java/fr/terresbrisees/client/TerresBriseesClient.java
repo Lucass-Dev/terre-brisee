@@ -38,7 +38,10 @@ public final class TerresBriseesClient {
         modBus.addListener(TerresBriseesClient::keys);
         modBus.addListener(TerresBriseesClient::layers);
         modBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) ->
-                e.registerEntityRenderer(TerresBrisees.SHARD_BOSS.get(), ShardBossRenderer::create));
+                {
+                    e.registerEntityRenderer(TerresBrisees.SHARD_BOSS.get(), ShardBossRenderer::create);
+                    e.registerEntityRenderer(TerresBrisees.OPTIONAL_BOSS.get(), ShardBossRenderer::create);
+                });
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener(TerresBriseesClient::tick);
         bus.addListener(TerresBriseesClient::interact);
@@ -54,6 +57,9 @@ public final class TerresBriseesClient {
         event.register(Payloads.StorageView.TYPE, (p, ctx) -> ClientState.setStorage(p));
         event.register(Payloads.Progress.TYPE, (p, ctx) -> ClientState.setProgress(p));
         event.register(Payloads.SchematicData.TYPE, (p, ctx) -> ClientState.setSchematic(p));
+        event.register(Payloads.ActivityContent.TYPE, (p, ctx) -> ClientState.setActivities(p));
+        event.register(Payloads.ActivityView.TYPE, (p, ctx) -> ClientState.setActivity(p));
+        event.register(Payloads.OpenFaction.TYPE, (p, ctx) -> Minecraft.getInstance().setScreen(BookScreen.faction(p.faction())));
         event.register(Payloads.Refunds.TYPE, (p, ctx) -> ClientState.setRefunds(p.refunds()));
     }
 

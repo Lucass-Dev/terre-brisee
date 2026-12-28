@@ -12,7 +12,7 @@
     "key": "quest.terres_brisees.coeur_palier.description",
     "args": [
       "@block.minecraft.end_stone",
-      "@entity.minecraft.endermite",
+      "@entity.minecraft.wither_skeleton",
       72
     ]
   },
@@ -24,7 +24,7 @@
     },
     {
       "type": "kill",
-      "entity": "minecraft:endermite",
+      "entity": "minecraft:wither_skeleton",
       "count": 14
     }
   ],

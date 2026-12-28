@@ -1,0 +1,113 @@
+{
+  "name": "activity.terres_brisees.profession.bucheron",
+  "description": "activity.terres_brisees.profession.bucheron.desc",
+  "icon": "minecraft:iron_axe",
+  "order": 1,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 1
+    }
+  ],
+  "sources": [
+    {
+      "type": "break",
+      "targets": [
+        "#minecraft:overworld_natural_logs",
+        "minecraft:crimson_stem",
+        "minecraft:warped_stem"
+      ],
+      "xp": 2
+    }
+  ],
+  "levels": [
+    {
+      "xp": 0,
+      "bonus": 0
+    },
+    {
+      "xp": 50,
+      "bonus": 0.1,
+      "effect": "minecraft:haste",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:oak_sapling",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "xp": 150,
+      "bonus": 0.15,
+      "effect": "minecraft:haste",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "xp": 350,
+      "bonus": 0.2,
+      "effect": "minecraft:haste",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:oak_sapling",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "xp": 700,
+      "bonus": 0.25,
+      "effect": "minecraft:haste",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:emerald",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "xp": 1200,
+      "bonus": 0.3,
+      "effect": "minecraft:haste",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:oak_sapling",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "xp": 2000,
+      "bonus": 0.4,
+      "effect": "minecraft:haste",
+      "amplifier": 1,
+      "reward": [
+        {
+          "item": "minecraft:emerald",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "xp": 3200,
+      "bonus": 0.5,
+      "effect": "minecraft:haste",
+      "amplifier": 1,
+      "reward": [
+        {
+          "item": "minecraft:oak_sapling",
+          "count": 24
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "activity.terres_brisees.contract.morts_errants",
+  "description": "activity.terres_brisees.contract.morts_errants.desc",
+  "order": 0,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 1
+    }
+  ],
+  "target": "minecraft:zombie",
+  "count": 5,
+  "reward": [
+    {
+      "item": "minecraft:emerald",
+      "count": 4
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 4
+    }
+  ],
+  "cooldown_seconds": 300,
+  "faction": "terres_brisees:gardiens",
+  "reputation": 10
+}

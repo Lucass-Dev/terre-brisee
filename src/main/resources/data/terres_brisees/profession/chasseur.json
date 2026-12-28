@@ -1,0 +1,149 @@
+{
+  "name": "activity.terres_brisees.profession.chasseur",
+  "description": "activity.terres_brisees.profession.chasseur.desc",
+  "icon": "minecraft:bow",
+  "order": 3,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 1
+    }
+  ],
+  "sources": [
+    {
+      "type": "kill",
+      "targets": [
+        "minecraft:zombie",
+        "minecraft:husk",
+        "minecraft:drowned",
+        "minecraft:skeleton",
+        "minecraft:stray",
+        "minecraft:bogged",
+        "minecraft:spider",
+        "minecraft:cave_spider",
+        "minecraft:creeper",
+        "minecraft:witch",
+        "minecraft:slime",
+        "minecraft:pillager",
+        "minecraft:vindicator",
+        "minecraft:phantom",
+        "minecraft:enderman",
+        "minecraft:blaze",
+        "minecraft:wither_skeleton",
+        "minecraft:magma_cube",
+        "minecraft:hoglin",
+        "minecraft:piglin",
+        "minecraft:zombified_piglin",
+        "minecraft:guardian",
+        "minecraft:ghast",
+        "minecraft:breeze",
+        "minecraft:shulker",
+        "minecraft:zombie_villager",
+        "minecraft:evoker",
+        "minecraft:ravager"
+      ],
+      "xp": 6
+    },
+    {
+      "type": "kill",
+      "targets": [
+        "minecraft:cow",
+        "minecraft:pig",
+        "minecraft:sheep",
+        "minecraft:chicken",
+        "minecraft:rabbit"
+      ],
+      "xp": 2
+    }
+  ],
+  "levels": [
+    {
+      "xp": 0,
+      "bonus": 0
+    },
+    {
+      "xp": 50,
+      "bonus": 0.1,
+      "effect": "minecraft:strength",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:arrow",
+          "count": 32
+        }
+      ]
+    },
+    {
+      "xp": 150,
+      "bonus": 0.15,
+      "effect": "minecraft:strength",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:golden_apple",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "xp": 350,
+      "bonus": 0.2,
+      "effect": "minecraft:strength",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:arrow",
+          "count": 64
+        }
+      ]
+    },
+    {
+      "xp": 700,
+      "bonus": 0.25,
+      "effect": "minecraft:strength",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:golden_apple",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "xp": 1200,
+      "bonus": 0.3,
+      "effect": "minecraft:strength",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:arrow",
+          "count": 64
+        }
+      ]
+    },
+    {
+      "xp": 2000,
+      "bonus": 0.4,
+      "effect": "minecraft:strength",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:golden_apple",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "xp": 3200,
+      "bonus": 0.5,
+      "effect": "minecraft:strength",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:arrow",
+          "count": 96
+        }
+      ]
+    }
+  ]
+}

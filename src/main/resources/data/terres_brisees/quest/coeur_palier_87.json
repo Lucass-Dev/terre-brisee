@@ -11,7 +11,7 @@
   "description": {
     "key": "quest.terres_brisees.coeur_palier.description",
     "args": [
-      "@item.minecraft.echo_shard",
+      "@item.minecraft.amethyst_shard",
       "@entity.minecraft.phantom",
       87
     ]
@@ -19,8 +19,8 @@
   "objectives": [
     {
       "type": "collect",
-      "item": "minecraft:echo_shard",
-      "count": 1
+      "item": "minecraft:amethyst_shard",
+      "count": 32
     },
     {
       "type": "kill",

@@ -529,7 +529,7 @@ def costs():
         seg('copper_ingot', 11, 100, 32, 0.6, 96), seg('amethyst_shard', 11, 100, 16, 0.4, 56),
         seg('lapis_lazuli', 21, 100, 8, 0.3, 32), seg('emerald', 41, 100, 2, 0.1, 8),
         seg('glowstone_dust', 51, 100, 8, 0.3, 24), seg('blaze_rod', 61, 100, 1, 0.1, 5),
-        seg('echo_shard', 81, 100, 1, 0.05, 2)]})
+        seg('chorus_fruit', 81, 100, 8, 0.4, 16)]})
 
 
 def req(building, a, z, start, every=1, step=0, mx=None):

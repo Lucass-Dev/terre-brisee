@@ -694,4 +694,106 @@ public final class Payloads {
             return TYPE;
         }
     }
+
+    // ------------------------------------------------------------------ activities
+
+    public record ActivityContent(List<fr.terresbrisees.data.Activities.Source> sources) implements CustomPacketPayload {
+        public static final Type<ActivityContent> TYPE = Payloads.type("activity_content");
+        public static final StreamCodec<RegistryFriendlyByteBuf, ActivityContent> CODEC = codec((b, p) -> writeList(b, p.sources, (bb, s) -> {
+            bb.writeUtf(s.kind());
+            bb.writeIdentifier(s.id());
+            bb.writeUtf(s.json(), 1 << 18);
+        }), b -> new ActivityContent(readList(b, bb -> new fr.terresbrisees.data.Activities.Source(bb.readUtf(), bb.readIdentifier(),
+                bb.readUtf(1 << 18)))));
+
+        @Override
+        public Type<ActivityContent> type() {
+            return TYPE;
+        }
+    }
+
+    private static void writeInts(FriendlyByteBuf b, Map<Identifier, Integer> m) {
+        b.writeVarInt(m.size());
+        m.forEach((k, v) -> {
+            b.writeIdentifier(k);
+            b.writeVarInt(v);
+        });
+    }
+
+    private static Map<Identifier, Integer> readInts(FriendlyByteBuf b) {
+        int n = b.readVarInt();
+        Map<Identifier, Integer> m = new HashMap<>();
+        for (int i = 0; i < n; i++) {
+            m.put(b.readIdentifier(), b.readVarInt());
+        }
+        return m;
+    }
+
+    private static void writeOpt(FriendlyByteBuf b, Identifier id) {
+        b.writeBoolean(id != null);
+        if (id != null) {
+            b.writeIdentifier(id);
+        }
+    }
+
+    private static Identifier readOpt(FriendlyByteBuf b) {
+        return b.readBoolean() ? b.readIdentifier() : null;
+    }
+
+    /** Cooldowns are seconds left when the view was sent. */
+    public record ActivityView(Map<Identifier, Integer> reputation, Map<Identifier, Integer> requests, Identifier profession,
+            Map<Identifier, Integer> xp, Identifier contract, int kills, Map<Identifier, Integer> contractsDone,
+            Map<Identifier, Integer> contractCooldowns, List<Identifier> activeBosses, Map<Identifier, Integer> victories,
+            Map<Identifier, Integer> bossCooldowns) implements CustomPacketPayload {
+        public static final ActivityView EMPTY = new ActivityView(Map.of(), Map.of(), null, Map.of(), null, 0, Map.of(), Map.of(),
+                List.of(), Map.of(), Map.of());
+        public static final Type<ActivityView> TYPE = Payloads.type("activity_view");
+        public static final StreamCodec<RegistryFriendlyByteBuf, ActivityView> CODEC = codec((b, p) -> {
+            writeInts(b, p.reputation);
+            writeInts(b, p.requests);
+            writeOpt(b, p.profession);
+            writeInts(b, p.xp);
+            writeOpt(b, p.contract);
+            b.writeVarInt(p.kills);
+            writeInts(b, p.contractsDone);
+            writeInts(b, p.contractCooldowns);
+            writeList(b, p.activeBosses, FriendlyByteBuf::writeIdentifier);
+            writeInts(b, p.victories);
+            writeInts(b, p.bossCooldowns);
+        }, b -> new ActivityView(readInts(b), readInts(b), readOpt(b), readInts(b), readOpt(b), b.readVarInt(), readInts(b), readInts(b),
+                readList(b, FriendlyByteBuf::readIdentifier), readInts(b), readInts(b)));
+
+        @Override
+        public Type<ActivityView> type() {
+            return TYPE;
+        }
+    }
+
+    /** Opens the book on a faction, after the player talked to its representative. */
+    public record OpenFaction(Identifier faction) implements CustomPacketPayload {
+        public static final Type<OpenFaction> TYPE = Payloads.type("open_faction");
+        public static final StreamCodec<RegistryFriendlyByteBuf, OpenFaction> CODEC = codec((b, p) -> b.writeIdentifier(p.faction),
+                b -> new OpenFaction(b.readIdentifier()));
+
+        @Override
+        public Type<OpenFaction> type() {
+            return TYPE;
+        }
+    }
+
+    public enum ActivityKind { FULFILL, TRADE, CHOOSE_PROFESSION, ACCEPT_CONTRACT, ABANDON_CONTRACT, SUMMON_BOSS }
+
+    public record ActivityAction(ActivityKind kind, Identifier id, int index) implements CustomPacketPayload {
+        public static final Type<ActivityAction> TYPE = Payloads.type("activity_action");
+        public static final StreamCodec<RegistryFriendlyByteBuf, ActivityAction> CODEC = codec((b, p) -> {
+            b.writeEnum(p.kind);
+            b.writeIdentifier(p.id);
+            b.writeVarInt(p.index);
+        }, b -> new ActivityAction(b.readEnum(ActivityKind.class), b.readIdentifier(), b.readVarInt()));
+
+        @Override
+        public Type<ActivityAction> type() {
+            return TYPE;
+        }
+    }
 }

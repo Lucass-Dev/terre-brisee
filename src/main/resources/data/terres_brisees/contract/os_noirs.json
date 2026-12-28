@@ -1,0 +1,26 @@
+{
+  "name": "activity.terres_brisees.contract.os_noirs",
+  "description": "activity.terres_brisees.contract.os_noirs.desc",
+  "order": 10,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 40
+    }
+  ],
+  "target": "minecraft:wither_skeleton",
+  "count": 5,
+  "reward": [
+    {
+      "item": "minecraft:emerald",
+      "count": 14
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 2
+    }
+  ],
+  "cooldown_seconds": 300,
+  "faction": "terres_brisees:gardiens",
+  "reputation": 20
+}

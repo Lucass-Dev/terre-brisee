@@ -35,7 +35,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 public class BookScreen extends BaseScreen {
-    private enum Tab { STORY, BUILDINGS, QUESTS, PROGRESS, STORAGE }
+    private enum Tab { STORY, BUILDINGS, QUESTS, PROGRESS, ACTIVITIES, STORAGE }
 
     private static Tab lastTab = Tab.STORY;
     private static int lastPage;
@@ -54,6 +54,31 @@ public class BookScreen extends BaseScreen {
             tab = Tab.BUILDINGS;
             selected = ClientState.SITES.values().stream().filter(s -> s.vote() != null).findFirst().get().building();
         }
+    }
+
+    private final ActivitiesPanel activities = new ActivitiesPanel(this);
+
+    public static BookScreen faction(Identifier id) {
+        BookScreen screen = new BookScreen();
+        screen.select(Tab.ACTIVITIES);
+        screen.activities.showFaction(id);
+        return screen;
+    }
+
+    net.minecraft.client.gui.Font font() {
+        return font;
+    }
+
+    net.minecraft.world.entity.player.Player player() {
+        return minecraft.player;
+    }
+
+    void close() {
+        minecraft.setScreen(null);
+    }
+
+    void ask(Component title, Component message, Component yes, Runnable action) {
+        minecraft.setScreen(new ConfirmScreen(this, title, message, yes, action));
     }
 
     private static Component t(String key, Object... args) {
@@ -75,6 +100,11 @@ public class BookScreen extends BaseScreen {
         if (progressOpen) {
             tabs.add(Tab.PROGRESS);
         }
+        if (!ClientState.activities.isEmpty()) {
+            tabs.add(Tab.ACTIVITIES);
+        } else if (tab == Tab.ACTIVITIES) {
+            tab = Tab.STORY;
+        }
         tabs.add(Tab.STORAGE);
         int tw = (w - 2) / tabs.size();
         for (int i = 0; i < tabs.size(); i++) {
@@ -89,6 +119,7 @@ public class BookScreen extends BaseScreen {
             case BUILDINGS -> drawBuildings(g, cx, cy, cw, ch);
             case QUESTS -> drawQuests(g, cx, cy, cw, ch);
             case PROGRESS -> drawProgress(g, cx, cy, cw, ch);
+            case ACTIVITIES -> activities.draw(g, cx, cy, cw, ch);
             case STORAGE -> drawStorage(g, cx, cy, cw, ch);
         }
     }
@@ -102,6 +133,7 @@ public class BookScreen extends BaseScreen {
                 yield n == 0 ? t("tab.quests") : t("tab.quests_count", n);
             }
             case PROGRESS -> t("tab.progress");
+            case ACTIVITIES -> t("tab.activities");
             case STORAGE -> ClientState.refunds.isEmpty() ? t("tab.storage") : t("tab.storage_pending", ClientState.refunds.size());
         };
     }
@@ -1037,6 +1069,10 @@ public class BookScreen extends BaseScreen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
+        if (tab == Tab.ACTIVITIES) {
+            activities.scroll(-(int) Math.signum(sy));
+            return true;
+        }
         if (tab == Tab.QUESTS) {
             listScroll = Math.max(0, listScroll - (int) Math.signum(sy));
             return true;

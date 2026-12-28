@@ -1,0 +1,74 @@
+{
+  "description": "activity.terres_brisees.boss.colosse_des_moissons.desc",
+  "icon": "minecraft:hay_block",
+  "order": 1,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 10
+    }
+  ],
+  "dimension": "minecraft:overworld",
+  "color": "jaune",
+  "offering": [
+    {
+      "item": "minecraft:hay_block",
+      "count": 4
+    },
+    {
+      "item": "minecraft:pumpkin",
+      "count": 4
+    }
+  ],
+  "cooldown_seconds": 600,
+  "village_distance": 48,
+  "faction": "terres_brisees:moissonneurs",
+  "reputation": 25,
+  "loot_preview": [
+    {
+      "item": "minecraft:diamond",
+      "count": 2
+    },
+    {
+      "item": "minecraft:golden_carrot",
+      "count": 12
+    },
+    {
+      "item": "minecraft:emerald",
+      "count": 8
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 8
+    }
+  ],
+  "boss": {
+    "name": "activity.terres_brisees.boss.colosse_des_moissons",
+    "model": "terres_brisees:gardien_optionnel_colosse_des_moissons",
+    "scale": 1.2,
+    "health": 120,
+    "damage": 6,
+    "speed": 0.24,
+    "armor": 4,
+    "scaling": {
+      "health": 0.08,
+      "damage": 0.04,
+      "loot_rolls": 0.25
+    },
+    "enrage_at": 0.5,
+    "slam": {
+      "interval": 140,
+      "radius": 4,
+      "damage": 6
+    },
+    "minion": "minecraft:spider",
+    "minions": 2,
+    "loot_table": "terres_brisees:optional_boss/colosse_des_moissons",
+    "ability": {
+      "type": "nova",
+      "interval": 160,
+      "power": 6,
+      "radius": 5
+    }
+  }
+}

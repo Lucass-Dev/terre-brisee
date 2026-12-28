@@ -486,7 +486,7 @@ public final class ProgressionManager {
     }
 
     /** The nearest place around {@code at} where a player can stand. */
-    private static BlockPos landing(ServerLevel level, BlockPos at) {
+    public static BlockPos landing(ServerLevel level, BlockPos at) {
         for (int d = 0; d <= 8; d++) {
             for (int dy : d == 0 ? new int[] {0} : new int[] {d, -d}) {
                 BlockPos p = at.above(dy);

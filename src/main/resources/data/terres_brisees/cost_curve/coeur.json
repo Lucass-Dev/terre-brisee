@@ -73,13 +73,13 @@
       "max": 5
     },
     {
-      "item": "minecraft:echo_shard",
+      "item": "minecraft:chorus_fruit",
       "from": 81,
       "to": 100,
-      "base": 1,
-      "per_level": 0.05,
+      "base": 8,
+      "per_level": 0.4,
       "growth": 1.0,
-      "max": 2
+      "max": 16
     }
   ]
 }

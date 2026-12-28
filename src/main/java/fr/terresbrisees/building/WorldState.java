@@ -3,6 +3,7 @@ package fr.terresbrisees.building;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import fr.terresbrisees.TerresBrisees;
+import fr.terresbrisees.activity.ActivityState;
 import fr.terresbrisees.progression.ProgressState;
 import fr.terresbrisees.shard.ShardState;
 import fr.terresbrisees.storage.Refund;
@@ -22,7 +23,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 
 /** Shared server state, saved with the world. */
 public final class WorldState extends SavedData {
-    public static final int VERSION = 4;
+    public static final int VERSION = 5;
 
     public static final Codec<WorldState> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.INT.optionalFieldOf("version", VERSION).forGetter(s -> VERSION),
@@ -32,7 +33,8 @@ public final class WorldState extends SavedData {
             Refund.CODEC.listOf().optionalFieldOf("refunds", List.of()).forGetter(s -> List.copyOf(s.refunds)),
             Codec.INT.optionalFieldOf("next_refund", 1).forGetter(s -> s.nextRefund),
             ProgressState.CODEC.optionalFieldOf("progress").forGetter(s -> java.util.Optional.of(s.progress)),
-            ShardState.CODEC.optionalFieldOf("shards").forGetter(s -> java.util.Optional.of(s.shards))
+            ShardState.CODEC.optionalFieldOf("shards").forGetter(s -> java.util.Optional.of(s.shards)),
+            ActivityState.CODEC.optionalFieldOf("activities").forGetter(s -> java.util.Optional.of(s.activities))
     ).apply(i, WorldState::new));
 
     public static final SavedDataType<WorldState> TYPE =
@@ -45,15 +47,17 @@ public final class WorldState extends SavedData {
     public int nextRefund = 1;
     public final ProgressState progress;
     public final ShardState shards;
+    public final ActivityState activities;
 
     public WorldState() {
         storage = new Storage();
         progress = new ProgressState();
         shards = new ShardState();
+        activities = new ActivityState();
     }
 
     private WorldState(int version, List<Site> sites, List<UUID> recipients, java.util.Optional<Storage> storage,
-            List<Refund> refunds, int nextRefund, java.util.Optional<ProgressState> progress, java.util.Optional<ShardState> shards) {
+            List<Refund> refunds, int nextRefund, java.util.Optional<ProgressState> progress, java.util.Optional<ShardState> shards, java.util.Optional<ActivityState> activities) {
         if (version > VERSION) {
             TerresBrisees.LOGGER.warn("Sauvegarde au format {} plus récent que {}", version, VERSION);
         }
@@ -66,6 +70,7 @@ public final class WorldState extends SavedData {
         this.nextRefund = nextRefund;
         this.progress = progress.orElseGet(ProgressState::new);
         this.shards = shards.orElseGet(ShardState::new);
+        this.activities = activities.orElseGet(ActivityState::new);
     }
 
     public static WorldState get(MinecraftServer server) {

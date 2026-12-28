@@ -1,0 +1,26 @@
+{
+  "name": "activity.terres_brisees.contract.noyes_de_la_rive",
+  "description": "activity.terres_brisees.contract.noyes_de_la_rive.desc",
+  "order": 5,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 10
+    }
+  ],
+  "target": "minecraft:drowned",
+  "count": 4,
+  "reward": [
+    {
+      "item": "minecraft:emerald",
+      "count": 6
+    },
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 12
+    }
+  ],
+  "cooldown_seconds": 300,
+  "faction": "terres_brisees:arpenteurs",
+  "reputation": 12
+}

@@ -14,13 +14,17 @@ public final class ModNetwork {
     private ModNetwork() {}
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar r = event.registrar("4");
+        PayloadRegistrar r = event.registrar("5");
         r.playToClient(Payloads.Content.TYPE, Payloads.Content.CODEC);
         r.playToClient(Payloads.Sites.TYPE, Payloads.Sites.CODEC);
         r.playToClient(Payloads.StorageView.TYPE, Payloads.StorageView.CODEC);
         r.playToClient(Payloads.Refunds.TYPE, Payloads.Refunds.CODEC);
         r.playToClient(Payloads.Progress.TYPE, Payloads.Progress.CODEC);
         r.playToClient(Payloads.SchematicData.TYPE, Payloads.SchematicData.CODEC);
+        r.playToClient(Payloads.ActivityContent.TYPE, Payloads.ActivityContent.CODEC);
+        r.playToClient(Payloads.ActivityView.TYPE, Payloads.ActivityView.CODEC);
+        r.playToClient(Payloads.OpenFaction.TYPE, Payloads.OpenFaction.CODEC);
+        toServer(r, Payloads.ActivityAction.TYPE, Payloads.ActivityAction.CODEC, fr.terresbrisees.activity.ActivityManager::handle);
         toServer(r, Payloads.RequestSchematic.TYPE, Payloads.RequestSchematic.CODEC,
                 (pl, p) -> BuildingManager.sendSchematic(pl, p.building(), p.level()));
         toServer(r, Payloads.ProgressAction.TYPE, Payloads.ProgressAction.CODEC, (pl, p) -> {

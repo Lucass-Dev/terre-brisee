@@ -1,0 +1,26 @@
+{
+  "name": "activity.terres_brisees.contract.toiles_du_grenier",
+  "description": "activity.terres_brisees.contract.toiles_du_grenier.desc",
+  "order": 2,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 1
+    }
+  ],
+  "target": "minecraft:spider",
+  "count": 5,
+  "reward": [
+    {
+      "item": "minecraft:emerald",
+      "count": 3
+    },
+    {
+      "item": "minecraft:bread",
+      "count": 8
+    }
+  ],
+  "cooldown_seconds": 300,
+  "faction": "terres_brisees:moissonneurs",
+  "reputation": 10
+}

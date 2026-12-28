@@ -1,0 +1,125 @@
+{
+  "name": "activity.terres_brisees.profession.forgeron",
+  "description": "activity.terres_brisees.profession.forgeron.desc",
+  "icon": "minecraft:blast_furnace",
+  "order": 5,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 1
+    }
+  ],
+  "sources": [
+    {
+      "type": "smelt",
+      "targets": [
+        "minecraft:iron_ingot",
+        "minecraft:gold_ingot",
+        "minecraft:copper_ingot",
+        "minecraft:netherite_scrap"
+      ],
+      "xp": 2
+    },
+    {
+      "type": "craft",
+      "targets": [
+        "#minecraft:pickaxes",
+        "#minecraft:axes",
+        "#minecraft:swords",
+        "#minecraft:shovels",
+        "#minecraft:hoes"
+      ],
+      "xp": 10
+    }
+  ],
+  "levels": [
+    {
+      "xp": 0,
+      "bonus": 0
+    },
+    {
+      "xp": 50,
+      "bonus": 0.1,
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "xp": 150,
+      "bonus": 0.15,
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "xp": 350,
+      "bonus": 0.2,
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "xp": 700,
+      "bonus": 0.25,
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "xp": 1200,
+      "bonus": 0.3,
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "xp": 2000,
+      "bonus": 0.4,
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "xp": 3200,
+      "bonus": 0.5,
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 18
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "name": "activity.terres_brisees.faction.artisans",
+  "description": "activity.terres_brisees.faction.artisans.desc",
+  "icon": "minecraft:anvil",
+  "order": 2,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 1
+    }
+  ],
+  "npc": {
+    "name": "activity.terres_brisees.faction.artisans.npc",
+    "building": "terres_brisees:mairie",
+    "profession": "minecraft:toolsmith",
+    "offset": 3
+  },
+  "ranks": [
+    {
+      "reputation": 0,
+      "name": "activity.terres_brisees.rank.0"
+    },
+    {
+      "reputation": 30,
+      "name": "activity.terres_brisees.rank.30"
+    },
+    {
+      "reputation": 80,
+      "name": "activity.terres_brisees.rank.80"
+    },
+    {
+      "reputation": 160,
+      "name": "activity.terres_brisees.rank.160"
+    },
+    {
+      "reputation": 300,
+      "name": "activity.terres_brisees.rank.300"
+    }
+  ],
+  "requests": [
+    {
+      "name": "activity.terres_brisees.faction.artisans.request.0",
+      "reputation": 0,
+      "items": [
+        {
+          "item": "minecraft:coal",
+          "count": 24
+        }
+      ],
+      "gain": 10,
+      "reward": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "name": "activity.terres_brisees.faction.artisans.request.1",
+      "reputation": 0,
+      "items": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 16
+        }
+      ],
+      "gain": 10,
+      "reward": [
+        {
+          "item": "minecraft:emerald",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "activity.terres_brisees.faction.artisans.request.2",
+      "reputation": 0,
+      "items": [
+        {
+          "item": "minecraft:stone_bricks",
+          "count": 32
+        }
+      ],
+      "gain": 12,
+      "reward": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "activity.terres_brisees.faction.artisans.request.3",
+      "reputation": 80,
+      "items": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 12
+        }
+      ],
+      "gain": 20,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "activity.terres_brisees.faction.artisans.request.4",
+      "reputation": 160,
+      "items": [
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 24
+        }
+      ],
+      "gain": 30,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "trades": [
+    {
+      "reputation": 30,
+      "cost": [
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        }
+      ],
+      "reward": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "reputation": 80,
+      "cost": [
+        {
+          "item": "minecraft:emerald",
+          "count": 8
+        }
+      ],
+      "reward": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "reputation": 160,
+      "cost": [
+        {
+          "item": "minecraft:emerald",
+          "count": 14
+        }
+      ],
+      "reward": [
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 32
+        }
+      ]
+    },
+    {
+      "reputation": 300,
+      "cost": [
+        {
+          "item": "minecraft:emerald",
+          "count": 32
+        }
+      ],
+      "reward": [
+        {
+          "item": "minecraft:netherite_scrap",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

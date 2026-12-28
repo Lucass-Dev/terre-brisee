@@ -61,8 +61,8 @@
         "item": "minecraft:end_stone",
         "item_name": "@block.minecraft.end_stone",
         "count": 48,
-        "mob": "minecraft:endermite",
-        "mob_name": "@entity.minecraft.endermite",
+        "mob": "minecraft:wither_skeleton",
+        "mob_name": "@entity.minecraft.wither_skeleton",
         "kills": 14
       }
     },

@@ -1,0 +1,26 @@
+{
+  "name": "activity.terres_brisees.contract.gibier_du_festin",
+  "description": "activity.terres_brisees.contract.gibier_du_festin.desc",
+  "order": 4,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 1
+    }
+  ],
+  "target": "minecraft:cow",
+  "count": 6,
+  "reward": [
+    {
+      "item": "minecraft:emerald",
+      "count": 3
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 6
+    }
+  ],
+  "cooldown_seconds": 300,
+  "faction": "terres_brisees:moissonneurs",
+  "reputation": 8
+}

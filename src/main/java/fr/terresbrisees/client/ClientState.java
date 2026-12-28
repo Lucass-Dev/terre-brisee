@@ -152,7 +152,29 @@ public final class ClientState {
         return pr != null && met(pr.unlock());
     }
 
+    public static fr.terresbrisees.data.Activities activities = fr.terresbrisees.data.Activities.EMPTY;
+    public static Payloads.ActivityView activity = Payloads.ActivityView.EMPTY;
+    public static long activityTime;
+
+    public static void setActivities(Payloads.ActivityContent c) {
+        activities = fr.terresbrisees.data.ActivityLoader.parse(c.sources(), null);
+        revision++;
+    }
+
+    public static void setActivity(Payloads.ActivityView v) {
+        activity = v;
+        activityTime = System.currentTimeMillis();
+        revision++;
+    }
+
+    public static int cooldown(Map<Identifier, Integer> cooldowns, Identifier id) {
+        int left = cooldowns.getOrDefault(id, 0);
+        return left <= 0 ? 0 : (int) Math.max(0, left - (System.currentTimeMillis() - activityTime) / 1000);
+    }
+
     public static void clear() {
+        activities = fr.terresbrisees.data.Activities.EMPTY;
+        activity = Payloads.ActivityView.EMPTY;
         content = ContentLoader.Content.EMPTY;
         SITES.clear();
         storage = new Payloads.StorageView(0, 0, List.of());

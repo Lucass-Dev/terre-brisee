@@ -72,6 +72,9 @@ public final class TerresBrisees {
     public static final DeferredHolder<EntityType<?>, EntityType<ShardBoss>> SHARD_BOSS = ENTITIES.registerEntityType("boss_eclat",
             ShardBoss::new, MobCategory.MONSTER, b -> b.sized(1.2f, 2.6f).fireImmune().noLootTable().clientTrackingRange(10));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<ShardBoss>> OPTIONAL_BOSS = ENTITIES.registerEntityType("boss_optionnel",
+            ShardBoss::new, MobCategory.MONSTER, b -> b.sized(1.2f, 2.6f).fireImmune().noLootTable().clientTrackingRange(10));
+
     public static Item shard(ShardColor c) {
         return SHARDS.get(c).get();
     }
@@ -80,7 +83,10 @@ public final class TerresBrisees {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
-        modBus.addListener((EntityAttributeCreationEvent e) -> e.put(SHARD_BOSS.get(), ShardBoss.attributes().build()));
+        modBus.addListener((EntityAttributeCreationEvent e) -> {
+            e.put(SHARD_BOSS.get(), ShardBoss.attributes().build());
+            e.put(OPTIONAL_BOSS.get(), ShardBoss.attributes().build());
+        });
         modBus.addListener(ModNetwork::register);
         modBus.addListener(ExternalDataPack::register);
         modBus.addListener(TerresBrisees::creativeTab);
@@ -92,6 +98,7 @@ public final class TerresBrisees {
         Protection.register(bus);
         fr.terresbrisees.progression.ProgressionManager.register(bus);
         DungeonManager.register(bus);
+        fr.terresbrisees.activity.ActivityManager.register(bus);
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {

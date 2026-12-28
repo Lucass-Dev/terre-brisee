@@ -1,0 +1,74 @@
+{
+  "description": "activity.terres_brisees.boss.forgeron_dechu.desc",
+  "icon": "minecraft:anvil",
+  "order": 2,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 20
+    }
+  ],
+  "dimension": "minecraft:overworld",
+  "color": "orange",
+  "offering": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 16
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 8
+    }
+  ],
+  "cooldown_seconds": 600,
+  "village_distance": 48,
+  "faction": "terres_brisees:artisans",
+  "reputation": 30,
+  "loot_preview": [
+    {
+      "item": "minecraft:diamond",
+      "count": 3
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 12
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 16
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    }
+  ],
+  "boss": {
+    "name": "activity.terres_brisees.boss.forgeron_dechu",
+    "model": "terres_brisees:gardien_optionnel_forgeron_dechu",
+    "scale": 1.2,
+    "health": 160,
+    "damage": 8,
+    "speed": 0.26,
+    "armor": 8,
+    "scaling": {
+      "health": 0.08,
+      "damage": 0.04,
+      "loot_rolls": 0.25
+    },
+    "enrage_at": 0.5,
+    "slam": {
+      "interval": 140,
+      "radius": 4,
+      "damage": 8
+    },
+    "minion": "minecraft:skeleton",
+    "minions": 2,
+    "loot_table": "terres_brisees:optional_boss/forgeron_dechu",
+    "ability": {
+      "type": "strike",
+      "interval": 140,
+      "power": 8,
+      "radius": 3
+    }
+  }
+}
