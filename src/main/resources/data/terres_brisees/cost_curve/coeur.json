@@ -1,6 +1,85 @@
 {
   "segments": [
-    { "item": "minecraft:copper_ingot", "from": 1, "to": 100, "base": 6, "per_level": 2, "growth": 1.02, "max": 256 },
-    { "item": "minecraft:amethyst_shard", "from": 4, "to": 100, "base": 4, "per_level": 1.5, "growth": 1.02, "max": 192 }
+    {
+      "item": "minecraft:copper_ingot",
+      "from": 1,
+      "to": 10,
+      "base": 6,
+      "per_level": 2,
+      "growth": 1.02,
+      "max": 256
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "from": 4,
+      "to": 10,
+      "base": 4,
+      "per_level": 1.5,
+      "growth": 1.02,
+      "max": 192
+    },
+    {
+      "item": "minecraft:copper_ingot",
+      "from": 11,
+      "to": 100,
+      "base": 32,
+      "per_level": 0.6,
+      "growth": 1.0,
+      "max": 96
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "from": 11,
+      "to": 100,
+      "base": 16,
+      "per_level": 0.4,
+      "growth": 1.0,
+      "max": 56
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "from": 21,
+      "to": 100,
+      "base": 8,
+      "per_level": 0.3,
+      "growth": 1.0,
+      "max": 32
+    },
+    {
+      "item": "minecraft:emerald",
+      "from": 41,
+      "to": 100,
+      "base": 2,
+      "per_level": 0.1,
+      "growth": 1.0,
+      "max": 8
+    },
+    {
+      "item": "minecraft:glowstone_dust",
+      "from": 51,
+      "to": 100,
+      "base": 8,
+      "per_level": 0.3,
+      "growth": 1.0,
+      "max": 24
+    },
+    {
+      "item": "minecraft:blaze_rod",
+      "from": 61,
+      "to": 100,
+      "base": 1,
+      "per_level": 0.1,
+      "growth": 1.0,
+      "max": 5
+    },
+    {
+      "item": "minecraft:echo_shard",
+      "from": 81,
+      "to": 100,
+      "base": 1,
+      "per_level": 0.05,
+      "growth": 1.0,
+      "max": 2
+    }
   ]
 }

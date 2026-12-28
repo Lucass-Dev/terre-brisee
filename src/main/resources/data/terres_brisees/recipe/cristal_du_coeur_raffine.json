@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "E": "#terres_brisees:eclats",
+    "A": "minecraft:amethyst_block",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "AGA",
+    "GEG",
+    "AGA"
+  ],
+  "result": {
+    "id": "terres_brisees:cristal_du_coeur",
+    "count": 24
+  }
+}

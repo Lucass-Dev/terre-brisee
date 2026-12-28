@@ -243,7 +243,7 @@ public class BookScreen extends BaseScreen {
         List<Payloads.Material> materials;
         if (site == null) {
             Schematic sc = ClientState.schematic(def, lv);
-            materials = sc == null ? List.of() : sorted(sc.materials());
+            materials = sc == null ? List.of() : plan(null, sc);
         } else {
             materials = site.remaining();
         }
@@ -312,13 +312,25 @@ public class BookScreen extends BaseScreen {
         }
         cy = drawRequirements(g, next, dx, cy, dw);
         Schematic from = ClientState.schematic(def, lv), to = ClientState.schematic(def, next);
-        drawPlan(g, t("upgrade_materials"), from == null || to == null ? List.of() : sorted(upgradeMaterials(from, to)),
+        drawPlan(g, t("upgrade_materials"), from == null || to == null ? List.of() : plan(from, to),
                 next, dx, cy, dw, actionY);
         boolean ok = unlocked && next.requires().stream().allMatch(ClientState::met);
         button(g, dx + bw + 4, actionY, dw - bw - 4, 18, t("upgrade_to", next.level()), ok, () -> minecraft.setScreen(
                 new ConfirmScreen(this, t("confirm_upgrade_title"),
                         t("confirm_upgrade", Component.translatable(def.name()), next.level()), t("confirm"),
                         () -> act(Payloads.ActionKind.UPGRADE, id))));
+    }
+
+    private Schematic planFrom, planTo;
+    private List<Payloads.Material> planMaterials = List.of();
+
+    private List<Payloads.Material> plan(Schematic from, Schematic to) {
+        if (from != planFrom || to != planTo) {
+            planFrom = from;
+            planTo = to;
+            planMaterials = sorted(from == null ? to.materials() : upgradeMaterials(from, to));
+        }
+        return planMaterials;
     }
 
     private static Map<Item, Integer> upgradeMaterials(Schematic from, Schematic to) {
@@ -355,6 +367,31 @@ public class BookScreen extends BaseScreen {
     }
 
     private int drawRequirements(GuiGraphicsExtractor g, BuildingDefinition.Level lv, int x, int y, int w) {
+        if (lv.requires().size() > 3) {
+            // Many prerequisites: list the missing ones and sum up the rest.
+            List<BuildingDefinition.Requirement> missing = lv.requires().stream().filter(q -> !ClientState.met(q)).toList();
+            for (int i = 0; i < Math.min(2, missing.size()); i++) {
+                var q = missing.get(i);
+                g.text(font, Theme.fit(font, t("requires", ClientState.name(q.building()), q.level()).getString(), w), x, y, Theme.BAD, false);
+                y += 11;
+            }
+            int met = lv.requires().size() - missing.size();
+            g.text(font, Theme.fit(font, t("requires_summary", met, lv.requires().size()).getString(), w), x, y,
+                    missing.isEmpty() ? Theme.GOOD : Theme.MUTED, false);
+            if (hovered(x, y, w, 10)) {
+                MutableComponent tip = Component.empty();
+                for (int i = 0; i < lv.requires().size(); i++) {
+                    var q = lv.requires().get(i);
+                    if (i > 0) {
+                        tip.append("\n");
+                    }
+                    tip.append(t("requires", ClientState.name(q.building()), q.level()).copy()
+                            .withStyle(ClientState.met(q) ? net.minecraft.ChatFormatting.GREEN : net.minecraft.ChatFormatting.RED));
+                }
+                g.setTooltipForNextFrame(font, font.split(tip, 220), mouseX, mouseY);
+            }
+            return y + 11;
+        }
         for (var r : lv.requires()) {
             boolean ok = ClientState.met(r);
             g.text(font, Theme.fit(font, t("requires", ClientState.name(r.building()), r.level()).getString(), w),
@@ -366,7 +403,20 @@ public class BookScreen extends BaseScreen {
 
     private void drawPlan(GuiGraphicsExtractor g, Component label, List<Payloads.Material> materials,
             BuildingDefinition.Level lv, int dx, int cy, int dw, int bottom) {
-        int costH = lv.cost().isEmpty() ? 0 : 18;
+        Component head = t("validation_cost");
+        int startX = dx + font.width(head) + 6;
+        int rows = 1, probe = startX;
+        if (lv.cost().size() > 1) {
+            for (BuildingDefinition.Cost c : lv.cost()) {
+                int cw = 22 + font.width(String.valueOf(c.count()));
+                if (probe + cw > dx + dw && probe > dx) {
+                    rows++;
+                    probe = dx;
+                }
+                probe += cw;
+            }
+        }
+        int costH = lv.cost().isEmpty() ? 0 : 18 * rows;
         int listBottom = bottom - 4 - costH;
         g.text(font, label, dx, cy, Theme.ACCENT, false);
         cy += 11;
@@ -378,11 +428,15 @@ public class BookScreen extends BaseScreen {
         }
         if (!lv.cost().isEmpty()) {
             int ky = listBottom + 1;
-            Component head = t("validation_cost");
             g.text(font, head, dx, ky + 4, Theme.ACCENT, false);
-            int kx = dx + font.width(head) + 6;
+            int kx = startX;
             for (BuildingDefinition.Cost c : lv.cost()) {
                 ItemStack stack = new ItemStack(c.item());
+                int cw = 22 + font.width(String.valueOf(c.count()));
+                if (lv.cost().size() > 1 && kx + cw > dx + dw && kx > dx) {
+                    kx = dx;
+                    ky += 18;
+                }
                 g.item(stack, kx, ky);
                 int have = BuildingManager.count(minecraft.player.getInventory(), c.item());
                 boolean ok = have >= c.count() || minecraft.player.hasInfiniteMaterials();
@@ -392,7 +446,7 @@ public class BookScreen extends BaseScreen {
                 if (hovered(kx, ky, 18 + font.width(text), 16)) {
                     g.setTooltipForNextFrame(font, Component.literal(c.count() + " × ").append(stack.getHoverName()), mouseX, mouseY);
                 }
-                kx += 24 + font.width(text);
+                kx += 22 + font.width(text);
             }
         }
     }
@@ -729,8 +783,9 @@ public class BookScreen extends BaseScreen {
     private void selectTrack(BuildingDefinition d, ProgressionDefinition pr) {
         track = d.id();
         expanded.clear();
-        expanded.add(Math.min(ClientState.levelOf(d.id()), d.maxLevel() - 1) / pr.sliceSize());
-        scroll = 0;
+        int current = Math.min(ClientState.levelOf(d.id()), d.maxLevel() - 1) / pr.sliceSize();
+        expanded.add(current);
+        scroll = current;
     }
 
     private int drawComfort(GuiGraphicsExtractor g, ComfortDefinition cd, int x, int y, int w) {
@@ -942,7 +997,10 @@ public class BookScreen extends BaseScreen {
 
     private void confirm(BuildingDefinition def, BuildingDefinition.Level lv) {
         MutableComponent msg = Component.translatable("gui.terres_brisees.confirm_validate", Component.translatable(def.name()));
-        if (!lv.cost().isEmpty()) {
+        if (lv.cost().size() > 6) {
+            int total = lv.cost().stream().mapToInt(BuildingDefinition.Cost::count).sum();
+            msg.append("\n\n").append(t("confirm_cost", t("cost_summary", total, lv.cost().size())));
+        } else if (!lv.cost().isEmpty()) {
             MutableComponent costs = Component.empty();
             for (int i = 0; i < lv.cost().size(); i++) {
                 BuildingDefinition.Cost c = lv.cost().get(i);

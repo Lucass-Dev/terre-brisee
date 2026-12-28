@@ -1,6 +1,85 @@
 {
   "segments": [
-    { "item": "minecraft:iron_ingot", "from": 1, "to": 100, "base": 4, "per_level": 1.5, "growth": 1.02, "max": 256 },
-    { "item": "minecraft:gold_ingot", "from": 6, "to": 100, "base": 2, "per_level": 1, "growth": 1.02, "max": 128 }
+    {
+      "item": "minecraft:iron_ingot",
+      "from": 1,
+      "to": 10,
+      "base": 4,
+      "per_level": 1.5,
+      "growth": 1.02,
+      "max": 256
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "from": 6,
+      "to": 10,
+      "base": 2,
+      "per_level": 1,
+      "growth": 1.02,
+      "max": 128
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "from": 11,
+      "to": 100,
+      "base": 24,
+      "per_level": 0.6,
+      "growth": 1.0,
+      "max": 80
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "from": 11,
+      "to": 100,
+      "base": 8,
+      "per_level": 0.3,
+      "growth": 1.0,
+      "max": 36
+    },
+    {
+      "item": "minecraft:redstone",
+      "from": 21,
+      "to": 100,
+      "base": 8,
+      "per_level": 0.3,
+      "growth": 1.0,
+      "max": 32
+    },
+    {
+      "item": "minecraft:diamond",
+      "from": 31,
+      "to": 100,
+      "base": 1,
+      "per_level": 0.06,
+      "growth": 1.0,
+      "max": 6
+    },
+    {
+      "item": "minecraft:quartz",
+      "from": 51,
+      "to": 100,
+      "base": 8,
+      "per_level": 0.4,
+      "growth": 1.0,
+      "max": 32
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "from": 71,
+      "to": 100,
+      "base": 1,
+      "per_level": 0.1,
+      "growth": 1.0,
+      "max": 4
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "from": 91,
+      "to": 100,
+      "base": 1,
+      "per_level": 0.1,
+      "growth": 1.0,
+      "max": 2
+    }
   ]
 }

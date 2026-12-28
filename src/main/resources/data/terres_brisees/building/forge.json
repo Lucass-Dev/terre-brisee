@@ -1,11 +1,7 @@
 {
   "name": "building.terres_brisees.forge",
   "description": "building.terres_brisees.forge.description",
-  "footprint": [
-    7,
-    8,
-    7
-  ],
+  "footprint": [17, 24, 9],
   "order": 3,
   "levels": [
     {
@@ -23,7 +19,8 @@
           }
         ],
         "hint": "building.terres_brisees.forge.hint"
-      }
+      },
+      "offset": [5, 0, 0]
     },
     {
       "level": 2,
@@ -34,7 +31,33 @@
           "level": 2
         }
       ],
-      "cost": "terres_brisees:forge_niveau_2"
+      "cost": "terres_brisees:forge_niveau_2",
+      "offset": [5, 0, 0]
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:forge/niveau_3",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 16
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 24
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 8
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ]
     }
-  ]
+  ],
+  "max_level": 5
 }

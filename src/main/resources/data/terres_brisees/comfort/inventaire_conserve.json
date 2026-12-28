@@ -4,6 +4,16 @@
   "description": "comfort.terres_brisees.inventaire_conserve.description",
   "building": "terres_brisees:tour_alchimie",
   "tiers": [
-    { "level": 2, "cost": [{ "item": "minecraft:gold_ingot", "count": 2 }], "requires_item": "minecraft:glass_bottle", "cooldown_seconds": 600 }
+    {
+      "level": 2,
+      "cost": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 2
+        }
+      ],
+      "requires_item": "minecraft:glass_bottle",
+      "cooldown_seconds": 600
+    }
   ]
 }

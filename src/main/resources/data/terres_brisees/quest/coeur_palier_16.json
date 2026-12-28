@@ -1,0 +1,41 @@
+{
+  "template": "terres_brisees:coeur_ruines_2",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      16
+    ]
+  },
+  "category": "main",
+  "order": 16,
+  "description": {
+    "key": "quest.terres_brisees.coeur_ruines.description",
+    "args": [
+      "@structure.terres_brisees.mineshaft",
+      16
+    ]
+  },
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "#minecraft:mineshaft"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:leather",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 16
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 6
+    }
+  ]
+}

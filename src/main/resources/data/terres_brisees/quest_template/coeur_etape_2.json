@@ -1,0 +1,118 @@
+{
+  "quest": {
+    "title": {
+      "key": "quest.terres_brisees.coeur_palier",
+      "args": [
+        "${level}"
+      ]
+    },
+    "category": "main",
+    "order": "${level}",
+    "description": {
+      "key": "quest.terres_brisees.coeur_palier.description",
+      "args": [
+        "${item_name}",
+        "${mob_name}",
+        "${level}"
+      ]
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "item": "${item}",
+        "count": "${count}"
+      },
+      {
+        "type": "kill",
+        "entity": "${mob}",
+        "count": "${kills}"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "unlock_schematic",
+        "building": "terres_brisees:coeur",
+        "level": "${level}"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:iron_ingot",
+        "count": 6
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "terres_brisees:coeur_palier_11",
+      "params": {
+        "level": 11,
+        "item": "minecraft:iron_ingot",
+        "item_name": "@item.minecraft.iron_ingot",
+        "count": 24,
+        "mob": "minecraft:zombie",
+        "mob_name": "@entity.minecraft.zombie",
+        "kills": 8
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_12",
+      "params": {
+        "level": 12,
+        "item": "minecraft:leather",
+        "item_name": "@item.minecraft.leather",
+        "count": 16,
+        "mob": "minecraft:skeleton",
+        "mob_name": "@entity.minecraft.skeleton",
+        "kills": 8
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_14",
+      "params": {
+        "level": 14,
+        "item": "minecraft:copper_ingot",
+        "item_name": "@item.minecraft.copper_ingot",
+        "count": 32,
+        "mob": "minecraft:spider",
+        "mob_name": "@entity.minecraft.spider",
+        "kills": 8
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_15",
+      "params": {
+        "level": 15,
+        "item": "minecraft:redstone",
+        "item_name": "@item.minecraft.redstone",
+        "count": 24,
+        "mob": "minecraft:creeper",
+        "mob_name": "@entity.minecraft.creeper",
+        "kills": 8
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_17",
+      "params": {
+        "level": 17,
+        "item": "minecraft:bone",
+        "item_name": "@item.minecraft.bone",
+        "count": 24,
+        "mob": "minecraft:husk",
+        "mob_name": "@entity.minecraft.husk",
+        "kills": 8
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_18",
+      "params": {
+        "level": 18,
+        "item": "minecraft:honeycomb",
+        "item_name": "@item.minecraft.honeycomb",
+        "count": 8,
+        "mob": "minecraft:zombie",
+        "mob_name": "@entity.minecraft.zombie",
+        "kills": 8
+      }
+    }
+  ]
+}

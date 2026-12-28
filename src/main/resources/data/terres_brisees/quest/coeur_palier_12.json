@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_2",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      12
+    ]
+  },
+  "category": "main",
+  "order": 12,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.leather",
+      "@entity.minecraft.skeleton",
+      12
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:leather",
+      "count": 16
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:skeleton",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 12
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 6
+    }
+  ]
+}

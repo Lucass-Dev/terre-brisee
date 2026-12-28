@@ -1,0 +1,40 @@
+{
+  "title": "quest.terres_brisees.musee",
+  "description": "quest.terres_brisees.musee.description",
+  "category": "side",
+  "order": 104,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 20
+    }
+  ],
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "#minecraft:ruined_portal"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:book",
+      "count": 8
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:amethyst_shard",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:musee",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:item_frame",
+      "count": 8
+    }
+  ]
+}

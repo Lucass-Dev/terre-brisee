@@ -41,6 +41,7 @@ import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 /** Draws translucent ghost blocks for missing schematic blocks. */
 public final class SchematicRenderer {
     private static final int RANGE = 96;
+    private static final int MAX_PREVIEW_FACES = 6000;
     private static final ContextKey<List<Ghost>> KEY = new ContextKey<>(TerresBrisees.id("ghosts"));
     private static final Direction[] DIRECTIONS = Direction.values();
 
@@ -166,6 +167,15 @@ public final class SchematicRenderer {
             if (!any) {
                 fallback.add(pos);
             }
+        }
+        if (isPreview && faces.size() > MAX_PREVIEW_FACES) {
+            // A large building being moved is shown with a sample of its faces.
+            int step = (faces.size() + MAX_PREVIEW_FACES - 1) / MAX_PREVIEW_FACES;
+            List<Face> sample = new ArrayList<>(MAX_PREVIEW_FACES);
+            for (int i = 0; i < faces.size(); i += step) {
+                sample.add(faces.get(i));
+            }
+            faces = sample;
         }
         return new Ghost(origin, Site.boundsOf(origin, def.footprint(), rotation), faces, fallback, wrong,
                 isPreview ? 0xFF7FE0FF : 0xFFE8C060);

@@ -1,0 +1,28 @@
+{
+  "name": "building.terres_brisees.musee",
+  "description": "building.terres_brisees.musee.description",
+  "footprint": [17, 22, 13],
+  "order": 7,
+  "max_level": 5,
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:musee/niveau_1",
+      "unlock": {
+        "type": "quest"
+      },
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 20
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 8
+        }
+      ]
+    }
+  ]
+}

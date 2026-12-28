@@ -1,0 +1,42 @@
+{
+  "template": "terres_brisees:coeur_village_2",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      19
+    ]
+  },
+  "category": "main",
+  "order": 19,
+  "description": {
+    "key": "quest.terres_brisees.coeur_village.description",
+    "args": [
+      "@building.terres_brisees.forge",
+      19
+    ]
+  },
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:forge",
+      "level": 2
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:copper_ingot",
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 19
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 6
+    }
+  ]
+}

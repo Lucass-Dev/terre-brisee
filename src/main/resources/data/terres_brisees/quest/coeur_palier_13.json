@@ -1,0 +1,41 @@
+{
+  "template": "terres_brisees:coeur_exploration_2",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      13
+    ]
+  },
+  "category": "main",
+  "order": 13,
+  "description": {
+    "key": "quest.terres_brisees.coeur_exploration.description",
+    "args": [
+      "@tag.biome.minecraft.is_hill",
+      13
+    ]
+  },
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "#minecraft:is_hill"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:iron_ingot",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 13
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 6
+    }
+  ]
+}

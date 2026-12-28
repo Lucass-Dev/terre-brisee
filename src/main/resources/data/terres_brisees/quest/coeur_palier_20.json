@@ -1,0 +1,38 @@
+{
+  "title": "quest.terres_brisees.coeur_palier_20",
+  "description": "quest.terres_brisees.coeur_palier_20.description",
+  "category": "main",
+  "order": 20,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "#minecraft:is_badlands"
+    },
+    {
+      "type": "defeat_boss",
+      "entity": "minecraft:witch",
+      "count": 1
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:diamond",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 20
+    },
+    {
+      "type": "unlock_page",
+      "page": "terres_brisees:etape_2"
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 2
+    }
+  ]
+}

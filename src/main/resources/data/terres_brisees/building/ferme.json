@@ -1,0 +1,48 @@
+{
+  "name": "building.terres_brisees.ferme",
+  "description": "building.terres_brisees.ferme.description",
+  "footprint": [17, 16, 15],
+  "order": 6,
+  "max_level": 5,
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:ferme/niveau_1",
+      "unlock": {
+        "type": "quest"
+      },
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 10
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:ferme/niveau_2",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 20
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 16
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 4
+        }
+      ]
+    }
+  ]
+}

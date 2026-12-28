@@ -488,7 +488,18 @@ public final class BuildingManager {
             return;
         }
         if (!pay(player, site.levelDefinition.cost())) {
+            String missing = site.levelDefinition.cost().stream()
+                    .filter(c -> count(player.getInventory(), c.item()) < c.count())
+                    .map(c -> BuiltInRegistries.ITEM.getKey(c.item()).getPath() + " x" + c.count())
+                    .collect(Collectors.joining(", "));
+            TerresBrisees.LOGGER.info("Validation refusée pour {} niveau {} : il manque {}", site.building, site.level, missing);
             return;
+        }
+        if (!site.levelDefinition.cost().isEmpty()) {
+            TerresBrisees.LOGGER.info("Coût payé pour {} niveau {} : {}", site.building, site.level,
+                    site.levelDefinition.cost().stream()
+                            .map(c -> BuiltInRegistries.ITEM.getKey(c.item()).getPath() + " x" + c.count())
+                            .collect(Collectors.joining(", ")));
         }
         List<Refund.Line> salvage = new ArrayList<>();
         ServerLevel level = server.getLevel(site.dimension);

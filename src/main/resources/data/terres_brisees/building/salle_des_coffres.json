@@ -1,11 +1,7 @@
 {
   "name": "building.terres_brisees.salle_des_coffres",
   "description": "building.terres_brisees.salle_des_coffres.description",
-  "footprint": [
-    9,
-    7,
-    7
-  ],
+  "footprint": [19, 24, 9],
   "order": 2,
   "levels": [
     {
@@ -13,7 +9,8 @@
       "schematic": "terres_brisees:salle_des_coffres/niveau_1",
       "unlock": {
         "type": "quest"
-      }
+      },
+      "offset": [5, 0, 0]
     },
     {
       "level": 2,
@@ -24,7 +21,9 @@
           "level": 2
         }
       ],
-      "cost": "terres_brisees:salle_des_coffres_niveau_2"
+      "cost": "terres_brisees:salle_des_coffres_niveau_2",
+      "offset": [5, 0, 0]
     }
-  ]
+  ],
+  "max_level": 5
 }

@@ -1,11 +1,7 @@
 {
   "name": "building.terres_brisees.tour_alchimie",
   "description": "building.terres_brisees.tour_alchimie.description",
-  "footprint": [
-    7,
-    10,
-    7
-  ],
+  "footprint": [17, 24, 9],
   "order": 5,
   "levels": [
     {
@@ -23,7 +19,8 @@
           }
         ],
         "hint": "building.terres_brisees.tour_alchimie.hint"
-      }
+      },
+      "offset": [5, 0, 0]
     },
     {
       "level": 2,
@@ -39,7 +36,9 @@
           "item": "minecraft:gold_ingot",
           "count": 4
         }
-      ]
+      ],
+      "offset": [5, 0, 0]
     }
-  ]
+  ],
+  "max_level": 5
 }

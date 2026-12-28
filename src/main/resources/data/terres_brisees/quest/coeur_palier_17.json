@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_2",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      17
+    ]
+  },
+  "category": "main",
+  "order": 17,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.bone",
+      "@entity.minecraft.husk",
+      17
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:bone",
+      "count": 24
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:husk",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 17
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 6
+    }
+  ]
+}

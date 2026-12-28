@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.ferme",
+  "description": "quest.terres_brisees.ferme.description",
+  "category": "side",
+  "order": 103,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 10
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:wheat",
+      "count": 24
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:bone_meal",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:ferme",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:bread",
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.forge_3",
+  "description": "quest.terres_brisees.forge_3.description",
+  "category": "side",
+  "order": 106,
+  "requires": [
+    {
+      "building": "terres_brisees:forge",
+      "level": 2
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:forge",
+      "level": 3
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 24
+    }
+  ]
+}

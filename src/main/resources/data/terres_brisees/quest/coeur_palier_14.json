@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_2",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      14
+    ]
+  },
+  "category": "main",
+  "order": 14,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.copper_ingot",
+      "@entity.minecraft.spider",
+      14
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:copper_ingot",
+      "count": 32
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:spider",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 14
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 6
+    }
+  ]
+}

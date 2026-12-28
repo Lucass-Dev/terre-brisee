@@ -1,23 +1,133 @@
 {
   "building": "terres_brisees:salle_des_coffres",
-  "capacity": { "1": 54, "2": 108 },
+  "capacity": {
+    "1": 54,
+    "2": 108,
+    "3": 162,
+    "4": 216,
+    "5": 270
+  },
   "categories": [
-    { "id": "bois", "name": "storage.terres_brisees.bois", "icon": "minecraft:oak_log",
-      "tags": ["minecraft:logs", "minecraft:planks", "minecraft:wooden_stairs", "minecraft:wooden_slabs", "minecraft:wooden_fences", "minecraft:wooden_doors", "minecraft:wooden_trapdoors", "minecraft:saplings"],
-      "items": ["minecraft:stick", "minecraft:chest", "minecraft:barrel", "minecraft:crafting_table"] },
-    { "id": "pierre", "name": "storage.terres_brisees.pierre", "icon": "minecraft:stone_bricks",
-      "tags": ["minecraft:stone_crafting_materials", "minecraft:stone_tool_materials", "minecraft:walls"],
-      "items": ["minecraft:stone", "minecraft:cobblestone", "minecraft:stone_bricks", "minecraft:stone_brick_stairs", "minecraft:stone_brick_slab", "minecraft:bricks", "minecraft:brick_stairs", "minecraft:brick_slab", "minecraft:andesite", "minecraft:diorite", "minecraft:granite", "minecraft:deepslate", "minecraft:cobbled_deepslate", "minecraft:sandstone", "minecraft:glass", "minecraft:glass_pane", "minecraft:smooth_stone"] },
-    { "id": "minerais", "name": "storage.terres_brisees.minerais", "icon": "minecraft:iron_ingot",
-      "tags": ["terres_brisees:eclats", "c:ingots", "c:ores", "c:raw_materials", "c:gems", "c:nuggets", "c:dusts", "minecraft:coals"],
-      "items": ["terres_brisees:cristal_du_coeur", "minecraft:iron_ingot", "minecraft:gold_ingot", "minecraft:copper_ingot", "minecraft:diamond", "minecraft:emerald", "minecraft:redstone", "minecraft:lapis_lazuli", "minecraft:quartz", "minecraft:amethyst_shard", "minecraft:iron_block", "minecraft:gold_block"] },
-    { "id": "nature", "name": "storage.terres_brisees.nature", "icon": "minecraft:dirt",
-      "tags": ["minecraft:dirt", "minecraft:sand", "minecraft:leaves", "minecraft:flowers", "minecraft:wool"],
-      "items": ["minecraft:dirt", "minecraft:grass_block", "minecraft:gravel", "minecraft:clay_ball", "minecraft:sand"] },
-    { "id": "nourriture", "name": "storage.terres_brisees.nourriture", "icon": "minecraft:bread",
-      "tags": ["c:foods", "c:crops"],
-      "items": ["minecraft:bread", "minecraft:wheat", "minecraft:apple", "minecraft:carrot", "minecraft:potato"] },
-    { "id": "divers", "name": "storage.terres_brisees.divers", "icon": "minecraft:torch",
-      "tags": [], "items": [] }
+    {
+      "id": "bois",
+      "name": "storage.terres_brisees.bois",
+      "icon": "minecraft:oak_log",
+      "tags": [
+        "minecraft:logs",
+        "minecraft:planks",
+        "minecraft:wooden_stairs",
+        "minecraft:wooden_slabs",
+        "minecraft:wooden_fences",
+        "minecraft:wooden_doors",
+        "minecraft:wooden_trapdoors",
+        "minecraft:saplings"
+      ],
+      "items": [
+        "minecraft:stick",
+        "minecraft:chest",
+        "minecraft:barrel",
+        "minecraft:crafting_table"
+      ]
+    },
+    {
+      "id": "pierre",
+      "name": "storage.terres_brisees.pierre",
+      "icon": "minecraft:stone_bricks",
+      "tags": [
+        "minecraft:stone_crafting_materials",
+        "minecraft:stone_tool_materials",
+        "minecraft:walls"
+      ],
+      "items": [
+        "minecraft:stone",
+        "minecraft:cobblestone",
+        "minecraft:stone_bricks",
+        "minecraft:stone_brick_stairs",
+        "minecraft:stone_brick_slab",
+        "minecraft:bricks",
+        "minecraft:brick_stairs",
+        "minecraft:brick_slab",
+        "minecraft:andesite",
+        "minecraft:diorite",
+        "minecraft:granite",
+        "minecraft:deepslate",
+        "minecraft:cobbled_deepslate",
+        "minecraft:sandstone",
+        "minecraft:glass",
+        "minecraft:glass_pane",
+        "minecraft:smooth_stone"
+      ]
+    },
+    {
+      "id": "minerais",
+      "name": "storage.terres_brisees.minerais",
+      "icon": "minecraft:iron_ingot",
+      "tags": [
+        "terres_brisees:eclats",
+        "c:ingots",
+        "c:ores",
+        "c:raw_materials",
+        "c:gems",
+        "c:nuggets",
+        "c:dusts",
+        "minecraft:coals"
+      ],
+      "items": [
+        "terres_brisees:cristal_du_coeur",
+        "minecraft:iron_ingot",
+        "minecraft:gold_ingot",
+        "minecraft:copper_ingot",
+        "minecraft:diamond",
+        "minecraft:emerald",
+        "minecraft:redstone",
+        "minecraft:lapis_lazuli",
+        "minecraft:quartz",
+        "minecraft:amethyst_shard",
+        "minecraft:iron_block",
+        "minecraft:gold_block"
+      ]
+    },
+    {
+      "id": "nature",
+      "name": "storage.terres_brisees.nature",
+      "icon": "minecraft:dirt",
+      "tags": [
+        "minecraft:dirt",
+        "minecraft:sand",
+        "minecraft:leaves",
+        "minecraft:flowers",
+        "minecraft:wool"
+      ],
+      "items": [
+        "minecraft:dirt",
+        "minecraft:grass_block",
+        "minecraft:gravel",
+        "minecraft:clay_ball",
+        "minecraft:sand"
+      ]
+    },
+    {
+      "id": "nourriture",
+      "name": "storage.terres_brisees.nourriture",
+      "icon": "minecraft:bread",
+      "tags": [
+        "c:foods",
+        "c:crops"
+      ],
+      "items": [
+        "minecraft:bread",
+        "minecraft:wheat",
+        "minecraft:apple",
+        "minecraft:carrot",
+        "minecraft:potato"
+      ]
+    },
+    {
+      "id": "divers",
+      "name": "storage.terres_brisees.divers",
+      "icon": "minecraft:torch",
+      "tags": [],
+      "items": []
+    }
   ]
 }
