@@ -41,18 +41,18 @@ NEW_BIOMES = [
 ]
 
 CREATURES = [
-    ('cerf_des_brumes', 'Cerf des brumes', (168, 140, 96), (90, 70, 48), (240, 230, 200), 'quad'),
-    ('rodeur_des_racines', 'Rôdeur des racines', (48, 72, 36), (28, 40, 22), (180, 220, 80), 'biped'),
-    ('esprit_de_cendre', 'Esprit de cendre', (160, 150, 140), (90, 84, 78), (255, 180, 80), 'wisp'),
-    ('salamandre_de_braise', 'Salamandre de braise', (180, 60, 24), (90, 24, 12), (255, 200, 60), 'quad'),
-    ('luciole_du_vide', 'Luciole du vide', (120, 80, 200), (60, 30, 120), (220, 180, 255), 'wisp'),
-    ('voile_du_vide', 'Voile du vide', (40, 24, 64), (20, 10, 36), (180, 120, 255), 'biped'),
-    ('bergeronnette_celeste', 'Bergeronnette céleste', (230, 230, 240), (180, 190, 210), (255, 220, 120), 'bird'),
-    ('sentinelle_egaree', 'Sentinelle égarée', (220, 214, 196), (160, 150, 130), (255, 240, 180), 'biped'),
-    ('chauve_souris_des_cendres', 'Chauve-souris des cendres', (70, 66, 62), (40, 38, 36), (200, 180, 140), 'bird'),
-    ('larve_abyssale', 'Larve abyssale', (36, 48, 40), (18, 24, 20), (80, 220, 140), 'quad'),
-    ('etincelle_du_coeur', 'Étincelle du Cœur', (180, 120, 220), (100, 60, 160), (255, 220, 255), 'wisp'),
-    ('echo_de_fracture', "Écho de fracture", (70, 40, 90), (30, 16, 48), (220, 140, 255), 'biped'),
+    ('cerf_des_brumes', 'Cerf des brumes', (168, 140, 96), (90, 70, 48), (240, 230, 200), 'cerf_des_brumes'),
+    ('rodeur_des_racines', 'Rôdeur des racines', (48, 72, 36), (28, 40, 22), (180, 220, 80), 'rodeur_des_racines'),
+    ('esprit_de_cendre', 'Esprit de cendre', (160, 150, 140), (90, 84, 78), (255, 180, 80), 'esprit_de_cendre'),
+    ('salamandre_de_braise', 'Salamandre de braise', (180, 60, 24), (90, 24, 12), (255, 200, 60), 'salamandre_de_braise'),
+    ('luciole_du_vide', 'Luciole du vide', (120, 80, 200), (60, 30, 120), (220, 180, 255), 'luciole_du_vide'),
+    ('voile_du_vide', 'Voile du vide', (40, 24, 64), (20, 10, 36), (180, 120, 255), 'voile_du_vide'),
+    ('bergeronnette_celeste', 'Bergeronnette céleste', (230, 230, 240), (180, 190, 210), (255, 220, 120), 'bergeronnette_celeste'),
+    ('sentinelle_egaree', 'Sentinelle égarée', (220, 214, 196), (160, 150, 130), (255, 240, 180), 'sentinelle_egaree'),
+    ('chauve_souris_des_cendres', 'Chauve-souris des cendres', (70, 66, 62), (40, 38, 36), (200, 180, 140), 'chauve_souris_des_cendres'),
+    ('larve_abyssale', 'Larve abyssale', (36, 48, 40), (18, 24, 20), (80, 220, 140), 'larve_abyssale'),
+    ('etincelle_du_coeur', 'Étincelle du Cœur', (180, 120, 220), (100, 60, 160), (255, 220, 255), 'etincelle_du_coeur'),
+    ('echo_de_fracture', "Écho de fracture", (70, 40, 90), (30, 16, 48), (220, 140, 255), 'echo_de_fracture'),
 ]
 
 DROPS = [
@@ -233,34 +233,88 @@ def geo(name, shape, colors):
         bones.append(b)
 
     M, K, G = colors
+    tex = 128
     bone('root', (0, 0, 0))
-    if shape == 'quad':
-        bone('body', (0, 8, 0), [cube((-4, 6, -6), (8, 6, 12), M), cube((-3, 11, -8), (6, 5, 5), K),
-                                cube((-3, 13, -9), (2, 2, 1), G), cube((1, 13, -9), (2, 2, 1), G)], 'root')
-        for n, x, z in (('right_leg', -3, -4), ('left_leg', 1, -4), ('right_arm', -3, 3), ('left_arm', 1, 3)):
-            bone(n, (x, 6, z), [cube((x, 0, z), (2, 6, 2), K)], 'root')
-    elif shape == 'biped':
-        bone('body', (0, 12, 0), [cube((-4, 12, -2), (8, 10, 4), M)], 'root')
-        bone('head', (0, 22, 0), [cube((-3, 22, -3), (6, 6, 6), K), cube((-2, 24, -4), (1, 1, 1), G), cube((1, 24, -4), (1, 1, 1), G)], 'body')
-        bone('right_arm', (-5, 21, 0), [cube((-6, 12, -1), (2, 10, 2), M)], 'body')
-        bone('left_arm', (5, 21, 0), [cube((4, 12, -1), (2, 10, 2), M)], 'body')
-        bone('right_leg', (-2, 12, 0), [cube((-3, 0, -1), (2, 12, 2), K)], 'root')
-        bone('left_leg', (2, 12, 0), [cube((1, 0, -1), (2, 12, 2), K)], 'root')
-    elif shape == 'bird':
-        bone('body', (0, 4, 0), [cube((-3, 3, -3), (6, 4, 6), M), cube((-2, 6, -5), (4, 3, 3), K),
-                                cube((-8, 4, -1), (5, 1, 4), K), cube((3, 4, -1), (5, 1, 4), K),
-                                cube((-1, 7, -6), (1, 1, 1), G), cube((1, 7, -6), (1, 1, 1), G)], 'root')
-        bone('right_leg', (-1, 3, 0), [cube((-2, 0, 0), (1, 3, 1), K)], 'root')
-        bone('left_leg', (1, 3, 0), [cube((1, 0, 0), (1, 3, 1), K)], 'root')
+    # Silhouettes invented for this pack: no cow, deer, bat, bird or zombie body.
+    if shape == 'cerf_des_brumes':
+        bone('body', (0, 10, 0), [cube((-3, 8, -3), (6, 10, 6), M), cube((-5, 14, -2), (10, 2, 4), K),
+                                cube((-1, 16, -4), (2, 2, 1), G)], 'root')
+        bone('head', (0, 18, 0), [cube((-2, 18, -2), (4, 5, 4), K),
+                                cube((-8, 22, -1), (6, 2, 2), M), cube((2, 22, -1), (6, 2, 2), M),
+                                cube((-9, 24, -1), (2, 5, 2), G), cube((7, 24, -1), (2, 5, 2), G),
+                                cube((-6, 26, -1), (2, 3, 2), G), cube((4, 26, -1), (2, 3, 2), G)], 'body')
+        bone('right_leg', (-2, 8, 0), [cube((-3, 2, -1), (2, 6, 2), K), cube((-4, 0, -2), (4, 2, 4), G)], 'root')
+        bone('left_leg', (2, 8, 0), [cube((1, 2, -1), (2, 6, 2), K), cube((0, 0, -2), (4, 2, 4), G)], 'root')
+    elif shape == 'rodeur_des_racines':
+        bone('body', (0, 6, 0), [cube((-6, 3, -7), (12, 6, 14), M), cube((-4, 8, -4), (8, 3, 8), K),
+                                cube((-2, 9, -8), (4, 2, 2), G)], 'root')
+        bone('right_leg', (-5, 4, -4), [cube((-8, 0, -6), (3, 5, 3), K), cube((-7, 0, 4), (2, 4, 6), M)], 'root')
+        bone('left_leg', (5, 4, -4), [cube((5, 0, -6), (3, 5, 3), K), cube((5, 0, 4), (2, 4, 6), M)], 'root')
+        bone('right_arm', (-6, 6, 2), [cube((-12, 4, 0), (6, 2, 2), K)], 'body')
+        bone('left_arm', (6, 6, 2), [cube((6, 4, 0), (6, 2, 2), K)], 'body')
+    elif shape == 'esprit_de_cendre':
+        bone('body', (0, 8, 0), [cube((-2, 6, -2), (4, 12, 4), M), cube((-4, 10, -1), (8, 3, 2), K),
+                                cube((-1, 16, -3), (2, 3, 2), G)], 'root')
+        bone('head', (0, 18, 0), [cube((-3, 18, -3), (6, 4, 6), K), cube((-2, 20, -4), (4, 1, 1), G)], 'body')
+        bone('right_leg', (-3, 8, 0), [cube((-6, 4, -1), (3, 8, 2), K)], 'body')
+        bone('left_leg', (3, 8, 0), [cube((3, 4, -1), (3, 8, 2), K)], 'body')
+    elif shape == 'salamandre_de_braise':
+        bone('body', (0, 4, 0), [cube((-3, 2, -10), (6, 4, 8), M), cube((-4, 3, -3), (8, 5, 7), K),
+                                cube((-3, 2, 3), (6, 4, 8), M), cube((-1, 6, -11), (2, 2, 2), G)], 'root')
+        bone('right_leg', (-4, 3, -2), [cube((-7, 0, -4), (3, 3, 8), K)], 'root')
+        bone('left_leg', (4, 3, -2), [cube((4, 0, -4), (3, 3, 8), K)], 'root')
+        bone('head', (0, 6, -10), [cube((-2, 4, -14), (4, 3, 4), M), cube((-3, 7, -12), (6, 2, 1), G)], 'body')
+    elif shape == 'luciole_du_vide':
+        bone('body', (0, 10, 0), [cube((-2, 8, -2), (4, 4, 4), M), cube((-1, 9, -3), (2, 2, 1), G),
+                                cube((-7, 10, -1), (5, 1, 6), K), cube((2, 10, -1), (5, 1, 6), K),
+                                cube((-6, 12, 1), (4, 1, 4), G), cube((2, 12, 1), (4, 1, 4), G)], 'root')
+        bone('right_leg', (0, 8, 0), [], 'root')
+        bone('left_leg', (0, 8, 0), [], 'root')
+    elif shape == 'voile_du_vide':
+        bone('body', (0, 12, 0), [cube((-7, 4, -1), (14, 16, 1), M), cube((-5, 8, 0), (10, 10, 1), K),
+                                cube((-2, 16, -2), (4, 4, 1), G)], 'root')
+        bone('right_leg', (-4, 6, 0), [cube((-6, 0, -1), (3, 6, 1), K)], 'root')
+        bone('left_leg', (4, 6, 0), [cube((3, 0, -1), (3, 6, 1), K)], 'root')
+        bone('head', (0, 20, 0), [cube((-3, 20, -2), (6, 3, 3), K)], 'body')
+    elif shape == 'bergeronnette_celeste':
+        bone('body', (0, 12, 0), [cube((-1, 10, -1), (2, 6, 2), G), cube((-6, 12, -1), (5, 1, 8), M),
+                                cube((1, 12, -1), (5, 1, 8), M), cube((-1, 14, 2), (2, 1, 10), K)], 'root')
+        bone('right_leg', (0, 10, 0), [], 'root')
+        bone('left_leg', (0, 10, 0), [], 'root')
+    elif shape == 'sentinelle_egaree':
+        bone('body', (0, 4, 0), [cube((-3, 0, -3), (6, 16, 6), M), cube((-4, 16, -4), (8, 5, 8), K),
+                                cube((-2, 18, -5), (4, 2, 1), G), cube((-8, 12, -1), (3, 3, 3), G),
+                                cube((5, 12, -1), (3, 3, 3), G)], 'root')
+        bone('right_leg', (0, 0, 0), [], 'root')
+        bone('left_leg', (0, 0, 0), [], 'root')
+    elif shape == 'chauve_souris_des_cendres':
+        bone('body', (0, 10, 0), [cube((-2, 9, -2), (4, 3, 5), M),
+                                cube((-10, 10, -2), (8, 1, 7), K), cube((2, 10, -2), (8, 1, 7), K),
+                                cube((-1, 11, -3), (2, 1, 1), G)], 'root')
+        bone('right_leg', (0, 9, 0), [], 'root')
+        bone('left_leg', (0, 9, 0), [], 'root')
+    elif shape == 'larve_abyssale':
+        bone('body', (0, 3, 0), [cube((-3, 1, -8), (6, 4, 5), M), cube((-4, 2, -3), (8, 5, 5), K),
+                                cube((-3, 1, 2), (6, 4, 5), M), cube((-2, 4, -9), (1, 1, 1), G),
+                                cube((1, 4, -9), (1, 1, 1), G)], 'root')
+        bone('right_leg', (-3, 2, 0), [cube((-5, 0, -2), (2, 2, 4), K)], 'root')
+        bone('left_leg', (3, 2, 0), [cube((3, 0, -2), (2, 2, 4), K)], 'root')
+    elif shape == 'etincelle_du_coeur':
+        bone('body', (0, 10, 0), [cube((-3, 8, -2), (6, 6, 4), M), cube((-2, 9, -3), (4, 4, 1), G),
+                                cube((-6, 12, 0), (3, 3, 3), K), cube((3, 12, 0), (3, 3, 3), K),
+                                cube((-1, 14, -1), (2, 3, 2), G)], 'root')
+        bone('right_leg', (0, 8, 0), [], 'root')
+        bone('left_leg', (0, 8, 0), [], 'root')
     else:
-        bone('body', (0, 6, 0), [cube((-3, 4, -3), (6, 6, 6), M), cube((-2, 8, -4), (1, 1, 1), G), cube((1, 8, -4), (1, 1, 1), G),
-                                cube((-5, 6, -1), (2, 2, 2), K), cube((3, 6, -1), (2, 2, 2), K)], 'root')
-        bone('right_leg', (0, 4, 0), [cube((-1, 0, -1), (2, 4, 2), K)], 'root')
-        bone('left_leg', (0, 4, 0), [], 'root')
+        bone('body', (0, 8, 0), [cube((-4, 2, -1), (3, 14, 2), M), cube((2, 4, -1), (3, 10, 2), K),
+                                cube((-1, 10, -2), (3, 6, 1), G), cube((-6, 12, 0), (2, 2, 2), G),
+                                cube((5, 6, 0), (2, 2, 2), K)], 'root')
+        bone('right_leg', (-2, 2, 0), [cube((-3, 0, -1), (2, 3, 2), K)], 'root')
+        bone('left_leg', (3, 4, 0), [cube((2, 0, -1), (2, 4, 2), M)], 'root')
 
     js(A / f'geckolib/models/entity/{name}.geo.json', {'format_version': '1.12.0', 'minecraft:geometry': [{
         'description': {'identifier': f'geometry.{name}', 'texture_width': tex, 'texture_height': tex,
-                        'visible_bounds_width': 3, 'visible_bounds_height': 3, 'visible_bounds_offset': [0, 1, 0]},
+                        'visible_bounds_width': 4, 'visible_bounds_height': 4, 'visible_bounds_offset': [0, 1.5, 0]},
         'bones': bones}]})
     js(A / f'geckolib/animations/entity/{name}.animation.json', {'format_version': '1.8.0', 'animations': {
         'idle': {'loop': True, 'animation_length': 2.0, 'bones': {

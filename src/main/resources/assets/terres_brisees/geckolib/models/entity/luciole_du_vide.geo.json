@@ -4,13 +4,13 @@
     {
       "description": {
         "identifier": "geometry.luciole_du_vide",
-        "texture_width": 64,
-        "texture_height": 64,
-        "visible_bounds_width": 3,
-        "visible_bounds_height": 3,
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 4,
         "visible_bounds_offset": [
           0,
-          1,
+          1.5,
           0
         ]
       },
@@ -27,21 +27,21 @@
           "name": "body",
           "pivot": [
             0,
-            6,
+            10,
             0
           ],
           "parent": "root",
           "cubes": [
             {
               "origin": [
-                -3,
-                4,
-                -3
+                -2,
+                8,
+                -2
               ],
               "size": [
-                6,
-                6,
-                6
+                4,
+                4,
+                4
               ],
               "uv": [
                 0,
@@ -50,65 +50,81 @@
             },
             {
               "origin": [
-                -2,
-                8,
-                -4
+                -1,
+                9,
+                -3
               ],
               "size": [
-                1,
-                1,
+                2,
+                2,
                 1
               ],
               "uv": [
-                24,
+                16,
                 0
               ]
             },
             {
               "origin": [
-                1,
-                8,
-                -4
+                -7,
+                10,
+                -1
               ],
               "size": [
+                5,
                 1,
+                6
+              ],
+              "uv": [
+                22,
+                0
+              ]
+            },
+            {
+              "origin": [
+                2,
+                10,
+                -1
+              ],
+              "size": [
+                5,
                 1,
+                6
+              ],
+              "uv": [
+                44,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -6,
+                12,
                 1
               ],
+              "size": [
+                4,
+                1,
+                4
+              ],
               "uv": [
-                28,
+                66,
                 0
               ]
             },
             {
               "origin": [
-                -5,
-                6,
-                -1
+                2,
+                12,
+                1
               ],
               "size": [
-                2,
-                2,
-                2
+                4,
+                1,
+                4
               ],
               "uv": [
-                32,
-                0
-              ]
-            },
-            {
-              "origin": [
-                3,
-                6,
-                -1
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                40,
+                82,
                 0
               ]
             }
@@ -118,34 +134,16 @@
           "name": "right_leg",
           "pivot": [
             0,
-            4,
+            8,
             0
           ],
-          "parent": "root",
-          "cubes": [
-            {
-              "origin": [
-                -1,
-                0,
-                -1
-              ],
-              "size": [
-                2,
-                4,
-                2
-              ],
-              "uv": [
-                48,
-                0
-              ]
-            }
-          ]
+          "parent": "root"
         },
         {
           "name": "left_leg",
           "pivot": [
             0,
-            4,
+            8,
             0
           ],
           "parent": "root"

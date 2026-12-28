@@ -3550,5 +3550,22 @@
   "collection.terres_brisees.especes.etincelle_douce": "Étincelle douce",
   "collection.terres_brisees.especes.etincelle_douce.hint": "Laisse par l'étincelle du Cœur, dans l'arène.",
   "collection.terres_brisees.especes.fragment_d_echo": "Fragment d'écho",
-  "collection.terres_brisees.especes.fragment_d_echo.hint": "Laisse par l'écho de fracture, dans l'arène."
+  "collection.terres_brisees.especes.fragment_d_echo.hint": "Laisse par l'écho de fracture, dans l'arène.",
+  "message.terres_brisees.trait.defaut": "%s prépare un coup qui n'appartient qu'à lui.",
+  "message.terres_brisees.trait.vert": "%s referme les racines autour de vous.",
+  "message.terres_brisees.trait.rouge": "%s allume la citadelle.",
+  "message.terres_brisees.trait.bleu": "%s soulève une marée.",
+  "message.terres_brisees.trait.jaune": "%s vous aveugle d'un éclat solaire.",
+  "message.terres_brisees.trait.rose": "%s vous soulève dans les pétales.",
+  "message.terres_brisees.trait.bleu_clair": "%s fige le sol sous vos pas.",
+  "message.terres_brisees.trait.marron": "%s noue les branches autour de vous.",
+  "message.terres_brisees.trait.cyan": "%s vous repousse d'une vague.",
+  "message.terres_brisees.trait.gris": "%s fait trembler le granit.",
+  "message.terres_brisees.trait.magenta": "%s se déplace d'un battement de paupière.",
+  "message.terres_brisees.trait.vert_clair": "%s bondit à travers l'arène.",
+  "message.terres_brisees.trait.gris_clair": "%s boit une part de votre force.",
+  "message.terres_brisees.trait.blanc": "%s vous marque d'une lumière dure.",
+  "message.terres_brisees.trait.noir": "%s éteint la lumière autour de vous.",
+  "message.terres_brisees.trait.orange": "%s répand la braise.",
+  "message.terres_brisees.trait.violet": "%s vous attire dans le vide."
 }

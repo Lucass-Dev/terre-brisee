@@ -11,7 +11,7 @@ Les mods d’autres auteurs ne sont pas inclus dans ces fichiers. L’installati
 
 ## Nouveautés de la version 1.6.0
 
-Six biomes secondaires, des créatures paisibles et hostiles dans chaque monde, et des donjons d’éclat qui ne se dressent plus dans chaque parcelle. Un donjon nouveau a l’entrée scellée : une marque de gardien l’ouvre.
+Six biomes secondaires, des créatures paisibles et hostiles dans chaque monde, des donjons et des gardiens reconnaissables, et des donjons d’éclat qui ne se dressent plus dans chaque parcelle. Un donjon nouveau a l’entrée scellée : une marque de gardien l’ouvre.
 
 Les mondes créés de 1.0.0 à 1.5.0 restent jouables. Les donjons déjà placés gardent leur emplacement et leur entrée ouverte. Suivez la section « Mettre à jour » côté serveur, puis faites importer le nouveau `.mrpack` à chaque joueur.
 
