@@ -104,6 +104,18 @@ public class BookScreen extends BaseScreen {
             Component label = t("workshop.button");
             int bw = font.width(label) + 12;
             button(g, right - bw, y + 3, bw, 14, label, true, () -> minecraft.setScreen(new WorkshopScreen(this, null)));
+            right -= bw + 4;
+        }
+        if (fr.terresbrisees.client.ExpansionClient.defs().present()) {
+            Component world = t("expansion.button"), fam = t("expansion.familiars_button");
+            int ww = font.width(world) + 12, fw = font.width(fam) + 12;
+            int bx = right - ww - fw - 4, by = y + 3;
+            if (bx < x + 12 + font.width(title)) {
+                bx = x + w - ww - fw - 4;
+                by = y + h + 2 <= height - 16 ? y + h + 2 : y - 16;
+            }
+            button(g, bx, by, ww, 14, world, true, () -> minecraft.setScreen(new WorldScreen(this)));
+            button(g, bx + ww + 4, by, fw, 14, fam, true, () -> minecraft.setScreen(new FamiliarScreen(this)));
         }
         boolean progressOpen = ClientState.progressionOpen();
         if (tab == Tab.PROGRESS && !progressOpen) {

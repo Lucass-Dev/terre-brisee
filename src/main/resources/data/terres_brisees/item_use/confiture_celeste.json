@@ -1,0 +1,11 @@
+{
+  "item": "terres_brisees:confiture_celeste",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:jump_boost",
+      "seconds": 60,
+      "amplifier": 0
+    }
+  ]
+}

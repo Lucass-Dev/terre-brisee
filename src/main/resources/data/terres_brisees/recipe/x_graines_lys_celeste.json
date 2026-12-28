@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:lys_celeste"
+  ],
+  "result": {
+    "id": "terres_brisees:graines_lys_celeste",
+    "count": 1
+  }
+}

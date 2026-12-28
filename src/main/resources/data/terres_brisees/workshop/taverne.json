@@ -496,6 +496,430 @@
       "faction": "terres_brisees:gardiens",
       "reputation": 20,
       "group": "contrats"
+    },
+    {
+      "id": "x_soupe_lotus",
+      "type": "craft",
+      "name": "workshop.terres_brisees.taverne.x_soupe_lotus",
+      "level": 3,
+      "description": "workshop.terres_brisees.taverne.x_soupe_lotus.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:lotus_celeste",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:riz_azur",
+          "count": 2
+        },
+        {
+          "item": "minecraft:bowl",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:soupe_lotus",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_brochette",
+      "type": "craft",
+      "name": "workshop.terres_brisees.taverne.x_brochette",
+      "level": 5,
+      "description": "workshop.terres_brisees.taverne.x_brochette.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:raie_abyssale",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:spore_abyssale",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:poivre_infernal",
+          "count": 1
+        },
+        {
+          "item": "minecraft:stick",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:brochette_abyssale",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_galette",
+      "type": "craft",
+      "name": "workshop.terres_brisees.taverne.x_galette",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.x_galette.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:farine_azur",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:melon_dore",
+          "count": 1
+        },
+        {
+          "item": "minecraft:egg",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:galette_doree",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_poisson_sauce",
+      "type": "craft",
+      "name": "workshop.terres_brisees.taverne.x_poisson_sauce",
+      "level": 2,
+      "description": "workshop.terres_brisees.taverne.x_poisson_sauce.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poisson_lune",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:sauce_arcanique",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:poisson_fume",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "x_ragout_saisons",
+      "type": "craft",
+      "name": "workshop.terres_brisees.taverne.x_ragout_saisons",
+      "level": 10,
+      "description": "workshop.terres_brisees.taverne.x_ragout_saisons.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:bourgeon_floraison",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:fruit_ardeur",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:feuille_declin",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:baie_givre",
+          "count": 1
+        },
+        {
+          "item": "minecraft:bowl",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:ragout_saisons",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_saison_floraison",
+      "type": "craft",
+      "name": "workshop.terres_brisees.taverne.x_saison_floraison",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.x_saison_floraison.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:lait_floraison",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:bourgeon_floraison",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:fromage_affine",
+          "count": 3
+        }
+      ],
+      "season": "floraison"
+    },
+    {
+      "id": "x_contrat_floraison",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.x_contrat_floraison",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.x_contrat_floraison.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:bourgeon_floraison",
+          "count": 6
+        },
+        {
+          "item": "terres_brisees:lait_floraison",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 32
+        }
+      ],
+      "icon": "terres_brisees:bourgeon_floraison",
+      "faction": "terres_brisees:moissonneurs",
+      "reputation": 8,
+      "season": "floraison",
+      "cooldown_seconds": 300
+    },
+    {
+      "id": "x_saison_ardeur",
+      "type": "craft",
+      "name": "workshop.terres_brisees.taverne.x_saison_ardeur",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.x_saison_ardeur.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:fruit_ardeur",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:farine_azur",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:galette_doree",
+          "count": 3
+        }
+      ],
+      "season": "ardeur"
+    },
+    {
+      "id": "x_contrat_ardeur",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.x_contrat_ardeur",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.x_contrat_ardeur.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:fruit_ardeur",
+          "count": 6
+        },
+        {
+          "item": "terres_brisees:laine_ardeur",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 32
+        }
+      ],
+      "icon": "terres_brisees:fruit_ardeur",
+      "faction": "terres_brisees:artisans",
+      "reputation": 8,
+      "season": "ardeur",
+      "cooldown_seconds": 300
+    },
+    {
+      "id": "x_saison_declin",
+      "type": "craft",
+      "name": "workshop.terres_brisees.taverne.x_saison_declin",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.x_saison_declin.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:feuille_declin",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:oeuf_declin",
+          "count": 1
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:cidre_declin",
+          "count": 3
+        }
+      ],
+      "season": "declin"
+    },
+    {
+      "id": "x_contrat_declin",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.x_contrat_declin",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.x_contrat_declin.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:feuille_declin",
+          "count": 6
+        },
+        {
+          "item": "terres_brisees:oeuf_declin",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 32
+        }
+      ],
+      "icon": "terres_brisees:feuille_declin",
+      "faction": "terres_brisees:arpenteurs",
+      "reputation": 8,
+      "season": "declin",
+      "cooldown_seconds": 300
+    },
+    {
+      "id": "x_saison_givre",
+      "type": "craft",
+      "name": "workshop.terres_brisees.taverne.x_saison_givre",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.x_saison_givre.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:baie_givre",
+          "count": 2
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:the_givre",
+          "count": 3
+        }
+      ],
+      "season": "givre"
+    },
+    {
+      "id": "x_contrat_givre",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.x_contrat_givre",
+      "level": 1,
+      "description": "workshop.terres_brisees.taverne.x_contrat_givre.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:baie_givre",
+          "count": 6
+        },
+        {
+          "item": "terres_brisees:fourrure_givre",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 32
+        }
+      ],
+      "icon": "terres_brisees:baie_givre",
+      "faction": "terres_brisees:gardiens",
+      "reputation": 8,
+      "season": "givre",
+      "cooldown_seconds": 300
+    },
+    {
+      "id": "x_contrat_poisson",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.x_contrat_poisson",
+      "level": 2,
+      "description": "workshop.terres_brisees.taverne.x_contrat_poisson.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poisson_fume",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 28
+        }
+      ],
+      "icon": "terres_brisees:poisson_fume",
+      "faction": "terres_brisees:moissonneurs",
+      "reputation": 6,
+      "group": "contrats_terroir"
+    },
+    {
+      "id": "x_contrat_fromage",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.x_contrat_fromage",
+      "level": 3,
+      "description": "workshop.terres_brisees.taverne.x_contrat_fromage.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:fromage_affine",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 32
+        }
+      ],
+      "icon": "terres_brisees:fromage_affine",
+      "faction": "terres_brisees:gardiens",
+      "reputation": 6,
+      "group": "contrats_terroir"
+    },
+    {
+      "id": "x_contrat_rare",
+      "type": "contract",
+      "name": "workshop.terres_brisees.taverne.x_contrat_rare",
+      "level": 4,
+      "description": "workshop.terres_brisees.taverne.x_contrat_rare.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:encens_ancien",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 64
+        }
+      ],
+      "icon": "terres_brisees:encens_ancien",
+      "faction": "terres_brisees:arpenteurs",
+      "reputation": 10,
+      "group": "contrats_terroir"
     }
   ]
 }

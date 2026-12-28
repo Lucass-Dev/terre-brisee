@@ -154,6 +154,7 @@ public final class WorkshopManager {
     public static void onLogin(ServerPlayer player) {
         PacketDistributor.sendToPlayer(player, new Payloads.WorkshopContent(defs().sources()));
         sync(player);
+        fr.terresbrisees.expansion.ExpansionManager.login(player);
     }
 
     public static void onReloaded() {
@@ -203,7 +204,7 @@ public final class WorkshopManager {
                 prices, trends, day));
     }
 
-    private static void result(ServerPlayer player, Workshop w, Component text) {
+    public static void result(ServerPlayer player, Workshop w, Component text) {
         player.sendSystemMessage(text.copy().withStyle(ChatFormatting.GOLD));
         PacketDistributor.sendToPlayer(player, new Payloads.WorkshopResult(w.id(), text));
     }
@@ -243,7 +244,7 @@ public final class WorkshopManager {
             error(player, "unknown");
             return;
         }
-        if (!WorkshopRules.offered(w, s, lv, p.done)) {
+        if (!WorkshopRules.offered(w, s, lv, p.done) || (!fr.terresbrisees.expansion.ExpansionManager.inSeason(s) && !p.growing.containsKey(key))) {
             error(player, "not_offered");
             return;
         }
@@ -284,6 +285,7 @@ public final class WorkshopManager {
             case LORE -> lore(player, w, s);
             case GROW -> grow(player, w, s, p, key, lv);
             case FERTILIZE -> fertilize(player, w, s, lv);
+            case EXPANSION -> fr.terresbrisees.expansion.ExpansionManager.service(player, w, s);
         };
         if (!done) {
             return;
@@ -295,12 +297,16 @@ public final class WorkshopManager {
         if (s.cooldown() > 0) {
             double factor = w.setting("cooldown_per_level", 1);
             int cd = (int) Math.max(1, Math.round(s.cooldown() * Math.max(0.4, Math.pow(factor, lv - 1))));
+            if (fr.terresbrisees.expansion.ExpansionManager.relic(w.building())) {
+                cd = Math.max(1, w.building().getPath().equals("cartographe") ? cd / 2 : cd * 3 / 4);
+            }
             p.cooldowns.put(key, now() + cd);
         }
         if (s.faction() != null && s.reputation() > 0) {
             ActivityManager.addReputation(player, s.faction(), s.reputation());
             ActivityManager.sync(player);
         }
+        fr.terresbrisees.expansion.ExpansionManager.afterService(player, w, s);
         count(s.kind().name().toLowerCase(Locale.ROOT), 1);
         count("atelier_" + w.id().getPath(), 1);
         TerresBrisees.LOGGER.info("Atelier {} : {} utilise {} ({})", w.id().getPath(), player.getScoreboardName(), s.id(),
@@ -380,11 +386,27 @@ public final class WorkshopManager {
                 out.set(0, new Cost(first.item(), first.count() + extra));
             }
         }
+        out = relicYield(w, out);
         give(player, out);
         TerresBrisees.LOGGER.info("Atelier {} : {} produit {} contre {}{}", w.id().getPath(), player.getScoreboardName(),
                 ActivityManager.text(out), ActivityManager.text(s.cost()), s.shards() > 0 ? " et " + s.shards() + " éclat(s)" : "");
         result(player, w, msg("crafted", items(out)));
         return true;
+    }
+
+    /** A builder relic adds a quarter to what its building produces. */
+    private static List<Cost> relicYield(Workshop w, List<Cost> out) {
+        String b = w.building().getPath();
+        if (out.isEmpty() || !fr.terresbrisees.expansion.ExpansionManager.relic(w.building())
+                || List.of("marche", "cartographe", "laboratoire", "caserne", "sanctuaire_des_fragments").contains(b)) {
+            return out;
+        }
+        List<Cost> more = new ArrayList<>(out);
+        Cost first = more.getFirst();
+        if (first.item().getDefaultMaxStackSize() > 1) {
+            more.set(0, new Cost(first.item(), first.count() + Math.max(1, first.count() / 4)));
+        }
+        return more;
     }
 
     private static boolean identify(ServerPlayer player, Workshop w, Service s) {
@@ -439,7 +461,7 @@ public final class WorkshopManager {
         if (!pay(player, s)) {
             return false;
         }
-        double chance = WorkshopRules.chance(w, s, lv);
+        double chance = WorkshopRules.chance(w, s, lv) + (fr.terresbrisees.expansion.ExpansionManager.relic(w.building()) ? 0.15 : 0);
         boolean ok = player.getRandom().nextDouble() < chance;
         List<Cost> out = ok ? s.output() : s.failure();
         give(player, out);
@@ -507,6 +529,9 @@ public final class WorkshopManager {
             edge += Math.min(0.1, reputation(player, s.faction()) / 3000.0);
         }
         edge = Math.min(edge, spread * 0.75);
+        if (fr.terresbrisees.expansion.ExpansionManager.relic(w.building())) {
+            edge = Math.min(spread * 0.95, edge + 0.1);
+        }
         return s.kind() == Kind.BUY ? (int) Math.max(1, Math.ceil(v * (1 + spread - edge)))
                 : (int) Math.max(1, Math.floor(v * (1 - spread + edge)));
     }
@@ -578,7 +603,7 @@ public final class WorkshopManager {
         if (!pay(player, s)) {
             return false;
         }
-        give(player, s.output());
+        give(player, relicYield(w, s.output()));
         TerresBrisees.LOGGER.info("Contrat de taverne rempli par {} : {}, récompense {}", player.getScoreboardName(), s.id(),
                 ActivityManager.text(s.output()));
         result(player, w, msg("contract_done", name(s), items(s.output())));
@@ -703,7 +728,7 @@ public final class WorkshopManager {
     }
 
     private static boolean guard(ServerPlayer player, Workshop w, Service s, int lv) {
-        int max = w.table("guards", lv, lv);
+        int max = w.table("guards", lv, lv) + (fr.terresbrisees.expansion.ExpansionManager.relic(w.building()) ? 2 : 0);
         if (state().guards >= max) {
             error(player, "guards_full", max);
             return false;
@@ -718,7 +743,7 @@ public final class WorkshopManager {
         return true;
     }
 
-    private static BlockPos front(Site site, int offset) {
+    public static BlockPos front(Site site, int offset) {
         var fp = site.definition.footprint();
         int x = Math.clamp(fp.getX() / 2 + offset, 0, fp.getX() - 1);
         BlockPos f = site.origin.offset(Schematic.rotate(new BlockPos(x, 0, fp.getZ() - 1), fp, site.rotation));
@@ -735,7 +760,7 @@ public final class WorkshopManager {
         if (level == null) {
             return;
         }
-        int n = Math.min(state().guards, w.table("guards", home.effectiveLevel(), home.effectiveLevel()));
+        int n = Math.min(state().guards, w.table("guards", home.effectiveLevel(), home.effectiveLevel()) + (fr.terresbrisees.expansion.ExpansionManager.relic(w.building()) ? 2 : 0));
         List<Site> posts = new ArrayList<>();
         posts.add(home);
         for (Site s : world().sites.values()) {
@@ -912,7 +937,7 @@ public final class WorkshopManager {
             error(player, "already_exhibited");
             return false;
         }
-        int slots = w.table("slots", lv, lv * 3);
+        int slots = w.table("slots", lv, lv * 3) + (fr.terresbrisees.expansion.ExpansionManager.relic(w.building()) ? 3 : 0);
         if (st.exhibited.size() >= slots) {
             error(player, "slots_full", slots);
             return false;
@@ -1063,6 +1088,9 @@ public final class WorkshopManager {
             return false;
         }
         int time = (int) Math.max(1, Math.round(s.seconds() * Math.max(0.3, Math.pow(w.setting("grow_per_level", 0.85), lv - 1))));
+        if (fr.terresbrisees.expansion.ExpansionManager.relic(w.building())) {
+            time = Math.max(1, time / 2);
+        }
         p.growing.put(key, now() + time);
         TerresBrisees.LOGGER.info("Culture lancée par {} : {} ({} s)", player.getScoreboardName(), s.id(), time);
         result(player, w, msg("planted", name(s), time));
@@ -1076,10 +1104,11 @@ public final class WorkshopManager {
             return;
         }
         p.growing.remove(key);
-        give(player, s.output());
+        List<Cost> got = relicYield(w, s.output());
+        give(player, got);
         count("harvest", 1);
         TerresBrisees.LOGGER.info("Récolte de {} : {}", player.getScoreboardName(), ActivityManager.text(s.output()));
-        result(player, w, msg("harvested", items(s.output())));
+        result(player, w, msg("harvested", items(got)));
         dirty();
     }
 
@@ -1127,7 +1156,7 @@ public final class WorkshopManager {
 
     // ------------------------------------------------------------------ items
 
-    private static void apply(ServerPlayer player, List<Effect> effects, double scale) {
+    public static void apply(ServerPlayer player, List<Effect> effects, double scale) {
         for (Effect e : effects) {
             BuiltInRegistries.MOB_EFFECT.get(e.effect()).ifPresent(h -> {
                 if (h.value().isInstantenous()) {

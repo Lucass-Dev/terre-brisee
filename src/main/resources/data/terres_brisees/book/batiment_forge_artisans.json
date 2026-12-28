@@ -1,0 +1,9 @@
+{
+  "order": 64,
+  "title": "book.terres_brisees.batiment_forge_artisans.title",
+  "text": "book.terres_brisees.batiment_forge_artisans.text",
+  "requires": {
+    "building": "terres_brisees:forge_artisans",
+    "level": 1
+  }
+}

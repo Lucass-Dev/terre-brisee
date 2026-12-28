@@ -1,0 +1,31 @@
+{
+  "title": "quest.terres_brisees.monde_maree",
+  "description": "quest.terres_brisees.monde_maree.description",
+  "category": "side",
+  "order": 730,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 5
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:fragment_maree",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 40
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ]
+}

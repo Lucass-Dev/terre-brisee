@@ -1,0 +1,11 @@
+{
+  "item": "terres_brisees:soupe_lotus",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:regeneration",
+      "seconds": 15,
+      "amplifier": 0
+    }
+  ]
+}

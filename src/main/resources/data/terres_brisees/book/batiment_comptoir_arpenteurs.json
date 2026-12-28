@@ -1,0 +1,9 @@
+{
+  "order": 65,
+  "title": "book.terres_brisees.batiment_comptoir_arpenteurs.title",
+  "text": "book.terres_brisees.batiment_comptoir_arpenteurs.text",
+  "requires": {
+    "building": "terres_brisees:comptoir_arpenteurs",
+    "level": 1
+  }
+}

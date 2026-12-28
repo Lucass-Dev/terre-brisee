@@ -88,6 +88,7 @@ public final class TerresBrisees {
 
     static {
         fr.terresbrisees.workshop.ExtensionItems.register(ITEMS, BLOCKS);
+        fr.terresbrisees.expansion.ExpansionRegistry.register(ITEMS, BLOCKS, ENTITIES);
     }
 
     public TerresBrisees(IEventBus modBus) {
@@ -98,6 +99,10 @@ public final class TerresBrisees {
             e.put(SHARD_BOSS.get(), ShardBoss.attributes().build());
             e.put(OPTIONAL_BOSS.get(), ShardBoss.attributes().build());
             e.put(FINAL_BOSS.get(), ShardBoss.attributes().build());
+            for (var t : java.util.List.of(fr.terresbrisees.expansion.ExpansionRegistry.FAMILIAR, fr.terresbrisees.expansion.ExpansionRegistry.CARAVAN,
+                    fr.terresbrisees.expansion.ExpansionRegistry.ALLY)) {
+                e.put(t.get(), fr.terresbrisees.expansion.Companion.attributes().build());
+            }
         });
         modBus.addListener(ModNetwork::register);
         modBus.addListener(ExternalDataPack::register);
@@ -113,6 +118,7 @@ public final class TerresBrisees {
         fr.terresbrisees.activity.ActivityManager.register(bus);
         fr.terresbrisees.completion.CompletionManager.register(bus);
         fr.terresbrisees.workshop.WorkshopManager.register(bus);
+        fr.terresbrisees.expansion.ExpansionManager.register(bus);
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -124,11 +130,13 @@ public final class TerresBrisees {
             RELICS.values().forEach(i -> event.accept(i.get()));
             JOURNAL_PAGES.values().forEach(i -> event.accept(i.get()));
             fr.terresbrisees.workshop.ExtensionItems.ALL.forEach(i -> event.accept(i.get()));
+            fr.terresbrisees.expansion.ExpansionRegistry.ALL.forEach(i -> event.accept(i.get()));
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(HEART_CRYSTAL_ITEM.get());
             event.accept(PARADISE_PORTAL_ITEM.get());
             event.accept(HELLS_PORTAL_ITEM.get());
             event.accept(fr.terresbrisees.workshop.ExtensionItems.SHARD_GLASS_ITEM.get());
+            fr.terresbrisees.expansion.ExpansionRegistry.BLOCK_ITEMS.forEach(i -> event.accept(i.get()));
         }
     }
 

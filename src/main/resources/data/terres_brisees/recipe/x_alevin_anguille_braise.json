@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:anguille_braise",
+    "terres_brisees:anguille_braise",
+    "terres_brisees:appat"
+  ],
+  "result": {
+    "id": "terres_brisees:alevin_anguille_braise",
+    "count": 1
+  }
+}

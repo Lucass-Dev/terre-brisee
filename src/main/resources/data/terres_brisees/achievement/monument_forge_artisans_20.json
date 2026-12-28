@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_forge_artisans_20",
+  "description": "achievement.terres_brisees.monument_forge_artisans_20.description",
+  "category": "monument",
+  "icon": "terres_brisees:rouage_artisans",
+  "order": 104,
+  "type": "building",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/monument_forge_artisans_20",
+  "target": "terres_brisees:forge_artisans"
+}

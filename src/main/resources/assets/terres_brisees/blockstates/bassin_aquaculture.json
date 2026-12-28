@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "state=0": {
+      "model": "terres_brisees:block/bassin_aquaculture_0"
+    },
+    "state=1": {
+      "model": "terres_brisees:block/bassin_aquaculture_1"
+    },
+    "state=2": {
+      "model": "terres_brisees:block/bassin_aquaculture_2"
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "building": "terres_brisees:comptoir_arpenteurs",
+  "description": "workshop.terres_brisees.comptoir_arpenteurs",
+  "icon": "terres_brisees:etoffe_arpenteurs",
+  "order": 26,
+  "station": [8, 1, 2],
+  "services": [
+    {
+      "id": "x_commun",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.comptoir_arpenteurs.x_commun",
+      "level": 1,
+      "description": "workshop.terres_brisees.comptoir_arpenteurs.x_commun.desc",
+      "cost": [
+        {
+          "item": "minecraft:map",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:poisson_fume",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 40
+        },
+        {
+          "item": "terres_brisees:sceau_alliance",
+          "count": 1
+        }
+      ],
+      "target": "terres_brisees:commun_gardiens",
+      "icon": "terres_brisees:sceau_alliance",
+      "faction": "terres_brisees:arpenteurs",
+      "reputation": 10,
+      "cooldown_seconds": 300
+    },
+    {
+      "id": "x_commun_2",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.comptoir_arpenteurs.x_commun_2",
+      "level": 8,
+      "description": "workshop.terres_brisees.comptoir_arpenteurs.x_commun_2.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:etoffe_arpenteurs",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:gemme_caravanes",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 96
+        },
+        {
+          "item": "terres_brisees:sceau_alliance",
+          "count": 2
+        }
+      ],
+      "target": "terres_brisees:commun_moissonneurs",
+      "icon": "terres_brisees:sceau_alliance",
+      "faction": "terres_brisees:arpenteurs",
+      "reputation": 15,
+      "cooldown_seconds": 600
+    },
+    {
+      "id": "x_allie",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.comptoir_arpenteurs.x_allie",
+      "level": 5,
+      "description": "workshop.terres_brisees.comptoir_arpenteurs.x_allie.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:sceau_alliance",
+          "count": 1
+        }
+      ],
+      "target": "terres_brisees:allie_arpenteurs",
+      "icon": "terres_brisees:etoffe_arpenteurs",
+      "faction": "terres_brisees:arpenteurs",
+      "cooldown_seconds": 600
+    },
+    {
+      "id": "x_offrande",
+      "type": "round",
+      "name": "workshop.terres_brisees.comptoir_arpenteurs.x_offrande",
+      "level": 1,
+      "description": "workshop.terres_brisees.comptoir_arpenteurs.x_offrande.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 16
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:etoffe_arpenteurs",
+      "faction": "terres_brisees:arpenteurs",
+      "reputation": 6,
+      "cooldown_seconds": 600
+    },
+    {
+      "id": "x_marchandise",
+      "type": "craft",
+      "name": "workshop.terres_brisees.comptoir_arpenteurs.x_marchandise",
+      "level": 3,
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 20
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:etoffe_arpenteurs",
+          "count": 1
+        }
+      ],
+      "cooldown_seconds": 300
+    },
+    {
+      "id": "x_tresor",
+      "type": "craft",
+      "name": "workshop.terres_brisees.comptoir_arpenteurs.x_tresor",
+      "level": 15,
+      "cost": [
+        {
+          "item": "terres_brisees:sceau_alliance",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:gemme_caravanes",
+          "count": 1
+        }
+      ],
+      "cooldown_seconds": 900
+    }
+  ]
+}

@@ -958,6 +958,33 @@ public final class Payloads {
         }
     }
 
+    /** The state of the expansion as JSON. A non-empty {@code open} names a screen to show. */
+    public record ExpansionView(String json, String open) implements CustomPacketPayload {
+        public static final Type<ExpansionView> TYPE = Payloads.type("expansion_view");
+        public static final StreamCodec<RegistryFriendlyByteBuf, ExpansionView> CODEC = codec((b, p) -> {
+            b.writeUtf(p.json, 1 << 18);
+            b.writeUtf(p.open);
+        }, b -> new ExpansionView(b.readUtf(1 << 18), b.readUtf()));
+
+        @Override
+        public Type<ExpansionView> type() {
+            return TYPE;
+        }
+    }
+
+    public record ExpansionAction(String action, String arg) implements CustomPacketPayload {
+        public static final Type<ExpansionAction> TYPE = Payloads.type("expansion_action");
+        public static final StreamCodec<RegistryFriendlyByteBuf, ExpansionAction> CODEC = codec((b, p) -> {
+            b.writeUtf(p.action, 64);
+            b.writeUtf(p.arg, 128);
+        }, b -> new ExpansionAction(b.readUtf(64), b.readUtf(128)));
+
+        @Override
+        public Type<ExpansionAction> type() {
+            return TYPE;
+        }
+    }
+
     public enum CompletionKind { DONATE, DONATE_ALL, ENTER_ARENA, LEAVE_ARENA }
 
     public record CompletionAction(CompletionKind kind, Identifier id, String entry) implements CustomPacketPayload {

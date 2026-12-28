@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:safran_pale"
+  ],
+  "result": {
+    "id": "terres_brisees:graines_safran_pale",
+    "count": 1
+  }
+}

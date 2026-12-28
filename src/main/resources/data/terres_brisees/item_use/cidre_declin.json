@@ -1,0 +1,11 @@
+{
+  "item": "terres_brisees:cidre_declin",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:resistance",
+      "seconds": 90,
+      "amplifier": 0
+    }
+  ]
+}

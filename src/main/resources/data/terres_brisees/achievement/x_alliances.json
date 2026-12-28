@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.x_alliances",
+  "description": "achievement.terres_brisees.x_alliances.description",
+  "category": "challenge",
+  "icon": "terres_brisees:sceau_alliance",
+  "order": 114,
+  "type": "workshop",
+  "count": 8,
+  "advancement": "terres_brisees:serveur/x_alliances",
+  "target": "x_commun"
+}

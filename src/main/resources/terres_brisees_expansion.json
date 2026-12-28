@@ -1,0 +1,448 @@
+{
+  "items": [
+    {
+      "id": "riz_azur"
+    },
+    {
+      "id": "melon_dore",
+      "food": [
+        4,
+        0.4
+      ]
+    },
+    {
+      "id": "tomate_arcanique",
+      "food": [
+        3,
+        0.4
+      ]
+    },
+    {
+      "id": "safran_pale"
+    },
+    {
+      "id": "lys_celeste"
+    },
+    {
+      "id": "spore_abyssale"
+    },
+    {
+      "id": "poivre_infernal"
+    },
+    {
+      "id": "fruit_du_vide",
+      "food": [
+        4,
+        0.5
+      ]
+    },
+    {
+      "id": "algue_turquoise"
+    },
+    {
+      "id": "lotus_celeste"
+    },
+    {
+      "id": "corail_noir"
+    },
+    {
+      "id": "carpe_turquoise",
+      "food": [
+        2,
+        0.2
+      ]
+    },
+    {
+      "id": "alevin_carpe_turquoise"
+    },
+    {
+      "id": "truite_givre",
+      "food": [
+        2,
+        0.2
+      ]
+    },
+    {
+      "id": "alevin_truite_givre"
+    },
+    {
+      "id": "anguille_braise",
+      "food": [
+        2,
+        0.2
+      ]
+    },
+    {
+      "id": "alevin_anguille_braise"
+    },
+    {
+      "id": "poisson_lune",
+      "food": [
+        2,
+        0.2
+      ]
+    },
+    {
+      "id": "alevin_poisson_lune"
+    },
+    {
+      "id": "koi_celeste",
+      "food": [
+        2,
+        0.2
+      ]
+    },
+    {
+      "id": "alevin_koi_celeste"
+    },
+    {
+      "id": "raie_abyssale",
+      "food": [
+        2,
+        0.2
+      ]
+    },
+    {
+      "id": "alevin_raie_abyssale"
+    },
+    {
+      "id": "bourgeon_floraison"
+    },
+    {
+      "id": "fruit_ardeur",
+      "food": [
+        3,
+        0.4
+      ]
+    },
+    {
+      "id": "feuille_declin"
+    },
+    {
+      "id": "baie_givre",
+      "food": [
+        3,
+        0.4
+      ]
+    },
+    {
+      "id": "lait_floraison"
+    },
+    {
+      "id": "laine_ardeur"
+    },
+    {
+      "id": "oeuf_declin"
+    },
+    {
+      "id": "fourrure_givre"
+    },
+    {
+      "id": "appat"
+    },
+    {
+      "id": "fourrage"
+    },
+    {
+      "id": "engrais"
+    },
+    {
+      "id": "farine_azur"
+    },
+    {
+      "id": "fromage_affine",
+      "food": [
+        6,
+        0.7
+      ]
+    },
+    {
+      "id": "sauce_arcanique"
+    },
+    {
+      "id": "confiture_celeste",
+      "food": [
+        5,
+        0.6
+      ]
+    },
+    {
+      "id": "poisson_fume",
+      "food": [
+        7,
+        0.8
+      ]
+    },
+    {
+      "id": "soupe_lotus",
+      "food": [
+        8,
+        0.9
+      ]
+    },
+    {
+      "id": "brochette_abyssale",
+      "food": [
+        8,
+        0.9
+      ]
+    },
+    {
+      "id": "galette_doree",
+      "food": [
+        7,
+        0.8
+      ]
+    },
+    {
+      "id": "nectar_vide",
+      "food": [
+        4,
+        0.5
+      ],
+      "drink": true
+    },
+    {
+      "id": "cidre_declin",
+      "food": [
+        4,
+        0.5
+      ],
+      "drink": true
+    },
+    {
+      "id": "the_givre",
+      "food": [
+        4,
+        0.5
+      ],
+      "drink": true
+    },
+    {
+      "id": "ragout_saisons",
+      "food": [
+        12,
+        1.0
+      ]
+    },
+    {
+      "id": "fragment_maree"
+    },
+    {
+      "id": "soie_lointaine",
+      "rare": true
+    },
+    {
+      "id": "ambre_routes",
+      "rare": true
+    },
+    {
+      "id": "encens_ancien",
+      "rare": true
+    },
+    {
+      "id": "gemme_caravanes",
+      "rare": true
+    },
+    {
+      "id": "carte_dessinee",
+      "stack": 1
+    },
+    {
+      "id": "carte_stellaire",
+      "stack": 1
+    },
+    {
+      "id": "echo_fracture",
+      "rare": true
+    },
+    {
+      "id": "friandise"
+    },
+    {
+      "id": "lien_familier"
+    },
+    {
+      "id": "cle_relais"
+    },
+    {
+      "id": "sceau_alliance",
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_blanc",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_orange",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_magenta",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_bleu_clair",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_jaune",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_vert_clair",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_rose",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_gris",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_gris_clair",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_cyan",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_violet",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_bleu",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_marron",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_vert",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_rouge",
+      "stack": 1,
+      "rare": true
+    },
+    {
+      "id": "relique_batisseur_noir",
+      "stack": 1,
+      "rare": true
+    }
+  ],
+  "blocks": [
+    {
+      "id": "bassin_aquaculture",
+      "kind": "basin"
+    },
+    {
+      "id": "canal_irrigation",
+      "kind": "canal"
+    },
+    {
+      "id": "verre_serre",
+      "kind": "glass"
+    },
+    {
+      "id": "mangeoire",
+      "kind": "trough"
+    },
+    {
+      "id": "lit_algues",
+      "kind": "soil"
+    },
+    {
+      "id": "terreau_celeste",
+      "kind": "soil"
+    },
+    {
+      "id": "terreau_abyssal",
+      "kind": "soil"
+    },
+    {
+      "id": "terreau_infernal",
+      "kind": "soil"
+    },
+    {
+      "id": "terreau_vide",
+      "kind": "soil"
+    },
+    {
+      "id": "porte_relais",
+      "kind": "gate"
+    }
+  ],
+  "crops": [
+    {
+      "id": "riz_azur",
+      "kind": "irrigated"
+    },
+    {
+      "id": "melon_dore",
+      "kind": "irrigated"
+    },
+    {
+      "id": "tomate_arcanique",
+      "kind": "greenhouse"
+    },
+    {
+      "id": "safran_pale",
+      "kind": "greenhouse"
+    },
+    {
+      "id": "lys_celeste",
+      "kind": "dimension",
+      "soil": "terreau_celeste"
+    },
+    {
+      "id": "spore_abyssale",
+      "kind": "dimension",
+      "soil": "terreau_abyssal"
+    },
+    {
+      "id": "poivre_infernal",
+      "kind": "dimension",
+      "soil": "terreau_infernal"
+    },
+    {
+      "id": "fruit_du_vide",
+      "kind": "dimension",
+      "soil": "terreau_vide"
+    },
+    {
+      "id": "algue_turquoise",
+      "kind": "aquatic",
+      "soil": "lit_algues"
+    },
+    {
+      "id": "lotus_celeste",
+      "kind": "aquatic",
+      "soil": "lit_algues"
+    },
+    {
+      "id": "corail_noir",
+      "kind": "aquatic",
+      "soil": "lit_algues"
+    }
+  ]
+}

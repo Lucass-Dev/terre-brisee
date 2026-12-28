@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.terroir_champs",
+  "description": "quest.terres_brisees.terroir_champs.description",
+  "category": "side",
+  "order": 720,
+  "requires": [
+    {
+      "building": "terres_brisees:ferme",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:riz_azur",
+      "count": 8
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:melon_dore",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 32
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:engrais",
+      "count": 4
+    }
+  ]
+}

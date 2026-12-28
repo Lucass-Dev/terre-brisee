@@ -413,6 +413,28 @@
           "weight": 1
         }
       ]
+    },
+    {
+      "id": "x_analyse_maree",
+      "type": "craft",
+      "name": "workshop.terres_brisees.laboratoire.x_analyse_maree",
+      "level": 1,
+      "cost": [
+        {
+          "item": "terres_brisees:fragment_maree",
+          "count": 3
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:objet_inconnu",
+          "count": 1
+        }
+      ]
     }
   ]
 }

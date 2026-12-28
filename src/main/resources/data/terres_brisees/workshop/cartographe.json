@@ -1,0 +1,66 @@
+{
+  "building": "terres_brisees:cartographe",
+  "description": "workshop.terres_brisees.cartographe",
+  "icon": "terres_brisees:carte_dessinee",
+  "order": 20,
+  "services": [
+    {
+      "id": "x_carte",
+      "type": "craft",
+      "name": "workshop.terres_brisees.cartographe.x_carte",
+      "level": 1,
+      "description": "workshop.terres_brisees.cartographe.x_carte.desc",
+      "cost": [
+        {
+          "item": "minecraft:map",
+          "count": 1
+        },
+        {
+          "item": "minecraft:paper",
+          "count": 4
+        },
+        {
+          "item": "minecraft:ink_sac",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:carte_dessinee",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "x_cartes",
+      "type": "craft",
+      "name": "workshop.terres_brisees.cartographe.x_cartes",
+      "level": 5,
+      "cost": [
+        {
+          "item": "minecraft:paper",
+          "count": 8
+        },
+        {
+          "item": "minecraft:compass",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:map",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "x_releve",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.cartographe.x_releve",
+      "level": 1,
+      "description": "workshop.terres_brisees.cartographe.x_releve.desc",
+      "target": "terres_brisees:releve",
+      "icon": "minecraft:filled_map"
+    }
+  ]
+}

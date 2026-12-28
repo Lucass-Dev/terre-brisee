@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.x_elevage",
+  "description": "achievement.terres_brisees.x_elevage.description",
+  "category": "challenge",
+  "icon": "terres_brisees:lait_floraison",
+  "order": 111,
+  "type": "workshop",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/x_elevage",
+  "target": "x_elevage"
+}

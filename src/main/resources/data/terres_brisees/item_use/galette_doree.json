@@ -1,0 +1,11 @@
+{
+  "item": "terres_brisees:galette_doree",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:haste",
+      "seconds": 90,
+      "amplifier": 0
+    }
+  ]
+}

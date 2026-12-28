@@ -1,0 +1,108 @@
+{
+  "building": "terres_brisees:menagerie",
+  "description": "workshop.terres_brisees.menagerie",
+  "icon": "terres_brisees:lien_familier",
+  "order": 21,
+  "station": [8, 1, 2],
+  "services": [
+    {
+      "id": "x_familiers",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.menagerie.x_familiers",
+      "level": 1,
+      "description": "workshop.terres_brisees.menagerie.x_familiers.desc",
+      "target": "terres_brisees:familiers",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "x_lien",
+      "type": "craft",
+      "name": "workshop.terres_brisees.menagerie.x_lien",
+      "level": 1,
+      "description": "workshop.terres_brisees.menagerie.x_lien.desc",
+      "cost": [
+        {
+          "item": "minecraft:string",
+          "count": 4
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:lien_familier",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "x_friandise",
+      "type": "craft",
+      "name": "workshop.terres_brisees.menagerie.x_friandise",
+      "level": 1,
+      "description": "workshop.terres_brisees.menagerie.x_friandise.desc",
+      "cost": [
+        {
+          "item": "minecraft:wheat",
+          "count": 4
+        },
+        {
+          "item": "minecraft:cod",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:friandise",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_entrainer",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.menagerie.x_entrainer",
+      "level": 3,
+      "description": "workshop.terres_brisees.menagerie.x_entrainer.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:friandise",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 10
+        }
+      ],
+      "target": "terres_brisees:entrainer",
+      "icon": "terres_brisees:friandise",
+      "cooldown_seconds": 120
+    },
+    {
+      "id": "x_entrainer_maitre",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.menagerie.x_entrainer_maitre",
+      "level": 12,
+      "description": "workshop.terres_brisees.menagerie.x_entrainer_maitre.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:friandise",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 24
+        }
+      ],
+      "target": "terres_brisees:entrainer_maitre",
+      "icon": "terres_brisees:friandise",
+      "cooldown_seconds": 180
+    }
+  ]
+}

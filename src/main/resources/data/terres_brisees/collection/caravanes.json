@@ -1,0 +1,42 @@
+{
+  "name": "collection.terres_brisees.caravanes",
+  "description": "collection.terres_brisees.caravanes.description",
+  "icon": "terres_brisees:gemme_caravanes",
+  "order": 6,
+  "requires": {
+    "building": "terres_brisees:marche",
+    "level": 1
+  },
+  "entries": [
+    {
+      "id": "soie_lointaine",
+      "item": "terres_brisees:soie_lointaine",
+      "hint": "tooltip.terres_brisees.soie_lointaine"
+    },
+    {
+      "id": "ambre_routes",
+      "item": "terres_brisees:ambre_routes",
+      "hint": "tooltip.terres_brisees.ambre_routes"
+    },
+    {
+      "id": "encens_ancien",
+      "item": "terres_brisees:encens_ancien",
+      "hint": "tooltip.terres_brisees.encens_ancien"
+    },
+    {
+      "id": "gemme_caravanes",
+      "item": "terres_brisees:gemme_caravanes",
+      "hint": "tooltip.terres_brisees.gemme_caravanes"
+    }
+  ],
+  "reward": [
+    {
+      "item": "minecraft:diamond",
+      "count": 3
+    },
+    {
+      "item": "terres_brisees:denier",
+      "count": 64
+    }
+  ]
+}

@@ -23,7 +23,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 /** The completion percentage, the museum, secret rooms, bosses, achievements and the endings. */
 public class CompletionScreen extends BaseScreen {
-    private enum Tab { OVERVIEW, MUSEUM, ROOMS, BOSSES, ACHIEVEMENTS }
+    private enum Tab { OVERVIEW, MUSEUM, ROOMS, BOSSES, ACHIEVEMENTS, EXPANSION }
 
     private record Row(Item icon, Component name, Component status, boolean done, Component tip) {}
 
@@ -88,6 +88,7 @@ public class CompletionScreen extends BaseScreen {
             case ROOMS -> rows(g, roomRows(c), cx, cy, cw, ch);
             case BOSSES -> rows(g, bossRows(c), cx, cy, cw, ch);
             case ACHIEVEMENTS -> rows(g, achievementRows(c), cx, cy, cw, ch);
+            case EXPANSION -> rows(g, expansionRows(), cx, cy, cw, ch);
         }
     }
 
@@ -97,13 +98,19 @@ public class CompletionScreen extends BaseScreen {
                 x, y, Theme.ACCENT, false);
         Theme.progress(g, x, y + 12, w, 6, CompletionManager.done(v.parts()), CompletionManager.total(v.parts()));
         int cy = y + 26;
-        for (CompletionManager.Part p : v.parts()) {
-            g.text(font, t("part." + p.id()), x, cy, Theme.TEXT, false);
+        boolean two = v.parts().size() > 5;
+        int cols = two ? 2 : 1, colW = two ? (w - 12) / 2 : w;
+        int perCol = (v.parts().size() + cols - 1) / cols;
+        for (int i = 0; i < v.parts().size(); i++) {
+            CompletionManager.Part p = v.parts().get(i);
+            int px = x + (i / perCol) * (colW + 12), py = cy + (i % perCol) * 14;
             String n = p.done() + " / " + p.total();
-            g.text(font, n, x + w - font.width(n), cy, p.done() >= p.total() ? Theme.GOOD : Theme.MUTED, false);
-            Theme.progress(g, x + 130, cy + 2, w - 200, 4, p.done(), p.total());
-            cy += 14;
+            int label = two ? labelWidth(v.parts(), i / perCol * perCol, perCol) : 130;
+            g.text(font, Theme.fit(font, t("part." + p.id()).getString(), label - 4), px, py, Theme.TEXT, false);
+            g.text(font, n, px + colW - font.width(n), py, p.done() >= p.total() ? Theme.GOOD : Theme.MUTED, false);
+            Theme.progress(g, px + label, py + 2, Math.max(10, colW - label - (two ? 56 : 70)), 4, p.done(), p.total());
         }
+        cy += perCol * 14;
         cy += 8;
         Theme.panel(g, x, cy, w, 56, Theme.PANEL);
         Component boss = Component.translatable(f.boss().boss().name());
@@ -158,19 +165,27 @@ public class CompletionScreen extends BaseScreen {
         lastCollection = col.id();
         var given = ClientState.completed.donations();
         int lw = 130;
+        int step = Math.clamp((h - 14) / cols.size(), 18, 28), rh = step - 2;
         for (int i = 0; i < cols.size(); i++) {
             Completion.Collection k = cols.get(i);
-            int ly = y + i * 28;
+            int ly = y + i * step;
             boolean on = k == col;
-            g.fill(x, ly, x + lw, ly + 26, on ? Theme.PANEL_LIGHT : Theme.PANEL);
+            g.fill(x, ly, x + lw, ly + rh, on ? Theme.PANEL_LIGHT : Theme.PANEL);
             if (on) {
-                g.fill(x, ly, x + 2, ly + 26, Theme.ACCENT);
+                g.fill(x, ly, x + 2, ly + rh, Theme.ACCENT);
             }
-            g.item(new ItemStack(k.icon()), x + 4, ly + 5);
-            g.text(font, Theme.fit(font, Component.translatable(k.name()).getString(), lw - 28), x + 24, ly + 4, Theme.TEXT, false);
+            g.item(new ItemStack(k.icon()), x + 4, ly + (rh - 16) / 2);
             long n = k.entries().stream().filter(e -> given.contains(e.key(k.id()))).count();
-            g.text(font, n + " / " + k.entries().size(), x + 24, ly + 15, n == k.entries().size() ? Theme.GOOD : Theme.MUTED, false);
-            clickable(x, ly, lw, 26, () -> {
+            String cnt = n + " / " + k.entries().size();
+            int col2 = n == k.entries().size() ? Theme.GOOD : Theme.MUTED;
+            if (rh >= 22) {
+                g.text(font, Theme.fit(font, Component.translatable(k.name()).getString(), lw - 28), x + 24, ly + (rh - 19) / 2, Theme.TEXT, false);
+                g.text(font, cnt, x + 24, ly + (rh - 19) / 2 + 11, col2, false);
+            } else {
+                g.text(font, Theme.fit(font, Component.translatable(k.name()).getString(), lw - 32 - font.width(cnt)), x + 24, ly + (rh - 8) / 2, Theme.TEXT, false);
+                g.text(font, cnt, x + lw - 4 - font.width(cnt), ly + (rh - 8) / 2, col2, false);
+            }
+            clickable(x, ly, lw, rh, () -> {
                 lastCollection = k.id();
                 entry = null;
             });
@@ -235,6 +250,27 @@ public class CompletionScreen extends BaseScreen {
             }
         }
         button(g, dx, y + h - 18, dw, 18, t("donate_all"), open && any, () -> send(CompletionKind.DONATE_ALL, col.id(), ""));
+    }
+
+    /** Width of the widest part name of a column, so the count of each part keeps its room. */
+    private int labelWidth(java.util.List<CompletionManager.Part> parts, int from, int count) {
+        int w = 0;
+        for (int i = from; i < Math.min(parts.size(), from + count); i++) {
+            w = Math.max(w, font.width(t("part." + parts.get(i).id()).getString()) + 4);
+        }
+        return Math.max(92, w);
+    }
+
+    private List<Row> expansionRows() {
+        List<Row> out = new ArrayList<>();
+        for (var m : fr.terresbrisees.client.ExpansionClient.defs().milestones()) {
+            boolean done = fr.terresbrisees.client.ExpansionClient.milestones.contains(m.id());
+            MutableComponent tip = Component.translatable(m.name()).copy().append("\n")
+                    .append(t("part." + m.part()).copy().withStyle(net.minecraft.ChatFormatting.GOLD)).append("\n")
+                    .append(Component.translatable(m.hint()));
+            out.add(new Row(m.icon(), Component.translatable(m.name()), t(done ? "obtained" : "pending"), done, tip));
+        }
+        return out;
     }
 
     private List<Row> roomRows(Completion c) {

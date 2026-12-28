@@ -119,6 +119,376 @@
         }
       ],
       "cooldown_seconds": 600
+    },
+    {
+      "id": "x_fourrage",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_fourrage",
+      "level": 1,
+      "description": "workshop.terres_brisees.ferme.x_fourrage.desc",
+      "cost": [
+        {
+          "item": "minecraft:wheat",
+          "count": 4
+        },
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:fourrage",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "x_appat",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_appat",
+      "level": 1,
+      "description": "workshop.terres_brisees.ferme.x_appat.desc",
+      "cost": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 4
+        },
+        {
+          "item": "minecraft:cod",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:appat",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "x_canal",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_canal",
+      "level": 1,
+      "description": "workshop.terres_brisees.ferme.x_canal.desc",
+      "cost": [
+        {
+          "item": "minecraft:stone_bricks",
+          "count": 4
+        },
+        {
+          "item": "minecraft:water_bucket",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:canal_irrigation",
+          "count": 4
+        },
+        {
+          "item": "minecraft:bucket",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "x_bassin",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_bassin",
+      "level": 1,
+      "description": "workshop.terres_brisees.ferme.x_bassin.desc",
+      "cost": [
+        {
+          "item": "minecraft:oak_planks",
+          "count": 8
+        },
+        {
+          "item": "minecraft:glass",
+          "count": 4
+        },
+        {
+          "item": "minecraft:water_bucket",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:bassin_aquaculture",
+          "count": 1
+        },
+        {
+          "item": "minecraft:bucket",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "x_mangeoire",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_mangeoire",
+      "level": 1,
+      "description": "workshop.terres_brisees.ferme.x_mangeoire.desc",
+      "cost": [
+        {
+          "item": "minecraft:oak_planks",
+          "count": 6
+        },
+        {
+          "item": "minecraft:hay_block",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:mangeoire",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "x_lit_algues",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_lit_algues",
+      "level": 1,
+      "description": "workshop.terres_brisees.ferme.x_lit_algues.desc",
+      "cost": [
+        {
+          "item": "minecraft:sand",
+          "count": 2
+        },
+        {
+          "item": "minecraft:kelp",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:lit_algues",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_graines_riz",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_graines_riz",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 4
+        },
+        {
+          "item": "minecraft:kelp",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:graines_riz_azur",
+          "count": 2
+        }
+      ],
+      "cooldown_seconds": 120
+    },
+    {
+      "id": "x_graines_melon",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_graines_melon",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:melon_seeds",
+          "count": 2
+        },
+        {
+          "item": "minecraft:gold_nugget",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:graines_melon_dore",
+          "count": 2
+        }
+      ],
+      "cooldown_seconds": 120
+    },
+    {
+      "id": "x_graines_algue",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_graines_algue",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:kelp",
+          "count": 4
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:graines_algue_turquoise",
+          "count": 2
+        }
+      ],
+      "cooldown_seconds": 120
+    },
+    {
+      "id": "x_farine",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_farine",
+      "level": 1,
+      "cost": [
+        {
+          "item": "terres_brisees:riz_azur",
+          "count": 3
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:farine_azur",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_fumer",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_fumer",
+      "level": 1,
+      "cost": [
+        {
+          "item": "terres_brisees:carpe_turquoise",
+          "count": 2
+        },
+        {
+          "item": "minecraft:coal",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:poisson_fume",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "x_fumer_truite",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_fumer_truite",
+      "level": 2,
+      "cost": [
+        {
+          "item": "terres_brisees:truite_givre",
+          "count": 2
+        },
+        {
+          "item": "minecraft:coal",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:poisson_fume",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "x_fromage",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_fromage",
+      "level": 2,
+      "cost": [
+        {
+          "item": "terres_brisees:lait_floraison",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:fromage_affine",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_fromage_simple",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_fromage_simple",
+      "level": 3,
+      "cost": [
+        {
+          "item": "minecraft:milk_bucket",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:riz_azur",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:fromage_affine",
+          "count": 1
+        },
+        {
+          "item": "minecraft:bucket",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "x_engrais",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_engrais",
+      "level": 2,
+      "description": "workshop.terres_brisees.ferme.x_engrais.desc",
+      "cost": [
+        {
+          "item": "minecraft:bone_meal",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:algue_turquoise",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:engrais",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "x_friandise",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ferme.x_friandise",
+      "level": 1,
+      "cost": [
+        {
+          "item": "terres_brisees:farine_azur",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:melon_dore",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:friandise",
+          "count": 3
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "terres_brisees:block/culture_corail_noir_3"
+  }
+}

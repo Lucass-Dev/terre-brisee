@@ -1,0 +1,35 @@
+{
+  "title": "quest.terres_brisees.alliance_gardiens",
+  "description": "quest.terres_brisees.alliance_gardiens.description",
+  "category": "side",
+  "order": 692,
+  "requires": [
+    {
+      "building": "terres_brisees:taverne",
+      "level": 1
+    },
+    {
+      "building": "terres_brisees:marche",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:sceau_gardiens",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:bastion_gardiens",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:sceau_alliance",
+      "count": 1
+    }
+  ]
+}

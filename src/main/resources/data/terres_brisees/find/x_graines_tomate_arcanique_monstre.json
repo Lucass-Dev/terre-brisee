@@ -1,0 +1,39 @@
+{
+  "type": "kill",
+  "targets": [
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "minecraft:spider",
+    "minecraft:creeper",
+    "minecraft:husk",
+    "minecraft:stray",
+    "minecraft:drowned",
+    "minecraft:witch",
+    "minecraft:enderman",
+    "minecraft:pillager",
+    "minecraft:blaze",
+    "minecraft:wither_skeleton",
+    "minecraft:zombified_piglin",
+    "minecraft:magma_cube",
+    "minecraft:ghast",
+    "minecraft:hoglin",
+    "minecraft:piglin",
+    "minecraft:shulker",
+    "minecraft:phantom",
+    "minecraft:slime",
+    "minecraft:cave_spider",
+    "minecraft:vex",
+    "minecraft:bogged"
+  ],
+  "chance": 0.15,
+  "item": "terres_brisees:graines_tomate_arcanique",
+  "count": 1,
+  "biomes": [
+    "terres_brisees:vallee_arcanique",
+    "terres_brisees:jardins_de_petales"
+  ],
+  "requires": {
+    "building": "terres_brisees:ferme",
+    "level": 1
+  }
+}

@@ -338,6 +338,28 @@
           "count": 8
         }
       ]
+    },
+    {
+      "id": "x_essence_lys",
+      "type": "craft",
+      "name": "workshop.terres_brisees.ecole_des_arcanes.x_essence_lys",
+      "level": 3,
+      "cost": [
+        {
+          "item": "terres_brisees:lys_celeste",
+          "count": 2
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:essence_arcanique",
+          "count": 4
+        }
+      ]
     }
   ]
 }

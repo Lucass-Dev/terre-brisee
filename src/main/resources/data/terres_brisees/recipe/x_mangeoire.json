@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "minecraft:oak_planks",
+    "H": "minecraft:hay_block"
+  },
+  "pattern": [
+    "P P",
+    "PHP",
+    "PPP"
+  ],
+  "result": {
+    "id": "terres_brisees:mangeoire",
+    "count": 1
+  }
+}

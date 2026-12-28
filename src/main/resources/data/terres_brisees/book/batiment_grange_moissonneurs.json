@@ -1,0 +1,9 @@
+{
+  "order": 63,
+  "title": "book.terres_brisees.batiment_grange_moissonneurs.title",
+  "text": "book.terres_brisees.batiment_grange_moissonneurs.text",
+  "requires": {
+    "building": "terres_brisees:grange_moissonneurs",
+    "level": 1
+  }
+}

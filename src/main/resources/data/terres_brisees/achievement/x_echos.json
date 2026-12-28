@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.x_echos",
+  "description": "achievement.terres_brisees.x_echos.description",
+  "category": "challenge",
+  "icon": "terres_brisees:echo_fracture",
+  "order": 116,
+  "type": "workshop",
+  "count": 16,
+  "advancement": "terres_brisees:serveur/x_echos",
+  "target": "x_echo"
+}

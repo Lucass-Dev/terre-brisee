@@ -277,6 +277,28 @@
           "count": 12
         }
       ]
+    },
+    {
+      "id": "x_rations_terroir",
+      "type": "craft",
+      "name": "workshop.terres_brisees.caserne.x_rations_terroir",
+      "level": 2,
+      "cost": [
+        {
+          "item": "terres_brisees:fromage_affine",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:poisson_fume",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:ration_soldat",
+          "count": 6
+        }
+      ]
     }
   ]
 }

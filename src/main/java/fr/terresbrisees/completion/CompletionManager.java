@@ -227,12 +227,14 @@ public final class CompletionManager {
             entries += c.entries().size();
             given += donated(c);
         }
-        return List.of(
+        List<Part> out = new ArrayList<>(List.of(
                 new Part("quests", questsDone(), ContentLoader.get().quests().size()),
                 new Part("bosses", (int) bosses.stream().filter(CompletionManager::bossDone).count(), bosses.size()),
                 new Part("rooms", (int) d.rooms().keySet().stream().filter(s.rooms::contains).count(), d.rooms().size()),
                 new Part("museum", given, entries),
-                new Part("achievements", (int) d.achievements().keySet().stream().filter(s.achievements::contains).count(), d.achievements().size()));
+                new Part("achievements", (int) d.achievements().keySet().stream().filter(s.achievements::contains).count(), d.achievements().size())));
+        out.addAll(fr.terresbrisees.expansion.ExpansionManager.parts());
+        return out;
     }
 
     public static int done(List<Part> parts) {
@@ -664,7 +666,9 @@ public final class CompletionManager {
                 }
             }
             default -> {
-                return false;
+                if (!fr.terresbrisees.expansion.ExpansionManager.forcePart(part, except)) {
+                    return false;
+                }
             }
         }
         w.setDirty();

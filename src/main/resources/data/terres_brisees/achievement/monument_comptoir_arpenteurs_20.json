@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_comptoir_arpenteurs_20",
+  "description": "achievement.terres_brisees.monument_comptoir_arpenteurs_20.description",
+  "category": "monument",
+  "icon": "terres_brisees:etoffe_arpenteurs",
+  "order": 105,
+  "type": "building",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/monument_comptoir_arpenteurs_20",
+  "target": "terres_brisees:comptoir_arpenteurs"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:tomate_arcanique"
+  ],
+  "result": {
+    "id": "terres_brisees:graines_tomate_arcanique",
+    "count": 1
+  }
+}

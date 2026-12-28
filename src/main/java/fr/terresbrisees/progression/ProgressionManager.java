@@ -120,6 +120,9 @@ public final class ProgressionManager {
     }
 
     private static boolean ready(QuestDefinition q) {
+        if (!fr.terresbrisees.expansion.ExpansionManager.questAllowed(q.id())) {
+            return false;
+        }
         for (var r : q.requires()) {
             if (BuildingManager.levelOf(r.building()) < r.level()) {
                 return false;
@@ -447,7 +450,8 @@ public final class ProgressionManager {
             return false;
         }
         if (t.cooldownSeconds() > 0) {
-            state().cooldowns.put(cooldownKey(cd, p), now() + t.cooldownSeconds());
+            int wait = fr.terresbrisees.expansion.ExpansionManager.relic(cd.building()) ? Math.max(1, t.cooldownSeconds() / 2) : t.cooldownSeconds();
+            state().cooldowns.put(cooldownKey(cd, p), now() + wait);
             BuildingManager.state().setDirty();
         }
         return true;

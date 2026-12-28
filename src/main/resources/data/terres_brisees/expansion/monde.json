@@ -1,0 +1,1579 @@
+{
+  "season_days": 3,
+  "seasons": [
+    {
+      "id": "floraison",
+      "name": "expansion.terres_brisees.season.floraison",
+      "color": 15769800,
+      "harvest": "terres_brisees:bourgeon_floraison",
+      "livestock": "terres_brisees:lait_floraison"
+    },
+    {
+      "id": "ardeur",
+      "name": "expansion.terres_brisees.season.ardeur",
+      "color": 15769664,
+      "harvest": "terres_brisees:fruit_ardeur",
+      "livestock": "terres_brisees:laine_ardeur"
+    },
+    {
+      "id": "declin",
+      "name": "expansion.terres_brisees.season.declin",
+      "color": 12607536,
+      "harvest": "terres_brisees:feuille_declin",
+      "livestock": "terres_brisees:oeuf_declin"
+    },
+    {
+      "id": "givre",
+      "name": "expansion.terres_brisees.season.givre",
+      "color": 9488624,
+      "harvest": "terres_brisees:baie_givre",
+      "livestock": "terres_brisees:fourrure_givre"
+    }
+  ],
+  "biomes": [
+    "terres_brisees:abime_noir",
+    "terres_brisees:bois_d_automne",
+    "terres_brisees:braises_orange",
+    "terres_brisees:dunes_dorees",
+    "terres_brisees:foret_azur",
+    "terres_brisees:foret_blafarde",
+    "terres_brisees:fosses_ardentes",
+    "terres_brisees:galeries_de_cendre",
+    "terres_brisees:jardins_de_petales",
+    "terres_brisees:jardins_violets",
+    "terres_brisees:jungle_primordiale",
+    "terres_brisees:landes_de_pierre",
+    "terres_brisees:marais_turquoise",
+    "terres_brisees:prairies_celestes",
+    "terres_brisees:prairies_vives",
+    "terres_brisees:sanctuaire_celeste",
+    "terres_brisees:terres_ecarlates",
+    "terres_brisees:toundra_gelee",
+    "terres_brisees:vallee_arcanique",
+    "terres_brisees:vergers_dores"
+  ],
+  "tide": {
+    "every_days": 6,
+    "days": 3,
+    "fragment": "terres_brisees:fragment_maree",
+    "requires": {
+      "building": "terres_brisees:mairie",
+      "level": 5
+    }
+  },
+  "caravan": {
+    "building": "terres_brisees:marche",
+    "goods": [
+      "terres_brisees:soie_lointaine",
+      "terres_brisees:ambre_routes",
+      "terres_brisees:encens_ancien",
+      "terres_brisees:gemme_caravanes"
+    ],
+    "escort_radius": 16
+  },
+  "relay": {
+    "building": "terres_brisees:relais_dimensions",
+    "gate": "terres_brisees:porte_relais"
+  },
+  "menagerie": {
+    "building": "terres_brisees:menagerie",
+    "treat": "terres_brisees:friandise",
+    "max_level": 10
+  },
+  "farm": {
+    "bait": "terres_brisees:appat",
+    "fodder": "terres_brisees:fourrage",
+    "fertilizer": "terres_brisees:engrais",
+    "fish": [
+      {
+        "id": "carpe_turquoise",
+        "fry": "terres_brisees:alevin_carpe_turquoise",
+        "product": "terres_brisees:carpe_turquoise",
+        "biomes": [
+          "terres_brisees:marais_turquoise",
+          "terres_brisees:foret_azur",
+          "terres_brisees:jungle_primordiale"
+        ],
+        "dimension": "minecraft:overworld",
+        "color": 3195072
+      },
+      {
+        "id": "truite_givre",
+        "fry": "terres_brisees:alevin_truite_givre",
+        "product": "terres_brisees:truite_givre",
+        "biomes": [
+          "terres_brisees:toundra_gelee",
+          "terres_brisees:foret_blafarde",
+          "terres_brisees:landes_de_pierre"
+        ],
+        "dimension": "minecraft:overworld",
+        "color": 9488624
+      },
+      {
+        "id": "anguille_braise",
+        "fry": "terres_brisees:alevin_anguille_braise",
+        "product": "terres_brisees:anguille_braise",
+        "biomes": [
+          "terres_brisees:terres_ecarlates",
+          "terres_brisees:bois_d_automne",
+          "terres_brisees:dunes_dorees"
+        ],
+        "dimension": "minecraft:overworld",
+        "color": 15757360
+      },
+      {
+        "id": "poisson_lune",
+        "fry": "terres_brisees:alevin_poisson_lune",
+        "product": "terres_brisees:poisson_lune",
+        "biomes": [
+          "terres_brisees:vallee_arcanique",
+          "terres_brisees:jardins_de_petales",
+          "terres_brisees:prairies_vives"
+        ],
+        "dimension": "minecraft:overworld",
+        "color": 14713040
+      },
+      {
+        "id": "koi_celeste",
+        "fry": "terres_brisees:alevin_koi_celeste",
+        "product": "terres_brisees:koi_celeste",
+        "biomes": [
+          "terres_brisees:sanctuaire_celeste",
+          "terres_brisees:prairies_celestes",
+          "terres_brisees:vergers_dores"
+        ],
+        "dimension": "terres_brisees:paradis",
+        "color": 16312480
+      },
+      {
+        "id": "raie_abyssale",
+        "fry": "terres_brisees:alevin_raie_abyssale",
+        "product": "terres_brisees:raie_abyssale",
+        "biomes": [
+          "terres_brisees:abime_noir",
+          "terres_brisees:galeries_de_cendre",
+          "terres_brisees:fosses_ardentes"
+        ],
+        "dimension": "terres_brisees:enfers",
+        "color": 5261432
+      }
+    ]
+  },
+  "familiars": [
+    {
+      "id": "glaneur",
+      "name": "expansion.terres_brisees.familiar.glaneur",
+      "role": "expansion.terres_brisees.familiar.glaneur.role",
+      "description": "expansion.terres_brisees.familiar.glaneur.desc",
+      "kind": "harvest",
+      "requires": {
+        "building": "terres_brisees:menagerie",
+        "level": 1
+      },
+      "cost": [
+        {
+          "item": "minecraft:wheat",
+          "count": 16
+        },
+        {
+          "item": "terres_brisees:lien_familier",
+          "count": 1
+        }
+      ],
+      "skins": [
+        {
+          "id": "mousse",
+          "name": "expansion.terres_brisees.familiar.glaneur.mousse",
+          "hint": "expansion.terres_brisees.familiar.glaneur.mousse.hint",
+          "unlock": "base",
+          "color": 7381056,
+          "accent": 12623968,
+          "glow": 15786112
+        },
+        {
+          "id": "moisson",
+          "name": "expansion.terres_brisees.familiar.glaneur.moisson",
+          "hint": "expansion.terres_brisees.familiar.glaneur.moisson.hint",
+          "unlock": "level",
+          "color": 13672512,
+          "accent": 9067054,
+          "glow": 16773280,
+          "level": 5
+        },
+        {
+          "id": "petales",
+          "name": "expansion.terres_brisees.familiar.glaneur.petales",
+          "hint": "expansion.terres_brisees.familiar.glaneur.petales.hint",
+          "unlock": "biome",
+          "color": 15765696,
+          "accent": 6332496,
+          "glow": 16773368,
+          "biome": "terres_brisees:jardins_de_petales"
+        },
+        {
+          "id": "serre",
+          "name": "expansion.terres_brisees.familiar.glaneur.serre",
+          "hint": "expansion.terres_brisees.familiar.glaneur.serre.hint",
+          "unlock": "building",
+          "color": 8442016,
+          "accent": 15268080,
+          "glow": 15777856,
+          "requires": {
+            "building": "terres_brisees:serre_des_cendres",
+            "level": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "eclaireur",
+      "name": "expansion.terres_brisees.familiar.eclaireur",
+      "role": "expansion.terres_brisees.familiar.eclaireur.role",
+      "description": "expansion.terres_brisees.familiar.eclaireur.desc",
+      "kind": "scout",
+      "requires": {
+        "building": "terres_brisees:menagerie",
+        "level": 2
+      },
+      "cost": [
+        {
+          "item": "minecraft:feather",
+          "count": 8
+        },
+        {
+          "item": "terres_brisees:lien_familier",
+          "count": 1
+        }
+      ],
+      "skins": [
+        {
+          "id": "plume",
+          "name": "expansion.terres_brisees.familiar.eclaireur.plume",
+          "hint": "expansion.terres_brisees.familiar.eclaireur.plume.hint",
+          "unlock": "base",
+          "color": 10518624,
+          "accent": 14733488,
+          "glow": 15777856
+        },
+        {
+          "id": "faucon",
+          "name": "expansion.terres_brisees.familiar.eclaireur.faucon",
+          "hint": "expansion.terres_brisees.familiar.eclaireur.faucon.hint",
+          "unlock": "level",
+          "color": 6967360,
+          "accent": 12624000,
+          "glow": 15761472,
+          "level": 5
+        },
+        {
+          "id": "azur",
+          "name": "expansion.terres_brisees.familiar.eclaireur.azur",
+          "hint": "expansion.terres_brisees.familiar.eclaireur.azur.hint",
+          "unlock": "biome",
+          "color": 4219072,
+          "accent": 10535152,
+          "glow": 16777215,
+          "biome": "terres_brisees:foret_azur"
+        },
+        {
+          "id": "astral",
+          "name": "expansion.terres_brisees.familiar.eclaireur.astral",
+          "hint": "expansion.terres_brisees.familiar.eclaireur.astral.hint",
+          "unlock": "building",
+          "color": 3158112,
+          "accent": 14729312,
+          "glow": 16777215,
+          "requires": {
+            "building": "terres_brisees:observatoire",
+            "level": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "gardien",
+      "name": "expansion.terres_brisees.familiar.gardien",
+      "role": "expansion.terres_brisees.familiar.gardien.role",
+      "description": "expansion.terres_brisees.familiar.gardien.desc",
+      "kind": "combat",
+      "requires": {
+        "building": "terres_brisees:menagerie",
+        "level": 3
+      },
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 8
+        },
+        {
+          "item": "terres_brisees:lien_familier",
+          "count": 1
+        }
+      ],
+      "skins": [
+        {
+          "id": "croc",
+          "name": "expansion.terres_brisees.familiar.gardien.croc",
+          "hint": "expansion.terres_brisees.familiar.gardien.croc.hint",
+          "unlock": "base",
+          "color": 9079440,
+          "accent": 5263448,
+          "glow": 15781984
+        },
+        {
+          "id": "veteran",
+          "name": "expansion.terres_brisees.familiar.gardien.veteran",
+          "hint": "expansion.terres_brisees.familiar.gardien.veteran.hint",
+          "unlock": "level",
+          "color": 10498096,
+          "accent": 4210760,
+          "glow": 15777856,
+          "level": 5
+        },
+        {
+          "id": "ecarlate",
+          "name": "expansion.terres_brisees.familiar.gardien.ecarlate",
+          "hint": "expansion.terres_brisees.familiar.gardien.ecarlate.hint",
+          "unlock": "biome",
+          "color": 13647920,
+          "accent": 6299680,
+          "glow": 16760896,
+          "biome": "terres_brisees:terres_ecarlates"
+        },
+        {
+          "id": "caserne",
+          "name": "expansion.terres_brisees.familiar.gardien.caserne",
+          "hint": "expansion.terres_brisees.familiar.gardien.caserne.hint",
+          "unlock": "building",
+          "color": 12634320,
+          "accent": 3166368,
+          "glow": 15777856,
+          "requires": {
+            "building": "terres_brisees:caserne",
+            "level": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "ondin",
+      "name": "expansion.terres_brisees.familiar.ondin",
+      "role": "expansion.terres_brisees.familiar.ondin.role",
+      "description": "expansion.terres_brisees.familiar.ondin.desc",
+      "kind": "water",
+      "requires": {
+        "building": "terres_brisees:menagerie",
+        "level": 4
+      },
+      "cost": [
+        {
+          "item": "minecraft:kelp",
+          "count": 8
+        },
+        {
+          "item": "terres_brisees:lien_familier",
+          "count": 1
+        }
+      ],
+      "skins": [
+        {
+          "id": "ecume",
+          "name": "expansion.terres_brisees.familiar.ondin.ecume",
+          "hint": "expansion.terres_brisees.familiar.ondin.ecume.hint",
+          "unlock": "base",
+          "color": 4235472,
+          "accent": 12644607,
+          "glow": 16777215
+        },
+        {
+          "id": "corail",
+          "name": "expansion.terres_brisees.familiar.ondin.corail",
+          "hint": "expansion.terres_brisees.familiar.ondin.corail.hint",
+          "unlock": "level",
+          "color": 15761536,
+          "accent": 16769216,
+          "glow": 16777215,
+          "level": 5
+        },
+        {
+          "id": "turquoise",
+          "name": "expansion.terres_brisees.familiar.ondin.turquoise",
+          "hint": "expansion.terres_brisees.familiar.ondin.turquoise.hint",
+          "unlock": "biome",
+          "color": 2146480,
+          "accent": 1073248,
+          "glow": 14745592,
+          "biome": "terres_brisees:marais_turquoise"
+        },
+        {
+          "id": "alchimie",
+          "name": "expansion.terres_brisees.familiar.ondin.alchimie",
+          "hint": "expansion.terres_brisees.familiar.ondin.alchimie.hint",
+          "unlock": "building",
+          "color": 6344832,
+          "accent": 8413376,
+          "glow": 15794112,
+          "requires": {
+            "building": "terres_brisees:alchimiste",
+            "level": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "passeur",
+      "name": "expansion.terres_brisees.familiar.passeur",
+      "role": "expansion.terres_brisees.familiar.passeur.role",
+      "description": "expansion.terres_brisees.familiar.passeur.desc",
+      "kind": "dimension",
+      "requires": {
+        "building": "terres_brisees:menagerie",
+        "level": 6
+      },
+      "cost": [
+        {
+          "item": "minecraft:ender_pearl",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:lien_familier",
+          "count": 1
+        }
+      ],
+      "skins": [
+        {
+          "id": "brume",
+          "name": "expansion.terres_brisees.familiar.passeur.brume",
+          "hint": "expansion.terres_brisees.familiar.passeur.brume.hint",
+          "unlock": "base",
+          "color": 8413376,
+          "accent": 3153984,
+          "glow": 14729471
+        },
+        {
+          "id": "faille",
+          "name": "expansion.terres_brisees.familiar.passeur.faille",
+          "hint": "expansion.terres_brisees.familiar.passeur.faille.hint",
+          "unlock": "level",
+          "color": 12599520,
+          "accent": 2101296,
+          "glow": 16769279,
+          "level": 5
+        },
+        {
+          "id": "celeste",
+          "name": "expansion.terres_brisees.familiar.passeur.celeste",
+          "hint": "expansion.terres_brisees.familiar.passeur.celeste.hint",
+          "unlock": "biome",
+          "color": 16315624,
+          "accent": 14729312,
+          "glow": 16777215,
+          "biome": "terres_brisees:prairies_celestes"
+        },
+        {
+          "id": "relais",
+          "name": "expansion.terres_brisees.familiar.passeur.relais",
+          "hint": "expansion.terres_brisees.familiar.passeur.relais.hint",
+          "unlock": "building",
+          "color": 4214912,
+          "accent": 9490687,
+          "glow": 16777215,
+          "requires": {
+            "building": "terres_brisees:relais_dimensions",
+            "level": 5
+          }
+        }
+      ]
+    }
+  ],
+  "relics": [
+    {
+      "id": "blanc",
+      "room": "terres_brisees:blanc",
+      "item": "terres_brisees:relique_batisseur_blanc",
+      "building": "terres_brisees:taverne",
+      "effect": "expansion.terres_brisees.relic.blanc"
+    },
+    {
+      "id": "orange",
+      "room": "terres_brisees:orange",
+      "item": "terres_brisees:relique_batisseur_orange",
+      "building": "terres_brisees:forge",
+      "effect": "expansion.terres_brisees.relic.orange"
+    },
+    {
+      "id": "magenta",
+      "room": "terres_brisees:magenta",
+      "item": "terres_brisees:relique_batisseur_magenta",
+      "building": "terres_brisees:ecole_des_arcanes",
+      "effect": "expansion.terres_brisees.relic.magenta"
+    },
+    {
+      "id": "bleu_clair",
+      "room": "terres_brisees:bleu_clair",
+      "item": "terres_brisees:relique_batisseur_bleu_clair",
+      "building": "terres_brisees:alchimiste",
+      "effect": "expansion.terres_brisees.relic.bleu_clair"
+    },
+    {
+      "id": "jaune",
+      "room": "terres_brisees:jaune",
+      "item": "terres_brisees:relique_batisseur_jaune",
+      "building": "terres_brisees:marche",
+      "effect": "expansion.terres_brisees.relic.jaune"
+    },
+    {
+      "id": "vert_clair",
+      "room": "terres_brisees:vert_clair",
+      "item": "terres_brisees:relique_batisseur_vert_clair",
+      "building": "terres_brisees:ferme",
+      "effect": "expansion.terres_brisees.relic.vert_clair"
+    },
+    {
+      "id": "rose",
+      "room": "terres_brisees:rose",
+      "item": "terres_brisees:relique_batisseur_rose",
+      "building": "terres_brisees:serre_des_cendres",
+      "effect": "expansion.terres_brisees.relic.rose"
+    },
+    {
+      "id": "gris",
+      "room": "terres_brisees:gris",
+      "item": "terres_brisees:relique_batisseur_gris",
+      "building": "terres_brisees:caserne",
+      "effect": "expansion.terres_brisees.relic.gris"
+    },
+    {
+      "id": "gris_clair",
+      "room": "terres_brisees:gris_clair",
+      "item": "terres_brisees:relique_batisseur_gris_clair",
+      "building": "terres_brisees:bibliotheque",
+      "effect": "expansion.terres_brisees.relic.gris_clair"
+    },
+    {
+      "id": "cyan",
+      "room": "terres_brisees:cyan",
+      "item": "terres_brisees:relique_batisseur_cyan",
+      "building": "terres_brisees:cartographe",
+      "effect": "expansion.terres_brisees.relic.cyan"
+    },
+    {
+      "id": "violet",
+      "room": "terres_brisees:violet",
+      "item": "terres_brisees:relique_batisseur_violet",
+      "building": "terres_brisees:observatoire",
+      "effect": "expansion.terres_brisees.relic.violet"
+    },
+    {
+      "id": "bleu",
+      "room": "terres_brisees:bleu",
+      "item": "terres_brisees:relique_batisseur_bleu",
+      "building": "terres_brisees:salle_des_coffres",
+      "effect": "expansion.terres_brisees.relic.bleu"
+    },
+    {
+      "id": "marron",
+      "room": "terres_brisees:marron",
+      "item": "terres_brisees:relique_batisseur_marron",
+      "building": "terres_brisees:musee",
+      "effect": "expansion.terres_brisees.relic.marron"
+    },
+    {
+      "id": "vert",
+      "room": "terres_brisees:vert",
+      "item": "terres_brisees:relique_batisseur_vert",
+      "building": "terres_brisees:tour_alchimie",
+      "effect": "expansion.terres_brisees.relic.vert"
+    },
+    {
+      "id": "rouge",
+      "room": "terres_brisees:rouge",
+      "item": "terres_brisees:relique_batisseur_rouge",
+      "building": "terres_brisees:laboratoire",
+      "effect": "expansion.terres_brisees.relic.rouge"
+    },
+    {
+      "id": "noir",
+      "room": "terres_brisees:noir",
+      "item": "terres_brisees:relique_batisseur_noir",
+      "building": "terres_brisees:sanctuaire_des_fragments",
+      "effect": "expansion.terres_brisees.relic.noir"
+    }
+  ],
+  "alliances": [
+    {
+      "faction": "terres_brisees:gardiens",
+      "building": "terres_brisees:bastion_gardiens",
+      "ally": "expansion.terres_brisees.ally.gardiens",
+      "trust": 30
+    },
+    {
+      "faction": "terres_brisees:moissonneurs",
+      "building": "terres_brisees:grange_moissonneurs",
+      "ally": "expansion.terres_brisees.ally.moissonneurs",
+      "trust": 30
+    },
+    {
+      "faction": "terres_brisees:artisans",
+      "building": "terres_brisees:forge_artisans",
+      "ally": "expansion.terres_brisees.ally.artisans",
+      "trust": 30
+    },
+    {
+      "faction": "terres_brisees:arpenteurs",
+      "building": "terres_brisees:comptoir_arpenteurs",
+      "ally": "expansion.terres_brisees.ally.arpenteurs",
+      "trust": 30
+    }
+  ],
+  "challenges": [
+    {
+      "id": "defense",
+      "kind": "defense",
+      "name": "expansion.terres_brisees.challenge.defense",
+      "description": "expansion.terres_brisees.challenge.defense.desc",
+      "goal": 20,
+      "icon": "minecraft:shield",
+      "reward": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 48
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "livraison",
+      "kind": "delivery",
+      "name": "expansion.terres_brisees.challenge.livraison",
+      "description": "expansion.terres_brisees.challenge.livraison.desc",
+      "goal": 64,
+      "item": "minecraft:bread",
+      "icon": "minecraft:bread",
+      "reward": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 48
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "moisson",
+      "kind": "harvest",
+      "name": "expansion.terres_brisees.challenge.moisson",
+      "description": "expansion.terres_brisees.challenge.moisson.desc",
+      "goal": 48,
+      "icon": "minecraft:wheat",
+      "reward": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 40
+        },
+        {
+          "item": "terres_brisees:engrais",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "chasse",
+      "kind": "hunt",
+      "name": "expansion.terres_brisees.challenge.chasse",
+      "description": "expansion.terres_brisees.challenge.chasse.desc",
+      "goal": 30,
+      "icon": "minecraft:iron_sword",
+      "reward": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 40
+        },
+        {
+          "item": "terres_brisees:insigne",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "challenge_requires": {
+    "building": "terres_brisees:mairie",
+    "level": 5
+  },
+  "epilogue": {
+    "echo": "terres_brisees:echo_fracture",
+    "quests": [
+      "terres_brisees:epilogue_1",
+      "terres_brisees:epilogue_2",
+      "terres_brisees:epilogue_3"
+    ]
+  },
+  "milestones": [
+    {
+      "id": "familier_glaneur_mousse",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_glaneur_mousse",
+      "hint": "expansion.terres_brisees.milestone.familier_glaneur_mousse.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_glaneur_moisson",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_glaneur_moisson",
+      "hint": "expansion.terres_brisees.milestone.familier_glaneur_moisson.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_glaneur_petales",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_glaneur_petales",
+      "hint": "expansion.terres_brisees.milestone.familier_glaneur_petales.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_glaneur_serre",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_glaneur_serre",
+      "hint": "expansion.terres_brisees.milestone.familier_glaneur_serre.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_glaneur",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_glaneur",
+      "hint": "expansion.terres_brisees.milestone.familier_glaneur.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_eclaireur_plume",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_eclaireur_plume",
+      "hint": "expansion.terres_brisees.milestone.familier_eclaireur_plume.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_eclaireur_faucon",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_eclaireur_faucon",
+      "hint": "expansion.terres_brisees.milestone.familier_eclaireur_faucon.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_eclaireur_azur",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_eclaireur_azur",
+      "hint": "expansion.terres_brisees.milestone.familier_eclaireur_azur.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_eclaireur_astral",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_eclaireur_astral",
+      "hint": "expansion.terres_brisees.milestone.familier_eclaireur_astral.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_eclaireur",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_eclaireur",
+      "hint": "expansion.terres_brisees.milestone.familier_eclaireur.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_gardien_croc",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_gardien_croc",
+      "hint": "expansion.terres_brisees.milestone.familier_gardien_croc.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_gardien_veteran",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_gardien_veteran",
+      "hint": "expansion.terres_brisees.milestone.familier_gardien_veteran.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_gardien_ecarlate",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_gardien_ecarlate",
+      "hint": "expansion.terres_brisees.milestone.familier_gardien_ecarlate.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_gardien_caserne",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_gardien_caserne",
+      "hint": "expansion.terres_brisees.milestone.familier_gardien_caserne.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_gardien",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_gardien",
+      "hint": "expansion.terres_brisees.milestone.familier_gardien.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_ondin_ecume",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_ondin_ecume",
+      "hint": "expansion.terres_brisees.milestone.familier_ondin_ecume.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_ondin_corail",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_ondin_corail",
+      "hint": "expansion.terres_brisees.milestone.familier_ondin_corail.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_ondin_turquoise",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_ondin_turquoise",
+      "hint": "expansion.terres_brisees.milestone.familier_ondin_turquoise.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_ondin_alchimie",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_ondin_alchimie",
+      "hint": "expansion.terres_brisees.milestone.familier_ondin_alchimie.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_ondin",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_ondin",
+      "hint": "expansion.terres_brisees.milestone.familier_ondin.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_passeur_brume",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_passeur_brume",
+      "hint": "expansion.terres_brisees.milestone.familier_passeur_brume.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_passeur_faille",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_passeur_faille",
+      "hint": "expansion.terres_brisees.milestone.familier_passeur_faille.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_passeur_celeste",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_passeur_celeste",
+      "hint": "expansion.terres_brisees.milestone.familier_passeur_celeste.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_passeur_relais",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_passeur_relais",
+      "hint": "expansion.terres_brisees.milestone.familier_passeur_relais.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "familier_passeur",
+      "part": "familiers",
+      "name": "expansion.terres_brisees.milestone.familier_passeur",
+      "hint": "expansion.terres_brisees.milestone.familier_passeur.hint",
+      "icon": "terres_brisees:lien_familier"
+    },
+    {
+      "id": "produit_riz_azur",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_riz_azur",
+      "hint": "expansion.terres_brisees.milestone.produit_riz_azur.hint",
+      "icon": "terres_brisees:riz_azur"
+    },
+    {
+      "id": "produit_melon_dore",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_melon_dore",
+      "hint": "expansion.terres_brisees.milestone.produit_melon_dore.hint",
+      "icon": "terres_brisees:melon_dore"
+    },
+    {
+      "id": "produit_tomate_arcanique",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_tomate_arcanique",
+      "hint": "expansion.terres_brisees.milestone.produit_tomate_arcanique.hint",
+      "icon": "terres_brisees:tomate_arcanique"
+    },
+    {
+      "id": "produit_safran_pale",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_safran_pale",
+      "hint": "expansion.terres_brisees.milestone.produit_safran_pale.hint",
+      "icon": "terres_brisees:safran_pale"
+    },
+    {
+      "id": "produit_lys_celeste",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_lys_celeste",
+      "hint": "expansion.terres_brisees.milestone.produit_lys_celeste.hint",
+      "icon": "terres_brisees:lys_celeste"
+    },
+    {
+      "id": "produit_spore_abyssale",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_spore_abyssale",
+      "hint": "expansion.terres_brisees.milestone.produit_spore_abyssale.hint",
+      "icon": "terres_brisees:spore_abyssale"
+    },
+    {
+      "id": "produit_poivre_infernal",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_poivre_infernal",
+      "hint": "expansion.terres_brisees.milestone.produit_poivre_infernal.hint",
+      "icon": "terres_brisees:poivre_infernal"
+    },
+    {
+      "id": "produit_fruit_du_vide",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_fruit_du_vide",
+      "hint": "expansion.terres_brisees.milestone.produit_fruit_du_vide.hint",
+      "icon": "terres_brisees:fruit_du_vide"
+    },
+    {
+      "id": "produit_algue_turquoise",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_algue_turquoise",
+      "hint": "expansion.terres_brisees.milestone.produit_algue_turquoise.hint",
+      "icon": "terres_brisees:algue_turquoise"
+    },
+    {
+      "id": "produit_lotus_celeste",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_lotus_celeste",
+      "hint": "expansion.terres_brisees.milestone.produit_lotus_celeste.hint",
+      "icon": "terres_brisees:lotus_celeste"
+    },
+    {
+      "id": "produit_corail_noir",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_corail_noir",
+      "hint": "expansion.terres_brisees.milestone.produit_corail_noir.hint",
+      "icon": "terres_brisees:corail_noir"
+    },
+    {
+      "id": "produit_carpe_turquoise",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_carpe_turquoise",
+      "hint": "expansion.terres_brisees.milestone.produit_carpe_turquoise.hint",
+      "icon": "terres_brisees:carpe_turquoise"
+    },
+    {
+      "id": "produit_truite_givre",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_truite_givre",
+      "hint": "expansion.terres_brisees.milestone.produit_truite_givre.hint",
+      "icon": "terres_brisees:truite_givre"
+    },
+    {
+      "id": "produit_anguille_braise",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_anguille_braise",
+      "hint": "expansion.terres_brisees.milestone.produit_anguille_braise.hint",
+      "icon": "terres_brisees:anguille_braise"
+    },
+    {
+      "id": "produit_poisson_lune",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_poisson_lune",
+      "hint": "expansion.terres_brisees.milestone.produit_poisson_lune.hint",
+      "icon": "terres_brisees:poisson_lune"
+    },
+    {
+      "id": "produit_koi_celeste",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_koi_celeste",
+      "hint": "expansion.terres_brisees.milestone.produit_koi_celeste.hint",
+      "icon": "terres_brisees:koi_celeste"
+    },
+    {
+      "id": "produit_raie_abyssale",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_raie_abyssale",
+      "hint": "expansion.terres_brisees.milestone.produit_raie_abyssale.hint",
+      "icon": "terres_brisees:raie_abyssale"
+    },
+    {
+      "id": "produit_bourgeon_floraison",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_bourgeon_floraison",
+      "hint": "expansion.terres_brisees.milestone.produit_bourgeon_floraison.hint",
+      "icon": "terres_brisees:bourgeon_floraison"
+    },
+    {
+      "id": "produit_fruit_ardeur",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_fruit_ardeur",
+      "hint": "expansion.terres_brisees.milestone.produit_fruit_ardeur.hint",
+      "icon": "terres_brisees:fruit_ardeur"
+    },
+    {
+      "id": "produit_feuille_declin",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_feuille_declin",
+      "hint": "expansion.terres_brisees.milestone.produit_feuille_declin.hint",
+      "icon": "terres_brisees:feuille_declin"
+    },
+    {
+      "id": "produit_baie_givre",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_baie_givre",
+      "hint": "expansion.terres_brisees.milestone.produit_baie_givre.hint",
+      "icon": "terres_brisees:baie_givre"
+    },
+    {
+      "id": "produit_lait_floraison",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_lait_floraison",
+      "hint": "expansion.terres_brisees.milestone.produit_lait_floraison.hint",
+      "icon": "terres_brisees:lait_floraison"
+    },
+    {
+      "id": "produit_laine_ardeur",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_laine_ardeur",
+      "hint": "expansion.terres_brisees.milestone.produit_laine_ardeur.hint",
+      "icon": "terres_brisees:laine_ardeur"
+    },
+    {
+      "id": "produit_oeuf_declin",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_oeuf_declin",
+      "hint": "expansion.terres_brisees.milestone.produit_oeuf_declin.hint",
+      "icon": "terres_brisees:oeuf_declin"
+    },
+    {
+      "id": "produit_fourrure_givre",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_fourrure_givre",
+      "hint": "expansion.terres_brisees.milestone.produit_fourrure_givre.hint",
+      "icon": "terres_brisees:fourrure_givre"
+    },
+    {
+      "id": "produit_farine_azur",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_farine_azur",
+      "hint": "expansion.terres_brisees.milestone.produit_farine_azur.hint",
+      "icon": "terres_brisees:farine_azur"
+    },
+    {
+      "id": "produit_fromage_affine",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_fromage_affine",
+      "hint": "expansion.terres_brisees.milestone.produit_fromage_affine.hint",
+      "icon": "terres_brisees:fromage_affine"
+    },
+    {
+      "id": "produit_sauce_arcanique",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_sauce_arcanique",
+      "hint": "expansion.terres_brisees.milestone.produit_sauce_arcanique.hint",
+      "icon": "terres_brisees:sauce_arcanique"
+    },
+    {
+      "id": "produit_confiture_celeste",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_confiture_celeste",
+      "hint": "expansion.terres_brisees.milestone.produit_confiture_celeste.hint",
+      "icon": "terres_brisees:confiture_celeste"
+    },
+    {
+      "id": "produit_poisson_fume",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_poisson_fume",
+      "hint": "expansion.terres_brisees.milestone.produit_poisson_fume.hint",
+      "icon": "terres_brisees:poisson_fume"
+    },
+    {
+      "id": "produit_soupe_lotus",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_soupe_lotus",
+      "hint": "expansion.terres_brisees.milestone.produit_soupe_lotus.hint",
+      "icon": "terres_brisees:soupe_lotus"
+    },
+    {
+      "id": "produit_brochette_abyssale",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_brochette_abyssale",
+      "hint": "expansion.terres_brisees.milestone.produit_brochette_abyssale.hint",
+      "icon": "terres_brisees:brochette_abyssale"
+    },
+    {
+      "id": "produit_galette_doree",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_galette_doree",
+      "hint": "expansion.terres_brisees.milestone.produit_galette_doree.hint",
+      "icon": "terres_brisees:galette_doree"
+    },
+    {
+      "id": "produit_nectar_vide",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_nectar_vide",
+      "hint": "expansion.terres_brisees.milestone.produit_nectar_vide.hint",
+      "icon": "terres_brisees:nectar_vide"
+    },
+    {
+      "id": "produit_cidre_declin",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_cidre_declin",
+      "hint": "expansion.terres_brisees.milestone.produit_cidre_declin.hint",
+      "icon": "terres_brisees:cidre_declin"
+    },
+    {
+      "id": "produit_the_givre",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_the_givre",
+      "hint": "expansion.terres_brisees.milestone.produit_the_givre.hint",
+      "icon": "terres_brisees:the_givre"
+    },
+    {
+      "id": "produit_ragout_saisons",
+      "part": "terroir",
+      "name": "expansion.terres_brisees.milestone.produit_ragout_saisons",
+      "hint": "expansion.terres_brisees.milestone.produit_ragout_saisons.hint",
+      "icon": "terres_brisees:ragout_saisons"
+    },
+    {
+      "id": "maree",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.maree",
+      "hint": "expansion.terres_brisees.milestone.maree.hint",
+      "icon": "terres_brisees:fragment_maree"
+    },
+    {
+      "id": "caravane",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.caravane",
+      "hint": "expansion.terres_brisees.milestone.caravane.hint",
+      "icon": "terres_brisees:gemme_caravanes"
+    },
+    {
+      "id": "rare_soie_lointaine",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.rare_soie_lointaine",
+      "hint": "expansion.terres_brisees.milestone.rare_soie_lointaine.hint",
+      "icon": "terres_brisees:soie_lointaine"
+    },
+    {
+      "id": "rare_ambre_routes",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.rare_ambre_routes",
+      "hint": "expansion.terres_brisees.milestone.rare_ambre_routes.hint",
+      "icon": "terres_brisees:ambre_routes"
+    },
+    {
+      "id": "rare_encens_ancien",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.rare_encens_ancien",
+      "hint": "expansion.terres_brisees.milestone.rare_encens_ancien.hint",
+      "icon": "terres_brisees:encens_ancien"
+    },
+    {
+      "id": "rare_gemme_caravanes",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.rare_gemme_caravanes",
+      "hint": "expansion.terres_brisees.milestone.rare_gemme_caravanes.hint",
+      "icon": "terres_brisees:gemme_caravanes"
+    },
+    {
+      "id": "relais_paradis",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relais_paradis",
+      "hint": "expansion.terres_brisees.milestone.relais_paradis.hint",
+      "icon": "terres_brisees:portail_paradis"
+    },
+    {
+      "id": "relais_enfers",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relais_enfers",
+      "hint": "expansion.terres_brisees.milestone.relais_enfers.hint",
+      "icon": "terres_brisees:portail_enfers"
+    },
+    {
+      "id": "saison_floraison",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.saison_floraison",
+      "hint": "expansion.terres_brisees.milestone.saison_floraison.hint",
+      "icon": "terres_brisees:bourgeon_floraison"
+    },
+    {
+      "id": "saison_ardeur",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.saison_ardeur",
+      "hint": "expansion.terres_brisees.milestone.saison_ardeur.hint",
+      "icon": "terres_brisees:fruit_ardeur"
+    },
+    {
+      "id": "saison_declin",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.saison_declin",
+      "hint": "expansion.terres_brisees.milestone.saison_declin.hint",
+      "icon": "terres_brisees:feuille_declin"
+    },
+    {
+      "id": "saison_givre",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.saison_givre",
+      "hint": "expansion.terres_brisees.milestone.saison_givre.hint",
+      "icon": "terres_brisees:baie_givre"
+    },
+    {
+      "id": "alliance_gardiens",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.alliance_gardiens",
+      "hint": "expansion.terres_brisees.milestone.alliance_gardiens.hint",
+      "icon": "terres_brisees:sceau_gardiens"
+    },
+    {
+      "id": "allie_gardiens",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.allie_gardiens",
+      "hint": "expansion.terres_brisees.milestone.allie_gardiens.hint",
+      "icon": "terres_brisees:sceau_alliance"
+    },
+    {
+      "id": "alliance_moissonneurs",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.alliance_moissonneurs",
+      "hint": "expansion.terres_brisees.milestone.alliance_moissonneurs.hint",
+      "icon": "terres_brisees:epices_moissonneurs"
+    },
+    {
+      "id": "allie_moissonneurs",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.allie_moissonneurs",
+      "hint": "expansion.terres_brisees.milestone.allie_moissonneurs.hint",
+      "icon": "terres_brisees:sceau_alliance"
+    },
+    {
+      "id": "alliance_artisans",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.alliance_artisans",
+      "hint": "expansion.terres_brisees.milestone.alliance_artisans.hint",
+      "icon": "terres_brisees:rouage_artisans"
+    },
+    {
+      "id": "allie_artisans",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.allie_artisans",
+      "hint": "expansion.terres_brisees.milestone.allie_artisans.hint",
+      "icon": "terres_brisees:sceau_alliance"
+    },
+    {
+      "id": "alliance_arpenteurs",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.alliance_arpenteurs",
+      "hint": "expansion.terres_brisees.milestone.alliance_arpenteurs.hint",
+      "icon": "terres_brisees:etoffe_arpenteurs"
+    },
+    {
+      "id": "allie_arpenteurs",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.allie_arpenteurs",
+      "hint": "expansion.terres_brisees.milestone.allie_arpenteurs.hint",
+      "icon": "terres_brisees:sceau_alliance"
+    },
+    {
+      "id": "contrat_commun",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.contrat_commun",
+      "hint": "expansion.terres_brisees.milestone.contrat_commun.hint",
+      "icon": "terres_brisees:sceau_alliance"
+    },
+    {
+      "id": "carte",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.carte",
+      "hint": "expansion.terres_brisees.milestone.carte.hint",
+      "icon": "terres_brisees:carte_dessinee"
+    },
+    {
+      "id": "defi_defense",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.defi_defense",
+      "hint": "expansion.terres_brisees.milestone.defi_defense.hint",
+      "icon": "minecraft:shield"
+    },
+    {
+      "id": "defi_livraison",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.defi_livraison",
+      "hint": "expansion.terres_brisees.milestone.defi_livraison.hint",
+      "icon": "minecraft:bread"
+    },
+    {
+      "id": "defi_moisson",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.defi_moisson",
+      "hint": "expansion.terres_brisees.milestone.defi_moisson.hint",
+      "icon": "minecraft:wheat"
+    },
+    {
+      "id": "defi_chasse",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.defi_chasse",
+      "hint": "expansion.terres_brisees.milestone.defi_chasse.hint",
+      "icon": "minecraft:iron_sword"
+    },
+    {
+      "id": "relique_blanc",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_blanc",
+      "hint": "expansion.terres_brisees.milestone.relique_blanc.hint",
+      "icon": "terres_brisees:relique_batisseur_blanc"
+    },
+    {
+      "id": "relique_orange",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_orange",
+      "hint": "expansion.terres_brisees.milestone.relique_orange.hint",
+      "icon": "terres_brisees:relique_batisseur_orange"
+    },
+    {
+      "id": "relique_magenta",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_magenta",
+      "hint": "expansion.terres_brisees.milestone.relique_magenta.hint",
+      "icon": "terres_brisees:relique_batisseur_magenta"
+    },
+    {
+      "id": "relique_bleu_clair",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_bleu_clair",
+      "hint": "expansion.terres_brisees.milestone.relique_bleu_clair.hint",
+      "icon": "terres_brisees:relique_batisseur_bleu_clair"
+    },
+    {
+      "id": "relique_jaune",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_jaune",
+      "hint": "expansion.terres_brisees.milestone.relique_jaune.hint",
+      "icon": "terres_brisees:relique_batisseur_jaune"
+    },
+    {
+      "id": "relique_vert_clair",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_vert_clair",
+      "hint": "expansion.terres_brisees.milestone.relique_vert_clair.hint",
+      "icon": "terres_brisees:relique_batisseur_vert_clair"
+    },
+    {
+      "id": "relique_rose",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_rose",
+      "hint": "expansion.terres_brisees.milestone.relique_rose.hint",
+      "icon": "terres_brisees:relique_batisseur_rose"
+    },
+    {
+      "id": "relique_gris",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_gris",
+      "hint": "expansion.terres_brisees.milestone.relique_gris.hint",
+      "icon": "terres_brisees:relique_batisseur_gris"
+    },
+    {
+      "id": "relique_gris_clair",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_gris_clair",
+      "hint": "expansion.terres_brisees.milestone.relique_gris_clair.hint",
+      "icon": "terres_brisees:relique_batisseur_gris_clair"
+    },
+    {
+      "id": "relique_cyan",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_cyan",
+      "hint": "expansion.terres_brisees.milestone.relique_cyan.hint",
+      "icon": "terres_brisees:relique_batisseur_cyan"
+    },
+    {
+      "id": "relique_violet",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_violet",
+      "hint": "expansion.terres_brisees.milestone.relique_violet.hint",
+      "icon": "terres_brisees:relique_batisseur_violet"
+    },
+    {
+      "id": "relique_bleu",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_bleu",
+      "hint": "expansion.terres_brisees.milestone.relique_bleu.hint",
+      "icon": "terres_brisees:relique_batisseur_bleu"
+    },
+    {
+      "id": "relique_marron",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_marron",
+      "hint": "expansion.terres_brisees.milestone.relique_marron.hint",
+      "icon": "terres_brisees:relique_batisseur_marron"
+    },
+    {
+      "id": "relique_vert",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_vert",
+      "hint": "expansion.terres_brisees.milestone.relique_vert.hint",
+      "icon": "terres_brisees:relique_batisseur_vert"
+    },
+    {
+      "id": "relique_rouge",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_rouge",
+      "hint": "expansion.terres_brisees.milestone.relique_rouge.hint",
+      "icon": "terres_brisees:relique_batisseur_rouge"
+    },
+    {
+      "id": "relique_noir",
+      "part": "monde",
+      "name": "expansion.terres_brisees.milestone.relique_noir",
+      "hint": "expansion.terres_brisees.milestone.relique_noir.hint",
+      "icon": "terres_brisees:relique_batisseur_noir"
+    },
+    {
+      "id": "echo_blanc",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_blanc",
+      "hint": "expansion.terres_brisees.milestone.echo_blanc.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_orange",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_orange",
+      "hint": "expansion.terres_brisees.milestone.echo_orange.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_magenta",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_magenta",
+      "hint": "expansion.terres_brisees.milestone.echo_magenta.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_bleu_clair",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_bleu_clair",
+      "hint": "expansion.terres_brisees.milestone.echo_bleu_clair.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_jaune",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_jaune",
+      "hint": "expansion.terres_brisees.milestone.echo_jaune.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_vert_clair",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_vert_clair",
+      "hint": "expansion.terres_brisees.milestone.echo_vert_clair.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_rose",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_rose",
+      "hint": "expansion.terres_brisees.milestone.echo_rose.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_gris",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_gris",
+      "hint": "expansion.terres_brisees.milestone.echo_gris.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_gris_clair",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_gris_clair",
+      "hint": "expansion.terres_brisees.milestone.echo_gris_clair.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_cyan",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_cyan",
+      "hint": "expansion.terres_brisees.milestone.echo_cyan.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_violet",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_violet",
+      "hint": "expansion.terres_brisees.milestone.echo_violet.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_bleu",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_bleu",
+      "hint": "expansion.terres_brisees.milestone.echo_bleu.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_marron",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_marron",
+      "hint": "expansion.terres_brisees.milestone.echo_marron.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_vert",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_vert",
+      "hint": "expansion.terres_brisees.milestone.echo_vert.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_rouge",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_rouge",
+      "hint": "expansion.terres_brisees.milestone.echo_rouge.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "echo_noir",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.echo_noir",
+      "hint": "expansion.terres_brisees.milestone.echo_noir.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "epilogue_1",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.epilogue_1",
+      "hint": "expansion.terres_brisees.milestone.epilogue_1.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "epilogue_2",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.epilogue_2",
+      "hint": "expansion.terres_brisees.milestone.epilogue_2.hint",
+      "icon": "terres_brisees:echo_fracture"
+    },
+    {
+      "id": "epilogue_3",
+      "part": "epilogue",
+      "name": "expansion.terres_brisees.milestone.epilogue_3",
+      "hint": "expansion.terres_brisees.milestone.epilogue_3.hint",
+      "icon": "terres_brisees:echo_fracture"
+    }
+  ]
+}

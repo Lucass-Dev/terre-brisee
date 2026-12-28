@@ -1,0 +1,52 @@
+{
+  "name": "collection.terres_brisees.eaux_brisees",
+  "description": "collection.terres_brisees.eaux_brisees.description",
+  "icon": "terres_brisees:carpe_turquoise",
+  "order": 5,
+  "requires": {
+    "building": "terres_brisees:ferme",
+    "level": 1
+  },
+  "entries": [
+    {
+      "id": "carpe_turquoise",
+      "item": "terres_brisees:carpe_turquoise",
+      "hint": "tooltip.terres_brisees.carpe_turquoise"
+    },
+    {
+      "id": "truite_givre",
+      "item": "terres_brisees:truite_givre",
+      "hint": "tooltip.terres_brisees.truite_givre"
+    },
+    {
+      "id": "anguille_braise",
+      "item": "terres_brisees:anguille_braise",
+      "hint": "tooltip.terres_brisees.anguille_braise"
+    },
+    {
+      "id": "poisson_lune",
+      "item": "terres_brisees:poisson_lune",
+      "hint": "tooltip.terres_brisees.poisson_lune"
+    },
+    {
+      "id": "koi_celeste",
+      "item": "terres_brisees:koi_celeste",
+      "hint": "tooltip.terres_brisees.koi_celeste"
+    },
+    {
+      "id": "raie_abyssale",
+      "item": "terres_brisees:raie_abyssale",
+      "hint": "tooltip.terres_brisees.raie_abyssale"
+    }
+  ],
+  "reward": [
+    {
+      "item": "minecraft:diamond",
+      "count": 3
+    },
+    {
+      "item": "terres_brisees:denier",
+      "count": 64
+    }
+  ]
+}

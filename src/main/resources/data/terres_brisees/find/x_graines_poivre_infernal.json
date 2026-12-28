@@ -1,0 +1,52 @@
+{
+  "type": "break",
+  "targets": [
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "#minecraft:flowers",
+    "#minecraft:leaves",
+    "minecraft:grass_block",
+    "minecraft:dirt",
+    "minecraft:sand",
+    "minecraft:red_sand",
+    "minecraft:snow_block",
+    "minecraft:snow",
+    "minecraft:netherrack",
+    "minecraft:stone",
+    "minecraft:podzol",
+    "minecraft:coarse_dirt",
+    "minecraft:mycelium",
+    "minecraft:moss_block",
+    "minecraft:mud",
+    "minecraft:rooted_dirt",
+    "minecraft:end_stone",
+    "minecraft:deepslate",
+    "minecraft:blackstone",
+    "minecraft:calcite",
+    "minecraft:terracotta",
+    "minecraft:kelp",
+    "minecraft:seagrass",
+    "minecraft:gravel",
+    "minecraft:clay",
+    "minecraft:basalt",
+    "minecraft:tuff",
+    "minecraft:crimson_nylium",
+    "minecraft:warped_nylium",
+    "minecraft:soul_sand",
+    "minecraft:soul_soil",
+    "minecraft:chorus_plant",
+    "minecraft:chorus_flower"
+  ],
+  "chance": 0.04,
+  "item": "terres_brisees:graines_poivre_infernal",
+  "count": 1,
+  "biomes": [
+    "terres_brisees:braises_orange"
+  ],
+  "requires": {
+    "building": "terres_brisees:ferme",
+    "level": 1
+  }
+}

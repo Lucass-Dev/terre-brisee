@@ -178,6 +178,38 @@
         }
       ],
       "cooldown_seconds": 300
+    },
+    {
+      "id": "x_carte_stellaire",
+      "type": "craft",
+      "name": "workshop.terres_brisees.observatoire.x_carte_stellaire",
+      "level": 2,
+      "description": "workshop.terres_brisees.observatoire.x_carte_stellaire.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:carte_dessinee",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:carte_celeste",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:carte_stellaire",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "x_maree",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.observatoire.x_maree",
+      "level": 1,
+      "description": "workshop.terres_brisees.observatoire.x_maree.desc",
+      "target": "terres_brisees:maree",
+      "icon": "terres_brisees:fragment_maree"
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:truite_givre",
+    "terres_brisees:truite_givre",
+    "terres_brisees:appat"
+  ],
+  "result": {
+    "id": "terres_brisees:alevin_truite_givre",
+    "count": 1
+  }
+}

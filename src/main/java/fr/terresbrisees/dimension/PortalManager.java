@@ -52,6 +52,20 @@ public final class PortalManager {
                 from.dimension().identifier(), to.dimension().identifier(), stand.toShortString());
     }
 
+    /** Places a stable gate of the relay in the dimension of a portal and returns its position. */
+    public static BlockPos gate(ServerLevel to, BlockPos near, Block gate) {
+        PortalDefinition def = ContentLoader.get().portals().stream().filter(p -> p.dimension() == to.dimension()).findFirst().orElse(null);
+        return def == null ? null : pad(to, arrival(to, near, def), def, gate);
+    }
+
+    public static void carry(ServerPlayer player, ServerLevel to, BlockPos gate) {
+        to.getChunkAt(gate);
+        BlockPos stand = beside(to, gate);
+        player.teleportTo(to, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, Set.of(), player.getYRot(), player.getXRot(), true);
+        player.resetFallDistance();
+        to.playSound(null, stand, SoundEvents.PORTAL_TRAVEL, SoundSource.BLOCKS, 0.25f, 1.2f);
+    }
+
     private static BlockPos find(ServerLevel level, BlockPos near, Block block) {
         for (int cx = (near.getX() - 16) >> 4; cx <= (near.getX() + 16) >> 4; cx++) {
             for (int cz = (near.getZ() - 16) >> 4; cz <= (near.getZ() + 16) >> 4; cz++) {

@@ -28,6 +28,9 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Boss final après le palier 100 du Cœur, collections du musée, salles secrètes, succès serveur, pourcentage de complétion et fin secrète à 100 %.
 - Onze bâtiments ajoutés en 1.1.0, sur 20 niveaux : taverne, marché, caserne, alchimiste, serre des cendres, laboratoire, verrerie, bibliothèque, observatoire, école des arcanes et sanctuaire des fragments. Leurs services s'ouvrent depuis le bouton Ateliers du livre ou par un clic droit sur leur poste de travail.
 - Certains paliers des bâtiments secondaires exigent une quête terminée ou un trésor trouvé dans les coffres des donjons et des structures.
+- Monde vivant ajouté en 1.2.0 : marées de fracture, saisons, expéditions de caravane, relais entre dimensions, alliances de faction, cartes dessinées, défis de village, reliques de bâtisseur et épilogue après La Fracture. Le bouton Monde du livre en donne l'état.
+- Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences, depuis le bouton Familiers du livre.
+- Agriculture avancée : aquaculture, champs irrigués, serres, cultures des dimensions, élevage saisonnier et transformation à la ferme, à la serre et à la taverne.
 - État sauvegardé avec le monde.
 
 ## Installation
@@ -93,6 +96,7 @@ Les fichiers de `src/main/resources/data/terres_brisees/` définissent le conten
 | `workshop/` | Ateliers des bâtiments de la 1.1.0 : poste, réglages et services |
 | `item_use/` | Effets des objets de la 1.1.0 |
 | `find/` | Objets trouvés par hasard en cassant des blocs ou en tuant des créatures |
+| `expansion/` | Saisons, marées, caravanes, relais, familiers, aquaculture, reliques, alliances, défis et jalons de complétion de la 1.2.0 |
 | `loot_modifiers/` | Trésors ajoutés aux coffres des donjons et des structures |
 
 Le dossier `config/terres_brisees/datapack/` est chargé comme datapack prioritaire. Un fichier placé dans `data/terres_brisees/` à l'intérieur remplace celui du mod après un `/reload`.
@@ -120,16 +124,22 @@ La section `boss` d'un boss optionnel reprend le format de celle des éclats.
 ### Complétion
 
 `tools/generate_completion.py` produit le combat final, les collections du musée, les salles secrètes et les succès serveur.
-Le pourcentage de complétion compte à parts égales chaque quête, chaque boss, chaque salle secrète, chaque pièce du musée et chaque succès serveur. La fin secrète se débloque à 100 % et n'entre pas dans ce calcul.
+Le pourcentage de complétion compte à parts égales chaque quête, chaque boss, chaque salle secrète, chaque pièce du musée, chaque succès serveur et chaque jalon de la 1.2.0. La fin secrète se débloque à 100 % et n'entre pas dans ce calcul.
 Un succès serveur a un `type` parmi `structure`, `building`, `kill`, `collection`, `secret_rooms`, `shards`, `optional_bosses`, `reputation`, `profession`, `contracts`, `quests`, `final_boss` et `workshop`, avec `target` et `count`. Pour `workshop`, `target` est un compteur d'atelier : un type de service, `atelier_<bâtiment>`, `experiment_ok`, `exhibited_max` ou `harvest`.
 
 ### Ateliers
 
 `tools/generate_extension.py` produit les onze bâtiments de la 1.1.0, leurs plans (`tools/extension_plans.py`), leurs objets et textures (`tools/generate_extension_assets.py`), leurs ateliers, quêtes, pages et succès, ainsi que les niveaux 6 à 20 des bâtiments secondaires (`tools/secondary_tiers.py`).
 Un atelier a un `building`, un `station` (position du poste dans le schéma), des `settings`, des `tables` par niveau et une liste de `services`.
-Chaque service a un `id`, un `type`, un `level`, et selon le cas `cost`, `shards` (éclats de n'importe quelle couleur), `output`, `requires`, `unlock` (recherche ou savoir requis, sous la forme `atelier/service`), `cooldown_seconds`, `faction`, `reputation`, `min_reputation`, `effects`, `target`, `price`, `seconds` et `group`.
+Chaque service a un `id`, un `type`, un `level`, et selon le cas `cost`, `shards` (éclats de n'importe quelle couleur), `output`, `requires`, `unlock` (recherche ou savoir requis, sous la forme `atelier/service`), `cooldown_seconds`, `faction`, `reputation`, `min_reputation`, `effects`, `target`, `price`, `seconds`, `group` et `season` (saison pendant laquelle le service est proposé).
 Les quêtes refusent aussi les objets dérivés des éclats.
 Un palier conditionné utilise soit un `unlock` de type `quest` débloqué par une récompense `unlock_schematic`, soit un trésor (`plan_ancien`, `sceau_donjon`, `cle_architecte`) dans son `cost`.
+
+### Extension 1.2.0
+
+`tools/generate_expansion.py` produit le contenu de la 1.2.0 décrit dans `tools/expansion_catalog.py`, et `tools/generate_expansion_assets.py` ses textures et ses modèles. Relancez-le après `tools/generate_extension.py`, car il complète les ateliers existants.
+Un service d'atelier de type `expansion` déclenche l'action nommée par son `target`.
+Les jalons de `expansion/monde.json` forment les parts de complétion `familiers`, `terroir`, `monde` et `epilogue`.
 
 ## Commandes d'administration
 
@@ -138,8 +148,9 @@ Un palier conditionné utilise soit un `unlock` de type `quest` débloqué par u
 - `/terres_brisees eclats`
 - `/terres_brisees activites <joueur>`
 - `/terres_brisees ateliers <joueur>`
+- `/terres_brisees monde [maree <biome> | defi <defi> | murir | confiance <joueur> <faction> <points>]`
 - `/terres_brisees completion`
-- `/terres_brisees achever <quetes|boss|salles|musee|succes> [sauf <element>]`
+- `/terres_brisees achever <quetes|boss|salles|musee|succes|familiers|terroir|monde|epilogue> [sauf <element>]`
 - `/terres_brisees niveau <batiment> <niveau>`
 - `/terres_brisees reinitialiser_donjon <eclat>`
 - `/terres_brisees terminer_quete <quete>`

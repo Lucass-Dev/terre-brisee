@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.monde_caravane",
+  "description": "quest.terres_brisees.monde_caravane.description",
+  "category": "side",
+  "order": 731,
+  "requires": [
+    {
+      "building": "terres_brisees:marche",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:soie_lointaine",
+      "count": 1
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:ambre_routes",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 64
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:emerald",
+      "count": 8
+    }
+  ]
+}

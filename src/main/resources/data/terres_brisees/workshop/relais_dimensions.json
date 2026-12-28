@@ -1,0 +1,162 @@
+{
+  "building": "terres_brisees:relais_dimensions",
+  "description": "workshop.terres_brisees.relais_dimensions",
+  "icon": "terres_brisees:cle_relais",
+  "order": 22,
+  "station": [8, 1, 2],
+  "settings": {
+    "cooldown_per_level": 0.9
+  },
+  "services": [
+    {
+      "id": "x_paradis",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.relais_dimensions.x_paradis",
+      "level": 1,
+      "description": "workshop.terres_brisees.relais_dimensions.x_paradis.desc",
+      "target": "terres_brisees:relais_paradis",
+      "icon": "terres_brisees:portail_paradis",
+      "cooldown_seconds": 60
+    },
+    {
+      "id": "x_enfers",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.relais_dimensions.x_enfers",
+      "level": 5,
+      "description": "workshop.terres_brisees.relais_dimensions.x_enfers.desc",
+      "target": "terres_brisees:relais_enfers",
+      "icon": "terres_brisees:portail_enfers",
+      "cooldown_seconds": 60
+    },
+    {
+      "id": "x_surface",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.relais_dimensions.x_surface",
+      "level": 1,
+      "description": "workshop.terres_brisees.relais_dimensions.x_surface.desc",
+      "target": "terres_brisees:relais_surface",
+      "icon": "minecraft:grass_block",
+      "cooldown_seconds": 30
+    },
+    {
+      "id": "x_paradis_beni",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.relais_dimensions.x_paradis_beni",
+      "level": 10,
+      "description": "workshop.terres_brisees.relais_dimensions.x_paradis_beni.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:cle_relais",
+          "count": 1
+        }
+      ],
+      "target": "terres_brisees:relais_paradis_beni",
+      "icon": "terres_brisees:portail_paradis",
+      "cooldown_seconds": 120,
+      "effects": [
+        {
+          "effect": "minecraft:slow_falling",
+          "seconds": 180,
+          "amplifier": 0
+        },
+        {
+          "effect": "minecraft:regeneration",
+          "seconds": 30,
+          "amplifier": 0
+        },
+        {
+          "effect": "minecraft:speed",
+          "seconds": 180,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "x_enfers_beni",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.relais_dimensions.x_enfers_beni",
+      "level": 10,
+      "description": "workshop.terres_brisees.relais_dimensions.x_enfers_beni.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:cle_relais",
+          "count": 1
+        }
+      ],
+      "target": "terres_brisees:relais_enfers_beni",
+      "icon": "terres_brisees:portail_enfers",
+      "cooldown_seconds": 120,
+      "effects": [
+        {
+          "effect": "minecraft:fire_resistance",
+          "seconds": 180,
+          "amplifier": 0
+        },
+        {
+          "effect": "minecraft:night_vision",
+          "seconds": 180,
+          "amplifier": 0
+        },
+        {
+          "effect": "minecraft:resistance",
+          "seconds": 180,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "x_cle",
+      "type": "craft",
+      "name": "workshop.terres_brisees.relais_dimensions.x_cle",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 2
+        },
+        {
+          "item": "minecraft:ender_pearl",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:cle_relais",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_ancrage",
+      "type": "craft",
+      "name": "workshop.terres_brisees.relais_dimensions.x_ancrage",
+      "level": 20,
+      "description": "workshop.terres_brisees.relais_dimensions.x_ancrage.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:cle_relais",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:graines_lys_celeste",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:graines_spore_abyssale",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:terreau_celeste",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:terreau_abyssal",
+          "count": 4
+        }
+      ],
+      "cooldown_seconds": 600
+    }
+  ]
+}

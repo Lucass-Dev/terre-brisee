@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:riz_azur"
+  ],
+  "result": {
+    "id": "terres_brisees:graines_riz_azur",
+    "count": 1
+  }
+}

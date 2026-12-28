@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.terroir_elevage",
+  "description": "quest.terres_brisees.terroir_elevage.description",
+  "category": "side",
+  "order": 722,
+  "requires": [
+    {
+      "building": "terres_brisees:ferme",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:lait_floraison",
+      "count": 4
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:oeuf_declin",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 40
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:fourrage",
+      "count": 8
+    }
+  ]
+}

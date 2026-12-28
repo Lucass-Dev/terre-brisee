@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:spore_abyssale"
+  ],
+  "result": {
+    "id": "terres_brisees:graines_spore_abyssale",
+    "count": 1
+  }
+}

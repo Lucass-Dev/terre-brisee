@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.x_aquaculture",
+  "description": "achievement.terres_brisees.x_aquaculture.description",
+  "category": "challenge",
+  "icon": "terres_brisees:carpe_turquoise",
+  "order": 110,
+  "type": "workshop",
+  "count": 30,
+  "advancement": "terres_brisees:serveur/x_aquaculture",
+  "target": "x_bassin"
+}

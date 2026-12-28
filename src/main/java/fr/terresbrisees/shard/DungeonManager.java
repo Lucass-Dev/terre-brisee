@@ -481,8 +481,13 @@ public final class DungeonManager {
     private static void populate(ServerLevel level, ShardDefinition def, Dungeon d) {
         clearMobs(level, def, d);
         for (ShardDefinition.Spawn g : def.dungeon().guards()) {
-            for (int i = 0; i < g.count(); i++) {
-                spawnMob(level, def, g.entity(), d.origin.offset(g.pos()));
+            int n = g.count() + (fr.terresbrisees.expansion.ExpansionManager.epilogue() ? Math.max(1, g.count() / 2) : 0);
+            for (int i = 0; i < n; i++) {
+                Mob m = spawnMob(level, def, g.entity(), d.origin.offset(g.pos()));
+                if (m != null && fr.terresbrisees.expansion.ExpansionManager.epilogue()) {
+                    m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.STRENGTH, 20 * 3600, 0, true, false));
+                    m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 20 * 3600, 0, true, false));
+                }
             }
         }
         spawnBoss(level, def, d);
@@ -584,6 +589,7 @@ public final class DungeonManager {
                 });
             }
         }
+        fr.terresbrisees.expansion.ExpansionManager.bossDefeated(level, boss, def);
         int wins = s.victories.merge(def.id(), 1, Integer::sum);
         Dungeon d = s.dungeons.get(def.id());
         if (d != null) {

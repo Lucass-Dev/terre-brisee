@@ -1,0 +1,50 @@
+{
+  "title": "quest.terres_brisees.monde_alliance",
+  "description": "quest.terres_brisees.monde_alliance.description",
+  "category": "side",
+  "order": 736,
+  "requires": [
+    {
+      "building": "terres_brisees:taverne",
+      "level": 1
+    },
+    {
+      "building": "terres_brisees:marche",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:bastion_gardiens",
+      "level": 1
+    },
+    {
+      "type": "build",
+      "building": "terres_brisees:grange_moissonneurs",
+      "level": 1
+    },
+    {
+      "type": "build",
+      "building": "terres_brisees:forge_artisans",
+      "level": 1
+    },
+    {
+      "type": "build",
+      "building": "terres_brisees:comptoir_arpenteurs",
+      "level": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:sceau_alliance",
+      "count": 4
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:diamond",
+      "count": 4
+    }
+  ]
+}

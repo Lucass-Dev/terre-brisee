@@ -1,0 +1,153 @@
+{
+  "building": "terres_brisees:bastion_gardiens",
+  "description": "workshop.terres_brisees.bastion_gardiens",
+  "icon": "terres_brisees:sceau_gardiens",
+  "order": 23,
+  "station": [8, 1, 2],
+  "services": [
+    {
+      "id": "x_commun",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.bastion_gardiens.x_commun",
+      "level": 1,
+      "description": "workshop.terres_brisees.bastion_gardiens.x_commun.desc",
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 16
+        },
+        {
+          "item": "terres_brisees:ration_soldat",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 40
+        },
+        {
+          "item": "terres_brisees:sceau_alliance",
+          "count": 1
+        }
+      ],
+      "target": "terres_brisees:commun_artisans",
+      "icon": "terres_brisees:sceau_alliance",
+      "faction": "terres_brisees:gardiens",
+      "reputation": 10,
+      "cooldown_seconds": 300
+    },
+    {
+      "id": "x_commun_2",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.bastion_gardiens.x_commun_2",
+      "level": 8,
+      "description": "workshop.terres_brisees.bastion_gardiens.x_commun_2.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:sceau_gardiens",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:soie_lointaine",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 96
+        },
+        {
+          "item": "terres_brisees:sceau_alliance",
+          "count": 2
+        }
+      ],
+      "target": "terres_brisees:commun_artisans",
+      "icon": "terres_brisees:sceau_alliance",
+      "faction": "terres_brisees:gardiens",
+      "reputation": 15,
+      "cooldown_seconds": 600
+    },
+    {
+      "id": "x_allie",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.bastion_gardiens.x_allie",
+      "level": 5,
+      "description": "workshop.terres_brisees.bastion_gardiens.x_allie.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:sceau_alliance",
+          "count": 1
+        }
+      ],
+      "target": "terres_brisees:allie_gardiens",
+      "icon": "terres_brisees:sceau_gardiens",
+      "faction": "terres_brisees:gardiens",
+      "cooldown_seconds": 600
+    },
+    {
+      "id": "x_offrande",
+      "type": "round",
+      "name": "workshop.terres_brisees.bastion_gardiens.x_offrande",
+      "level": 1,
+      "description": "workshop.terres_brisees.bastion_gardiens.x_offrande.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 16
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:sceau_gardiens",
+      "faction": "terres_brisees:gardiens",
+      "reputation": 6,
+      "cooldown_seconds": 600
+    },
+    {
+      "id": "x_marchandise",
+      "type": "craft",
+      "name": "workshop.terres_brisees.bastion_gardiens.x_marchandise",
+      "level": 3,
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 20
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:sceau_gardiens",
+          "count": 1
+        }
+      ],
+      "cooldown_seconds": 300
+    },
+    {
+      "id": "x_tresor",
+      "type": "craft",
+      "name": "workshop.terres_brisees.bastion_gardiens.x_tresor",
+      "level": 15,
+      "cost": [
+        {
+          "item": "terres_brisees:sceau_alliance",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:soie_lointaine",
+          "count": 1
+        }
+      ],
+      "cooldown_seconds": 900
+    }
+  ]
+}

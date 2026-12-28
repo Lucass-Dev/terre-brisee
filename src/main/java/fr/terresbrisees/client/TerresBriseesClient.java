@@ -43,6 +43,9 @@ public final class TerresBriseesClient {
                     e.registerEntityRenderer(TerresBrisees.SHARD_BOSS.get(), ShardBossRenderer::create);
                     e.registerEntityRenderer(TerresBrisees.OPTIONAL_BOSS.get(), ShardBossRenderer::create);
                     e.registerEntityRenderer(TerresBrisees.FINAL_BOSS.get(), ShardBossRenderer::create);
+                    e.registerEntityRenderer(fr.terresbrisees.expansion.ExpansionRegistry.FAMILIAR.get(), CompanionRenderer::create);
+                    e.registerEntityRenderer(fr.terresbrisees.expansion.ExpansionRegistry.CARAVAN.get(), CompanionRenderer::create);
+                    e.registerEntityRenderer(fr.terresbrisees.expansion.ExpansionRegistry.ALLY.get(), CompanionRenderer::create);
                 });
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener(TerresBriseesClient::tick);
@@ -75,6 +78,7 @@ public final class TerresBriseesClient {
         event.register(Payloads.WorkshopResult.TYPE, (p, ctx) -> ClientState.RESULTS.put(p.workshop(), p.text()));
         event.register(Payloads.OpenWorkshop.TYPE, (p, ctx) -> Minecraft.getInstance().setScreen(
                 new fr.terresbrisees.client.ui.WorkshopScreen(null, p.workshop())));
+        event.register(Payloads.ExpansionView.TYPE, (p, ctx) -> ExpansionClient.receive(p));
         event.register(Payloads.Refunds.TYPE, (p, ctx) -> ClientState.setRefunds(p.refunds()));
     }
 
@@ -86,6 +90,7 @@ public final class TerresBriseesClient {
     }
 
     private static void layers(RegisterGuiLayersEvent event) {
+        event.registerAboveAll(TerresBrisees.id("expansion"), ExpansionClient::hud);
         event.registerAboveAll(TerresBrisees.id("materials"), MaterialHud::render);
     }
 
@@ -156,6 +161,7 @@ public final class TerresBriseesClient {
 
     private static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
         ClientState.clear();
+        ExpansionClient.clear();
         Placement.cancel();
         SchematicRenderer.clear();
     }

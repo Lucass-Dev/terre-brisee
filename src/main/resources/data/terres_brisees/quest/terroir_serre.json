@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.terroir_serre",
+  "description": "quest.terres_brisees.terroir_serre.description",
+  "category": "side",
+  "order": 723,
+  "requires": [
+    {
+      "building": "terres_brisees:serre_des_cendres",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:tomate_arcanique",
+      "count": 8
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:safran_pale",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 40
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:verre_serre",
+      "count": 8
+    }
+  ]
+}

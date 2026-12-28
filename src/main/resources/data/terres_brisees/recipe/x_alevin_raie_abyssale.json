@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:raie_abyssale",
+    "terres_brisees:raie_abyssale",
+    "terres_brisees:appat"
+  ],
+  "result": {
+    "id": "terres_brisees:alevin_raie_abyssale",
+    "count": 1
+  }
+}

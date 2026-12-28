@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_menagerie_20",
+  "description": "achievement.terres_brisees.monument_menagerie_20.description",
+  "category": "monument",
+  "icon": "terres_brisees:lien_familier",
+  "order": 100,
+  "type": "building",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/monument_menagerie_20",
+  "target": "terres_brisees:menagerie"
+}

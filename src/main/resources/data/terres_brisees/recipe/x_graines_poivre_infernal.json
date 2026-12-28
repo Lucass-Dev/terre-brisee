@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:poivre_infernal"
+  ],
+  "result": {
+    "id": "terres_brisees:graines_poivre_infernal",
+    "count": 1
+  }
+}

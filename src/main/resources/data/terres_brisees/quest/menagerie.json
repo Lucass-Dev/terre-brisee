@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.menagerie",
+  "description": "quest.terres_brisees.menagerie.description",
+  "category": "side",
+  "order": 690,
+  "requires": [
+    {
+      "building": "terres_brisees:ferme",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:leather",
+      "count": 8
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:wheat",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:menagerie",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:lien_familier",
+      "count": 1
+    }
+  ]
+}

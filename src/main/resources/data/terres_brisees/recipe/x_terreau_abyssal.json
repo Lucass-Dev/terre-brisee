@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:dirt",
+    "minecraft:dirt",
+    "minecraft:deepslate",
+    "minecraft:bone_meal"
+  ],
+  "result": {
+    "id": "terres_brisees:terreau_abyssal",
+    "count": 2
+  }
+}

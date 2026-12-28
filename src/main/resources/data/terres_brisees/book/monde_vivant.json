@@ -1,0 +1,9 @@
+{
+  "order": 70,
+  "title": "book.terres_brisees.monde_vivant.title",
+  "text": "book.terres_brisees.monde_vivant.text",
+  "requires": {
+    "building": "terres_brisees:mairie",
+    "level": 1
+  }
+}

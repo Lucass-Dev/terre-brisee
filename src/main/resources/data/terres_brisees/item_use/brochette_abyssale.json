@@ -1,0 +1,11 @@
+{
+  "item": "terres_brisees:brochette_abyssale",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:strength",
+      "seconds": 90,
+      "amplifier": 0
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "order": 62,
+  "title": "book.terres_brisees.batiment_bastion_gardiens.title",
+  "text": "book.terres_brisees.batiment_bastion_gardiens.text",
+  "requires": {
+    "building": "terres_brisees:bastion_gardiens",
+    "level": 1
+  }
+}

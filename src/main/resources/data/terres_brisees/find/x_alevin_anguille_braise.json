@@ -1,0 +1,45 @@
+{
+  "type": "kill",
+  "targets": [
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "minecraft:spider",
+    "minecraft:creeper",
+    "minecraft:husk",
+    "minecraft:stray",
+    "minecraft:drowned",
+    "minecraft:witch",
+    "minecraft:enderman",
+    "minecraft:pillager",
+    "minecraft:blaze",
+    "minecraft:wither_skeleton",
+    "minecraft:zombified_piglin",
+    "minecraft:magma_cube",
+    "minecraft:ghast",
+    "minecraft:hoglin",
+    "minecraft:piglin",
+    "minecraft:shulker",
+    "minecraft:phantom",
+    "minecraft:slime",
+    "minecraft:cave_spider",
+    "minecraft:vex",
+    "minecraft:bogged",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "minecraft:squid",
+    "minecraft:guardian"
+  ],
+  "chance": 0.15,
+  "item": "terres_brisees:alevin_anguille_braise",
+  "count": 1,
+  "biomes": [
+    "terres_brisees:terres_ecarlates",
+    "terres_brisees:bois_d_automne",
+    "terres_brisees:dunes_dorees"
+  ],
+  "requires": {
+    "building": "terres_brisees:ferme",
+    "level": 1
+  }
+}

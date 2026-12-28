@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_bastion_gardiens_20",
+  "description": "achievement.terres_brisees.monument_bastion_gardiens_20.description",
+  "category": "monument",
+  "icon": "terres_brisees:sceau_gardiens",
+  "order": 102,
+  "type": "building",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/monument_bastion_gardiens_20",
+  "target": "terres_brisees:bastion_gardiens"
+}

@@ -329,7 +329,8 @@
       "icon": "terres_brisees:sceau_gardiens",
       "price": 24,
       "faction": "terres_brisees:gardiens",
-      "min_reputation": 30
+      "min_reputation": 30,
+      "reputation": 1
     },
     {
       "id": "acheter_sceau_gardiens",
@@ -346,7 +347,8 @@
       "icon": "terres_brisees:sceau_gardiens",
       "price": 24,
       "faction": "terres_brisees:gardiens",
-      "min_reputation": 30
+      "min_reputation": 30,
+      "reputation": 1
     },
     {
       "id": "vendre_epices_moissonneurs",
@@ -363,7 +365,8 @@
       "icon": "terres_brisees:epices_moissonneurs",
       "price": 24,
       "faction": "terres_brisees:moissonneurs",
-      "min_reputation": 30
+      "min_reputation": 30,
+      "reputation": 1
     },
     {
       "id": "acheter_epices_moissonneurs",
@@ -380,7 +383,8 @@
       "icon": "terres_brisees:epices_moissonneurs",
       "price": 24,
       "faction": "terres_brisees:moissonneurs",
-      "min_reputation": 30
+      "min_reputation": 30,
+      "reputation": 1
     },
     {
       "id": "vendre_rouage_artisans",
@@ -397,7 +401,8 @@
       "icon": "terres_brisees:rouage_artisans",
       "price": 24,
       "faction": "terres_brisees:artisans",
-      "min_reputation": 30
+      "min_reputation": 30,
+      "reputation": 1
     },
     {
       "id": "acheter_rouage_artisans",
@@ -414,7 +419,8 @@
       "icon": "terres_brisees:rouage_artisans",
       "price": 24,
       "faction": "terres_brisees:artisans",
-      "min_reputation": 30
+      "min_reputation": 30,
+      "reputation": 1
     },
     {
       "id": "vendre_etoffe_arpenteurs",
@@ -431,7 +437,8 @@
       "icon": "terres_brisees:etoffe_arpenteurs",
       "price": 24,
       "faction": "terres_brisees:arpenteurs",
-      "min_reputation": 30
+      "min_reputation": 30,
+      "reputation": 1
     },
     {
       "id": "acheter_etoffe_arpenteurs",
@@ -448,7 +455,8 @@
       "icon": "terres_brisees:etoffe_arpenteurs",
       "price": 24,
       "faction": "terres_brisees:arpenteurs",
-      "min_reputation": 30
+      "min_reputation": 30,
+      "reputation": 1
     },
     {
       "id": "acheter_objet_inconnu",
@@ -481,7 +489,8 @@
       ],
       "price": 18,
       "faction": "terres_brisees:arpenteurs",
-      "min_reputation": 30
+      "min_reputation": 30,
+      "reputation": 1
     },
     {
       "id": "acheter_essence",
@@ -497,7 +506,8 @@
       ],
       "price": 24,
       "faction": "terres_brisees:artisans",
-      "min_reputation": 80
+      "min_reputation": 80,
+      "reputation": 1
     },
     {
       "id": "acheter_totem",
@@ -514,7 +524,8 @@
       "price": 200,
       "faction": "terres_brisees:gardiens",
       "min_reputation": 160,
-      "cooldown_seconds": 1800
+      "cooldown_seconds": 1800,
+      "reputation": 1
     },
     {
       "id": "acheter_graines",
@@ -530,7 +541,8 @@
       ],
       "price": 10,
       "faction": "terres_brisees:moissonneurs",
-      "min_reputation": 30
+      "min_reputation": 30,
+      "reputation": 1
     },
     {
       "id": "vendre_netherite_scrap",
@@ -561,6 +573,682 @@
       ],
       "icon": "minecraft:netherite_scrap",
       "price": 120
+    },
+    {
+      "id": "x_caravane",
+      "type": "expansion",
+      "name": "workshop.terres_brisees.marche.x_caravane",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_caravane.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 12
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 8
+        }
+      ],
+      "target": "terres_brisees:caravane",
+      "icon": "terres_brisees:gemme_caravanes",
+      "cooldown_seconds": 300
+    },
+    {
+      "id": "x_vendre_riz_azur",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_riz_azur",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_riz_azur.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:riz_azur",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:riz_azur",
+      "price": 12
+    },
+    {
+      "id": "x_acheter_riz_azur",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.x_acheter_riz_azur",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_acheter_riz_azur.desc",
+      "output": [
+        {
+          "item": "terres_brisees:riz_azur",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:riz_azur",
+      "price": 12
+    },
+    {
+      "id": "x_vendre_melon_dore",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_melon_dore",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_melon_dore.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:melon_dore",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:melon_dore",
+      "price": 14
+    },
+    {
+      "id": "x_acheter_melon_dore",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.x_acheter_melon_dore",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_acheter_melon_dore.desc",
+      "output": [
+        {
+          "item": "terres_brisees:melon_dore",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:melon_dore",
+      "price": 14
+    },
+    {
+      "id": "x_vendre_carpe_turquoise",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_carpe_turquoise",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_carpe_turquoise.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:carpe_turquoise",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:carpe_turquoise",
+      "price": 12
+    },
+    {
+      "id": "x_acheter_carpe_turquoise",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.x_acheter_carpe_turquoise",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_acheter_carpe_turquoise.desc",
+      "output": [
+        {
+          "item": "terres_brisees:carpe_turquoise",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:carpe_turquoise",
+      "price": 12
+    },
+    {
+      "id": "x_vendre_truite_givre",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_truite_givre",
+      "level": 2,
+      "description": "workshop.terres_brisees.marche.x_vendre_truite_givre.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:truite_givre",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:truite_givre",
+      "price": 14
+    },
+    {
+      "id": "x_vendre_anguille_braise",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_anguille_braise",
+      "level": 2,
+      "description": "workshop.terres_brisees.marche.x_vendre_anguille_braise.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:anguille_braise",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:anguille_braise",
+      "price": 14
+    },
+    {
+      "id": "x_vendre_poisson_lune",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_poisson_lune",
+      "level": 3,
+      "description": "workshop.terres_brisees.marche.x_vendre_poisson_lune.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poisson_lune",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:poisson_lune",
+      "price": 16
+    },
+    {
+      "id": "x_vendre_koi_celeste",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_koi_celeste",
+      "level": 5,
+      "description": "workshop.terres_brisees.marche.x_vendre_koi_celeste.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:koi_celeste",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:koi_celeste",
+      "price": 22
+    },
+    {
+      "id": "x_vendre_raie_abyssale",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_raie_abyssale",
+      "level": 6,
+      "description": "workshop.terres_brisees.marche.x_vendre_raie_abyssale.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:raie_abyssale",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:raie_abyssale",
+      "price": 24
+    },
+    {
+      "id": "x_vendre_algue_turquoise",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_algue_turquoise",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_algue_turquoise.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:algue_turquoise",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:algue_turquoise",
+      "price": 10
+    },
+    {
+      "id": "x_vendre_lotus_celeste",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_lotus_celeste",
+      "level": 5,
+      "description": "workshop.terres_brisees.marche.x_vendre_lotus_celeste.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:lotus_celeste",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:lotus_celeste",
+      "price": 18
+    },
+    {
+      "id": "x_vendre_corail_noir",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_corail_noir",
+      "level": 6,
+      "description": "workshop.terres_brisees.marche.x_vendre_corail_noir.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:corail_noir",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:corail_noir",
+      "price": 20
+    },
+    {
+      "id": "x_vendre_tomate_arcanique",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_tomate_arcanique",
+      "level": 2,
+      "description": "workshop.terres_brisees.marche.x_vendre_tomate_arcanique.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:tomate_arcanique",
+          "count": 8
+        }
+      ],
+      "icon": "terres_brisees:tomate_arcanique",
+      "price": 14
+    },
+    {
+      "id": "x_vendre_safran_pale",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_safran_pale",
+      "level": 3,
+      "description": "workshop.terres_brisees.marche.x_vendre_safran_pale.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:safran_pale",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:safran_pale",
+      "price": 16
+    },
+    {
+      "id": "x_vendre_lys_celeste",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_lys_celeste",
+      "level": 5,
+      "description": "workshop.terres_brisees.marche.x_vendre_lys_celeste.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:lys_celeste",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:lys_celeste",
+      "price": 20
+    },
+    {
+      "id": "x_vendre_spore_abyssale",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_spore_abyssale",
+      "level": 6,
+      "description": "workshop.terres_brisees.marche.x_vendre_spore_abyssale.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:spore_abyssale",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:spore_abyssale",
+      "price": 22
+    },
+    {
+      "id": "x_vendre_poivre_infernal",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_poivre_infernal",
+      "level": 4,
+      "description": "workshop.terres_brisees.marche.x_vendre_poivre_infernal.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poivre_infernal",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:poivre_infernal",
+      "price": 16
+    },
+    {
+      "id": "x_vendre_fruit_du_vide",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_fruit_du_vide",
+      "level": 8,
+      "description": "workshop.terres_brisees.marche.x_vendre_fruit_du_vide.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:fruit_du_vide",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:fruit_du_vide",
+      "price": 24
+    },
+    {
+      "id": "x_vendre_farine_azur",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_farine_azur",
+      "level": 2,
+      "description": "workshop.terres_brisees.marche.x_vendre_farine_azur.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:farine_azur",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:farine_azur",
+      "price": 14
+    },
+    {
+      "id": "x_acheter_farine_azur",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.x_acheter_farine_azur",
+      "level": 2,
+      "description": "workshop.terres_brisees.marche.x_acheter_farine_azur.desc",
+      "output": [
+        {
+          "item": "terres_brisees:farine_azur",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:farine_azur",
+      "price": 14
+    },
+    {
+      "id": "x_vendre_fromage_affine",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_fromage_affine",
+      "level": 3,
+      "description": "workshop.terres_brisees.marche.x_vendre_fromage_affine.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:fromage_affine",
+          "count": 2
+        }
+      ],
+      "icon": "terres_brisees:fromage_affine",
+      "price": 16
+    },
+    {
+      "id": "x_vendre_poisson_fume",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_poisson_fume",
+      "level": 2,
+      "description": "workshop.terres_brisees.marche.x_vendre_poisson_fume.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poisson_fume",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:poisson_fume",
+      "price": 18
+    },
+    {
+      "id": "x_vendre_soie_lointaine",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_soie_lointaine",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_soie_lointaine.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:soie_lointaine",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:soie_lointaine",
+      "price": 48
+    },
+    {
+      "id": "x_vendre_ambre_routes",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_ambre_routes",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_ambre_routes.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:ambre_routes",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:ambre_routes",
+      "price": 48
+    },
+    {
+      "id": "x_vendre_encens_ancien",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_encens_ancien",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_encens_ancien.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:encens_ancien",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:encens_ancien",
+      "price": 48
+    },
+    {
+      "id": "x_vendre_gemme_caravanes",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_gemme_caravanes",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_gemme_caravanes.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:gemme_caravanes",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:gemme_caravanes",
+      "price": 48
+    },
+    {
+      "id": "x_vendre_bourgeon_floraison",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_bourgeon_floraison",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_bourgeon_floraison.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:bourgeon_floraison",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:bourgeon_floraison",
+      "price": 16
+    },
+    {
+      "id": "x_vendre_lait_floraison",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_lait_floraison",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_lait_floraison.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:lait_floraison",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:lait_floraison",
+      "price": 16
+    },
+    {
+      "id": "x_vendre_fruit_ardeur",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_fruit_ardeur",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_fruit_ardeur.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:fruit_ardeur",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:fruit_ardeur",
+      "price": 16
+    },
+    {
+      "id": "x_vendre_laine_ardeur",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_laine_ardeur",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_laine_ardeur.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:laine_ardeur",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:laine_ardeur",
+      "price": 16
+    },
+    {
+      "id": "x_vendre_feuille_declin",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_feuille_declin",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_feuille_declin.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:feuille_declin",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:feuille_declin",
+      "price": 16
+    },
+    {
+      "id": "x_vendre_oeuf_declin",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_oeuf_declin",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_oeuf_declin.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:oeuf_declin",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:oeuf_declin",
+      "price": 16
+    },
+    {
+      "id": "x_vendre_baie_givre",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_baie_givre",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_baie_givre.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:baie_givre",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:baie_givre",
+      "price": 16
+    },
+    {
+      "id": "x_vendre_fourrure_givre",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_vendre_fourrure_givre",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_vendre_fourrure_givre.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:fourrure_givre",
+          "count": 4
+        }
+      ],
+      "icon": "terres_brisees:fourrure_givre",
+      "price": 16
+    },
+    {
+      "id": "x_acheter_appat",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.x_acheter_appat",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_acheter_appat.desc",
+      "output": [
+        {
+          "item": "terres_brisees:appat",
+          "count": 8
+        }
+      ],
+      "price": 8
+    },
+    {
+      "id": "x_acheter_fourrage",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.x_acheter_fourrage",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_acheter_fourrage.desc",
+      "output": [
+        {
+          "item": "terres_brisees:fourrage",
+          "count": 8
+        }
+      ],
+      "price": 8
+    },
+    {
+      "id": "x_commande_gardiens",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_commande_gardiens",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_commande_gardiens.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:poisson_fume",
+          "count": 2
+        }
+      ],
+      "icon": "terres_brisees:poisson_fume",
+      "price": 20,
+      "faction": "terres_brisees:gardiens",
+      "reputation": 3,
+      "cooldown_seconds": 60
+    },
+    {
+      "id": "x_commande_moissonneurs",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_commande_moissonneurs",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_commande_moissonneurs.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:fromage_affine",
+          "count": 2
+        }
+      ],
+      "icon": "terres_brisees:fromage_affine",
+      "price": 20,
+      "faction": "terres_brisees:moissonneurs",
+      "reputation": 3,
+      "cooldown_seconds": 60
+    },
+    {
+      "id": "x_commande_artisans",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_commande_artisans",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_commande_artisans.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:sauce_arcanique",
+          "count": 2
+        }
+      ],
+      "icon": "terres_brisees:sauce_arcanique",
+      "price": 20,
+      "faction": "terres_brisees:artisans",
+      "reputation": 3,
+      "cooldown_seconds": 60
+    },
+    {
+      "id": "x_commande_arpenteurs",
+      "type": "sell",
+      "name": "workshop.terres_brisees.marche.x_commande_arpenteurs",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_commande_arpenteurs.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:galette_doree",
+          "count": 2
+        }
+      ],
+      "icon": "terres_brisees:galette_doree",
+      "price": 20,
+      "faction": "terres_brisees:arpenteurs",
+      "reputation": 3,
+      "cooldown_seconds": 60
+    },
+    {
+      "id": "x_acheter_alevin",
+      "type": "buy",
+      "name": "workshop.terres_brisees.marche.x_acheter_alevin",
+      "level": 1,
+      "description": "workshop.terres_brisees.marche.x_acheter_alevin.desc",
+      "output": [
+        {
+          "item": "terres_brisees:alevin_carpe_turquoise",
+          "count": 1
+        }
+      ],
+      "price": 12,
+      "faction": "terres_brisees:moissonneurs",
+      "reputation": 1
     }
   ]
 }

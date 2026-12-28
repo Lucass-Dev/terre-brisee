@@ -1,0 +1,35 @@
+{
+  "title": "quest.terres_brisees.alliance_moissonneurs",
+  "description": "quest.terres_brisees.alliance_moissonneurs.description",
+  "category": "side",
+  "order": 693,
+  "requires": [
+    {
+      "building": "terres_brisees:taverne",
+      "level": 1
+    },
+    {
+      "building": "terres_brisees:marche",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:epices_moissonneurs",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:grange_moissonneurs",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:sceau_alliance",
+      "count": 1
+    }
+  ]
+}

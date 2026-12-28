@@ -1,0 +1,32 @@
+{
+  "title": "quest.terres_brisees.monde_familiers",
+  "description": "quest.terres_brisees.monde_familiers.description",
+  "category": "side",
+  "order": 735,
+  "requires": [
+    {
+      "building": "terres_brisees:menagerie",
+      "level": 1
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:menagerie",
+      "level": 6
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:lien_familier",
+      "count": 2
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:friandise",
+      "count": 8
+    }
+  ]
+}

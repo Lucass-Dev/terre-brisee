@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:dirt",
+    "minecraft:dirt",
+    "minecraft:end_stone",
+    "minecraft:bone_meal"
+  ],
+  "result": {
+    "id": "terres_brisees:terreau_vide",
+    "count": 2
+  }
+}

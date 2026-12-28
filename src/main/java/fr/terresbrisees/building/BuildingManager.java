@@ -862,7 +862,7 @@ public final class BuildingManager {
             return 0;
         }
         int lvl = levelOf(def.building());
-        return lvl <= 0 ? 0 : def.capacityAt(lvl);
+        return lvl <= 0 ? 0 : def.capacityAt(lvl) + (fr.terresbrisees.expansion.ExpansionManager.relic(def.building()) ? 108 : 0);
     }
 
     private static Payloads.StorageView storageView() {
@@ -871,7 +871,7 @@ public final class BuildingManager {
         return new Payloads.StorageView(state.storage.used(), storageCapacity(), entries);
     }
 
-    private static void syncStorage() {
+    public static void syncStorage() {
         PacketDistributor.sendToAllPlayers(storageView());
     }
 

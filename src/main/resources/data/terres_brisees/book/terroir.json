@@ -1,0 +1,9 @@
+{
+  "order": 71,
+  "title": "book.terres_brisees.terroir.title",
+  "text": "book.terres_brisees.terroir.text",
+  "requires": {
+    "building": "terres_brisees:ferme",
+    "level": 1
+  }
+}

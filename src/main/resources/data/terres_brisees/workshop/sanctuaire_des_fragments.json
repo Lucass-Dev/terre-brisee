@@ -668,6 +668,28 @@
           "count": 8
         }
       ]
+    },
+    {
+      "id": "x_echo",
+      "type": "craft",
+      "name": "workshop.terres_brisees.sanctuaire_des_fragments.x_echo",
+      "level": 1,
+      "cost": [
+        {
+          "item": "terres_brisees:echo_fracture",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:cristal_du_coeur",
+          "count": 16
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 32
+        }
+      ]
     }
   ]
 }

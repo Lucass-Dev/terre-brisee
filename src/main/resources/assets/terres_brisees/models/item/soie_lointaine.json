@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "terres_brisees:item/soie_lointaine"
+  }
+}

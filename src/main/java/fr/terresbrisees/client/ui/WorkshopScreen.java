@@ -166,7 +166,7 @@ public class WorkshopScreen extends BaseScreen {
                 case EXHIBIT -> exhibits.add(s);
                 case RETRIEVE, ATTUNE -> {}
                 default -> {
-                    if (WorkshopRules.offered(w, s, lv, v.done())) {
+                    if (WorkshopRules.offered(w, s, lv, v.done()) && (fr.terresbrisees.client.ExpansionClient.inSeason(s.season()) || v.growing().containsKey(s.key(w.id())))) {
                         shown.add(s);
                     }
                 }
@@ -201,11 +201,11 @@ public class WorkshopScreen extends BaseScreen {
                 }
                 case GUARD -> {
                     int alarm = ClientState.workshopLeft(v.alarm());
-                    Component base = t("status.guards", v.guards(), w.table("guards", lv, lv), w.table("defense_radius", lv, 16 + 8 * lv));
+                    Component base = t("status.guards", v.guards(), w.table("guards", lv, lv) + (fr.terresbrisees.client.ExpansionClient.relic(w.building()) ? 2 : 0), w.table("defense_radius", lv, 16 + 8 * lv));
                     return alarm > 0 ? base.copy().append(" · ").append(t("status.alarm", alarm)) : base;
                 }
                 case EXHIBIT -> {
-                    Component base = t("status.exhibits", v.exhibited().size(), w.table("slots", lv, lv * 3));
+                    Component base = t("status.exhibits", v.exhibited().size(), w.table("slots", lv, lv * 3) + (fr.terresbrisees.client.ExpansionClient.relic(w.building()) ? 3 : 0));
                     if (!v.attuned().isEmpty()) {
                         return base.copy().append(" · ").append(t("status.attuned",
                                 new ItemStack(fr.terresbrisees.TerresBrisees.shard(ShardColor.byId(v.attuned()))).getHoverName()));
@@ -449,7 +449,7 @@ public class WorkshopScreen extends BaseScreen {
                     .withStyle(ChatFormatting.WHITE));
         }
         if (s.kind() == Kind.EXPERIMENT) {
-            tip.append("\n").append(t("tip.chance", Math.round(WorkshopRules.chance(w, s, Math.max(lv, s.level())) * 100)).copy()
+            tip.append("\n").append(t("tip.chance", Math.round(Math.min(1, WorkshopRules.chance(w, s, Math.max(lv, s.level())) + (fr.terresbrisees.client.ExpansionClient.relic(w.building()) ? 0.15 : 0)) * 100)).copy()
                     .withStyle(ChatFormatting.AQUA));
         }
         if (s.kind() == Kind.HUNT) {
@@ -458,6 +458,10 @@ public class WorkshopScreen extends BaseScreen {
                 tip.append("\n").append(Component.translatable("gui.terres_brisees.objective.kill", c.count(),
                         BuiltInRegistries.ENTITY_TYPE.getValue(c.target()).getDescription()).withStyle(ChatFormatting.WHITE));
             }
+        }
+        if (!s.season().isEmpty() && fr.terresbrisees.client.ExpansionClient.defs().season(s.season()) != null) {
+            tip.append("\n").append(Component.translatable("gui.terres_brisees.expansion.season_only",
+                    Component.translatable(fr.terresbrisees.client.ExpansionClient.defs().season(s.season()).name())).withStyle(ChatFormatting.LIGHT_PURPLE));
         }
         if (s.kind() == Kind.GROW) {
             tip.append("\n").append(t("tip.grow", time(s.seconds())).copy().withStyle(ChatFormatting.AQUA));

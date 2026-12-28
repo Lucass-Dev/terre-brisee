@@ -1,0 +1,45 @@
+{
+  "type": "kill",
+  "targets": [
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "minecraft:spider",
+    "minecraft:creeper",
+    "minecraft:husk",
+    "minecraft:stray",
+    "minecraft:drowned",
+    "minecraft:witch",
+    "minecraft:enderman",
+    "minecraft:pillager",
+    "minecraft:blaze",
+    "minecraft:wither_skeleton",
+    "minecraft:zombified_piglin",
+    "minecraft:magma_cube",
+    "minecraft:ghast",
+    "minecraft:hoglin",
+    "minecraft:piglin",
+    "minecraft:shulker",
+    "minecraft:phantom",
+    "minecraft:slime",
+    "minecraft:cave_spider",
+    "minecraft:vex",
+    "minecraft:bogged",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "minecraft:squid",
+    "minecraft:guardian"
+  ],
+  "chance": 0.15,
+  "item": "terres_brisees:alevin_koi_celeste",
+  "count": 1,
+  "biomes": [
+    "terres_brisees:sanctuaire_celeste",
+    "terres_brisees:prairies_celestes",
+    "terres_brisees:vergers_dores"
+  ],
+  "requires": {
+    "building": "terres_brisees:ferme",
+    "level": 1
+  }
+}

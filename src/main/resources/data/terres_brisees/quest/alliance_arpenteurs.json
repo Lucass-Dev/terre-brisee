@@ -1,0 +1,35 @@
+{
+  "title": "quest.terres_brisees.alliance_arpenteurs",
+  "description": "quest.terres_brisees.alliance_arpenteurs.description",
+  "category": "side",
+  "order": 695,
+  "requires": [
+    {
+      "building": "terres_brisees:taverne",
+      "level": 1
+    },
+    {
+      "building": "terres_brisees:marche",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:etoffe_arpenteurs",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:comptoir_arpenteurs",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:sceau_alliance",
+      "count": 1
+    }
+  ]
+}

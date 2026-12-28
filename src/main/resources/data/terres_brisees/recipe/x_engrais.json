@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bone_meal",
+    "minecraft:bone_meal",
+    "terres_brisees:algue_turquoise"
+  ],
+  "result": {
+    "id": "terres_brisees:engrais",
+    "count": 2
+  }
+}

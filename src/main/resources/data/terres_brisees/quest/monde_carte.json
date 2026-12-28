@@ -1,0 +1,31 @@
+{
+  "title": "quest.terres_brisees.monde_carte",
+  "description": "quest.terres_brisees.monde_carte.description",
+  "category": "side",
+  "order": 732,
+  "requires": [
+    {
+      "building": "terres_brisees:cartographe",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:carte_dessinee",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 16
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:map",
+      "count": 4
+    }
+  ]
+}

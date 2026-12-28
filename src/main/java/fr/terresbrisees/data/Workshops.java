@@ -9,8 +9,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 
 /** The services of the secondary buildings, the uses of their items and the finds of the broken biomes. */
-public record Workshops(Map<Identifier, Workshop> workshops, Map<Item, Use> uses, List<Find> finds, List<Activities.Source> sources) {
-    public static final Workshops EMPTY = new Workshops(Map.of(), Map.of(), List.of(), List.of());
+public record Workshops(Map<Identifier, Workshop> workshops, Map<Item, Use> uses, List<Find> finds, List<Activities.Source> sources, Expansion expansion) {
+    public static final Workshops EMPTY = new Workshops(Map.of(), Map.of(), List.of(), List.of(), Expansion.EMPTY);
 
     public enum Kind {
         CRAFT, IDENTIFY, RESEARCH, EXPERIMENT, LEARN,
@@ -20,7 +20,8 @@ public record Workshops(Map<Identifier, Workshop> workshops, Map<Item, Use> uses
         SKY, SHARDS, CLUE,
         EXHIBIT, RETRIEVE, ATTUNE, COMPASS,
         LORE,
-        GROW, FERTILIZE
+        GROW, FERTILIZE,
+        EXPANSION
     }
 
     public record Effect(Identifier effect, int seconds, int amplifier) {}
@@ -34,7 +35,7 @@ public record Workshops(Map<Identifier, Workshop> workshops, Map<Item, Use> uses
     public record Service(String id, Kind kind, String name, String description, Item icon, int level, List<Requirement> requires,
             String unlock, List<Cost> cost, int shards, List<Cost> output, List<Loot> loot, List<Cost> failure, double chance,
             int cooldown, Identifier faction, int reputation, int minReputation, List<Effect> effects, Identifier target,
-            int price, int seconds, String group) {
+            int price, int seconds, String group, String season) {
         public String key(Identifier workshop) {
             return workshop.getPath() + "/" + id;
         }

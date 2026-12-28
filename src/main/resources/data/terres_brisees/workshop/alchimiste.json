@@ -357,6 +357,63 @@
           "level": 15
         }
       ]
+    },
+    {
+      "id": "x_remede_lotus",
+      "type": "craft",
+      "name": "workshop.terres_brisees.alchimiste.x_remede_lotus",
+      "level": 2,
+      "description": "workshop.terres_brisees.alchimiste.x_remede_lotus.desc",
+      "cost": [
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:algue_turquoise",
+          "count": 3
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:remede",
+          "count": 3
+        }
+      ],
+      "requires": [
+        {
+          "building": "terres_brisees:tour_alchimie",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "x_antidote_spore",
+      "type": "craft",
+      "name": "workshop.terres_brisees.alchimiste.x_antidote_spore",
+      "level": 4,
+      "cost": [
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:spore_abyssale",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:antidote",
+          "count": 3
+        }
+      ],
+      "requires": [
+        {
+          "building": "terres_brisees:tour_alchimie",
+          "level": 2
+        }
+      ]
     }
   ]
 }

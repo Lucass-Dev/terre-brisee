@@ -224,6 +224,28 @@
           "count": 2
         }
       ]
+    },
+    {
+      "id": "x_verre_serre",
+      "type": "craft",
+      "name": "workshop.terres_brisees.verrerie.x_verre_serre",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:glass",
+          "count": 8
+        },
+        {
+          "item": "minecraft:sand",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:verre_serre",
+          "count": 12
+        }
+      ]
     }
   ]
 }

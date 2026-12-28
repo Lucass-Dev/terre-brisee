@@ -299,6 +299,424 @@
         }
       ],
       "cooldown_seconds": 300
+    },
+    {
+      "id": "x_verre_serre",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_verre_serre",
+      "level": 1,
+      "description": "workshop.terres_brisees.serre_des_cendres.x_verre_serre.desc",
+      "cost": [
+        {
+          "item": "minecraft:glass",
+          "count": 8
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:verre_serre",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "x_semence_tomate_arcanique",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_semence_tomate_arcanique",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 4
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:graines_tomate_arcanique",
+          "count": 2
+        }
+      ],
+      "cooldown_seconds": 120
+    },
+    {
+      "id": "x_bac_tomate_arcanique",
+      "type": "grow",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_bac_tomate_arcanique",
+      "level": 1,
+      "description": "workshop.terres_brisees.serre_des_cendres.x_bac_tomate_arcanique.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:graines_tomate_arcanique",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:tomate_arcanique",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:graines_tomate_arcanique",
+          "count": 2
+        }
+      ],
+      "seconds": 150
+    },
+    {
+      "id": "x_semence_safran_pale",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_semence_safran_pale",
+      "level": 3,
+      "cost": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 4
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:graines_safran_pale",
+          "count": 2
+        }
+      ],
+      "cooldown_seconds": 120
+    },
+    {
+      "id": "x_bac_safran_pale",
+      "type": "grow",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_bac_safran_pale",
+      "level": 3,
+      "description": "workshop.terres_brisees.serre_des_cendres.x_bac_safran_pale.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:graines_safran_pale",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:safran_pale",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:graines_safran_pale",
+          "count": 2
+        }
+      ],
+      "seconds": 150
+    },
+    {
+      "id": "x_bac_floraison",
+      "type": "grow",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_bac_floraison",
+      "level": 1,
+      "description": "workshop.terres_brisees.serre_des_cendres.x_bac_floraison.desc",
+      "cost": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 2
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:bourgeon_floraison",
+          "count": 6
+        }
+      ],
+      "seconds": 120,
+      "season": "floraison"
+    },
+    {
+      "id": "x_bac_ardeur",
+      "type": "grow",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_bac_ardeur",
+      "level": 1,
+      "description": "workshop.terres_brisees.serre_des_cendres.x_bac_ardeur.desc",
+      "cost": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 2
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:fruit_ardeur",
+          "count": 6
+        }
+      ],
+      "seconds": 120,
+      "season": "ardeur"
+    },
+    {
+      "id": "x_bac_declin",
+      "type": "grow",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_bac_declin",
+      "level": 1,
+      "description": "workshop.terres_brisees.serre_des_cendres.x_bac_declin.desc",
+      "cost": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 2
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:feuille_declin",
+          "count": 6
+        }
+      ],
+      "seconds": 120,
+      "season": "declin"
+    },
+    {
+      "id": "x_bac_givre",
+      "type": "grow",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_bac_givre",
+      "level": 1,
+      "description": "workshop.terres_brisees.serre_des_cendres.x_bac_givre.desc",
+      "cost": [
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 2
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:baie_givre",
+          "count": 6
+        }
+      ],
+      "seconds": 120,
+      "season": "givre"
+    },
+    {
+      "id": "x_sauce",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_sauce",
+      "level": 2,
+      "cost": [
+        {
+          "item": "terres_brisees:tomate_arcanique",
+          "count": 3
+        },
+        {
+          "item": "terres_brisees:safran_pale",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:sauce_arcanique",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_confiture",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_confiture",
+      "level": 4,
+      "cost": [
+        {
+          "item": "terres_brisees:lys_celeste",
+          "count": 2
+        },
+        {
+          "item": "minecraft:sugar",
+          "count": 1
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:confiture_celeste",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_nectar",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_nectar",
+      "level": 6,
+      "cost": [
+        {
+          "item": "terres_brisees:fruit_du_vide",
+          "count": 2
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:nectar_vide",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_engrais_serre",
+      "type": "fertilize",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_engrais_serre",
+      "level": 2,
+      "description": "workshop.terres_brisees.serre_des_cendres.x_engrais_serre.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:engrais",
+          "count": 1
+        }
+      ],
+      "icon": "terres_brisees:engrais",
+      "cooldown_seconds": 30
+    },
+    {
+      "id": "x_terreau_celeste",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_terreau_celeste",
+      "level": 4,
+      "description": "workshop.terres_brisees.serre_des_cendres.x_terreau_celeste.desc",
+      "cost": [
+        {
+          "item": "minecraft:dirt",
+          "count": 2
+        },
+        {
+          "item": "minecraft:quartz",
+          "count": 2
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:terreau_celeste",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_terreau_abyssal",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_terreau_abyssal",
+      "level": 6,
+      "description": "workshop.terres_brisees.serre_des_cendres.x_terreau_abyssal.desc",
+      "cost": [
+        {
+          "item": "minecraft:dirt",
+          "count": 2
+        },
+        {
+          "item": "minecraft:deepslate",
+          "count": 2
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:terreau_abyssal",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_terreau_infernal",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_terreau_infernal",
+      "level": 3,
+      "description": "workshop.terres_brisees.serre_des_cendres.x_terreau_infernal.desc",
+      "cost": [
+        {
+          "item": "minecraft:dirt",
+          "count": 2
+        },
+        {
+          "item": "minecraft:netherrack",
+          "count": 2
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:terreau_infernal",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "x_terreau_vide",
+      "type": "craft",
+      "name": "workshop.terres_brisees.serre_des_cendres.x_terreau_vide",
+      "level": 8,
+      "description": "workshop.terres_brisees.serre_des_cendres.x_terreau_vide.desc",
+      "cost": [
+        {
+          "item": "minecraft:dirt",
+          "count": 2
+        },
+        {
+          "item": "minecraft:end_stone",
+          "count": 2
+        },
+        {
+          "item": "minecraft:bone_meal",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:terreau_vide",
+          "count": 2
+        }
+      ]
     }
   ]
 }

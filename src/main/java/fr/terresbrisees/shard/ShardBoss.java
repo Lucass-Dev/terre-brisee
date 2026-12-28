@@ -100,7 +100,10 @@ public class ShardBoss extends Monster implements GeoEntity {
     }
 
     private void applyStats(ShardDefinition.Boss b) {
-        set(Attributes.MAX_HEALTH, b.health() * (1 + b.scaling().health() * colors));
+        if (echo()) {
+            addTag("terres_brisees.echo");
+        }
+        set(Attributes.MAX_HEALTH, b.health() * (1 + b.scaling().health() * colors) * (echo() ? 1.5 : 1));
         set(Attributes.ATTACK_DAMAGE, b.damage() * damageFactor(b) * (enraged() ? 1.2 : 1));
         set(Attributes.MOVEMENT_SPEED, b.speed() * (enraged() ? 1.25 : 1));
         set(Attributes.ARMOR, b.armor() + colors * 0.5);
@@ -108,7 +111,7 @@ public class ShardBoss extends Monster implements GeoEntity {
 
     /** Brings an unhurt boss up to date when more colors have been obtained since it appeared. */
     public void rescale(ShardDefinition def, int now) {
-        if (now == colors || enraged() || getHealth() < getMaxHealth()) {
+        if ((now == colors && (!echo() || entityTags().contains("terres_brisees.echo"))) || enraged() || getHealth() < getMaxHealth()) {
             return;
         }
         colors = now;
@@ -117,12 +120,17 @@ public class ShardBoss extends Monster implements GeoEntity {
         TerresBrisees.LOGGER.info("Boss renforcé : {} ({} PV, {} autre(s) couleur(s) obtenue(s))", def.id(), (int) getMaxHealth(), colors);
     }
 
+    /** After the Fracture, dungeon bosses grow stronger. */
+    private boolean echo() {
+        return getType() == TerresBrisees.SHARD_BOSS.get() && !level().isClientSide() && fr.terresbrisees.expansion.ExpansionManager.epilogue();
+    }
+
     public int colors() {
         return colors;
     }
 
     private double damageFactor(ShardDefinition.Boss b) {
-        return 1 + b.scaling().damage() * colors;
+        return (1 + b.scaling().damage() * colors) * (echo() ? 1.3 : 1);
     }
 
     private void set(net.minecraft.core.Holder<Attribute> a, double v) {

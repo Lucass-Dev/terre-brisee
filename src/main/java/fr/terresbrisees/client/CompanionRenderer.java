@@ -1,0 +1,50 @@
+package fr.terresbrisees.client;
+
+import com.geckolib.constant.dataticket.DataTicket;
+import com.geckolib.model.DefaultedEntityGeoModel;
+import com.geckolib.renderer.GeoEntityRenderer;
+import com.geckolib.renderer.base.GeoRenderState;
+import fr.terresbrisees.TerresBrisees;
+import fr.terresbrisees.expansion.Companion;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.resources.Identifier;
+
+/** Renders familiars, caravans and allied bosses. */
+public final class CompanionRenderer {
+    private static final DataTicket<Identifier> MODEL = DataTicket.create("terres_brisees_companion_model", Identifier.class);
+    private static final DataTicket<Identifier> TEXTURE = DataTicket.create("terres_brisees_companion_texture", Identifier.class);
+
+    private CompanionRenderer() {}
+
+    public static GeoEntityRenderer<Companion, LivingEntityRenderState> create(EntityRendererProvider.Context ctx) {
+        return new GeoEntityRenderer<>(ctx, new Model());
+    }
+
+    private static final class Model extends DefaultedEntityGeoModel<Companion> {
+        Model() {
+            super(TerresBrisees.id("caravane"));
+        }
+
+        @Override
+        public void addAdditionalStateData(Companion boss, Object related, GeoRenderState state) {
+            state.addGeckolibData(MODEL, buildFormattedModelPath(boss.model()));
+            state.addGeckolibData(TEXTURE, buildFormattedTexturePath(boss.texture()));
+        }
+
+        @Override
+        public Identifier getModelResource(GeoRenderState state) {
+            return state.getOrDefaultGeckolibData(MODEL, super.getModelResource(state));
+        }
+
+        @Override
+        public Identifier getTextureResource(GeoRenderState state) {
+            return state.getOrDefaultGeckolibData(TEXTURE, super.getTextureResource(state));
+        }
+
+        @Override
+        public Identifier getAnimationResource(Companion boss) {
+            return buildFormattedAnimationPath(boss.model());
+        }
+    }
+}

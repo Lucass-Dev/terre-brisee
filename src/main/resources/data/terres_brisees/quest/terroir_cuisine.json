@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.terroir_cuisine",
+  "description": "quest.terres_brisees.terroir_cuisine.description",
+  "category": "side",
+  "order": 725,
+  "requires": [
+    {
+      "building": "terres_brisees:taverne",
+      "level": 5
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:soupe_lotus",
+      "count": 2
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:brochette_abyssale",
+      "count": 2
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:galette_doree",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 64
+    }
+  ]
+}

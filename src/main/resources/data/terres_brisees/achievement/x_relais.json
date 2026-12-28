@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.x_relais",
+  "description": "achievement.terres_brisees.x_relais.description",
+  "category": "challenge",
+  "icon": "terres_brisees:cle_relais",
+  "order": 108,
+  "type": "workshop",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/x_relais",
+  "target": "x_relais"
+}

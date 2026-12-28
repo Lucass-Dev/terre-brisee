@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "terres_brisees:block/canal_irrigation_top",
+    "side": "terres_brisees:block/canal_irrigation_side",
+    "bottom": "terres_brisees:block/canal_irrigation_side"
+  }
+}

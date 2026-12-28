@@ -260,6 +260,28 @@
         }
       ],
       "cooldown_seconds": 300
+    },
+    {
+      "id": "x_encre",
+      "type": "craft",
+      "name": "workshop.terres_brisees.bibliotheque.x_encre",
+      "level": 2,
+      "cost": [
+        {
+          "item": "terres_brisees:corail_noir",
+          "count": 1
+        },
+        {
+          "item": "minecraft:paper",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:page_dechiree",
+          "count": 3
+        }
+      ]
     }
   ]
 }

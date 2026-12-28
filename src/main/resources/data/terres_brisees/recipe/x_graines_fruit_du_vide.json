@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:fruit_du_vide"
+  ],
+  "result": {
+    "id": "terres_brisees:graines_fruit_du_vide",
+    "count": 1
+  }
+}

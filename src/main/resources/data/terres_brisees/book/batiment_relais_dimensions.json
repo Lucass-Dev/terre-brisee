@@ -1,0 +1,9 @@
+{
+  "order": 61,
+  "title": "book.terres_brisees.batiment_relais_dimensions.title",
+  "text": "book.terres_brisees.batiment_relais_dimensions.text",
+  "requires": {
+    "building": "terres_brisees:relais_dimensions",
+    "level": 1
+  }
+}

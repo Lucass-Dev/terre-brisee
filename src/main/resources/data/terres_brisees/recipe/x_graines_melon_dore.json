@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:melon_dore"
+  ],
+  "result": {
+    "id": "terres_brisees:graines_melon_dore",
+    "count": 1
+  }
+}

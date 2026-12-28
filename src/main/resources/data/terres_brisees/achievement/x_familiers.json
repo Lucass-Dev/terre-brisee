@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.x_familiers",
+  "description": "achievement.terres_brisees.x_familiers.description",
+  "category": "challenge",
+  "icon": "terres_brisees:friandise",
+  "order": 113,
+  "type": "workshop",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/x_familiers",
+  "target": "x_friandise"
+}

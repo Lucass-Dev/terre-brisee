@@ -130,6 +130,28 @@
         }
       ],
       "cooldown_seconds": 600
+    },
+    {
+      "id": "x_trempe",
+      "type": "craft",
+      "name": "workshop.terres_brisees.forge.x_trempe",
+      "level": 3,
+      "cost": [
+        {
+          "item": "minecraft:raw_iron",
+          "count": 8
+        },
+        {
+          "item": "terres_brisees:poivre_infernal",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 16
+        }
+      ]
     }
   ]
 }

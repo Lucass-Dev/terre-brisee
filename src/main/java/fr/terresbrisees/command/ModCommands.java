@@ -65,13 +65,38 @@ public final class ModCommands {
                             ctx.getSource().sendSuccess(() -> Component.literal(fr.terresbrisees.workshop.WorkshopManager.describe(player)), false);
                             return 1;
                         })))
+                .then(Commands.literal("monde").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
+                    ctx.getSource().sendSuccess(() -> Component.literal(fr.terresbrisees.expansion.ExpansionManager.describe()), false);
+                    return 1;
+                })
+                        .then(Commands.literal("maree").then(Commands.argument("biome", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+                            fr.terresbrisees.expansion.ExpansionManager.startTide(TerresBrisees.id(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "biome")));
+                            return 1;
+                        })))
+                        .then(Commands.literal("defi").then(Commands.argument("defi", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+                            fr.terresbrisees.expansion.ExpansionManager.offer(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "defi"));
+                            return 1;
+                        })))
+                        .then(Commands.literal("murir").executes(ctx -> {
+                            int n = fr.terresbrisees.expansion.Farming.ripen();
+                            ctx.getSource().sendSuccess(() -> Component.literal(n + " bassin(s) ou mangeoire(s) prêt(s)"), false);
+                            return n;
+                        }))
+                        .then(Commands.literal("confiance").then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player())
+                                .then(Commands.argument("faction", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .then(Commands.argument("points", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1)).executes(ctx -> {
+                                            fr.terresbrisees.expansion.ExpansionManager.trust(net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "joueur"),
+                                                    TerresBrisees.id(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "faction")),
+                                                    com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "points"));
+                                            return 1;
+                                        }))))))
                 .then(Commands.literal("completion").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
                     ctx.getSource().sendSuccess(() -> Component.literal(fr.terresbrisees.completion.CompletionManager.describe()), false);
                     return 1;
                 }))
                 .then(Commands.literal("achever").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("partie", com.mojang.brigadier.arguments.StringArgumentType.word())
-                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.List.of("quetes", "boss", "salles", "musee", "succes"), b))
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.List.of("quetes", "boss", "salles", "musee", "succes", "familiers", "terroir", "monde", "epilogue"), b))
                                 .executes(ctx -> force(ctx.getSource(), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "partie"), ""))
                                 .then(Commands.literal("sauf").then(Commands.argument("element", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
                                         .executes(ctx -> force(ctx.getSource(), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "partie"),

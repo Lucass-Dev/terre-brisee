@@ -1,0 +1,11 @@
+{
+  "item": "terres_brisees:nectar_vide",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:slow_falling",
+      "seconds": 120,
+      "amplifier": 0
+    }
+  ]
+}

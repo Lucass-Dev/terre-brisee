@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:corail_noir"
+  ],
+  "result": {
+    "id": "terres_brisees:graines_corail_noir",
+    "count": 1
+  }
+}

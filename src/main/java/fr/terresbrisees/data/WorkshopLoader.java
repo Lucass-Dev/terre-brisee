@@ -28,7 +28,7 @@ import net.minecraft.world.item.Item;
 
 /** Loads the workshops, item uses and finds from data files. */
 public final class WorkshopLoader extends SimplePreparableReloadListener<Workshops> {
-    private static final List<String> KINDS = List.of("workshop", "item_use", "find");
+    private static final List<String> KINDS = List.of("workshop", "item_use", "find", "expansion");
     private static volatile Workshops current = Workshops.EMPTY;
 
     public static Workshops get() {
@@ -81,6 +81,7 @@ public final class WorkshopLoader extends SimplePreparableReloadListener<Worksho
         Map<Item, Use> uses = new HashMap<>();
         List<Find> finds = new ArrayList<>();
         List<Source> valid = new ArrayList<>();
+        Expansion expansion = Expansion.EMPTY;
         for (Source s : sources) {
             try {
                 JsonObject o = StrictJsonParser.parse(s.json()).getAsJsonObject();
@@ -91,6 +92,7 @@ public final class WorkshopLoader extends SimplePreparableReloadListener<Worksho
                         uses.put(u.item(), u);
                     }
                     case "find" -> finds.add(find(s.id(), o));
+                    case "expansion" -> expansion = Expansion.parse(o);
                     default -> throw new IllegalArgumentException("type inconnu " + s.kind());
                 }
                 valid.add(s);
@@ -100,7 +102,7 @@ public final class WorkshopLoader extends SimplePreparableReloadListener<Worksho
         }
         Map<Identifier, Workshop> out = new LinkedHashMap<>();
         list.stream().sorted(Comparator.comparingInt(Workshop::order).thenComparing(Workshop::id)).forEach(w -> out.put(w.id(), w));
-        return new Workshops(Collections.unmodifiableMap(out), Map.copyOf(uses), List.copyOf(finds), List.copyOf(valid));
+        return new Workshops(Collections.unmodifiableMap(out), Map.copyOf(uses), List.copyOf(finds), List.copyOf(valid), expansion);
     }
 
     private static Identifier opt(JsonObject o, String key) {
@@ -161,7 +163,7 @@ public final class WorkshopLoader extends SimplePreparableReloadListener<Worksho
         if ((kind == Kind.BUY && output.isEmpty()) || (kind == Kind.SELL && cost.isEmpty())) {
             throw new IllegalArgumentException("offre de marché vide");
         }
-        if ((kind == Kind.HUNT || kind == Kind.LORE) && !o.has("target")) {
+        if ((kind == Kind.HUNT || kind == Kind.LORE || kind == Kind.EXPANSION) && !o.has("target")) {
             throw new IllegalArgumentException("cible manquante");
         }
         if ((kind == Kind.EXHIBIT || kind == Kind.RETRIEVE || kind == Kind.ATTUNE) && !o.has("target")) {
@@ -175,7 +177,7 @@ public final class WorkshopLoader extends SimplePreparableReloadListener<Worksho
                 ContentLoader.parseItems(ContentLoader.array(o, "failure")), GsonHelper.getAsDouble(o, "chance", 1),
                 Math.max(0, GsonHelper.getAsInt(o, "cooldown_seconds", 0)), opt(o, "faction"), GsonHelper.getAsInt(o, "reputation", 0),
                 GsonHelper.getAsInt(o, "min_reputation", 0), effects(o), opt(o, "target"), Math.max(1, GsonHelper.getAsInt(o, "price", 1)),
-                Math.max(0, GsonHelper.getAsInt(o, "seconds", 0)), GsonHelper.getAsString(o, "group", ""));
+                Math.max(0, GsonHelper.getAsInt(o, "seconds", 0)), GsonHelper.getAsString(o, "group", ""), GsonHelper.getAsString(o, "season", ""));
     }
 
     private static List<Effect> effects(JsonObject o) {

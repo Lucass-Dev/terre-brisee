@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.relais_dimensions",
+  "description": "quest.terres_brisees.relais_dimensions.description",
+  "category": "side",
+  "order": 691,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 20
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:ender_pearl",
+      "count": 4
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:obsidian",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:relais_dimensions",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 24
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.terroir_bassin",
+  "description": "quest.terres_brisees.terroir_bassin.description",
+  "category": "side",
+  "order": 721,
+  "requires": [
+    {
+      "building": "terres_brisees:ferme",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:carpe_turquoise",
+      "count": 6
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:algue_turquoise",
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 32
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:appat",
+      "count": 8
+    }
+  ]
+}

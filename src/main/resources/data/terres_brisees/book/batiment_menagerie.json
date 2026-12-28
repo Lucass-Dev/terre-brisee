@@ -1,0 +1,9 @@
+{
+  "order": 60,
+  "title": "book.terres_brisees.batiment_menagerie.title",
+  "text": "book.terres_brisees.batiment_menagerie.text",
+  "requires": {
+    "building": "terres_brisees:menagerie",
+    "level": 1
+  }
+}

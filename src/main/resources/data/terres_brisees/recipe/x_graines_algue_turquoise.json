@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:algue_turquoise"
+  ],
+  "result": {
+    "id": "terres_brisees:graines_algue_turquoise",
+    "count": 1
+  }
+}

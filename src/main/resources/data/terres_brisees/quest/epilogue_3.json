@@ -1,0 +1,35 @@
+{
+  "title": "quest.terres_brisees.epilogue_3",
+  "description": "quest.terres_brisees.epilogue_3.description",
+  "category": "side",
+  "order": 742,
+  "requires": [
+    {
+      "building": "terres_brisees:coeur",
+      "level": 100
+    }
+  ],
+  "after": [
+    "terres_brisees:epilogue_2"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:echo_fracture",
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:nether_star",
+      "count": 1
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 256
+    }
+  ]
+}

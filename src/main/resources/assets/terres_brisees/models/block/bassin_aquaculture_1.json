@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "terres_brisees:block/bassin_aquaculture_1_top",
+    "side": "terres_brisees:block/bassin_aquaculture_1_side",
+    "bottom": "terres_brisees:block/bassin_aquaculture_1_side"
+  }
+}

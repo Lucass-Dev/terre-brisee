@@ -1,0 +1,212 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.caravane",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            6,
+            0
+          ],
+          "parent": "root",
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                5,
+                -9
+              ],
+              "size": [
+                14,
+                3,
+                18
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -6,
+                8,
+                -8
+              ],
+              "size": [
+                12,
+                9,
+                16
+              ],
+              "uv": [
+                64,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                17,
+                -7
+              ],
+              "size": [
+                10,
+                2,
+                14
+              ],
+              "uv": [
+                0,
+                25
+              ]
+            },
+            {
+              "origin": [
+                -1,
+                6,
+                -16
+              ],
+              "size": [
+                2,
+                2,
+                7
+              ],
+              "uv": [
+                48,
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "name": "w1",
+          "pivot": [
+            -8,
+            4,
+            -6
+          ],
+          "parent": "root",
+          "cubes": [
+            {
+              "origin": [
+                -9,
+                0,
+                -10
+              ],
+              "size": [
+                2,
+                8,
+                8
+              ],
+              "uv": [
+                66,
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "name": "w2",
+          "pivot": [
+            8,
+            4,
+            -6
+          ],
+          "parent": "root",
+          "cubes": [
+            {
+              "origin": [
+                7,
+                0,
+                -10
+              ],
+              "size": [
+                2,
+                8,
+                8
+              ],
+              "uv": [
+                86,
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "name": "w3",
+          "pivot": [
+            -8,
+            4,
+            6
+          ],
+          "parent": "root",
+          "cubes": [
+            {
+              "origin": [
+                -9,
+                0,
+                2
+              ],
+              "size": [
+                2,
+                8,
+                8
+              ],
+              "uv": [
+                106,
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "name": "w4",
+          "pivot": [
+            8,
+            4,
+            6
+          ],
+          "parent": "root",
+          "cubes": [
+            {
+              "origin": [
+                7,
+                0,
+                2
+              ],
+              "size": [
+                2,
+                8,
+                8
+              ],
+              "uv": [
+                0,
+                41
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

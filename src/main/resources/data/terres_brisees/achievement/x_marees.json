@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.x_marees",
+  "description": "achievement.terres_brisees.x_marees.description",
+  "category": "challenge",
+  "icon": "terres_brisees:fragment_maree",
+  "order": 106,
+  "type": "workshop",
+  "count": 30,
+  "advancement": "terres_brisees:serveur/x_marees",
+  "target": "x_maree"
+}

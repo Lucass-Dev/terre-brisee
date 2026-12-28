@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:wheat_seeds",
+    "minecraft:wheat_seeds",
+    "minecraft:cod"
+  ],
+  "result": {
+    "id": "terres_brisees:appat",
+    "count": 4
+  }
+}

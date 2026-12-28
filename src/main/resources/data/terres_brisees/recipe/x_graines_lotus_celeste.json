@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:lotus_celeste"
+  ],
+  "result": {
+    "id": "terres_brisees:graines_lotus_celeste",
+    "count": 1
+  }
+}

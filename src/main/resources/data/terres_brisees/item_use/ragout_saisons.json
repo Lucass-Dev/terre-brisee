@@ -1,0 +1,16 @@
+{
+  "item": "terres_brisees:ragout_saisons",
+  "power": "none",
+  "effects": [
+    {
+      "effect": "minecraft:strength",
+      "seconds": 180,
+      "amplifier": 0
+    },
+    {
+      "effect": "minecraft:resistance",
+      "seconds": 180,
+      "amplifier": 0
+    }
+  ]
+}

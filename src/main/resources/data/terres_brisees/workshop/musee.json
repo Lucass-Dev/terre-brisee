@@ -133,6 +133,28 @@
         }
       ],
       "cooldown_seconds": 600
+    },
+    {
+      "id": "x_ambre",
+      "type": "craft",
+      "name": "workshop.terres_brisees.musee.x_ambre",
+      "level": 1,
+      "cost": [
+        {
+          "item": "terres_brisees:ambre_routes",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 64
+        },
+        {
+          "item": "minecraft:experience_bottle",
+          "count": 8
+        }
+      ]
     }
   ]
 }

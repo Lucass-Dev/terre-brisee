@@ -1,0 +1,39 @@
+{
+  "title": "quest.terres_brisees.epilogue_1",
+  "description": "quest.terres_brisees.epilogue_1.description",
+  "category": "side",
+  "order": 740,
+  "requires": [
+    {
+      "building": "terres_brisees:coeur",
+      "level": 100
+    }
+  ],
+  "after": [
+    "terres_brisees:boss_final"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:echo_fracture",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:diamond",
+      "count": 6
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 96
+    },
+    {
+      "type": "unlock_page",
+      "page": "terres_brisees:epilogue"
+    }
+  ]
+}

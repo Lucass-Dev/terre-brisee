@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.x_defis",
+  "description": "achievement.terres_brisees.x_defis.description",
+  "category": "challenge",
+  "icon": "minecraft:shield",
+  "order": 109,
+  "type": "workshop",
+  "count": 4,
+  "advancement": "terres_brisees:serveur/x_defis",
+  "target": "x_defi"
+}

@@ -1,0 +1,46 @@
+{
+  "title": "quest.terres_brisees.terroir_dimensions",
+  "description": "quest.terres_brisees.terroir_dimensions.description",
+  "category": "side",
+  "order": 724,
+  "requires": [
+    {
+      "building": "terres_brisees:serre_des_cendres",
+      "level": 3
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:lys_celeste",
+      "count": 4
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:spore_abyssale",
+      "count": 4
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:poivre_infernal",
+      "count": 4
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:fruit_du_vide",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 80
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:diamond",
+      "count": 3
+    }
+  ]
+}

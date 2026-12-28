@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "terres_brisees:koi_celeste",
+    "terres_brisees:koi_celeste",
+    "terres_brisees:appat"
+  ],
+  "result": {
+    "id": "terres_brisees:alevin_koi_celeste",
+    "count": 1
+  }
+}

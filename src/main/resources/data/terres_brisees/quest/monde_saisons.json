@@ -1,0 +1,46 @@
+{
+  "title": "quest.terres_brisees.monde_saisons",
+  "description": "quest.terres_brisees.monde_saisons.description",
+  "category": "side",
+  "order": 733,
+  "requires": [
+    {
+      "building": "terres_brisees:taverne",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "terres_brisees:bourgeon_floraison",
+      "count": 4
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:fruit_ardeur",
+      "count": 4
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:feuille_declin",
+      "count": 4
+    },
+    {
+      "type": "collect",
+      "item": "terres_brisees:baie_givre",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 48
+    },
+    {
+      "type": "give_item",
+      "item": "terres_brisees:ragout_saisons",
+      "count": 2
+    }
+  ]
+}
