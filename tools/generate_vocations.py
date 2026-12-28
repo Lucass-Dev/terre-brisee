@@ -476,7 +476,7 @@ def texts():
     ext.page('vocations', 90, 'Métiers et classes',
              'Au début, vous choisissez une classe et un métier. Les dix autres s’obtiennent par des quêtes : construisez le bâtiment lié, puis '
              'lancez la quête dans Activités.\n\nVous pouvez tous les cumuler. Les trois premiers rangs sont libres ; les suivants demandent '
-             'un bâtiment plus avancé.', requires=need('mairie', 1))
+             'un bâtiment plus avancé.', requires=need('maison_vocations', 1))
     ext.page('ailes_musee', 91, 'Les ailes du musée',
              'Chaque amélioration du musée ouvre une nouvelle aile : armures, trophées de chasse, poteries, disques et bien d’autres.\n\n'
              'Les dons se font dans Complétion, onglet Musée, rubrique Ailes. Un objet enchanté, renommé ou porté n’est jamais pris.',

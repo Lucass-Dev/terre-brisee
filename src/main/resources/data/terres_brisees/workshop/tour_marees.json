@@ -1,0 +1,115 @@
+{
+  "building": "terres_brisees:tour_marees",
+  "description": "workshop.terres_brisees.tour_marees",
+  "icon": "minecraft:heart_of_the_sea",
+  "order": 42,
+  "station": [8, 1, 2],
+  "services": [
+    {
+      "id": "lecture",
+      "type": "craft",
+      "name": "workshop.terres_brisees.tour_marees.lecture",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:paper",
+          "count": 4
+        },
+        {
+          "item": "minecraft:ink_sac",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:map",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "torches",
+      "type": "craft",
+      "name": "workshop.terres_brisees.tour_marees.torches",
+      "level": 4,
+      "cost": [
+        {
+          "item": "minecraft:coal",
+          "count": 4
+        },
+        {
+          "item": "minecraft:stick",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:torch",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "id": "verre",
+      "type": "craft",
+      "name": "workshop.terres_brisees.tour_marees.verre",
+      "level": 8,
+      "cost": [
+        {
+          "item": "minecraft:sand",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:glass",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "lanternes",
+      "type": "craft",
+      "name": "workshop.terres_brisees.tour_marees.lanternes",
+      "level": 12,
+      "cost": [
+        {
+          "item": "minecraft:iron_nugget",
+          "count": 16
+        },
+        {
+          "item": "minecraft:torch",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:lantern",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "longuevue",
+      "type": "craft",
+      "name": "workshop.terres_brisees.tour_marees.longuevue",
+      "level": 16,
+      "cost": [
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 4
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:spyglass",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

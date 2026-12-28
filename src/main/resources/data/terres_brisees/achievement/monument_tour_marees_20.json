@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_tour_marees_20",
+  "description": "achievement.terres_brisees.monument_tour_marees_20.description",
+  "category": "monument",
+  "icon": "minecraft:heart_of_the_sea",
+  "order": 212,
+  "type": "building",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/monument_tour_marees_20",
+  "target": "terres_brisees:tour_marees"
+}

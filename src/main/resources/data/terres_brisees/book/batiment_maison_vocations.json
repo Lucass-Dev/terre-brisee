@@ -1,0 +1,9 @@
+{
+  "order": 93,
+  "title": "book.terres_brisees.batiment_maison_vocations.title",
+  "text": "book.terres_brisees.batiment_maison_vocations.text",
+  "requires": {
+    "building": "terres_brisees:maison_vocations",
+    "level": 1
+  }
+}

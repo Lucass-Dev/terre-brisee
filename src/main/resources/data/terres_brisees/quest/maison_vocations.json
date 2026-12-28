@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.maison_vocations",
+  "description": "quest.terres_brisees.maison_vocations.description",
+  "category": "side",
+  "order": 801,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:book",
+      "count": 8
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:oak_planks",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:maison_vocations",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:book",
+      "count": 2
+    }
+  ]
+}

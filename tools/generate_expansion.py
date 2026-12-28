@@ -717,7 +717,7 @@ def texts():
              'Les biomes brisés vivent au rythme de quatre saisons : floraison, ardeur, déclin et givre. Chacune apporte ses récoltes et ses offres.\n\n'
              'De temps à autre, une marée de fracture rend un biome instable. Les monstres y pullulent, mais les coffres et les cultures y sont plus généreux.\n\n'
              'Ouvrez l’écran Monde depuis ce livre pour suivre les saisons, les marées, les caravanes, les alliances et les défis du village.',
-             requires=need('mairie', 1))
+             requires=need('tour_marees', 1))
     ext.page('terroir', 71, 'Le terroir des Terres brisées',
              'La ferme enseigne de nouvelles façons de produire. Posez un canal d’irrigation près de vos champs, un bassin d’aquaculture contre l’eau '
              'et une mangeoire près de vos animaux.\n\nLe verre de serre protège les cultures fragiles, et chaque dimension a son terreau et sa culture.',

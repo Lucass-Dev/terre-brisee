@@ -2,5 +2,9 @@
   "order": 40,
   "title": "book.terres_brisees.chronique_avant.title",
   "text": "book.terres_brisees.chronique_avant.text",
-  "locked": true
+  "locked": true,
+  "requires": {
+    "building": "terres_brisees:bibliotheque",
+    "level": 1
+  }
 }

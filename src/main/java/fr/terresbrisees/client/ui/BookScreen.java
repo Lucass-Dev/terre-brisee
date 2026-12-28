@@ -170,20 +170,28 @@ public class BookScreen extends BaseScreen {
     }
 
     private List<BookPage> pages() {
-        List<BookPage> out = new ArrayList<>();
-        for (BookPage p : ClientState.content.pages()) {
-            if (p.locked() && !ClientState.progress.pages().contains(p.id())) {
-                continue;
+        return ClientState.content.pages();
+    }
+
+    /** A section opens when its building is finished, and when a still-hidden page has been revealed. */
+    private static boolean pageOpen(BookPage p) {
+        if (p.requiredBuilding() != null) {
+            Payloads.SiteView s = ClientState.SITES.get(p.requiredBuilding());
+            if (s == null || s.effectiveLevel() < p.requiredLevel()) {
+                return false;
             }
-            if (p.requiredBuilding() != null) {
-                Payloads.SiteView s = ClientState.SITES.get(p.requiredBuilding());
-                if (s == null || s.effectiveLevel() < p.requiredLevel()) {
-                    continue;
-                }
-            }
-            out.add(p);
         }
-        return out;
+        return !p.locked() || ClientState.progress.pages().contains(p.id());
+    }
+
+    private static Component pageLock(BookPage p) {
+        if (p.requiredBuilding() != null) {
+            Payloads.SiteView s = ClientState.SITES.get(p.requiredBuilding());
+            if (s == null || s.effectiveLevel() < p.requiredLevel()) {
+                return t("page_locked_building", ClientState.name(p.requiredBuilding()), p.requiredLevel());
+            }
+        }
+        return t("page_locked");
     }
 
     private void drawStory(GuiGraphicsExtractor g, int x, int y, int w, int h) {
@@ -194,8 +202,9 @@ public class BookScreen extends BaseScreen {
         }
         page = Math.clamp(page, 0, pages.size() - 1);
         BookPage p = pages.get(page);
-        g.text(font, Component.translatable(p.title()), x, y, Theme.ACCENT, false);
-        Theme.paragraph(g, font, Component.translatable(p.text()), x, y + 16, w, Theme.TEXT);
+        boolean open = pageOpen(p);
+        g.text(font, Component.translatable(p.title()), x, y, open ? Theme.ACCENT : Theme.MUTED, false);
+        Theme.paragraph(g, font, open ? Component.translatable(p.text()) : pageLock(p), x, y + 16, w, open ? Theme.TEXT : Theme.ACCENT);
         int by = y + h - 18;
         button(g, x, by, 70, 18, t("previous"), page > 0, () -> turn(-1));
         String counter = (page + 1) + " / " + pages.size();

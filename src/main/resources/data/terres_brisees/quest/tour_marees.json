@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.tour_marees",
+  "description": "quest.terres_brisees.tour_marees.description",
+  "category": "side",
+  "order": 802,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 5
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:prismarine_shard",
+      "count": 16
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:oak_log",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:tour_marees",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:compass",
+      "count": 1
+    }
+  ]
+}

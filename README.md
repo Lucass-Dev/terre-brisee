@@ -31,6 +31,7 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Monde vivant ajouté en 1.2.0 : marées de fracture, saisons, expéditions de caravane, relais entre dimensions, alliances de faction, cartes dessinées, défis de village, reliques de bâtisseur et épilogue après La Fracture. Le bouton Monde du livre en donne l'état.
 - Vocations ajoutées en 1.3.0 : six métiers et six classes cumulables, liés à un bâtiment, choisis au début puis débloqués par des quêtes. Le musée gagne une aile de collection par niveau, avec des trophées de chasse.
 - Blocs de biome ajoutés en 1.4.0 : chaque biome personnalisé fournit un bloc à récolter, taillé en un bloc de construction demandé par les plans des bâtiments.
+- Livre d'aventure en 1.5.0 : chaque section s'ouvre avec le bâtiment qui lui correspond. Les sections encore fermées restent visibles et indiquent le bâtiment à terminer. L'atelier de taille, la maison des vocations et la tour des marées portent les sections qui n'avaient pas de bâtiment.
 - Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences, depuis le bouton Familiers du livre.
 - Agriculture avancée : aquaculture, champs irrigués, serres, cultures des dimensions, élevage saisonnier et transformation à la ferme, à la serre et à la taverne.
 - État sauvegardé avec le monde.
@@ -151,6 +152,10 @@ Les schémas sont gardés en mémoire sous leur forme compressée : une ressourc
 ### Extension 1.4.0
 
 `tools/generate_biome_blocks.py` produit les blocs des biomes décrits dans `tools/biome_blocks.py`, leurs recettes, leur génération et leur présence dans les schémas des bâtiments. Relancez-le après les générateurs précédents : il réécrit les schémas déjà produits.
+
+### Extension 1.5.0
+
+`tools/generate_livre.py` produit l’atelier de taille, la maison des vocations et la tour des marées, puis relie chaque section du livre à un bâtiment. Relancez-le après `tools/generate_biome_blocks.py` : il ne retouche que les schémas des trois nouveaux bâtiments.
 
 ## Commandes d'administration
 

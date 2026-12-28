@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.atelier_taille",
+  "description": "quest.terres_brisees.atelier_taille.description",
+  "category": "side",
+  "order": 800,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:stone",
+      "count": 32
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:cobblestone",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:atelier_taille",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:stone_pickaxe",
+      "count": 1
+    }
+  ]
+}

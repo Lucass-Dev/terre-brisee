@@ -2,5 +2,9 @@
   "order": 7,
   "title": "book.terres_brisees.etape_2.title",
   "text": "book.terres_brisees.etape_2.text",
-  "locked": true
+  "locked": true,
+  "requires": {
+    "building": "terres_brisees:coeur",
+    "level": 20
+  }
 }

@@ -1,0 +1,161 @@
+{
+  "building": "terres_brisees:atelier_taille",
+  "description": "workshop.terres_brisees.atelier_taille",
+  "icon": "minecraft:stonecutter",
+  "order": 40,
+  "station": [8, 1, 2],
+  "services": [
+    {
+      "id": "taille_jungle",
+      "type": "craft",
+      "name": "workshop.terres_brisees.atelier_taille.taille_jungle",
+      "level": 1,
+      "cost": [
+        {
+          "item": "terres_brisees:terre_primordiale",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:brique_primordiale",
+          "count": 5
+        }
+      ],
+      "description": "workshop.terres_brisees.atelier_taille.taille_jungle.desc"
+    },
+    {
+      "id": "taille_prairies",
+      "type": "craft",
+      "name": "workshop.terres_brisees.atelier_taille.taille_prairies",
+      "level": 1,
+      "cost": [
+        {
+          "item": "terres_brisees:motte_vive",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:brique_vive",
+          "count": 5
+        }
+      ],
+      "description": "workshop.terres_brisees.atelier_taille.taille_prairies.desc"
+    },
+    {
+      "id": "taille_automne",
+      "type": "craft",
+      "name": "workshop.terres_brisees.atelier_taille.taille_automne",
+      "level": 3,
+      "cost": [
+        {
+          "item": "terres_brisees:ecorce_automne",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:planche_automne",
+          "count": 5
+        }
+      ],
+      "description": "workshop.terres_brisees.atelier_taille.taille_automne.desc"
+    },
+    {
+      "id": "taille_arcanes",
+      "type": "craft",
+      "name": "workshop.terres_brisees.atelier_taille.taille_arcanes",
+      "level": 6,
+      "cost": [
+        {
+          "item": "terres_brisees:pierre_arcanique",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:brique_arcanique",
+          "count": 5
+        }
+      ],
+      "description": "workshop.terres_brisees.atelier_taille.taille_arcanes.desc"
+    },
+    {
+      "id": "taille_givre",
+      "type": "craft",
+      "name": "workshop.terres_brisees.atelier_taille.taille_givre",
+      "level": 8,
+      "cost": [
+        {
+          "item": "terres_brisees:pierre_givre",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:brique_givre",
+          "count": 5
+        }
+      ],
+      "description": "workshop.terres_brisees.atelier_taille.taille_givre.desc"
+    },
+    {
+      "id": "taille_dunes",
+      "type": "craft",
+      "name": "workshop.terres_brisees.atelier_taille.taille_dunes",
+      "level": 10,
+      "cost": [
+        {
+          "item": "terres_brisees:gres_dore",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:brique_doree",
+          "count": 5
+        }
+      ],
+      "description": "workshop.terres_brisees.atelier_taille.taille_dunes.desc"
+    },
+    {
+      "id": "taille_abime",
+      "type": "craft",
+      "name": "workshop.terres_brisees.atelier_taille.taille_abime",
+      "level": 14,
+      "cost": [
+        {
+          "item": "terres_brisees:pierre_abime",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:brique_abime",
+          "count": 5
+        }
+      ],
+      "description": "workshop.terres_brisees.atelier_taille.taille_abime.desc"
+    },
+    {
+      "id": "taille_celeste",
+      "type": "craft",
+      "name": "workshop.terres_brisees.atelier_taille.taille_celeste",
+      "level": 18,
+      "cost": [
+        {
+          "item": "terres_brisees:marbre_celeste",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:brique_celeste",
+          "count": 5
+        }
+      ],
+      "description": "workshop.terres_brisees.atelier_taille.taille_celeste.desc"
+    }
+  ]
+}

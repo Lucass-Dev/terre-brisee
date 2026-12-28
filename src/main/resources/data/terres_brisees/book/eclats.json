@@ -2,5 +2,9 @@
   "order": 5,
   "title": "book.terres_brisees.eclats.title",
   "text": "book.terres_brisees.eclats.text",
-  "locked": true
+  "locked": true,
+  "requires": {
+    "building": "terres_brisees:cartographe",
+    "level": 1
+  }
 }

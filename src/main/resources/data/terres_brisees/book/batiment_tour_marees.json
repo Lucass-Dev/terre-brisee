@@ -1,0 +1,9 @@
+{
+  "order": 94,
+  "title": "book.terres_brisees.batiment_tour_marees.title",
+  "text": "book.terres_brisees.batiment_tour_marees.text",
+  "requires": {
+    "building": "terres_brisees:tour_marees",
+    "level": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "order": 92,
+  "title": "book.terres_brisees.batiment_atelier_taille.title",
+  "text": "book.terres_brisees.batiment_atelier_taille.text",
+  "requires": {
+    "building": "terres_brisees:atelier_taille",
+    "level": 1
+  }
+}

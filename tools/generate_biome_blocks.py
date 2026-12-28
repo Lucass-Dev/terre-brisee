@@ -258,6 +258,7 @@ def texts():
         'order': 18,
         'title': 'book.terres_brisees.blocs_biomes.title',
         'text': 'book.terres_brisees.blocs_biomes.text',
+        'requires': {'building': 'terres_brisees:atelier_taille', 'level': 1},
     })
 
 

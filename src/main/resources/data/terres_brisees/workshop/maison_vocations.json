@@ -1,0 +1,120 @@
+{
+  "building": "terres_brisees:maison_vocations",
+  "description": "workshop.terres_brisees.maison_vocations",
+  "icon": "minecraft:lectern",
+  "order": 41,
+  "station": [8, 1, 2],
+  "services": [
+    {
+      "id": "notes",
+      "type": "craft",
+      "name": "workshop.terres_brisees.maison_vocations.notes",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:paper",
+          "count": 8
+        },
+        {
+          "item": "minecraft:leather",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:book",
+          "count": 2
+        }
+      ],
+      "description": "workshop.terres_brisees.maison_vocations.notes.desc"
+    },
+    {
+      "id": "fleches",
+      "type": "craft",
+      "name": "workshop.terres_brisees.maison_vocations.fleches",
+      "level": 4,
+      "cost": [
+        {
+          "item": "minecraft:stick",
+          "count": 8
+        },
+        {
+          "item": "minecraft:feather",
+          "count": 8
+        },
+        {
+          "item": "minecraft:flint",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:arrow",
+          "count": 24
+        }
+      ]
+    },
+    {
+      "id": "pain",
+      "type": "craft",
+      "name": "workshop.terres_brisees.maison_vocations.pain",
+      "level": 8,
+      "cost": [
+        {
+          "item": "minecraft:wheat",
+          "count": 9
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:bread",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "boussole",
+      "type": "craft",
+      "name": "workshop.terres_brisees.maison_vocations.boussole",
+      "level": 12,
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 4
+        },
+        {
+          "item": "minecraft:redstone",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:compass",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "cartes",
+      "type": "craft",
+      "name": "workshop.terres_brisees.maison_vocations.cartes",
+      "level": 16,
+      "cost": [
+        {
+          "item": "minecraft:paper",
+          "count": 16
+        },
+        {
+          "item": "minecraft:compass",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:map",
+          "count": 4
+        }
+      ]
+    }
+  ]
+}
