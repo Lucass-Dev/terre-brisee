@@ -1,0 +1,123 @@
+package fr.terresbrisees.client;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import fr.terresbrisees.TerresBrisees;
+import fr.terresbrisees.book.AdventureBookItem;
+import fr.terresbrisees.client.ui.BookScreen;
+import fr.terresbrisees.network.Payloads;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
+import net.neoforged.neoforge.common.NeoForge;
+import org.lwjgl.glfw.GLFW;
+
+@Mod(value = TerresBrisees.MOD_ID, dist = Dist.CLIENT)
+public final class TerresBriseesClient {
+    private static final KeyMapping.Category CATEGORY = new KeyMapping.Category(TerresBrisees.id("main"));
+    public static final KeyMapping TOGGLE_HUD = key("toggle_hud", GLFW.GLFW_KEY_H);
+    public static final KeyMapping ROTATE = key("rotate", GLFW.GLFW_KEY_R);
+
+    private static KeyMapping key(String name, int code) {
+        return new KeyMapping("key.terres_brisees." + name, KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, code, CATEGORY);
+    }
+
+    public TerresBriseesClient(IEventBus modBus) {
+        AdventureBookItem.clientOpener = () -> Minecraft.getInstance().setScreen(new BookScreen());
+        modBus.addListener(TerresBriseesClient::payloads);
+        modBus.addListener(TerresBriseesClient::keys);
+        modBus.addListener(TerresBriseesClient::layers);
+        IEventBus bus = NeoForge.EVENT_BUS;
+        bus.addListener(TerresBriseesClient::tick);
+        bus.addListener(TerresBriseesClient::interact);
+        bus.addListener(TerresBriseesClient::scroll);
+        bus.addListener(TerresBriseesClient::logout);
+        bus.addListener(SchematicRenderer::extract);
+        bus.addListener(SchematicRenderer::submit);
+    }
+
+    private static void payloads(RegisterClientPayloadHandlersEvent event) {
+        event.register(Payloads.Content.TYPE, (p, ctx) -> ClientState.setContent(p.content()));
+        event.register(Payloads.Sites.TYPE, (p, ctx) -> ClientState.apply(p));
+    }
+
+    private static void keys(RegisterKeyMappingsEvent event) {
+        event.registerCategory(CATEGORY);
+        event.register(TOGGLE_HUD);
+        event.register(ROTATE);
+    }
+
+    private static void layers(RegisterGuiLayersEvent event) {
+        event.registerAboveAll(TerresBrisees.id("materials"), MaterialHud::render);
+    }
+
+    private static void tick(ClientTickEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) {
+            return;
+        }
+        while (TOGGLE_HUD.consumeClick()) {
+            MaterialHud.visible = !MaterialHud.visible;
+            mc.player.sendOverlayMessage(Component.translatable(MaterialHud.visible ? "hud.terres_brisees.shown" : "hud.terres_brisees.hidden"));
+        }
+        while (ROTATE.consumeClick()) {
+            if (Placement.active()) {
+                Placement.rotate();
+            }
+        }
+        if (swallowed != null && !swallowed.isDown()) {
+            swallowed = null;
+        }
+        if (Placement.active()) {
+            Placement.update();
+        }
+        SchematicRenderer.tick();
+    }
+
+    /** Swallows a still-held button after placement ends, so the book does not reopen. */
+    private static KeyMapping swallowed;
+
+    private static void interact(InputEvent.InteractionKeyMappingTriggered event) {
+        if (swallowed != null && event.getKeyMapping() == swallowed) {
+            event.setCanceled(true);
+            event.setSwingHand(false);
+            return;
+        }
+        if (!Placement.active()) {
+            return;
+        }
+        event.setCanceled(true);
+        event.setSwingHand(false);
+        if (event.isUseItem()) {
+            Placement.confirm();
+        } else if (event.isAttack()) {
+            Placement.cancel();
+        }
+        if (!Placement.active()) {
+            swallowed = event.getKeyMapping();
+        }
+    }
+
+    private static void scroll(InputEvent.MouseScrollingEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (Placement.active() && mc.player != null && mc.screen == null && mc.player.isShiftKeyDown()) {
+            Placement.shiftHeight(event.getScrollDeltaY() > 0 ? 1 : -1);
+            event.setCanceled(true);
+        }
+    }
+
+    private static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+        ClientState.clear();
+        Placement.cancel();
+        SchematicRenderer.clear();
+    }
+}

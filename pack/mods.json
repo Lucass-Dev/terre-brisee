@@ -1,0 +1,110 @@
+{
+  "minecraft": "26.1.2",
+  "neoforge": "26.1.2.130",
+  "mods": [
+    {
+      "slug": "jei",
+      "version": "29.54.0.123",
+      "side": "both",
+      "filename": "jei-26.1.2-neoforge-29.54.0.123.jar",
+      "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/dptdI3yM/jei-26.1.2-neoforge-29.54.0.123.jar",
+      "sha512": "9ce3a996bbf87d167a3d718dd45eef6ba17bbb632a4cfad158c73877c87e93e78bd3bc94e632d259dfe158714c3ec181482f9b91f98a6e79f2c048fade1cdea8"
+    },
+    {
+      "slug": "mezzconfig",
+      "version": "0.7.6",
+      "side": "both",
+      "filename": "mezz_config-26.1.2-neoforge-0.7.6-standalone.jar",
+      "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/lAPeodig/mezz_config-26.1.2-neoforge-0.7.6-standalone.jar",
+      "sha512": "d2c409dccdcb98ced8fe5aec0bf9230653f7c4ae957d88bcedab4f39623506b669800a346dfa0f162dafdc2fc00ea8435bc0134f1313956e7d4d744711e9a11d"
+    },
+    {
+      "slug": "xaeros-minimap",
+      "version": "neoforge-26.1.2-26.6.2",
+      "side": "client",
+      "filename": "xaerominimap-neoforge-26.1.2-26.6.2.jar",
+      "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/ktORDOcM/xaerominimap-neoforge-26.1.2-26.6.2.jar",
+      "sha512": "270e64cac5feef399a7671190f886853718cc44c2ed7ef9b676184b375aaaf9a4e58f459832cf06c2ed969404a86ac9efbf58671bb871ca4d9c989f2774712df"
+    },
+    {
+      "slug": "xaeros-world-map",
+      "version": "neoforge-26.1.2-1.47.2",
+      "side": "client",
+      "filename": "xaeroworldmap-neoforge-26.1.2-1.47.2.jar",
+      "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/l2MPAglg/xaeroworldmap-neoforge-26.1.2-1.47.2.jar",
+      "sha512": "a625f7e7a1d8e72b48352190488b711e3e92067d787e668f5e03ac74bb551025283edf76509dc86ec1fc9d48a30ce1b104c3dbaada277e5827c3584bcb7b44dd"
+    },
+    {
+      "slug": "geckolib",
+      "version": "5.5.3",
+      "side": "both",
+      "filename": "geckolib-neoforge-26.1.2-5.5.3.jar",
+      "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/1MNDO4Vd/geckolib-neoforge-26.1.2-5.5.3.jar",
+      "sha512": "461ee6e3d04ec3f8e9f7262a31f5996cc73593a7250f2fd1bede09d498275a80acbf15ed1377229fde6539279c7d31403eab3bc4549d7e432eab7ae49fe26dc7"
+    },
+    {
+      "slug": "lithostitched",
+      "version": "1.8.1-neoforge-26.1",
+      "side": "both",
+      "filename": "lithostitched-1.8.1-neoforge-26.1.jar",
+      "url": "https://cdn.modrinth.com/data/XaDC71GB/versions/pLlJIqyp/lithostitched-1.8.1-neoforge-26.1.jar",
+      "sha512": "2d4bec8cda3c9f18f6806bf757c7c9352e86454237b35239d59b11e28a98023a106ea8ecd7137ea46a397f2ff7a5ce1d4e0e532fd53ecda6e6c5e51b0e1c7a61"
+    },
+    {
+      "slug": "sodium",
+      "version": "mc26.1.2-0.9.4-neoforge",
+      "side": "client",
+      "filename": "sodium-neoforge-0.9.4+mc26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/STlXiM1W/sodium-neoforge-0.9.4%2Bmc26.1.2.jar",
+      "sha512": "92f8bdc0976799347b619b43e46db1e269e82ba2f7731a2b71d334c81193e5fda72c2f1064ab0c5c9946760949b106310db50d6245688a57607c073b5b8cad3f"
+    },
+    {
+      "slug": "lithium",
+      "version": "mc26.1.2-0.24.7-neoforge",
+      "side": "both",
+      "filename": "lithium-neoforge-0.24.7+mc26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/eZ0KJiEA/lithium-neoforge-0.24.7%2Bmc26.1.2.jar",
+      "sha512": "26020f4d9555eaf8733526dc24ba97c7d1f55c0a4a8b16b9d12fe6b1bf168d5e171e9dba10deb73cbefc71a6adb94a772c785e1b19f90666e52f0f72da6a2ff6"
+    },
+    {
+      "slug": "ferrite-core",
+      "version": "9.0.0-neoforge",
+      "side": "both",
+      "filename": "ferritecore-9.0.0-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/LtVvw4uS/ferritecore-9.0.0-neoforge.jar",
+      "sha512": "e96a99ac5539f56a1f4cd109d62b668ebd5283f0068491ede956f52e67023beba7abe2e40021499352ffc41ead950bebcabce7792352249a1b45c5dccb3cf99c"
+    },
+    {
+      "slug": "modernfix",
+      "version": "5.29.2+mc26.1.2",
+      "side": "both",
+      "filename": "modernfix-neoforge-5.29.2+mc26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/PMZ7xFxp/modernfix-neoforge-5.29.2%2Bmc26.1.2.jar",
+      "sha512": "134f31631864f59a95a4c7d3538c9784eefab199cbb6785960fde957e222b90e09db49c961124464ad39a26d35ca9baba48ae3584d731c0bd24561c53d6a8671"
+    },
+    {
+      "slug": "spark",
+      "version": "1.10.199-neoforge",
+      "side": "both",
+      "filename": "spark-1.10.199-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/l6YH9Als/versions/u4Ha0T7H/spark-1.10.199-neoforge.jar",
+      "sha512": "05b1ee9d31b03bf78e6790d1a5e36f3e26b5dbdc5d8816d6f6d8e2d2b9f18d96971ed024ce6016291932488084ce9aec1f0b9d0ae9f30a27d2d49643f8da653c"
+    },
+    {
+      "slug": "chunky",
+      "version": "1.5.116",
+      "side": "server",
+      "filename": "Chunky-NeoForge-1.5.116.jar",
+      "url": "https://cdn.modrinth.com/data/fALzjamp/versions/6GAXXUsj/Chunky-NeoForge-1.5.116.jar",
+      "sha512": "7165fc0c202165ca934aa51390ac6e39fa6d370fdf64b7494c7713d8304970e77fb90eebb86bedcd5c2f5c41b58e626f130088b37939c05fd886b3853c99b58e"
+    },
+    {
+      "slug": "fastback",
+      "version": "0.33.1+26.1.2",
+      "side": "server",
+      "filename": "fastback-neoforge-0.33.1+26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/ZHKrK8Rp/versions/RSe5opTc/fastback-neoforge-0.33.1%2B26.1.2.jar",
+      "sha512": "c40d58aaacb624666546346c07606cc4f24d51fa41dc0079f83e2275ae306051365ad8695ce948050dfcdedc985551ef76d49e1bc367fab3fedcc8a75251607e"
+    }
+  ]
+}

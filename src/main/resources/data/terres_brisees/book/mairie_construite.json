@@ -1,0 +1,6 @@
+{
+  "order": 2,
+  "title": "book.terres_brisees.mairie_construite.title",
+  "text": "book.terres_brisees.mairie_construite.text",
+  "requires": { "building": "terres_brisees:mairie", "level": 1 }
+}

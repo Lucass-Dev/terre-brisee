@@ -1,3 +1,47 @@
-# New repo
+# Terres brisées
 
-This repo was created by a Cursor cloud agent.
+Prototype du modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
+
+## Contenu du prototype
+
+- Livre d'aventure remis à la première connexion. `/terres_brisees livre` le rend s'il est perdu.
+- Schéma de la mairie niveau 1, placé depuis le livre et visible par tous les joueurs.
+- HUD des matériaux restants, masquable avec la touche `H`.
+- Validation du chantier après confirmation, puis protection des blocs de structure.
+- État sauvegardé avec le monde.
+
+## Développement
+
+```sh
+./gradlew build
+./gradlew runClient
+./gradlew runServer
+```
+
+Les mods du pack sont figés dans `pack/mods.json`. Pour les télécharger :
+
+```sh
+pack/fetch-mods.py server run/mods
+pack/fetch-mods.py client run/mods
+```
+
+## Données
+
+Les fichiers de `src/main/resources/data/terres_brisees/` définissent le contenu :
+
+| Dossier | Contenu |
+|---|---|
+| `building/` | Bâtiments, emprise et niveaux |
+| `cost/` | Coûts supplémentaires payés à la validation |
+| `structure/` | Schémas au format `.nbt` vanilla |
+| `book/` | Pages du livre |
+
+Le dossier `config/terres_brisees/datapack/` est chargé comme datapack prioritaire. Un fichier placé dans `data/terres_brisees/` à l'intérieur remplace celui du mod après un `/reload`.
+
+## Commandes d'administration
+
+- `/terres_brisees etat`
+- `/terres_brisees deverrouiller <batiment>`
+- `/terres_brisees verrouiller <batiment>`
+- `/terres_brisees completer <batiment>`
+- `/terres_brisees retirer <batiment>`

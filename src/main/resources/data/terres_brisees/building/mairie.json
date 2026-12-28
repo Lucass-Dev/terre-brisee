@@ -1,0 +1,14 @@
+{
+  "name": "building.terres_brisees.mairie",
+  "description": "building.terres_brisees.mairie.description",
+  "footprint": [11, 11, 9],
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:mairie/niveau_1",
+      "offset": [0, 0, 0],
+      "unlock": { "type": "start" },
+      "cost": "terres_brisees:mairie_niveau_1"
+    }
+  ]
+}

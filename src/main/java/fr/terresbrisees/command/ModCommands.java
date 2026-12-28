@@ -1,0 +1,102 @@
+package fr.terresbrisees.command;
+
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import fr.terresbrisees.TerresBrisees;
+import fr.terresbrisees.building.BuildingManager;
+import fr.terresbrisees.building.Site;
+import fr.terresbrisees.building.WorldState;
+import java.util.function.BiFunction;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+
+public final class ModCommands {
+    private ModCommands() {}
+
+    public static void register(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("terres_brisees")
+                .then(Commands.literal("livre").executes(ctx -> {
+                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                    boolean given = BuildingManager.giveBook(player);
+                    reply(ctx.getSource(), given ? "book_given" : "book_already");
+                    return given ? 1 : 0;
+                }))
+                .then(Commands.literal("etat").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
+                    WorldState state = BuildingManager.state();
+                    if (state.sites.isEmpty()) {
+                        reply(ctx.getSource(), "no_sites");
+                        return 0;
+                    }
+                    for (Site s : state.sites.values()) {
+                        ctx.getSource().sendSuccess(() -> Component.literal(BuildingManager.describe(s)), false);
+                        if (!s.completed) {
+                            reply(ctx.getSource(), "remaining", BuildingManager.materialsText(s));
+                        }
+                    }
+                    return state.sites.size();
+                }))
+                .then(admin("deverrouiller", (src, s) -> {
+                    if (!s.completed) {
+                        return fail(src, "not_completed");
+                    }
+                    BuildingManager.setUnlocked(s, true);
+                    reply(src, "unlocked", s.building.toString());
+                    return 1;
+                }))
+                .then(admin("verrouiller", (src, s) -> {
+                    if (!s.completed) {
+                        return fail(src, "not_completed");
+                    }
+                    BuildingManager.setUnlocked(s, false);
+                    reply(src, "locked", s.building.toString());
+                    return 1;
+                }))
+                .then(admin("completer", (src, s) -> {
+                    if (s.completed) {
+                        return fail(src, "already_completed");
+                    }
+                    reply(src, "filled", BuildingManager.fill(s));
+                    return 1;
+                }))
+                .then(admin("retirer", (src, s) -> {
+                    BuildingManager.remove(s);
+                    reply(src, "removed", s.building.toString());
+                    return 1;
+                })));
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> admin(String name, BiFunction<CommandSourceStack, Site, Integer> action) {
+        return Commands.literal(name).requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.argument("batiment", IdentifierArgument.id())
+                        .suggests((ctx, b) -> SharedSuggestionProvider.suggestResource(BuildingManager.state().sites.keySet(), b))
+                        .executes(ctx -> run(ctx, action)));
+    }
+
+    private static int run(CommandContext<CommandSourceStack> ctx, BiFunction<CommandSourceStack, Site, Integer> action) {
+        Identifier id = IdentifierArgument.getId(ctx, "batiment");
+        WorldState state = BuildingManager.state();
+        Site site = state.sites.get(id);
+        if (site == null && id.getNamespace().equals(Identifier.DEFAULT_NAMESPACE)) {
+            site = state.sites.get(TerresBrisees.id(id.getPath()));
+        }
+        if (site == null) {
+            return fail(ctx.getSource(), "unknown", id.toString());
+        }
+        return action.apply(ctx.getSource(), site);
+    }
+
+    private static void reply(CommandSourceStack src, String key, Object... args) {
+        src.sendSuccess(() -> Component.translatable("command.terres_brisees." + key, args), false);
+    }
+
+    private static int fail(CommandSourceStack src, String key, Object... args) {
+        src.sendFailure(Component.translatable("command.terres_brisees." + key, args));
+        return 0;
+    }
+}
