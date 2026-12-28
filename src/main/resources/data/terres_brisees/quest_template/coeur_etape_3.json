@@ -1,0 +1,118 @@
+{
+  "quest": {
+    "title": {
+      "key": "quest.terres_brisees.coeur_palier",
+      "args": [
+        "${level}"
+      ]
+    },
+    "category": "main",
+    "order": "${level}",
+    "description": {
+      "key": "quest.terres_brisees.coeur_palier.description",
+      "args": [
+        "${item_name}",
+        "${mob_name}",
+        "${level}"
+      ]
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "item": "${item}",
+        "count": "${count}"
+      },
+      {
+        "type": "kill",
+        "entity": "${mob}",
+        "count": "${kills}"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "unlock_schematic",
+        "building": "terres_brisees:coeur",
+        "level": "${level}"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:iron_ingot",
+        "count": 7
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "terres_brisees:coeur_palier_21",
+      "params": {
+        "level": 21,
+        "item": "minecraft:gold_ingot",
+        "item_name": "@item.minecraft.gold_ingot",
+        "count": 16,
+        "mob": "minecraft:drowned",
+        "mob_name": "@entity.minecraft.drowned",
+        "kills": 9
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_22",
+      "params": {
+        "level": 22,
+        "item": "minecraft:lapis_lazuli",
+        "item_name": "@item.minecraft.lapis_lazuli",
+        "count": 24,
+        "mob": "minecraft:cave_spider",
+        "mob_name": "@entity.minecraft.cave_spider",
+        "kills": 9
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_24",
+      "params": {
+        "level": 24,
+        "item": "minecraft:amethyst_shard",
+        "item_name": "@item.minecraft.amethyst_shard",
+        "count": 24,
+        "mob": "minecraft:stray",
+        "mob_name": "@entity.minecraft.stray",
+        "kills": 9
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_25",
+      "params": {
+        "level": 25,
+        "item": "minecraft:slime_ball",
+        "item_name": "@item.minecraft.slime_ball",
+        "count": 12,
+        "mob": "minecraft:slime",
+        "mob_name": "@entity.minecraft.slime",
+        "kills": 9
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_27",
+      "params": {
+        "level": 27,
+        "item": "minecraft:gunpowder",
+        "item_name": "@item.minecraft.gunpowder",
+        "count": 24,
+        "mob": "minecraft:zombie",
+        "mob_name": "@entity.minecraft.zombie",
+        "kills": 9
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_28",
+      "params": {
+        "level": 28,
+        "item": "minecraft:obsidian",
+        "item_name": "@block.minecraft.obsidian",
+        "count": 12,
+        "mob": "minecraft:drowned",
+        "mob_name": "@entity.minecraft.drowned",
+        "kills": 9
+      }
+    }
+  ]
+}

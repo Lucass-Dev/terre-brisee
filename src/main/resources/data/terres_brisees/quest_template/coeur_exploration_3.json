@@ -1,0 +1,54 @@
+{
+  "quest": {
+    "title": {
+      "key": "quest.terres_brisees.coeur_palier",
+      "args": [
+        "${level}"
+      ]
+    },
+    "category": "main",
+    "order": "${level}",
+    "description": {
+      "key": "quest.terres_brisees.coeur_exploration.description",
+      "args": [
+        "${biome_name}",
+        "${level}"
+      ]
+    },
+    "objectives": [
+      {
+        "type": "visit_biome",
+        "biome": "${biome}"
+      },
+      {
+        "type": "collect",
+        "item": "${item}",
+        "count": "${count}"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "unlock_schematic",
+        "building": "terres_brisees:coeur",
+        "level": "${level}"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:iron_ingot",
+        "count": 7
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "terres_brisees:coeur_palier_23",
+      "params": {
+        "level": 23,
+        "biome": "#minecraft:is_jungle",
+        "biome_name": "@tag.biome.minecraft.is_jungle",
+        "item": "minecraft:gold_ingot",
+        "count": 16
+      }
+    }
+  ]
+}

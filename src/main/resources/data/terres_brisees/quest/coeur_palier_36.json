@@ -1,0 +1,41 @@
+{
+  "template": "terres_brisees:coeur_ruines_4",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      36
+    ]
+  },
+  "category": "main",
+  "order": 36,
+  "description": {
+    "key": "quest.terres_brisees.coeur_ruines.description",
+    "args": [
+      "@structure.terres_brisees.desert_pyramid",
+      36
+    ]
+  },
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "minecraft:desert_pyramid"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:gold_ingot",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 36
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 8
+    }
+  ]
+}

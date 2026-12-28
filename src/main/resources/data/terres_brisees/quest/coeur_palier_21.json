@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_3",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      21
+    ]
+  },
+  "category": "main",
+  "order": 21,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.gold_ingot",
+      "@entity.minecraft.drowned",
+      21
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:gold_ingot",
+      "count": 16
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:drowned",
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 21
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 7
+    }
+  ]
+}

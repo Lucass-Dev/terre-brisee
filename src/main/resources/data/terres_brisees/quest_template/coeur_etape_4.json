@@ -1,0 +1,118 @@
+{
+  "quest": {
+    "title": {
+      "key": "quest.terres_brisees.coeur_palier",
+      "args": [
+        "${level}"
+      ]
+    },
+    "category": "main",
+    "order": "${level}",
+    "description": {
+      "key": "quest.terres_brisees.coeur_palier.description",
+      "args": [
+        "${item_name}",
+        "${mob_name}",
+        "${level}"
+      ]
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "item": "${item}",
+        "count": "${count}"
+      },
+      {
+        "type": "kill",
+        "entity": "${mob}",
+        "count": "${kills}"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "unlock_schematic",
+        "building": "terres_brisees:coeur",
+        "level": "${level}"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:iron_ingot",
+        "count": 8
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "terres_brisees:coeur_palier_31",
+      "params": {
+        "level": 31,
+        "item": "minecraft:emerald",
+        "item_name": "@item.minecraft.emerald",
+        "count": 8,
+        "mob": "minecraft:pillager",
+        "mob_name": "@entity.minecraft.pillager",
+        "kills": 10
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_32",
+      "params": {
+        "level": 32,
+        "item": "minecraft:gold_ingot",
+        "item_name": "@item.minecraft.gold_ingot",
+        "count": 24,
+        "mob": "minecraft:vindicator",
+        "mob_name": "@entity.minecraft.vindicator",
+        "kills": 2
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_34",
+      "params": {
+        "level": 34,
+        "item": "minecraft:rabbit_hide",
+        "item_name": "@item.minecraft.rabbit_hide",
+        "count": 8,
+        "mob": "minecraft:husk",
+        "mob_name": "@entity.minecraft.husk",
+        "kills": 10
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_35",
+      "params": {
+        "level": 35,
+        "item": "minecraft:green_dye",
+        "item_name": "@item.minecraft.green_dye",
+        "count": 16,
+        "mob": "minecraft:magma_cube",
+        "mob_name": "@entity.minecraft.magma_cube",
+        "kills": 10
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_37",
+      "params": {
+        "level": 37,
+        "item": "minecraft:blaze_powder",
+        "item_name": "@item.minecraft.blaze_powder",
+        "count": 8,
+        "mob": "minecraft:piglin",
+        "mob_name": "@entity.minecraft.piglin",
+        "kills": 10
+      }
+    },
+    {
+      "id": "terres_brisees:coeur_palier_38",
+      "params": {
+        "level": 38,
+        "item": "minecraft:quartz",
+        "item_name": "@item.minecraft.quartz",
+        "count": 24,
+        "mob": "minecraft:pillager",
+        "mob_name": "@entity.minecraft.pillager",
+        "kills": 10
+      }
+    }
+  ]
+}

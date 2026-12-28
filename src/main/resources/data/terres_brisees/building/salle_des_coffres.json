@@ -23,6 +23,30 @@
       ],
       "cost": "terres_brisees:salle_des_coffres_niveau_2",
       "offset": [5, 0, 0]
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:salle_des_coffres/niveau_3",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 36
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 24
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 8
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ]
     }
   ],
   "max_level": 5

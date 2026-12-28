@@ -1,0 +1,41 @@
+{
+  "template": "terres_brisees:coeur_ruines_3",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      26
+    ]
+  },
+  "category": "main",
+  "order": 26,
+  "description": {
+    "key": "quest.terres_brisees.coeur_ruines.description",
+    "args": [
+      "@structure.terres_brisees.ruined_portal",
+      26
+    ]
+  },
+  "objectives": [
+    {
+      "type": "find_structure",
+      "structure": "#minecraft:ruined_portal"
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:lapis_lazuli",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 26
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 7
+    }
+  ]
+}

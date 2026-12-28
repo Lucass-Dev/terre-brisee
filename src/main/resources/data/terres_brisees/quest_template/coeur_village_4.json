@@ -1,0 +1,56 @@
+{
+  "quest": {
+    "title": {
+      "key": "quest.terres_brisees.coeur_palier",
+      "args": [
+        "${level}"
+      ]
+    },
+    "category": "main",
+    "order": "${level}",
+    "description": {
+      "key": "quest.terres_brisees.coeur_village.description",
+      "args": [
+        "${bname}",
+        "${level}"
+      ]
+    },
+    "objectives": [
+      {
+        "type": "build",
+        "building": "${building}",
+        "level": "${blevel}"
+      },
+      {
+        "type": "collect",
+        "item": "${item}",
+        "count": "${count}"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "unlock_schematic",
+        "building": "terres_brisees:coeur",
+        "level": "${level}"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:iron_ingot",
+        "count": 8
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "terres_brisees:coeur_palier_39",
+      "params": {
+        "level": 39,
+        "building": "terres_brisees:salle_des_coffres",
+        "blevel": 2,
+        "bname": "@building.terres_brisees.salle_des_coffres",
+        "item": "minecraft:rabbit_hide",
+        "count": 8
+      }
+    }
+  ]
+}

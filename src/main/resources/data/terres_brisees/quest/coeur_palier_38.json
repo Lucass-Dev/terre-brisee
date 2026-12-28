@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_4",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      38
+    ]
+  },
+  "category": "main",
+  "order": 38,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.quartz",
+      "@entity.minecraft.pillager",
+      38
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:quartz",
+      "count": 24
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:pillager",
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 38
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.ferme_3",
+  "description": "quest.terres_brisees.ferme_3.description",
+  "category": "side",
+  "order": 105,
+  "requires": [
+    {
+      "building": "terres_brisees:ferme",
+      "level": 2
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:ferme",
+      "level": 3
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_carrot",
+      "count": 16
+    }
+  ]
+}

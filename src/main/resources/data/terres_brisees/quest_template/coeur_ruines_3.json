@@ -1,0 +1,54 @@
+{
+  "quest": {
+    "title": {
+      "key": "quest.terres_brisees.coeur_palier",
+      "args": [
+        "${level}"
+      ]
+    },
+    "category": "main",
+    "order": "${level}",
+    "description": {
+      "key": "quest.terres_brisees.coeur_ruines.description",
+      "args": [
+        "${place}",
+        "${level}"
+      ]
+    },
+    "objectives": [
+      {
+        "type": "find_structure",
+        "structure": "${structure}"
+      },
+      {
+        "type": "collect",
+        "item": "${item}",
+        "count": "${count}"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "unlock_schematic",
+        "building": "terres_brisees:coeur",
+        "level": "${level}"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:iron_ingot",
+        "count": 7
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "terres_brisees:coeur_palier_26",
+      "params": {
+        "level": 26,
+        "structure": "#minecraft:ruined_portal",
+        "place": "@structure.terres_brisees.ruined_portal",
+        "item": "minecraft:lapis_lazuli",
+        "count": 24
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_4",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      34
+    ]
+  },
+  "category": "main",
+  "order": 34,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.rabbit_hide",
+      "@entity.minecraft.husk",
+      34
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:rabbit_hide",
+      "count": 8
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:husk",
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 34
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 8
+    }
+  ]
+}

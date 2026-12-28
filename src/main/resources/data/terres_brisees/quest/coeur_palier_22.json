@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_3",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      22
+    ]
+  },
+  "category": "main",
+  "order": 22,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.lapis_lazuli",
+      "@entity.minecraft.cave_spider",
+      22
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:lapis_lazuli",
+      "count": 24
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:cave_spider",
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 22
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 7
+    }
+  ]
+}

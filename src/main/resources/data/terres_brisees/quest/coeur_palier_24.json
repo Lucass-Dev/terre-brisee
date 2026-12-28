@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_3",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      24
+    ]
+  },
+  "category": "main",
+  "order": 24,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.amethyst_shard",
+      "@entity.minecraft.stray",
+      24
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:amethyst_shard",
+      "count": 24
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:stray",
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 24
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 7
+    }
+  ]
+}

@@ -511,5 +511,17 @@
   "book.terres_brisees.etape_2.title": "Palier 20 du Cœur",
   "book.terres_brisees.etape_2.text": "Le palier 20 du Cœur est révélé. Chaque palier réclame davantage de cristaux du Cœur, taillés dans des éclats de n’importe quelle couleur.",
   "gui.terres_brisees.requires_summary": "Prérequis remplis : %s / %s",
-  "gui.terres_brisees.cost_summary": "%s objets de %s sortes"
+  "gui.terres_brisees.cost_summary": "%s objets de %s sortes",
+  "stage.terres_brisees.mairie.4": "Tour de l'horloge",
+  "stage.terres_brisees.mairie.5": "Palais du soleil",
+  "stage.terres_brisees.coeur.4": "Cadran solaire",
+  "stage.terres_brisees.coeur.5": "Fontaine des marées",
+  "quest.terres_brisees.coeur_palier_30": "Le ravageur de la jungle",
+  "quest.terres_brisees.coeur_palier_30.description": "Un ravageur piétine les autels enfouis. Abattez-le avant qu’il ne détruise la suite du Cœur.",
+  "book.terres_brisees.etape_3.title": "Palier 30 du Cœur",
+  "book.terres_brisees.etape_3.text": "Le palier 30 du Cœur est révélé. Chaque palier réclame davantage de cristaux du Cœur, taillés dans des éclats de n’importe quelle couleur.",
+  "quest.terres_brisees.coeur_palier_40": "Le gardien des braises",
+  "quest.terres_brisees.coeur_palier_40.description": "Le cadran solaire ne s’éveille qu’au contact des flammes du Nether.",
+  "book.terres_brisees.etape_4.title": "Palier 40 du Cœur",
+  "book.terres_brisees.etape_4.text": "Le palier 40 du Cœur est révélé. Chaque palier réclame davantage de cristaux du Cœur, taillés dans des éclats de n’importe quelle couleur."
 }

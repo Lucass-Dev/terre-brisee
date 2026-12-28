@@ -15,6 +15,17 @@
       ],
       "requires_item": "minecraft:compass",
       "cooldown_seconds": 120
+    },
+    {
+      "level": 3,
+      "cost": [
+        {
+          "item": "minecraft:redstone",
+          "count": 1
+        }
+      ],
+      "requires_item": "minecraft:compass",
+      "cooldown_seconds": 90
     }
   ]
 }

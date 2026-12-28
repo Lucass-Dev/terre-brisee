@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_4",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      32
+    ]
+  },
+  "category": "main",
+  "order": 32,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.gold_ingot",
+      "@entity.minecraft.vindicator",
+      32
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:gold_ingot",
+      "count": 24
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:vindicator",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 32
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 8
+    }
+  ]
+}

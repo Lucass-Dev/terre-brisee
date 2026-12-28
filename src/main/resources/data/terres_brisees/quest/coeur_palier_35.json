@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_4",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      35
+    ]
+  },
+  "category": "main",
+  "order": 35,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.green_dye",
+      "@entity.minecraft.magma_cube",
+      35
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:green_dye",
+      "count": 16
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:magma_cube",
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 35
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 8
+    }
+  ]
+}

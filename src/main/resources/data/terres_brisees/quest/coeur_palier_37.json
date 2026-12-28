@@ -1,0 +1,43 @@
+{
+  "template": "terres_brisees:coeur_etape_4",
+  "title": {
+    "key": "quest.terres_brisees.coeur_palier",
+    "args": [
+      37
+    ]
+  },
+  "category": "main",
+  "order": 37,
+  "description": {
+    "key": "quest.terres_brisees.coeur_palier.description",
+    "args": [
+      "@item.minecraft.blaze_powder",
+      "@entity.minecraft.piglin",
+      37
+    ]
+  },
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:blaze_powder",
+      "count": 8
+    },
+    {
+      "type": "kill",
+      "entity": "minecraft:piglin",
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:coeur",
+      "level": 37
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_ingot",
+      "count": 8
+    }
+  ]
+}
