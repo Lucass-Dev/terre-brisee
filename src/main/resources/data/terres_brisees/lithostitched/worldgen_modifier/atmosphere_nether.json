@@ -1,0 +1,8 @@
+{
+  "type": "lithostitched:set_dimension_attributes",
+  "dimension_types": "minecraft:the_nether",
+  "attributes": {
+    "minecraft:visual/ambient_light_color": "#3a2414",
+    "minecraft:visual/fog_end_distance": 112.0
+  }
+}

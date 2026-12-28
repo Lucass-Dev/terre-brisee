@@ -114,3 +114,21 @@ png(A / "textures/block/cristal_du_coeur.png", 16, 16, block)
 js(A / "blockstates/cristal_du_coeur.json", {"variants": {"": {"model": "terres_brisees:block/cristal_du_coeur"}}})
 js(A / "models/block/cristal_du_coeur.json", {"parent": "minecraft:block/cube_all", "textures": {"all": "terres_brisees:block/cristal_du_coeur"}})
 js(A / "items/cristal_du_coeur.json", {"model": {"type": "minecraft:model", "model": "terres_brisees:block/cristal_du_coeur"}})
+
+# Portails des dimensions.
+for name, frame, core, glow in (("portail_paradis", (230, 225, 210), (120, 190, 255), (255, 245, 190)),
+                                ("portail_enfers", (40, 36, 44), (90, 10, 10), (255, 90, 30))):
+    tex = canvas()
+    for y in range(16):
+        for x in range(16):
+            r = math.hypot(x - 7.5, y - 7.5)
+            if x < 2 or y < 2 or x > 13 or y > 13:
+                c = frame
+            else:
+                v = 0.5 + 0.5 * math.sin(r * 1.4 + math.atan2(y - 7.5, x - 7.5) * 2)
+                c = tuple(int(a + (b - a) * v) for a, b in zip(core, glow))
+            tex[y * 16 + x] = c + (255,)
+    png(A / f"textures/block/{name}.png", 16, 16, tex)
+    js(A / f"blockstates/{name}.json", {"variants": {"": {"model": f"terres_brisees:block/{name}"}}})
+    js(A / f"models/block/{name}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"terres_brisees:block/{name}"}})
+    js(A / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"terres_brisees:block/{name}"}})

@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.eclat_orange",
+  "description": "quest.terres_brisees.eclat_orange.description",
+  "category": "side",
+  "order": 125,
+  "after": [
+    "terres_brisees:boussole_orange"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "terres_brisees:braises_orange"
+    },
+    {
+      "type": "defeat_boss",
+      "shard": "terres_brisees:orange"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ]
+}

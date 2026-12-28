@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:compass",
+    "minecraft:map",
+    "minecraft:purple_dye",
+    "minecraft:ender_pearl"
+  ],
+  "result": {
+    "id": "terres_brisees:boussole_violet"
+  }
+}

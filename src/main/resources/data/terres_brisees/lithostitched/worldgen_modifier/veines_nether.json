@@ -1,0 +1,6 @@
+{
+  "type": "lithostitched:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": "terres_brisees:veine_de_braise",
+  "step": "underground_ores"
+}

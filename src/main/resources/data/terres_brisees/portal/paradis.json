@@ -1,0 +1,8 @@
+{
+  "block": "terres_brisees:portail_paradis",
+  "dimension": "terres_brisees:paradis",
+  "terrain": "island",
+  "min_y": 40,
+  "max_y": 220,
+  "platform": "minecraft:smooth_quartz"
+}

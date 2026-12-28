@@ -637,3 +637,57 @@ for x in range(DX):
             else:
                 put(x, 0, z, "grass_block", snowy="false")
 write("donjon/vert", (DX, DY, DZ))
+
+
+# Donjons des autres dimensions : même plan que le Temple des racines, avec une autre palette.
+base = dict(blocks)
+PALETTES = {
+    "blanc": dict(mossy_stone_bricks="quartz_bricks", cracked_stone_bricks="smooth_quartz", stone_bricks="quartz_block",
+                  chiseled_stone_bricks="chiseled_quartz_block", moss_block="calcite", mossy_cobblestone="smooth_quartz",
+                  verdant_froglight="sea_lantern", green_stained_glass="white_stained_glass", emerald_block="diamond_block",
+                  jungle_leaves="white_wool", grass_block="calcite"),
+    "noir": dict(mossy_stone_bricks="polished_blackstone_bricks", cracked_stone_bricks="cracked_polished_blackstone_bricks",
+                 stone_bricks="blackstone", chiseled_stone_bricks="chiseled_polished_blackstone", moss_block="polished_blackstone",
+                 mossy_cobblestone="obsidian", verdant_froglight="sea_lantern", green_stained_glass="black_stained_glass",
+                 emerald_block="coal_block", jungle_leaves="blackstone", grass_block="blackstone", lantern="soul_lantern"),
+    "orange": dict(mossy_stone_bricks="red_nether_bricks", cracked_stone_bricks="orange_terracotta", stone_bricks="nether_bricks",
+                   chiseled_stone_bricks="chiseled_nether_bricks", moss_block="orange_terracotta", mossy_cobblestone="cut_copper",
+                   verdant_froglight="ochre_froglight", green_stained_glass="orange_stained_glass", emerald_block="copper_block",
+                   jungle_leaves="red_nether_bricks", grass_block="netherrack"),
+    "violet": dict(mossy_stone_bricks="purpur_block", cracked_stone_bricks="purple_terracotta", stone_bricks="purpur_block",
+                   chiseled_stone_bricks="purpur_pillar", moss_block="end_stone_bricks", mossy_cobblestone="obsidian",
+                   verdant_froglight="pearlescent_froglight", green_stained_glass="purple_stained_glass", emerald_block="amethyst_block",
+                   jungle_leaves="purpur_block", grass_block="end_stone"),
+}
+ROOMS = [(0, 0, 24, 20, 10), (9, 20, 15, 26, 5), (5, 26, 19, 34, 6), (4, 21, 9, 25, 4)]
+for color, pal in PALETTES.items():
+    blocks.clear()
+    for p, (name, props) in base.items():
+        short = name.split(":")[1]
+        new = pal.get(short, short)
+        if new == short or new.endswith("froglight") or new.endswith("lantern"):
+            blocks[p] = ("minecraft:" + new, props)
+        else:
+            blocks[p] = ("minecraft:" + new, ())
+    if color == "blanc":
+        # Toit ouvert sur le ciel au-dessus de l'arène.
+        for x in range(7, 18):
+            for z in range(5, 16):
+                put(x, 10, z, "air")
+                put(x, 11, z, "air")
+    if color in ("noir", "orange"):
+        # Sous terre, la roche entoure les salles.
+        rock = "deepslate" if color == "noir" else "netherrack"
+        for (x, y, z), (name, _) in list(blocks.items()):
+            if name != "minecraft:air" or y == 0:
+                continue
+            inside = any(x0 < x < x1 and z0 < z < z1 and y < h for x0, z0, x1, z1, h in ROOMS)
+            door = 11 <= x <= 13 and y <= 4 and z >= 20
+            if not inside and not door:
+                put(x, y, z, rock)
+        for x in range(5, 20, 7):
+            put(x, 1, 1, "soul_lantern" if color == "noir" else "lantern", hanging="false", waterlogged="false")
+    if color == "violet":
+        for x, z in ((2, 2), (22, 2), (2, 18), (22, 18)):
+            box(x, 11, z, x, 13, z, "obsidian")
+    write("donjon/" + color, (DX, DY, DZ))

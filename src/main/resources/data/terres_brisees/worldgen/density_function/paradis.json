@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:noise",
+  "noise": "terres_brisees:paradis",
+  "xz_scale": 0.25,
+  "y_scale": 0.0
+}

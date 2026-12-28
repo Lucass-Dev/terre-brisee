@@ -20,6 +20,8 @@ Prototype du modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.13
 - Validation du chantier après confirmation, puis protection des blocs de structure.
 - Éclat vert pilote : biome Jungle primordiale, boussole fournie par le cartographe, Temple des racines rejouable gardé par le Gardien des racines, objet éclat et succès serveur.
 - Un éclat de n'importe quelle couleur et quatre éclats d'améthyste donnent huit cristaux du Cœur, posés dans le Cœur du monde à partir du palier 5 en quantités croissantes.
+- Dimensions du Paradis et des Enfers souterrains, accessibles par des portails à fabriquer, et Nether et End adaptés avec un nouveau biome chacun.
+- Éclats blanc (Paradis), noir (Enfers souterrains), orange (Nether) et violet (End), avec leurs donjons, leurs boss et des boussoles limitées à leur dimension.
 - État sauvegardé avec le monde.
 
 ## Développement
@@ -53,6 +55,9 @@ Les fichiers de `src/main/resources/data/terres_brisees/` définissent le conten
 | `structure/` | Schémas au format `.nbt` vanilla |
 | `book/` | Pages du livre |
 | `shard/` | Éclats : couleur, biome, boussole, donjon et boss |
+| `dimension/`, `dimension_type/` | Dimensions du Paradis et des Enfers souterrains |
+| `portal/` | Portails : bloc, dimension d'arrivée et placement à l'arrivée |
+| `lithostitched/worldgen_modifier/` | Adaptation du Nether et de l'End |
 | `worldgen/` | Biomes des éclats et leurs éléments de génération |
 | `lithostitched/biome_injector/` | Placement des biomes des éclats dans le monde |
 | `advancement/eclats/` | Succès de chaque éclat |
@@ -70,7 +75,9 @@ Les schémas sont produits par `tools/generate_schematics.py`, qui écrit aussi 
 Les 16 objets `eclat_<couleur>` et `boussole_<couleur>` existent déjà. Pour rendre une couleur jouable, copiez `shard/vert.json` sous le nom de la couleur et fournissez son biome, son injecteur Lithostitched, son schéma de donjon, son succès, ses tables de butin et ses textes.
 Le boss est une entité commune réglée par la section `boss`. Son modèle GeckoLib va dans `assets/terres_brisees/geckolib/models/entity/<modèle>.geo.json`, ses animations `idle`, `walk`, `attack` et `slam` dans `geckolib/animations/entity/<modèle>.animation.json` et sa texture dans `textures/entity/<texture>.png`.
 Le champ `all_shards` d'un niveau de bâtiment exige ce nombre d'éclats de chacune des 16 couleurs.
-`tools/generate_shard_assets.py` et `tools/generate_boss.py` produisent les textures et le modèle du boss pilote.
+`compass.dimension_only` limite la boussole à la dimension du donjon. `dungeon.placement` règle l'implantation : `terrain` vaut `surface`, `cave` ou `island`, avec `min_y`, `max_y`, `center`, `foundation` et `path`.
+Au démarrage, seul l'emplacement de chaque donjon est calculé. Le schéma est posé quand un joueur s'en approche.
+`tools/generate_shard_assets.py`, `tools/generate_boss.py` et `tools/generate_dimensions.py` produisent les textures, les modèles des boss et les données des dimensions.
 
 ## Commandes d'administration
 

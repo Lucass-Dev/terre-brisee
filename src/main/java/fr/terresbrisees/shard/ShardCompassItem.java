@@ -80,7 +80,9 @@ public class ShardCompassItem extends Item {
             } else if (real == null) {
                 msg = Component.translatable("message.terres_brisees.compass_none");
             } else if (t == null) {
-                msg = Component.translatable("message.terres_brisees.compass_other_dimension");
+                var dim = real.dimension().identifier();
+                msg = Component.translatable("message.terres_brisees.compass_other_dimension",
+                        Component.translatableWithFallback("dimension_name.terres_brisees." + dim.getNamespace() + "." + dim.getPath(), dim.toString()));
             } else {
                 int dist = (int) Math.round(Math.hypot(t.pos().getX() - sp.getX(), t.pos().getZ() - sp.getZ()));
                 msg = Component.translatable(real.dimension() == server.dimension() ? "message.terres_brisees.compass_target"

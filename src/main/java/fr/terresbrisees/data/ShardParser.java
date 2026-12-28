@@ -62,7 +62,7 @@ final class ShardParser {
                 GsonHelper.getAsString(d, "name"), GsonHelper.getAsInt(d, "ground", 0),
                 GsonHelper.getAsInt(d, "min_distance", 300), GsonHelper.getAsInt(d, "max_distance", 6000),
                 pos(d, "boss_spawn"), pos(d, "entrance"), List.copyOf(guards), List.copyOf(chests), List.copyOf(gates),
-                Math.max(0, GsonHelper.getAsInt(d, "reset_delay_seconds", 5)));
+                Math.max(0, GsonHelper.getAsInt(d, "reset_delay_seconds", 5)), placement(d));
 
         JsonObject b = GsonHelper.getAsJsonObject(o, "boss");
         JsonObject s = GsonHelper.getAsJsonObject(b, "scaling", new JsonObject());
@@ -88,6 +88,38 @@ final class ShardParser {
                 effect, Math.max(1, GsonHelper.getAsInt(b, "shards", 1)),
                 b.has("loot_table") ? ref(rm, LOOT, b, "loot_table", "table de butin") : null);
         return new ShardDefinition(id, color, dimension, biome, advancement, compass, dungeon, boss);
+    }
+
+    static PortalDefinition portal(Identifier id, JsonObject o) {
+        return new PortalDefinition(id, BuiltInRegistries.BLOCK.getValue(block(GsonHelper.getAsString(o, "block"))),
+                ResourceKey.create(Registries.DIMENSION, Identifier.parse(GsonHelper.getAsString(o, "dimension"))),
+                ShardDefinition.Terrain.valueOf(GsonHelper.getAsString(o, "terrain", "surface").toUpperCase(java.util.Locale.ROOT)),
+                GsonHelper.getAsInt(o, "min_y", 32), GsonHelper.getAsInt(o, "max_y", 200),
+                BuiltInRegistries.BLOCK.getValue(block(GsonHelper.getAsString(o, "platform", "minecraft:stone_bricks"))),
+                GsonHelper.getAsInt(o, "max_source_y", Integer.MAX_VALUE));
+    }
+
+    private static ShardDefinition.Placement placement(JsonObject d) {
+        if (!d.has("placement")) {
+            return ShardDefinition.Placement.DEFAULT;
+        }
+        JsonObject p = GsonHelper.getAsJsonObject(d, "placement");
+        var terrain = ShardDefinition.Terrain.valueOf(GsonHelper.getAsString(p, "terrain", "surface").toUpperCase(java.util.Locale.ROOT));
+        BlockPos center = null;
+        if (p.has("center")) {
+            JsonArray c = GsonHelper.getAsJsonArray(p, "center");
+            center = new BlockPos(c.get(0).getAsInt(), 0, c.get(1).getAsInt());
+        }
+        return new ShardDefinition.Placement(terrain, GsonHelper.getAsInt(p, "min_y", 32), GsonHelper.getAsInt(p, "max_y", 100), center,
+                block(GsonHelper.getAsString(p, "foundation", "minecraft:dirt")), block(GsonHelper.getAsString(p, "path", "minecraft:grass_block")));
+    }
+
+    private static Identifier block(String s) {
+        Identifier id = Identifier.parse(s);
+        if (!BuiltInRegistries.BLOCK.containsKey(id)) {
+            throw new IllegalArgumentException("bloc inconnu " + id);
+        }
+        return id;
     }
 
     private static Identifier ref(ResourceManager rm, FileToIdConverter conv, JsonObject o, String key, String what) {

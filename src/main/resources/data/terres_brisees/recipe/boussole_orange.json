@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:compass",
+    "minecraft:map",
+    "minecraft:orange_dye",
+    "minecraft:magma_cream"
+  ],
+  "result": {
+    "id": "terres_brisees:boussole_orange"
+  }
+}

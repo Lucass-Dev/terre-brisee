@@ -1,0 +1,9 @@
+{
+  "block": "terres_brisees:portail_enfers",
+  "dimension": "terres_brisees:enfers",
+  "terrain": "cave",
+  "min_y": -16,
+  "max_y": 100,
+  "platform": "minecraft:polished_blackstone_bricks",
+  "max_source_y": 0
+}

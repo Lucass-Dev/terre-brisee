@@ -1,0 +1,9 @@
+{
+  "type": "lithostitched:add_features",
+  "biomes": [
+    "minecraft:end_highlands",
+    "minecraft:end_midlands"
+  ],
+  "features": "terres_brisees:eclat_d_amethyste",
+  "step": "local_modifications"
+}

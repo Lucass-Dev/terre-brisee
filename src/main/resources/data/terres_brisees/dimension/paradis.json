@@ -1,0 +1,57 @@
+{
+  "type": "terres_brisees:paradis",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "terres_brisees:paradis",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "terres_brisees:vergers_dores",
+          "parameters": {
+            "temperature": [
+              -2,
+              -0.25
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "depth": 0,
+            "weirdness": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "terres_brisees:prairies_celestes",
+          "parameters": {
+            "temperature": [
+              -0.25,
+              0.2
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "depth": 0,
+            "weirdness": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "terres_brisees:sanctuaire_celeste",
+          "parameters": {
+            "temperature": [
+              0.2,
+              2
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "depth": 0,
+            "weirdness": 0,
+            "offset": 0
+          }
+        }
+      ]
+    }
+  }
+}

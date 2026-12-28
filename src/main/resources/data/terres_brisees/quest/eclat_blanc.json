@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.eclat_blanc",
+  "description": "quest.terres_brisees.eclat_blanc.description",
+  "category": "side",
+  "order": 121,
+  "after": [
+    "terres_brisees:boussole_blanc"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "terres_brisees:sanctuaire_celeste"
+    },
+    {
+      "type": "defeat_boss",
+      "shard": "terres_brisees:blanc"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ]
+}

@@ -62,6 +62,13 @@ public final class TerresBrisees {
             p -> p.mapColor(MapColor.COLOR_PURPLE).strength(2.0f, 6.0f).sound(SoundType.AMETHYST).lightLevel(s -> 12));
     public static final DeferredItem<BlockItem> HEART_CRYSTAL_ITEM = ITEMS.registerSimpleBlockItem(HEART_CRYSTAL, p -> p.rarity(Rarity.RARE));
 
+    public static final DeferredBlock<fr.terresbrisees.dimension.PortalBlock> PARADISE_PORTAL = BLOCKS.registerBlock("portail_paradis",
+            fr.terresbrisees.dimension.PortalBlock::new, p -> p.mapColor(MapColor.QUARTZ).strength(3.0f, 1200f).sound(SoundType.AMETHYST).lightLevel(s -> 15));
+    public static final DeferredItem<BlockItem> PARADISE_PORTAL_ITEM = ITEMS.registerSimpleBlockItem(PARADISE_PORTAL, p -> p.rarity(Rarity.UNCOMMON));
+    public static final DeferredBlock<fr.terresbrisees.dimension.PortalBlock> HELLS_PORTAL = BLOCKS.registerBlock("portail_enfers",
+            fr.terresbrisees.dimension.PortalBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.0f, 1200f).sound(SoundType.DEEPSLATE).lightLevel(s -> 10));
+    public static final DeferredItem<BlockItem> HELLS_PORTAL_ITEM = ITEMS.registerSimpleBlockItem(HELLS_PORTAL, p -> p.rarity(Rarity.UNCOMMON));
+
     public static final DeferredHolder<EntityType<?>, EntityType<ShardBoss>> SHARD_BOSS = ENTITIES.registerEntityType("boss_eclat",
             ShardBoss::new, MobCategory.MONSTER, b -> b.sized(1.2f, 2.6f).fireImmune().noLootTable().clientTrackingRange(10));
 
@@ -95,6 +102,8 @@ public final class TerresBrisees {
             SHARDS.values().forEach(i -> event.accept(i.get()));
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(HEART_CRYSTAL_ITEM.get());
+            event.accept(PARADISE_PORTAL_ITEM.get());
+            event.accept(HELLS_PORTAL_ITEM.get());
         }
     }
 

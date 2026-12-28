@@ -344,7 +344,7 @@ public final class Payloads {
                 String dungeon = f.readUtf(), boss = f.readUtf();
                 shards.put(id, fr.terresbrisees.data.ShardDefinition.clientView(id, color, biome, dungeon, boss));
             }
-            return new Content(new ContentLoader.Content(map, pages, move, storage, quests, comforts, pr, shards));
+            return new Content(new ContentLoader.Content(map, pages, move, storage, quests, comforts, pr, shards, List.of()));
         });
 
         @Override

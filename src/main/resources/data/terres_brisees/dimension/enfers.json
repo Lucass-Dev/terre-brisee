@@ -1,0 +1,57 @@
+{
+  "type": "terres_brisees:enfers",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "terres_brisees:enfers",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "terres_brisees:fosses_ardentes",
+          "parameters": {
+            "temperature": [
+              -2,
+              -0.25
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "depth": 0,
+            "weirdness": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "terres_brisees:galeries_de_cendre",
+          "parameters": {
+            "temperature": [
+              -0.25,
+              0.2
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "depth": 0,
+            "weirdness": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "terres_brisees:abime_noir",
+          "parameters": {
+            "temperature": [
+              0.2,
+              2
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "depth": 0,
+            "weirdness": 0,
+            "offset": 0
+          }
+        }
+      ]
+    }
+  }
+}

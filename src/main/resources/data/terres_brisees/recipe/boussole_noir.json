@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:compass",
+    "minecraft:map",
+    "minecraft:black_dye",
+    "minecraft:coal"
+  ],
+  "result": {
+    "id": "terres_brisees:boussole_noir"
+  }
+}

@@ -25,7 +25,8 @@ public final class ShardState {
                 BlockPos.CODEC.fieldOf("origin").forGetter(d -> d.origin),
                 Codec.STRING.xmap(Status::valueOf, Status::name).fieldOf("status").forGetter(d -> d.status),
                 Codec.BOOL.optionalFieldOf("populated", false).forGetter(d -> d.populated),
-                Codec.INT.optionalFieldOf("runs", 0).forGetter(d -> d.runs)
+                Codec.INT.optionalFieldOf("runs", 0).forGetter(d -> d.runs),
+                Codec.BOOL.optionalFieldOf("built", true).forGetter(d -> d.built)
         ).apply(i, Dungeon::new));
 
         public final Identifier shard;
@@ -35,15 +36,18 @@ public final class ShardState {
         /** Whether the guards and the boss of the current run have been spawned. */
         public boolean populated;
         public int runs;
+        /** Whether the template has been placed in the world yet. */
+        public boolean built;
         public int emptySeconds;
 
-        public Dungeon(Identifier shard, ResourceKey<Level> dimension, BlockPos origin, Status status, boolean populated, int runs) {
+        public Dungeon(Identifier shard, ResourceKey<Level> dimension, BlockPos origin, Status status, boolean populated, int runs, boolean built) {
             this.shard = shard;
             this.dimension = dimension;
             this.origin = origin;
             this.status = status;
             this.populated = populated;
             this.runs = runs;
+            this.built = built;
         }
     }
 

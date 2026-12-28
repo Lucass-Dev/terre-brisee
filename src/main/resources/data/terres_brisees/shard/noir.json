@@ -1,0 +1,137 @@
+{
+  "color": "noir",
+  "dimension": "terres_brisees:enfers",
+  "biome": "terres_brisees:abime_noir",
+  "advancement": "terres_brisees:eclats/noir",
+  "compass": {
+    "dimension_only": true,
+    "requires": {
+      "building": "terres_brisees:cartographe",
+      "level": 1
+    }
+  },
+  "dungeon": {
+    "template": "terres_brisees:donjon/noir",
+    "name": "dungeon.terres_brisees.noir",
+    "ground": 0,
+    "min_distance": 200,
+    "max_distance": 6000,
+    "entrance": [
+      12,
+      1,
+      35
+    ],
+    "boss_spawn": [
+      12,
+      1,
+      10
+    ],
+    "guards": [
+      {
+        "entity": "minecraft:wither_skeleton",
+        "pos": [
+          9,
+          1,
+          30
+        ],
+        "count": 1
+      },
+      {
+        "entity": "minecraft:skeleton",
+        "pos": [
+          15,
+          1,
+          30
+        ],
+        "count": 2
+      },
+      {
+        "entity": "minecraft:cave_spider",
+        "pos": [
+          12,
+          1,
+          23
+        ],
+        "count": 2
+      }
+    ],
+    "chests": [
+      {
+        "pos": [
+          6,
+          1,
+          27
+        ],
+        "loot_table": "terres_brisees:chests/donjon_noir"
+      },
+      {
+        "pos": [
+          18,
+          1,
+          33
+        ],
+        "loot_table": "terres_brisees:chests/donjon_noir"
+      },
+      {
+        "pos": [
+          5,
+          1,
+          23
+        ],
+        "loot_table": "terres_brisees:chests/donjon_noir_secret"
+      }
+    ],
+    "gates": [
+      {
+        "min": [
+          9,
+          1,
+          22
+        ],
+        "max": [
+          9,
+          3,
+          24
+        ],
+        "quest": "terres_brisees:eclat_noir"
+      }
+    ],
+    "reset_delay_seconds": 5,
+    "placement": {
+      "terrain": "cave",
+      "min_y": -10,
+      "max_y": 80,
+      "center": [
+        0,
+        0
+      ],
+      "foundation": "minecraft:deepslate",
+      "path": "minecraft:polished_blackstone"
+    }
+  },
+  "boss": {
+    "name": "boss.terres_brisees.noir",
+    "model": "terres_brisees:gardien_noir",
+    "scale": 1.35,
+    "health": 170,
+    "damage": 8,
+    "speed": 0.26,
+    "armor": 8,
+    "scaling": {
+      "health": 0.12,
+      "damage": 0.06,
+      "loot_rolls": 0.25
+    },
+    "enrage_at": 0.5,
+    "slam": {
+      "interval": 120,
+      "radius": 5,
+      "damage": 9
+    },
+    "minion": "minecraft:wither_skeleton",
+    "minions": 2,
+    "on_hit_effect": "minecraft:wither",
+    "shards": 1,
+    "loot_table": "terres_brisees:boss/noir"
+  }
+}

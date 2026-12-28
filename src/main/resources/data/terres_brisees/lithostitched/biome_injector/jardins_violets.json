@@ -1,0 +1,14 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:the_end",
+  "targets": [
+    "minecraft:end_highlands",
+    "minecraft:end_midlands"
+  ],
+  "replacement": "terres_brisees:jardins_violets",
+  "parameters": {
+    "terres_brisees:eclat_violet": {
+      "min_inclusive": 0.1
+    }
+  }
+}

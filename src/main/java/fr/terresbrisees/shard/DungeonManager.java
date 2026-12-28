@@ -96,7 +96,10 @@ public final class DungeonManager {
 
     // ------------------------------------------------------------------ placement
 
+    /** Records the position of every new dungeon. The template itself is placed when a player comes near. */
     public static void start() {
+        long t0 = System.nanoTime();
+        int located = 0;
         for (ShardDefinition def : ContentLoader.get().shards().values()) {
             Dungeon existing = state().dungeons.get(def.id());
             if (existing != null) {
@@ -114,14 +117,31 @@ public final class DungeonManager {
                 TerresBrisees.LOGGER.warn("Donjon {} : aucun emplacement trouvé dans le biome {}", def.id(), def.biome());
                 continue;
             }
-            Dungeon d = new Dungeon(def.id(), def.dimension(), origin, Status.READY, false, 0);
+            Dungeon d = new Dungeon(def.id(), def.dimension(), origin, Status.READY, false, 0, false);
             state().dungeons.put(def.id(), d);
-            loadChunks(level, origin, template.getSize());
-            foundation(level, def, origin, template.getSize());
-            build(level, def, d, template);
             dirty();
-            TerresBrisees.LOGGER.info("Donjon placé : {}", describe(d));
+            located++;
+            TerresBrisees.LOGGER.info("Donjon situé : {}", describe(d));
         }
+        if (located > 0) {
+            TerresBrisees.LOGGER.info("{} donjon(s) situé(s) en {} ms", located, (System.nanoTime() - t0) / 1_000_000);
+        }
+    }
+
+    private static void ensureBuilt(ServerLevel level, ShardDefinition def, Dungeon d) {
+        if (d.built) {
+            return;
+        }
+        StructureTemplate template = server().getStructureManager().get(def.dungeon().template()).orElse(null);
+        if (template == null) {
+            return;
+        }
+        loadChunks(level, d.origin, template.getSize());
+        foundation(level, def, d.origin, template.getSize());
+        build(level, def, d, template);
+        d.built = true;
+        dirty();
+        TerresBrisees.LOGGER.info("Donjon placé : {}", describe(d));
     }
 
     private static Holder<Biome> biomeAt(ChunkGenerator gen, RandomState rs, int x, int y, int z) {
@@ -135,10 +155,12 @@ public final class DungeonManager {
         if (gen.getBiomeSource().possibleBiomes().stream().noneMatch(h -> h.is(def.biome()))) {
             return null;
         }
-        BlockPos spawn = level.getRespawnData().pos();
         ShardDefinition.Dungeon dd = def.dungeon();
-        int step = 96;
-        int probe = gen.getSeaLevel() + 16;
+        ShardDefinition.Placement pl = dd.placement();
+        BlockPos spawn = pl.center() != null ? pl.center()
+                : def.dimension() == Level.OVERWORLD ? level.getRespawnData().pos() : BlockPos.ZERO;
+        int step = 128;
+        int probe = pl.terrain() == ShardDefinition.Terrain.SURFACE ? gen.getSeaLevel() + 16 : (pl.minY() + pl.maxY()) / 2;
         BlockPos fallback = null;
         int tried = 0;
         for (int r = dd.minDistance(); r <= dd.maxDistance(); r += step) {
@@ -159,8 +181,10 @@ public final class DungeonManager {
                 if (!inside && fallback != null) {
                     continue;
                 }
-                int y = gen.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, rs);
-                if (!biomeAt(gen, rs, x, y, z).is(def.biome())) {
+                int y = pl.terrain() == ShardDefinition.Terrain.CAVE
+                        ? groundAt(level, gen, rs, pl, ox + dd.entrance().getX(), oz + size.getZ() + 4)
+                        : groundAt(level, gen, rs, pl, x, z);
+                if (y == Integer.MIN_VALUE || !biomeAt(gen, rs, x, y, z).is(def.biome())) {
                     continue;
                 }
                 BlockPos origin = new BlockPos(ox, y - 1 - dd.ground(), oz);
@@ -173,7 +197,7 @@ public final class DungeonManager {
                 if (inside && suitable(level, gen, rs, def, x, z, y, corners)) {
                     return origin;
                 }
-                if (++tried >= 24) {
+                if (++tried >= 12) {
                     return fallback;
                 }
             }
@@ -181,13 +205,46 @@ public final class DungeonManager {
         return fallback;
     }
 
+    /** The height of the first free block above the ground at this column. */
+    private static int groundAt(ServerLevel level, ChunkGenerator gen, RandomState rs, ShardDefinition.Placement pl, int x, int z) {
+        return switch (pl.terrain()) {
+            case SURFACE -> gen.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, rs);
+            case ISLAND -> {
+                int y = gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, rs);
+                yield y >= pl.minY() && y <= pl.maxY() ? y : Integer.MIN_VALUE;
+            }
+            case CAVE -> {
+                var col = gen.getBaseColumn(x, z, level, rs);
+                int best = Integer.MIN_VALUE;
+                for (int y = pl.maxY(); y >= pl.minY(); y--) {
+                    if (col.getBlock(y).isAir() && col.getBlock(y + 1).isAir() && col.getBlock(y - 1).isSolid()) {
+                        best = y;
+                        break;
+                    }
+                }
+                yield best != Integer.MIN_VALUE ? best : (pl.minY() + pl.maxY()) / 2;
+            }
+        };
+    }
+
     private static boolean suitable(ServerLevel level, ChunkGenerator gen, RandomState rs, ShardDefinition def, int x, int z, int y, int[][] corners) {
-        if (y <= gen.getSeaLevel() || gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, rs) < y) {
+        ShardDefinition.Placement pl = def.dungeon().placement();
+        if (pl.terrain() == ShardDefinition.Terrain.CAVE) {
+            for (int[] c : corners) {
+                if (!biomeAt(gen, rs, c[0], y, c[1]).is(def.biome())) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        if (pl.terrain() == ShardDefinition.Terrain.SURFACE
+                && (y <= gen.getSeaLevel() || gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, rs) < y)) {
             return false;
         }
+        int tolerance = pl.terrain() == ShardDefinition.Terrain.ISLAND ? 16 : 10;
         for (int[] c : corners) {
             int h = gen.getBaseHeight(c[0], c[1], Heightmap.Types.OCEAN_FLOOR_WG, level, rs);
-            if (Math.abs(h - y) > 10 || !biomeAt(gen, rs, c[0], h, c[1]).is(def.biome())) {
+            if (Math.abs(h - y) > tolerance || !biomeAt(gen, rs, c[0], h, c[1]).is(def.biome())) {
                 return false;
             }
         }
@@ -220,25 +277,52 @@ public final class DungeonManager {
 
     /** Fills the space under the dungeon and clears the terrain in front of its entrance. */
     private static void foundation(ServerLevel level, ShardDefinition def, BlockPos o, Vec3i s) {
-        BlockState fill = Blocks.DIRT.defaultBlockState();
+        ShardDefinition.Placement pl = def.dungeon().placement();
+        BlockState fill = BuiltInRegistries.BLOCK.getValue(pl.foundation()).defaultBlockState();
+        BlockState path = BuiltInRegistries.BLOCK.getValue(pl.path()).defaultBlockState();
+        boolean island = pl.terrain() == ShardDefinition.Terrain.ISLAND;
         for (int x = 0; x < s.getX(); x++) {
             for (int z = 0; z < s.getZ(); z++) {
+                int edge = Math.min(Math.min(x, s.getX() - 1 - x), Math.min(z, s.getZ() - 1 - z));
+                int depth = island ? Math.min(12, 2 + edge) : 24;
                 BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(o.getX() + x, o.getY() - 1, o.getZ() + z);
-                for (int i = 0; i < 24 && level.getBlockState(p).canBeReplaced(); i++) {
+                for (int i = 0; i < depth && p.getY() > level.getMinY() && level.getBlockState(p).canBeReplaced(); i++) {
                     level.setBlock(p, fill, FLAGS);
                     p.move(0, -1, 0);
                 }
             }
         }
         BlockPos e = o.offset(def.dungeon().entrance());
-        for (int dz = 1; dz <= 6; dz++) {
+        boolean cave = pl.terrain() == ShardDefinition.Terrain.CAVE;
+        int open = 0;
+        for (int dz = 1; dz <= (cave ? 40 : 6); dz++) {
+            if (cave && dz > 6) {
+                BlockPos ahead = new BlockPos(e.getX(), e.getY(), o.getZ() + s.getZ() - 1 + dz);
+                open = level.getBlockState(ahead).isAir() && level.getBlockState(ahead.above(2)).isAir() ? open + 1 : 0;
+                if (open > 2) {
+                    break;
+                }
+            }
             for (int dx = -2; dx <= 2; dx++) {
                 BlockPos base = new BlockPos(e.getX() + dx, e.getY() - 1, o.getZ() + s.getZ() - 1 + dz);
                 if (level.getBlockState(base).canBeReplaced()) {
-                    level.setBlock(base, Blocks.GRASS_BLOCK.defaultBlockState(), FLAGS);
+                    level.setBlock(base, path, FLAGS);
                 }
                 for (int dy = 1; dy <= 5; dy++) {
                     level.setBlock(base.above(dy), Blocks.AIR.defaultBlockState(), FLAGS);
+                }
+                if (cave) {
+                    if (level.getBlockState(base.above(6)).canBeReplaced()) {
+                        level.setBlock(base.above(6), fill, FLAGS);
+                    }
+                    if (Math.abs(dx) == 2) {
+                        for (int dy = 0; dy <= 6; dy++) {
+                            BlockPos side = base.offset(Integer.signum(dx), dy, 0);
+                            if (level.getBlockState(side).canBeReplaced()) {
+                                level.setBlock(side, fill, FLAGS);
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -292,7 +376,18 @@ public final class DungeonManager {
     // ------------------------------------------------------------------ lifecycle
 
     private static void onTick(ServerTickEvent.Post event) {
-        if (state() == null || ++ticks % 20 != 0) {
+        if (state() == null) {
+            return;
+        }
+        ++ticks;
+        if (ticks % 5 == 0) {
+            for (Dungeon d : state().dungeons.values()) {
+                if (!d.built) {
+                    buildIfNear(d);
+                }
+            }
+        }
+        if (ticks % 20 != 0) {
             return;
         }
         for (Dungeon d : state().dungeons.values()) {
@@ -315,6 +410,9 @@ public final class DungeonManager {
                     nearby = true;
                 }
             }
+            if (!d.built) {
+                continue;
+            }
             BlockPos bossPos = d.origin.offset(def.dungeon().bossSpawn());
             boolean loaded = level.areEntitiesLoaded(ChunkPos.pack(bossPos)) && level.isPositionEntityTicking(bossPos);
             if (loaded) {
@@ -334,6 +432,21 @@ public final class DungeonManager {
                 populate(level, def, d);
             } else if (d.populated && nearby && boss(level, def, d) == null) {
                 spawnBoss(level, def, d);
+            }
+        }
+    }
+
+    private static void buildIfNear(Dungeon d) {
+        ShardDefinition def = definition(d.shard);
+        ServerLevel level = server().getLevel(d.dimension);
+        if (def == null || level == null || level.players().isEmpty()) {
+            return;
+        }
+        for (ServerPlayer p : level.players()) {
+            double dx = p.getX() - d.origin.getX(), dz = p.getZ() - d.origin.getZ();
+            if (dx * dx + dz * dz < 192 * 192) {
+                ensureBuilt(level, def, d);
+                return;
             }
         }
     }
@@ -400,6 +513,10 @@ public final class DungeonManager {
         ServerLevel level = server().getLevel(d.dimension);
         StructureTemplate template = server().getStructureManager().get(def.dungeon().template()).orElse(null);
         if (level == null || template == null) {
+            return;
+        }
+        if (!d.built) {
+            ensureBuilt(level, def, d);
             return;
         }
         loadChunks(level, d.origin, template.getSize());

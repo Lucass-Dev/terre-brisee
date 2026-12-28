@@ -1,0 +1,25 @@
+{
+  "parent": "terres_brisees:eclats/racine",
+  "criteria": {
+    "victoire": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "terres_brisees:eclat_blanc"
+    },
+    "title": {
+      "translate": "advancement.terres_brisees.eclat_blanc"
+    },
+    "description": {
+      "translate": "advancement.terres_brisees.eclat_blanc.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "victoire"
+    ]
+  ]
+}

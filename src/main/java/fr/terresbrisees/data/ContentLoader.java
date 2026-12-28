@@ -46,8 +46,8 @@ import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 public final class ContentLoader extends SimplePreparableReloadListener<ContentLoader.Content> {
     public record Content(Map<Identifier, BuildingDefinition> buildings, List<BookPage> pages, MoveCost moveCost,
             StorageDefinition storage, Map<Identifier, QuestDefinition> quests, List<ComfortDefinition> comforts,
-            ProgressionDefinition progression, Map<Identifier, ShardDefinition> shards) {
-        public static final Content EMPTY = new Content(Map.of(), List.of(), MoveCost.FREE, null, Map.of(), List.of(), null, Map.of());
+            ProgressionDefinition progression, Map<Identifier, ShardDefinition> shards, List<PortalDefinition> portals) {
+        public static final Content EMPTY = new Content(Map.of(), List.of(), MoveCost.FREE, null, Map.of(), List.of(), null, Map.of(), List.of());
     }
 
     public static final Identifier MOVE_COST = TerresBrisees.id("deplacement");
@@ -63,6 +63,7 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
     private static final FileToIdConverter TEMPLATES = FileToIdConverter.json("quest_template");
     private static final FileToIdConverter COMFORTS = FileToIdConverter.json("comfort");
     private static final FileToIdConverter PROGRESSION = FileToIdConverter.json("progression");
+    private static final FileToIdConverter PORTALS = FileToIdConverter.json("portal");
     private static final FileToIdConverter SHARD_DEFS = FileToIdConverter.json("shard");
     private static final FileToIdConverter SCHEMATICS = new FileToIdConverter("structure", ".nbt");
 
@@ -202,9 +203,10 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
             }
         }
 
+        List<PortalDefinition> portals = List.copyOf(load(PORTALS, manager, "Portail", ShardParser::portal).values());
         validate(buildings, quests);
         return new Content(Collections.unmodifiableMap(buildings), List.copyOf(pages), moveCost[0], storage,
-                Collections.unmodifiableMap(quests), comforts, progression, Collections.unmodifiableMap(shardDefs));
+                Collections.unmodifiableMap(quests), comforts, progression, Collections.unmodifiableMap(shardDefs), portals);
     }
 
     private static void validate(Map<Identifier, BuildingDefinition> buildings, Map<Identifier, QuestDefinition> quests) {

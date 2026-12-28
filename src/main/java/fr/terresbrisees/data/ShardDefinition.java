@@ -14,7 +14,7 @@ public record ShardDefinition(Identifier id, ShardColor color, ResourceKey<Level
     /** The subset of a definition the client needs for the book. */
     public static ShardDefinition clientView(Identifier id, ShardColor color, Identifier biome, String dungeon, String boss) {
         return new ShardDefinition(id, color, Level.OVERWORLD, biome, id, new Compass(false, null),
-                new Dungeon(id, dungeon, 0, 0, 0, BlockPos.ZERO, BlockPos.ZERO, List.of(), List.of(), List.of(), 0),
+                new Dungeon(id, dungeon, 0, 0, 0, BlockPos.ZERO, BlockPos.ZERO, List.of(), List.of(), List.of(), 0, Placement.DEFAULT),
                 new Boss(boss, id, id, 1, 0, 0, 0, 0, new Scaling(0, 0, 0), 0, 0, 0, 0, null, 0, null, 1, null));
     }
 
@@ -33,7 +33,17 @@ public record ShardDefinition(Identifier id, ShardColor color, ResourceKey<Level
      */
     public record Dungeon(Identifier template, String name, int ground, int minDistance, int maxDistance,
             BlockPos bossSpawn, BlockPos entrance, List<Spawn> guards, List<Chest> chests, List<Gate> gates,
-            int resetDelaySeconds) {}
+            int resetDelaySeconds, Placement placement) {}
+
+    public enum Terrain { SURFACE, CAVE, ISLAND }
+
+    /**
+     * How the dungeon sits in its dimension. {@code center} is where the search starts, or null for the world spawn.
+     */
+    public record Placement(Terrain terrain, int minY, int maxY, BlockPos center, Identifier foundation, Identifier path) {
+        public static final Placement DEFAULT = new Placement(Terrain.SURFACE, 0, 0, null,
+                Identifier.withDefaultNamespace("dirt"), Identifier.withDefaultNamespace("grass_block"));
+    }
 
     public record Scaling(double health, double damage, double lootRolls) {}
 
