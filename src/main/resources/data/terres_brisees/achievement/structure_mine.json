@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.structure_mine",
+  "description": "achievement.terres_brisees.structure_mine.description",
+  "category": "structure",
+  "icon": "minecraft:rail",
+  "order": 1,
+  "type": "structure",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/structure_mine",
+  "target": "#minecraft:mineshaft"
+}

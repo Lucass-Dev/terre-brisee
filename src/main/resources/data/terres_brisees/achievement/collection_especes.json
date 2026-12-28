@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.collection_especes",
+  "description": "achievement.terres_brisees.collection_especes.description",
+  "category": "challenge",
+  "icon": "minecraft:feather",
+  "order": 25,
+  "type": "collection",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/collection_especes",
+  "target": "terres_brisees:especes"
+}

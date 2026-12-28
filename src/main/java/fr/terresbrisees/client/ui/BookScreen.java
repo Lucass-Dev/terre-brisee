@@ -92,6 +92,11 @@ public class BookScreen extends BaseScreen {
         int x = (width - w) / 2;
         int y = (height - h) / 2;
         window(g, x, y, w, h);
+        if (ClientState.completion.finale() != null) {
+            Component label = t("completion_button", fr.terresbrisees.completion.CompletionManager.percent(ClientState.completed.parts()));
+            int bw = font.width(label) + 12;
+            button(g, x + w - bw - 4, y + 3, bw, 14, label, true, () -> minecraft.setScreen(new CompletionScreen(this)));
+        }
         boolean progressOpen = ClientState.progressionOpen();
         if (tab == Tab.PROGRESS && !progressOpen) {
             tab = Tab.BUILDINGS;

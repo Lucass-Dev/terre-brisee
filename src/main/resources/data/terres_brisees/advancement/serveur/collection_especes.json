@@ -1,0 +1,28 @@
+{
+  "parent": "terres_brisees:serveur/racine",
+  "criteria": {
+    "obtenu": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "achievement.terres_brisees.collection_especes"
+    },
+    "description": {
+      "translate": "achievement.terres_brisees.collection_especes.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "obtenu"
+    ]
+  ]
+}

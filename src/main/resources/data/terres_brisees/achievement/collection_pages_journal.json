@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.collection_pages_journal",
+  "description": "achievement.terres_brisees.collection_pages_journal.description",
+  "category": "challenge",
+  "icon": "terres_brisees:page_journal_bleu",
+  "order": 24,
+  "type": "collection",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/collection_pages_journal",
+  "target": "terres_brisees:pages_journal"
+}

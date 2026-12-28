@@ -1,0 +1,8 @@
+{
+  "name": "secret_room.terres_brisees.blanc",
+  "hint": "secret_room.terres_brisees.blanc.hint",
+  "order": 0,
+  "shard": "terres_brisees:blanc",
+  "min": [8, 1, 22],
+  "max": [5, 3, 24]
+}

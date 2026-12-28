@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_coeur_100",
+  "description": "achievement.terres_brisees.monument_coeur_100.description",
+  "category": "monument",
+  "icon": "terres_brisees:cristal_du_coeur",
+  "order": 16,
+  "type": "building",
+  "count": 100,
+  "advancement": "terres_brisees:serveur/monument_coeur_100",
+  "target": "terres_brisees:coeur"
+}

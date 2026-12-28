@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.structure_avant_poste",
+  "description": "achievement.terres_brisees.structure_avant_poste.description",
+  "category": "structure",
+  "icon": "minecraft:crossbow",
+  "order": 4,
+  "type": "structure",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/structure_avant_poste",
+  "target": "minecraft:pillager_outpost"
+}

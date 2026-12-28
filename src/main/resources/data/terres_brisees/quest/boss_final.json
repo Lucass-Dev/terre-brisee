@@ -1,0 +1,26 @@
+{
+  "title": "quest.terres_brisees.boss_final",
+  "description": "quest.terres_brisees.boss_final.description",
+  "category": "main",
+  "order": 101,
+  "requires": [
+    {
+      "building": "terres_brisees:coeur",
+      "level": 100
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "defeat_boss",
+      "entity": "terres_brisees:boss_final",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_page",
+      "page": "terres_brisees:fin"
+    }
+  ]
+}

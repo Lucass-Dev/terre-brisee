@@ -14,7 +14,7 @@ public final class ModNetwork {
     private ModNetwork() {}
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar r = event.registrar("5");
+        PayloadRegistrar r = event.registrar("6");
         r.playToClient(Payloads.Content.TYPE, Payloads.Content.CODEC);
         r.playToClient(Payloads.Sites.TYPE, Payloads.Sites.CODEC);
         r.playToClient(Payloads.StorageView.TYPE, Payloads.StorageView.CODEC);
@@ -24,6 +24,10 @@ public final class ModNetwork {
         r.playToClient(Payloads.ActivityContent.TYPE, Payloads.ActivityContent.CODEC);
         r.playToClient(Payloads.ActivityView.TYPE, Payloads.ActivityView.CODEC);
         r.playToClient(Payloads.OpenFaction.TYPE, Payloads.OpenFaction.CODEC);
+        r.playToClient(Payloads.CompletionContent.TYPE, Payloads.CompletionContent.CODEC);
+        r.playToClient(Payloads.CompletionView.TYPE, Payloads.CompletionView.CODEC);
+        r.playToClient(Payloads.ShowEnding.TYPE, Payloads.ShowEnding.CODEC);
+        toServer(r, Payloads.CompletionAction.TYPE, Payloads.CompletionAction.CODEC, fr.terresbrisees.completion.CompletionManager::handle);
         toServer(r, Payloads.ActivityAction.TYPE, Payloads.ActivityAction.CODEC, fr.terresbrisees.activity.ActivityManager::handle);
         toServer(r, Payloads.RequestSchematic.TYPE, Payloads.RequestSchematic.CODEC,
                 (pl, p) -> BuildingManager.sendSchematic(pl, p.building(), p.level()));

@@ -1,0 +1,10 @@
+{
+  "name": "achievement.terres_brisees.metier",
+  "description": "achievement.terres_brisees.metier.description",
+  "category": "challenge",
+  "icon": "minecraft:iron_pickaxe",
+  "order": 32,
+  "type": "profession",
+  "count": 5,
+  "advancement": "terres_brisees:serveur/metier"
+}

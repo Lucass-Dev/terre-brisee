@@ -10,7 +10,7 @@
     },
     {
       "type": "defeat_boss",
-      "entity": "minecraft:piglin_brute",
+      "entity": "minecraft:wither_skeleton",
       "count": 1
     },
     {

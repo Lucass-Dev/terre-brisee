@@ -95,7 +95,7 @@ public class ShardBoss extends Monster implements GeoEntity {
         applyStats(b);
         setHealth(getMaxHealth());
         setCustomName(Component.translatable(b.name()));
-        setHomeTo(blockPosition(), optional() ? 16 : 10);
+        setHomeTo(blockPosition(), optional() || finalBoss() ? 16 : 10);
         updateBar(def);
     }
 
@@ -145,6 +145,10 @@ public class ShardBoss extends Monster implements GeoEntity {
         });
     }
 
+    public boolean finalBoss() {
+        return getType() == TerresBrisees.FINAL_BOSS.get();
+    }
+
     public boolean optional() {
         return getType() == TerresBrisees.OPTIONAL_BOSS.get();
     }
@@ -152,6 +156,9 @@ public class ShardBoss extends Monster implements GeoEntity {
     private ShardDefinition definition() {
         if (shard == null) {
             return null;
+        }
+        if (finalBoss()) {
+            return fr.terresbrisees.completion.CompletionManager.bossDefinition(shard);
         }
         return optional() ? fr.terresbrisees.activity.ActivityManager.bossDefinition(shard) : DungeonManager.definition(shard);
     }
@@ -406,7 +413,9 @@ public class ShardBoss extends Monster implements GeoEntity {
         if (dead && !defeated && level() instanceof ServerLevel level && shard != null) {
             defeated = true;
             ShardDefinition def = definition();
-            if (def != null && optional()) {
+            if (def != null && finalBoss()) {
+                fr.terresbrisees.completion.CompletionManager.onBossDefeated(level, this, def);
+            } else if (def != null && optional()) {
                 fr.terresbrisees.activity.ActivityManager.onBossDefeated(level, this, def);
             } else if (def != null) {
                 DungeonManager.onBossDefeated(level, this, def);

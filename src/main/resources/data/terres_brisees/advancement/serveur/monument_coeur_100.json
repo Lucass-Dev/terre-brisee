@@ -1,0 +1,28 @@
+{
+  "parent": "terres_brisees:serveur/racine",
+  "criteria": {
+    "obtenu": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "terres_brisees:cristal_du_coeur"
+    },
+    "title": {
+      "translate": "achievement.terres_brisees.monument_coeur_100"
+    },
+    "description": {
+      "translate": "achievement.terres_brisees.monument_coeur_100.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "obtenu"
+    ]
+  ]
+}

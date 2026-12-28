@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.wither",
+  "description": "achievement.terres_brisees.wither.description",
+  "category": "challenge",
+  "icon": "minecraft:nether_star",
+  "order": 37,
+  "type": "kill",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/wither",
+  "target": "minecraft:wither"
+}

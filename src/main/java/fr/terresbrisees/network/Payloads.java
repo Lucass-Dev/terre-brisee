@@ -796,4 +796,78 @@ public final class Payloads {
             return TYPE;
         }
     }
+
+    // ------------------------------------------------------------------ completion
+
+    public record CompletionContent(List<fr.terresbrisees.data.Activities.Source> sources) implements CustomPacketPayload {
+        public static final Type<CompletionContent> TYPE = Payloads.type("completion_content");
+        public static final StreamCodec<RegistryFriendlyByteBuf, CompletionContent> CODEC = codec((b, p) -> writeList(b, p.sources, (bb, s) -> {
+            bb.writeUtf(s.kind());
+            bb.writeIdentifier(s.id());
+            bb.writeUtf(s.json(), 1 << 18);
+        }), b -> new CompletionContent(readList(b, bb -> new fr.terresbrisees.data.Activities.Source(bb.readUtf(), bb.readIdentifier(),
+                bb.readUtf(1 << 18)))));
+
+        @Override
+        public Type<CompletionContent> type() {
+            return TYPE;
+        }
+    }
+
+    public record CompletionView(List<String> donations, List<Identifier> rooms, List<Identifier> achievements,
+            Map<Identifier, Integer> progress, List<Identifier> bosses, fr.terresbrisees.completion.CompletionState.Finale finale,
+            boolean secretEnding, List<fr.terresbrisees.completion.CompletionManager.Part> parts) implements CustomPacketPayload {
+        public static final CompletionView EMPTY = new CompletionView(List.of(), List.of(), List.of(), Map.of(), List.of(),
+                fr.terresbrisees.completion.CompletionState.Finale.LOCKED, false, List.of());
+        public static final Type<CompletionView> TYPE = Payloads.type("completion_view");
+        public static final StreamCodec<RegistryFriendlyByteBuf, CompletionView> CODEC = codec((b, p) -> {
+            writeList(b, p.donations, FriendlyByteBuf::writeUtf);
+            writeList(b, p.rooms, FriendlyByteBuf::writeIdentifier);
+            writeList(b, p.achievements, FriendlyByteBuf::writeIdentifier);
+            writeInts(b, p.progress);
+            writeList(b, p.bosses, FriendlyByteBuf::writeIdentifier);
+            b.writeEnum(p.finale);
+            b.writeBoolean(p.secretEnding);
+            writeList(b, p.parts, (bb, x) -> {
+                bb.writeUtf(x.id());
+                bb.writeVarInt(x.done());
+                bb.writeVarInt(x.total());
+            });
+        }, b -> new CompletionView(readList(b, FriendlyByteBuf::readUtf), readList(b, FriendlyByteBuf::readIdentifier),
+                readList(b, FriendlyByteBuf::readIdentifier), readInts(b), readList(b, FriendlyByteBuf::readIdentifier),
+                b.readEnum(fr.terresbrisees.completion.CompletionState.Finale.class), b.readBoolean(),
+                readList(b, bb -> new fr.terresbrisees.completion.CompletionManager.Part(bb.readUtf(), bb.readVarInt(), bb.readVarInt()))));
+
+        @Override
+        public Type<CompletionView> type() {
+            return TYPE;
+        }
+    }
+
+    public record ShowEnding(boolean secret) implements CustomPacketPayload {
+        public static final Type<ShowEnding> TYPE = Payloads.type("show_ending");
+        public static final StreamCodec<RegistryFriendlyByteBuf, ShowEnding> CODEC = codec((b, p) -> b.writeBoolean(p.secret),
+                b -> new ShowEnding(b.readBoolean()));
+
+        @Override
+        public Type<ShowEnding> type() {
+            return TYPE;
+        }
+    }
+
+    public enum CompletionKind { DONATE, DONATE_ALL, ENTER_ARENA, LEAVE_ARENA }
+
+    public record CompletionAction(CompletionKind kind, Identifier id, String entry) implements CustomPacketPayload {
+        public static final Type<CompletionAction> TYPE = Payloads.type("completion_action");
+        public static final StreamCodec<RegistryFriendlyByteBuf, CompletionAction> CODEC = codec((b, p) -> {
+            b.writeEnum(p.kind);
+            b.writeIdentifier(p.id);
+            b.writeUtf(p.entry);
+        }, b -> new CompletionAction(b.readEnum(CompletionKind.class), b.readIdentifier(), b.readUtf()));
+
+        @Override
+        public Type<CompletionAction> type() {
+            return TYPE;
+        }
+    }
 }

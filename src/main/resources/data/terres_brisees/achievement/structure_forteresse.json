@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.structure_forteresse",
+  "description": "achievement.terres_brisees.structure_forteresse.description",
+  "category": "structure",
+  "icon": "minecraft:nether_bricks",
+  "order": 9,
+  "type": "structure",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/structure_forteresse",
+  "target": "minecraft:fortress"
+}

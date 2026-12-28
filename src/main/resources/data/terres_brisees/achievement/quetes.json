@@ -1,0 +1,10 @@
+{
+  "name": "achievement.terres_brisees.quetes",
+  "description": "achievement.terres_brisees.quetes.description",
+  "category": "challenge",
+  "icon": "minecraft:writable_book",
+  "order": 34,
+  "type": "quests",
+  "count": 100,
+  "advancement": "terres_brisees:serveur/quetes"
+}

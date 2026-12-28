@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_mairie_100",
+  "description": "achievement.terres_brisees.monument_mairie_100.description",
+  "category": "monument",
+  "icon": "minecraft:beacon",
+  "order": 14,
+  "type": "building",
+  "count": 100,
+  "advancement": "terres_brisees:serveur/monument_mairie_100",
+  "target": "terres_brisees:mairie"
+}

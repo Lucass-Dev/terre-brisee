@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "terres_brisees:item/relique",
+    "layer1": "terres_brisees:item/relique_contour"
+  }
+}

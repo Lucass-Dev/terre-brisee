@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.structure_pyramide",
+  "description": "achievement.terres_brisees.structure_pyramide.description",
+  "category": "structure",
+  "icon": "minecraft:sandstone",
+  "order": 5,
+  "type": "structure",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/structure_pyramide",
+  "target": "minecraft:desert_pyramid"
+}

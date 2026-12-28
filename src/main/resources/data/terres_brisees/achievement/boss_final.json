@@ -1,0 +1,10 @@
+{
+  "name": "achievement.terres_brisees.boss_final",
+  "description": "achievement.terres_brisees.boss_final.description",
+  "category": "challenge",
+  "icon": "minecraft:dragon_head",
+  "order": 38,
+  "type": "final_boss",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/boss_final"
+}

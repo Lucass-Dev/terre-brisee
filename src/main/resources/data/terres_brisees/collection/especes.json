@@ -1,0 +1,176 @@
+{
+  "name": "collection.terres_brisees.especes",
+  "description": "collection.terres_brisees.especes.description",
+  "icon": "minecraft:feather",
+  "order": 2,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 1
+  },
+  "entries": [
+    {
+      "id": "vache",
+      "item": "minecraft:leather",
+      "count": 2,
+      "name": "collection.terres_brisees.especes.vache",
+      "hint": "collection.terres_brisees.especes.vache.hint"
+    },
+    {
+      "id": "cochon",
+      "item": "minecraft:porkchop",
+      "count": 2,
+      "name": "collection.terres_brisees.especes.cochon",
+      "hint": "collection.terres_brisees.especes.cochon.hint"
+    },
+    {
+      "id": "mouton",
+      "item": "minecraft:white_wool",
+      "count": 2,
+      "name": "collection.terres_brisees.especes.mouton",
+      "hint": "collection.terres_brisees.especes.mouton.hint"
+    },
+    {
+      "id": "poule",
+      "item": "minecraft:feather",
+      "count": 2,
+      "name": "collection.terres_brisees.especes.poule",
+      "hint": "collection.terres_brisees.especes.poule.hint"
+    },
+    {
+      "id": "lapin",
+      "item": "minecraft:rabbit_hide",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.lapin",
+      "hint": "collection.terres_brisees.especes.lapin.hint"
+    },
+    {
+      "id": "morue",
+      "item": "minecraft:cod",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.morue",
+      "hint": "collection.terres_brisees.especes.morue.hint"
+    },
+    {
+      "id": "saumon",
+      "item": "minecraft:salmon",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.saumon",
+      "hint": "collection.terres_brisees.especes.saumon.hint"
+    },
+    {
+      "id": "calmar",
+      "item": "minecraft:ink_sac",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.calmar",
+      "hint": "collection.terres_brisees.especes.calmar.hint"
+    },
+    {
+      "id": "calmar_luisant",
+      "item": "minecraft:glow_ink_sac",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.calmar_luisant",
+      "hint": "collection.terres_brisees.especes.calmar_luisant.hint"
+    },
+    {
+      "id": "zombie",
+      "item": "minecraft:rotten_flesh",
+      "count": 2,
+      "name": "collection.terres_brisees.especes.zombie",
+      "hint": "collection.terres_brisees.especes.zombie.hint"
+    },
+    {
+      "id": "squelette",
+      "item": "minecraft:bone",
+      "count": 2,
+      "name": "collection.terres_brisees.especes.squelette",
+      "hint": "collection.terres_brisees.especes.squelette.hint"
+    },
+    {
+      "id": "araignee",
+      "item": "minecraft:spider_eye",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.araignee",
+      "hint": "collection.terres_brisees.especes.araignee.hint"
+    },
+    {
+      "id": "creeper",
+      "item": "minecraft:gunpowder",
+      "count": 2,
+      "name": "collection.terres_brisees.especes.creeper",
+      "hint": "collection.terres_brisees.especes.creeper.hint"
+    },
+    {
+      "id": "slime",
+      "item": "minecraft:slime_ball",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.slime",
+      "hint": "collection.terres_brisees.especes.slime.hint"
+    },
+    {
+      "id": "enderman",
+      "item": "minecraft:ender_pearl",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.enderman",
+      "hint": "collection.terres_brisees.especes.enderman.hint"
+    },
+    {
+      "id": "phantom",
+      "item": "minecraft:phantom_membrane",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.phantom",
+      "hint": "collection.terres_brisees.especes.phantom.hint"
+    },
+    {
+      "id": "gardien",
+      "item": "minecraft:prismarine_shard",
+      "count": 2,
+      "name": "collection.terres_brisees.especes.gardien",
+      "hint": "collection.terres_brisees.especes.gardien.hint"
+    },
+    {
+      "id": "blaze",
+      "item": "minecraft:blaze_rod",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.blaze",
+      "hint": "collection.terres_brisees.especes.blaze.hint"
+    },
+    {
+      "id": "ghast",
+      "item": "minecraft:ghast_tear",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.ghast",
+      "hint": "collection.terres_brisees.especes.ghast.hint"
+    },
+    {
+      "id": "cube_magma",
+      "item": "minecraft:magma_cream",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.cube_magma",
+      "hint": "collection.terres_brisees.especes.cube_magma.hint"
+    },
+    {
+      "id": "breeze",
+      "item": "minecraft:breeze_rod",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.breeze",
+      "hint": "collection.terres_brisees.especes.breeze.hint"
+    },
+    {
+      "id": "shulker",
+      "item": "minecraft:shulker_shell",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.shulker",
+      "hint": "collection.terres_brisees.especes.shulker.hint"
+    }
+  ],
+  "reward": [
+    {
+      "item": "minecraft:diamond",
+      "count": 4
+    },
+    {
+      "item": "minecraft:emerald",
+      "count": 16
+    }
+  ]
+}

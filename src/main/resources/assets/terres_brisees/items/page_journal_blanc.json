@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "terres_brisees:item/page_journal",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -657931
+      }
+    ]
+  }
+}

@@ -41,6 +41,7 @@ public final class TerresBriseesClient {
                 {
                     e.registerEntityRenderer(TerresBrisees.SHARD_BOSS.get(), ShardBossRenderer::create);
                     e.registerEntityRenderer(TerresBrisees.OPTIONAL_BOSS.get(), ShardBossRenderer::create);
+                    e.registerEntityRenderer(TerresBrisees.FINAL_BOSS.get(), ShardBossRenderer::create);
                 });
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener(TerresBriseesClient::tick);
@@ -60,6 +61,14 @@ public final class TerresBriseesClient {
         event.register(Payloads.ActivityContent.TYPE, (p, ctx) -> ClientState.setActivities(p));
         event.register(Payloads.ActivityView.TYPE, (p, ctx) -> ClientState.setActivity(p));
         event.register(Payloads.OpenFaction.TYPE, (p, ctx) -> Minecraft.getInstance().setScreen(BookScreen.faction(p.faction())));
+        event.register(Payloads.CompletionContent.TYPE, (p, ctx) -> ClientState.setCompletion(p));
+        event.register(Payloads.CompletionView.TYPE, (p, ctx) -> ClientState.setCompleted(p));
+        event.register(Payloads.ShowEnding.TYPE, (p, ctx) -> {
+            Minecraft mc = Minecraft.getInstance();
+            if (ClientState.completion.finale() != null) {
+                mc.setScreen(new fr.terresbrisees.client.ui.EndingScreen(p.secret(), mc.screen instanceof fr.terresbrisees.client.ui.CompletionScreen ? mc.screen : null));
+            }
+        });
         event.register(Payloads.Refunds.TYPE, (p, ctx) -> ClientState.setRefunds(p.refunds()));
     }
 

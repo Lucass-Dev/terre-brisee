@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_cartographe_5",
+  "description": "achievement.terres_brisees.monument_cartographe_5.description",
+  "category": "monument",
+  "icon": "minecraft:map",
+  "order": 19,
+  "type": "building",
+  "count": 5,
+  "advancement": "terres_brisees:serveur/monument_cartographe_5",
+  "target": "terres_brisees:cartographe"
+}

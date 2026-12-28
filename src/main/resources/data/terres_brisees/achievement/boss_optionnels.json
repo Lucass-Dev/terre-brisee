@@ -1,0 +1,10 @@
+{
+  "name": "achievement.terres_brisees.boss_optionnels",
+  "description": "achievement.terres_brisees.boss_optionnels.description",
+  "category": "challenge",
+  "icon": "minecraft:iron_sword",
+  "order": 30,
+  "type": "optional_bosses",
+  "count": 4,
+  "advancement": "terres_brisees:serveur/boss_optionnels"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.structure_portail",
+  "description": "achievement.terres_brisees.structure_portail.description",
+  "category": "structure",
+  "icon": "minecraft:crying_obsidian",
+  "order": 2,
+  "type": "structure",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/structure_portail",
+  "target": "#minecraft:ruined_portal"
+}

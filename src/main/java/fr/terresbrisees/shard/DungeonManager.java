@@ -572,7 +572,16 @@ public final class DungeonManager {
             double extra = colors * def.boss().scaling().lootRolls();
             rolls = 1 + (int) Math.floor(extra) + (level.getRandom().nextDouble() < extra - Math.floor(extra) ? 1 : 0);
             for (int i = 0; i < rolls; i++) {
-                table.getRandomItems(params, stack -> boss.spawnAtLocation(level, stack));
+                boolean extraRoll = i > 0;
+                table.getRandomItems(params, stack -> {
+                    if (extraRoll && TerresBrisees.JOURNAL_PAGES.values().stream().anyMatch(p -> stack.is(p.get()))) {
+                        return;
+                    }
+                    ItemEntity e = boss.spawnAtLocation(level, stack);
+                    if (e != null && TerresBrisees.JOURNAL_PAGES.values().stream().anyMatch(p -> stack.is(p.get()))) {
+                        e.setUnlimitedLifetime();
+                    }
+                });
             }
         }
         int wins = s.victories.merge(def.id(), 1, Integer::sum);

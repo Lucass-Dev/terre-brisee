@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.structure_epave",
+  "description": "achievement.terres_brisees.structure_epave.description",
+  "category": "structure",
+  "icon": "minecraft:oak_boat",
+  "order": 3,
+  "type": "structure",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/structure_epave",
+  "target": "#minecraft:shipwreck"
+}

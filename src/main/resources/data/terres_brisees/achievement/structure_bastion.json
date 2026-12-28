@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.structure_bastion",
+  "description": "achievement.terres_brisees.structure_bastion.description",
+  "category": "structure",
+  "icon": "minecraft:gilded_blackstone",
+  "order": 10,
+  "type": "structure",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/structure_bastion",
+  "target": "minecraft:bastion_remnant"
+}

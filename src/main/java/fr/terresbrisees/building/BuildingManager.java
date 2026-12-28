@@ -172,6 +172,7 @@ public final class BuildingManager {
         ProgressionManager.sync(player);
         fr.terresbrisees.shard.DungeonManager.onLogin(player);
         fr.terresbrisees.activity.ActivityManager.onLogin(player);
+        fr.terresbrisees.completion.CompletionManager.onLogin(player);
         if (state.bookRecipients.add(player.getUUID())) {
             state.setDirty();
             giveBook(player);
@@ -526,6 +527,7 @@ public final class BuildingManager {
         TerresBrisees.LOGGER.info("Bâtiment validé par {} : {}", player.getScoreboardName(), describe(site));
         broadcast(msg("validated", player.getScoreboardName(), name(site.building), site.level).withStyle(ChatFormatting.GREEN));
         ProgressionManager.refresh();
+        fr.terresbrisees.completion.CompletionManager.refresh();
         if (!salvage.isEmpty()) {
             Refund refund = new Refund(state.nextRefund++, player.getUUID(), site.building, false, salvage);
             state.refunds.add(refund);
@@ -1093,6 +1095,38 @@ public final class BuildingManager {
         PacketDistributor.sendToAllPlayers(new Payloads.Sites(false, List.of(), List.of(site.building)));
         syncStorage();
         TerresBrisees.LOGGER.info("Bâtiment retiré : {}", site.building);
+    }
+
+    /** Administration: rebuilds a finished building directly at another level. */
+    public static boolean setLevel(Site site, int target) {
+        ServerLevel level = server.getLevel(site.dimension);
+        if (level == null || !site.completed || !site.bound() || site.definition.level(target) == null) {
+            return false;
+        }
+        closeMenus(level, site.bounds);
+        tracking = false;
+        try {
+            for (BlockPos pos : site.positions) {
+                BlockWrites.write(level, pos, Blocks.AIR.defaultBlockState(), null);
+            }
+            site.clearWork();
+            site.level = target;
+            site.unlocked = false;
+            site.bind(site.definition);
+            for (int i = 0; i < site.positions.length; i++) {
+                BlockWrites.write(level, site.positions[i], site.expected[i], null);
+            }
+        } finally {
+            tracking = true;
+        }
+        recount(site, true);
+        state.setDirty();
+        sync(site);
+        syncStorage();
+        TerresBrisees.LOGGER.info("Niveau fixé : {}", describe(site));
+        ProgressionManager.refresh();
+        fr.terresbrisees.completion.CompletionManager.refresh();
+        return true;
     }
 
     public static int fill(Site site) {

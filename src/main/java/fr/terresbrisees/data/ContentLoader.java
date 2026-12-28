@@ -76,6 +76,7 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
     public static void register(AddServerReloadListenersEvent event) {
         event.addListener(TerresBrisees.id("content"), new ContentLoader());
         event.addListener(TerresBrisees.id("activities"), new ActivityLoader());
+        event.addListener(TerresBrisees.id("completion"), new CompletionLoader());
     }
 
     interface Parser<T> {

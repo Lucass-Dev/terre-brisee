@@ -1,0 +1,118 @@
+{
+  "name": "collection.terres_brisees.pages_journal",
+  "description": "collection.terres_brisees.pages_journal.description",
+  "icon": "terres_brisees:page_journal_bleu",
+  "order": 1,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 1
+  },
+  "entries": [
+    {
+      "id": "blanc",
+      "item": "terres_brisees:page_journal_blanc",
+      "hint": "collection.terres_brisees.pages_journal.blanc.hint",
+      "text": "collection.terres_brisees.pages_journal.blanc.text"
+    },
+    {
+      "id": "orange",
+      "item": "terres_brisees:page_journal_orange",
+      "hint": "collection.terres_brisees.pages_journal.orange.hint",
+      "text": "collection.terres_brisees.pages_journal.orange.text"
+    },
+    {
+      "id": "magenta",
+      "item": "terres_brisees:page_journal_magenta",
+      "hint": "collection.terres_brisees.pages_journal.magenta.hint",
+      "text": "collection.terres_brisees.pages_journal.magenta.text"
+    },
+    {
+      "id": "bleu_clair",
+      "item": "terres_brisees:page_journal_bleu_clair",
+      "hint": "collection.terres_brisees.pages_journal.bleu_clair.hint",
+      "text": "collection.terres_brisees.pages_journal.bleu_clair.text"
+    },
+    {
+      "id": "jaune",
+      "item": "terres_brisees:page_journal_jaune",
+      "hint": "collection.terres_brisees.pages_journal.jaune.hint",
+      "text": "collection.terres_brisees.pages_journal.jaune.text"
+    },
+    {
+      "id": "vert_clair",
+      "item": "terres_brisees:page_journal_vert_clair",
+      "hint": "collection.terres_brisees.pages_journal.vert_clair.hint",
+      "text": "collection.terres_brisees.pages_journal.vert_clair.text"
+    },
+    {
+      "id": "rose",
+      "item": "terres_brisees:page_journal_rose",
+      "hint": "collection.terres_brisees.pages_journal.rose.hint",
+      "text": "collection.terres_brisees.pages_journal.rose.text"
+    },
+    {
+      "id": "gris",
+      "item": "terres_brisees:page_journal_gris",
+      "hint": "collection.terres_brisees.pages_journal.gris.hint",
+      "text": "collection.terres_brisees.pages_journal.gris.text"
+    },
+    {
+      "id": "gris_clair",
+      "item": "terres_brisees:page_journal_gris_clair",
+      "hint": "collection.terres_brisees.pages_journal.gris_clair.hint",
+      "text": "collection.terres_brisees.pages_journal.gris_clair.text"
+    },
+    {
+      "id": "cyan",
+      "item": "terres_brisees:page_journal_cyan",
+      "hint": "collection.terres_brisees.pages_journal.cyan.hint",
+      "text": "collection.terres_brisees.pages_journal.cyan.text"
+    },
+    {
+      "id": "violet",
+      "item": "terres_brisees:page_journal_violet",
+      "hint": "collection.terres_brisees.pages_journal.violet.hint",
+      "text": "collection.terres_brisees.pages_journal.violet.text"
+    },
+    {
+      "id": "bleu",
+      "item": "terres_brisees:page_journal_bleu",
+      "hint": "collection.terres_brisees.pages_journal.bleu.hint",
+      "text": "collection.terres_brisees.pages_journal.bleu.text"
+    },
+    {
+      "id": "marron",
+      "item": "terres_brisees:page_journal_marron",
+      "hint": "collection.terres_brisees.pages_journal.marron.hint",
+      "text": "collection.terres_brisees.pages_journal.marron.text"
+    },
+    {
+      "id": "vert",
+      "item": "terres_brisees:page_journal_vert",
+      "hint": "collection.terres_brisees.pages_journal.vert.hint",
+      "text": "collection.terres_brisees.pages_journal.vert.text"
+    },
+    {
+      "id": "rouge",
+      "item": "terres_brisees:page_journal_rouge",
+      "hint": "collection.terres_brisees.pages_journal.rouge.hint",
+      "text": "collection.terres_brisees.pages_journal.rouge.text"
+    },
+    {
+      "id": "noir",
+      "item": "terres_brisees:page_journal_noir",
+      "hint": "collection.terres_brisees.pages_journal.noir.hint",
+      "text": "collection.terres_brisees.pages_journal.noir.text"
+    }
+  ],
+  "reward": [
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 32
+    },
+    {
+      "item": "minecraft:emerald",
+      "count": 16
+    }
+  ]
+}

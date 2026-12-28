@@ -49,12 +49,16 @@ public final class TerresBrisees {
 
     public static final Map<ShardColor, DeferredItem<Item>> SHARDS = new EnumMap<>(ShardColor.class);
     public static final Map<ShardColor, DeferredItem<Item>> COMPASSES = new EnumMap<>(ShardColor.class);
+    public static final Map<ShardColor, DeferredItem<Item>> RELICS = new EnumMap<>(ShardColor.class);
+    public static final Map<ShardColor, DeferredItem<Item>> JOURNAL_PAGES = new EnumMap<>(ShardColor.class);
 
     static {
         for (ShardColor c : ShardColor.values()) {
             SHARDS.put(c, ITEMS.registerSimpleItem("eclat_" + c.id(), p -> p.rarity(Rarity.EPIC).fireResistant()));
             COMPASSES.put(c, ITEMS.registerItem("boussole_" + c.id(), p -> new ShardCompassItem(c, p),
                     p -> p.stacksTo(1).rarity(Rarity.RARE)));
+            RELICS.put(c, ITEMS.registerSimpleItem("relique_" + c.id(), p -> p.rarity(Rarity.UNCOMMON).fireResistant()));
+            JOURNAL_PAGES.put(c, ITEMS.registerSimpleItem("page_journal_" + c.id(), p -> p.rarity(Rarity.UNCOMMON).fireResistant()));
         }
     }
 
@@ -75,6 +79,9 @@ public final class TerresBrisees {
     public static final DeferredHolder<EntityType<?>, EntityType<ShardBoss>> OPTIONAL_BOSS = ENTITIES.registerEntityType("boss_optionnel",
             ShardBoss::new, MobCategory.MONSTER, b -> b.sized(1.2f, 2.6f).fireImmune().noLootTable().clientTrackingRange(10));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<ShardBoss>> FINAL_BOSS = ENTITIES.registerEntityType("boss_final",
+            ShardBoss::new, MobCategory.MONSTER, b -> b.sized(1.2f, 2.6f).fireImmune().noLootTable().clientTrackingRange(10));
+
     public static Item shard(ShardColor c) {
         return SHARDS.get(c).get();
     }
@@ -86,6 +93,7 @@ public final class TerresBrisees {
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(SHARD_BOSS.get(), ShardBoss.attributes().build());
             e.put(OPTIONAL_BOSS.get(), ShardBoss.attributes().build());
+            e.put(FINAL_BOSS.get(), ShardBoss.attributes().build());
         });
         modBus.addListener(ModNetwork::register);
         modBus.addListener(ExternalDataPack::register);
@@ -99,6 +107,7 @@ public final class TerresBrisees {
         fr.terresbrisees.progression.ProgressionManager.register(bus);
         DungeonManager.register(bus);
         fr.terresbrisees.activity.ActivityManager.register(bus);
+        fr.terresbrisees.completion.CompletionManager.register(bus);
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -107,6 +116,8 @@ public final class TerresBrisees {
             COMPASSES.values().forEach(i -> event.accept(i.get()));
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             SHARDS.values().forEach(i -> event.accept(i.get()));
+            RELICS.values().forEach(i -> event.accept(i.get()));
+            JOURNAL_PAGES.values().forEach(i -> event.accept(i.get()));
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(HEART_CRYSTAL_ITEM.get());
             event.accept(PARADISE_PORTAL_ITEM.get());

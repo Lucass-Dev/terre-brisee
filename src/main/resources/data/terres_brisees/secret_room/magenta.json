@@ -1,0 +1,8 @@
+{
+  "name": "secret_room.terres_brisees.magenta",
+  "hint": "secret_room.terres_brisees.magenta.hint",
+  "order": 2,
+  "shard": "terres_brisees:magenta",
+  "min": [14, 1, 21],
+  "max": [17, 3, 23]
+}

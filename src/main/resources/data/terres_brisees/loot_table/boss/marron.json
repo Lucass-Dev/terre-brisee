@@ -99,6 +99,15 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "terres_brisees:page_journal_marron"
+        }
+      ]
     }
   ],
   "random_sequence": "terres_brisees:boss/marron"

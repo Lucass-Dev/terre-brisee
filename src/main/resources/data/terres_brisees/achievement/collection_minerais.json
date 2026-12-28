@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.collection_minerais",
+  "description": "achievement.terres_brisees.collection_minerais.description",
+  "category": "challenge",
+  "icon": "minecraft:diamond",
+  "order": 26,
+  "type": "collection",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/collection_minerais",
+  "target": "terres_brisees:minerais"
+}

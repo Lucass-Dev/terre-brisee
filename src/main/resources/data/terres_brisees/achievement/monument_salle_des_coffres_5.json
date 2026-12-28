@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_salle_des_coffres_5",
+  "description": "achievement.terres_brisees.monument_salle_des_coffres_5.description",
+  "category": "monument",
+  "icon": "minecraft:chest",
+  "order": 22,
+  "type": "building",
+  "count": 5,
+  "advancement": "terres_brisees:serveur/monument_salle_des_coffres_5",
+  "target": "terres_brisees:salle_des_coffres"
+}

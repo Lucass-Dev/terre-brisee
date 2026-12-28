@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_tour_alchimie_5",
+  "description": "achievement.terres_brisees.monument_tour_alchimie_5.description",
+  "category": "monument",
+  "icon": "minecraft:brewing_stand",
+  "order": 18,
+  "type": "building",
+  "count": 5,
+  "advancement": "terres_brisees:serveur/monument_tour_alchimie_5",
+  "target": "terres_brisees:tour_alchimie"
+}

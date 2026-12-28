@@ -58,7 +58,7 @@ Les fichiers de `src/main/resources/data/terres_brisees/` définissent le conten
 | `structure/` | Schémas au format `.nbt` vanilla |
 | `book/` | Pages du livre |
 | `shard/` | Éclats : couleur, biome, boussole, donjon et boss |
-| `dimension/`, `dimension_type/` | Dimensions du Paradis et des Enfers souterrains |
+| `dimension/`, `dimension_type/` | Dimensions du Paradis, des Enfers souterrains et de l'arène finale |
 | `portal/` | Portails : bloc, dimension d'arrivée et placement à l'arrivée |
 | `lithostitched/worldgen_modifier/` | Adaptation du Nether et de l'End |
 | `worldgen/` | Biomes des éclats et leurs éléments de génération |
@@ -70,6 +70,11 @@ Les fichiers de `src/main/resources/data/terres_brisees/` définissent le conten
 | `profession/` | Métiers : sources d'expérience, niveaux et bonus |
 | `contract/` | Contrats de chasse : cible, récompense et recharge |
 | `optional_boss/` | Boss optionnels : offrande, dimension et réglages du boss |
+| `finale/` | Boss final : prérequis, arène, réglages du boss, fin et fin secrète |
+| `collection/` | Collections du musée et pièces à donner |
+| `secret_room/` | Salles secrètes des donjons |
+| `achievement/` | Succès serveur |
+| `advancement/serveur/` | Succès Minecraft associés aux succès serveur |
 | `storage/` | Capacité et catégories de tri de la salle des coffres |
 
 Le dossier `config/terres_brisees/datapack/` est chargé comme datapack prioritaire. Un fichier placé dans `data/terres_brisees/` à l'intérieur remplace celui du mod après un `/reload`.
@@ -94,12 +99,21 @@ Au démarrage, seul l'emplacement de chaque donjon est calculé. Le schéma est 
 Une source d'expérience de métier a un `type` (`break`, `kill`, `fish`, `craft` ou `smelt`), des `targets` (identifiants ou `#tags`) et un `xp`.
 La section `boss` d'un boss optionnel reprend le format de celle des éclats.
 
+### Complétion
+
+`tools/generate_completion.py` produit le combat final, les collections du musée, les salles secrètes et les succès serveur.
+Le pourcentage de complétion compte à parts égales chaque quête, chaque boss, chaque salle secrète, chaque pièce du musée et chaque succès serveur. La fin secrète se débloque à 100 % et n'entre pas dans ce calcul.
+Un succès serveur a un `type` parmi `structure`, `building`, `kill`, `collection`, `secret_rooms`, `shards`, `optional_bosses`, `reputation`, `profession`, `contracts`, `quests` et `final_boss`, avec `target` et `count`.
+
 ## Commandes d'administration
 
 - `/terres_brisees etat`
 - `/terres_brisees progression`
 - `/terres_brisees eclats`
 - `/terres_brisees activites <joueur>`
+- `/terres_brisees completion`
+- `/terres_brisees achever <quetes|boss|salles|musee|succes> [sauf <element>]`
+- `/terres_brisees niveau <batiment> <niveau>`
 - `/terres_brisees reinitialiser_donjon <eclat>`
 - `/terres_brisees terminer_quete <quete>`
 - `/terres_brisees deverrouiller <batiment>`

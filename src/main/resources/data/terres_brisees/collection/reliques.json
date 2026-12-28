@@ -1,0 +1,118 @@
+{
+  "name": "collection.terres_brisees.reliques",
+  "description": "collection.terres_brisees.reliques.description",
+  "icon": "terres_brisees:relique_jaune",
+  "order": 0,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 1
+  },
+  "entries": [
+    {
+      "id": "blanc",
+      "item": "terres_brisees:relique_blanc",
+      "hint": "collection.terres_brisees.reliques.blanc.hint",
+      "text": "collection.terres_brisees.reliques.blanc.text"
+    },
+    {
+      "id": "orange",
+      "item": "terres_brisees:relique_orange",
+      "hint": "collection.terres_brisees.reliques.orange.hint",
+      "text": "collection.terres_brisees.reliques.orange.text"
+    },
+    {
+      "id": "magenta",
+      "item": "terres_brisees:relique_magenta",
+      "hint": "collection.terres_brisees.reliques.magenta.hint",
+      "text": "collection.terres_brisees.reliques.magenta.text"
+    },
+    {
+      "id": "bleu_clair",
+      "item": "terres_brisees:relique_bleu_clair",
+      "hint": "collection.terres_brisees.reliques.bleu_clair.hint",
+      "text": "collection.terres_brisees.reliques.bleu_clair.text"
+    },
+    {
+      "id": "jaune",
+      "item": "terres_brisees:relique_jaune",
+      "hint": "collection.terres_brisees.reliques.jaune.hint",
+      "text": "collection.terres_brisees.reliques.jaune.text"
+    },
+    {
+      "id": "vert_clair",
+      "item": "terres_brisees:relique_vert_clair",
+      "hint": "collection.terres_brisees.reliques.vert_clair.hint",
+      "text": "collection.terres_brisees.reliques.vert_clair.text"
+    },
+    {
+      "id": "rose",
+      "item": "terres_brisees:relique_rose",
+      "hint": "collection.terres_brisees.reliques.rose.hint",
+      "text": "collection.terres_brisees.reliques.rose.text"
+    },
+    {
+      "id": "gris",
+      "item": "terres_brisees:relique_gris",
+      "hint": "collection.terres_brisees.reliques.gris.hint",
+      "text": "collection.terres_brisees.reliques.gris.text"
+    },
+    {
+      "id": "gris_clair",
+      "item": "terres_brisees:relique_gris_clair",
+      "hint": "collection.terres_brisees.reliques.gris_clair.hint",
+      "text": "collection.terres_brisees.reliques.gris_clair.text"
+    },
+    {
+      "id": "cyan",
+      "item": "terres_brisees:relique_cyan",
+      "hint": "collection.terres_brisees.reliques.cyan.hint",
+      "text": "collection.terres_brisees.reliques.cyan.text"
+    },
+    {
+      "id": "violet",
+      "item": "terres_brisees:relique_violet",
+      "hint": "collection.terres_brisees.reliques.violet.hint",
+      "text": "collection.terres_brisees.reliques.violet.text"
+    },
+    {
+      "id": "bleu",
+      "item": "terres_brisees:relique_bleu",
+      "hint": "collection.terres_brisees.reliques.bleu.hint",
+      "text": "collection.terres_brisees.reliques.bleu.text"
+    },
+    {
+      "id": "marron",
+      "item": "terres_brisees:relique_marron",
+      "hint": "collection.terres_brisees.reliques.marron.hint",
+      "text": "collection.terres_brisees.reliques.marron.text"
+    },
+    {
+      "id": "vert",
+      "item": "terres_brisees:relique_vert",
+      "hint": "collection.terres_brisees.reliques.vert.hint",
+      "text": "collection.terres_brisees.reliques.vert.text"
+    },
+    {
+      "id": "rouge",
+      "item": "terres_brisees:relique_rouge",
+      "hint": "collection.terres_brisees.reliques.rouge.hint",
+      "text": "collection.terres_brisees.reliques.rouge.text"
+    },
+    {
+      "id": "noir",
+      "item": "terres_brisees:relique_noir",
+      "hint": "collection.terres_brisees.reliques.noir.hint",
+      "text": "collection.terres_brisees.reliques.noir.text"
+    }
+  ],
+  "reward": [
+    {
+      "item": "minecraft:diamond",
+      "count": 8
+    },
+    {
+      "item": "minecraft:golden_apple",
+      "count": 4
+    }
+  ]
+}

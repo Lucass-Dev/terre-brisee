@@ -1,0 +1,10 @@
+{
+  "name": "achievement.terres_brisees.reputation",
+  "description": "achievement.terres_brisees.reputation.description",
+  "category": "challenge",
+  "icon": "minecraft:emerald",
+  "order": 31,
+  "type": "reputation",
+  "count": 160,
+  "advancement": "terres_brisees:serveur/reputation"
+}

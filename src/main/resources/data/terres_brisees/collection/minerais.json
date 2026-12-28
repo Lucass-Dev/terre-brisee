@@ -1,0 +1,106 @@
+{
+  "name": "collection.terres_brisees.minerais",
+  "description": "collection.terres_brisees.minerais.description",
+  "icon": "minecraft:diamond",
+  "order": 3,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 1
+  },
+  "entries": [
+    {
+      "id": "charbon",
+      "item": "minecraft:coal",
+      "count": 8,
+      "name": "collection.terres_brisees.minerais.charbon",
+      "hint": "collection.terres_brisees.minerais.charbon.hint"
+    },
+    {
+      "id": "cuivre",
+      "item": "minecraft:raw_copper",
+      "count": 8,
+      "name": "collection.terres_brisees.minerais.cuivre",
+      "hint": "collection.terres_brisees.minerais.cuivre.hint"
+    },
+    {
+      "id": "fer",
+      "item": "minecraft:raw_iron",
+      "count": 8,
+      "name": "collection.terres_brisees.minerais.fer",
+      "hint": "collection.terres_brisees.minerais.fer.hint"
+    },
+    {
+      "id": "or",
+      "item": "minecraft:raw_gold",
+      "count": 4,
+      "name": "collection.terres_brisees.minerais.or",
+      "hint": "collection.terres_brisees.minerais.or.hint"
+    },
+    {
+      "id": "redstone",
+      "item": "minecraft:redstone",
+      "count": 8,
+      "name": "collection.terres_brisees.minerais.redstone",
+      "hint": "collection.terres_brisees.minerais.redstone.hint"
+    },
+    {
+      "id": "lapis",
+      "item": "minecraft:lapis_lazuli",
+      "count": 8,
+      "name": "collection.terres_brisees.minerais.lapis",
+      "hint": "collection.terres_brisees.minerais.lapis.hint"
+    },
+    {
+      "id": "diamant",
+      "item": "minecraft:diamond",
+      "count": 1,
+      "name": "collection.terres_brisees.minerais.diamant",
+      "hint": "collection.terres_brisees.minerais.diamant.hint"
+    },
+    {
+      "id": "emeraude",
+      "item": "minecraft:emerald",
+      "count": 1,
+      "name": "collection.terres_brisees.minerais.emeraude",
+      "hint": "collection.terres_brisees.minerais.emeraude.hint"
+    },
+    {
+      "id": "amethyste",
+      "item": "minecraft:amethyst_shard",
+      "count": 4,
+      "name": "collection.terres_brisees.minerais.amethyste",
+      "hint": "collection.terres_brisees.minerais.amethyste.hint"
+    },
+    {
+      "id": "quartz",
+      "item": "minecraft:quartz",
+      "count": 8,
+      "name": "collection.terres_brisees.minerais.quartz",
+      "hint": "collection.terres_brisees.minerais.quartz.hint"
+    },
+    {
+      "id": "or_nether",
+      "item": "minecraft:gold_nugget",
+      "count": 8,
+      "name": "collection.terres_brisees.minerais.or_nether",
+      "hint": "collection.terres_brisees.minerais.or_nether.hint"
+    },
+    {
+      "id": "debris",
+      "item": "minecraft:netherite_scrap",
+      "count": 1,
+      "name": "collection.terres_brisees.minerais.debris",
+      "hint": "collection.terres_brisees.minerais.debris.hint"
+    }
+  ],
+  "reward": [
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 2
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 4
+    }
+  ]
+}

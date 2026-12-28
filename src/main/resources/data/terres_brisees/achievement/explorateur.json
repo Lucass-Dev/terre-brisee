@@ -1,0 +1,10 @@
+{
+  "name": "achievement.terres_brisees.explorateur",
+  "description": "achievement.terres_brisees.explorateur.description",
+  "category": "challenge",
+  "icon": "minecraft:chest",
+  "order": 27,
+  "type": "secret_rooms",
+  "count": 16,
+  "advancement": "terres_brisees:serveur/explorateur"
+}

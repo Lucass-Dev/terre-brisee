@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_mairie_10",
+  "description": "achievement.terres_brisees.monument_mairie_10.description",
+  "category": "monument",
+  "icon": "minecraft:oak_log",
+  "order": 12,
+  "type": "building",
+  "count": 10,
+  "advancement": "terres_brisees:serveur/monument_mairie_10",
+  "target": "terres_brisees:mairie"
+}

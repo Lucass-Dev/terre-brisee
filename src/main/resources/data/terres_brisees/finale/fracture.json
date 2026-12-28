@@ -1,0 +1,73 @@
+{
+  "requires": {
+    "building": "terres_brisees:coeur",
+    "level": 100
+  },
+  "quest": "terres_brisees:boss_final",
+  "dimension": "terres_brisees:arene_finale",
+  "color": "violet",
+  "arena": {
+    "template": "terres_brisees:arene_finale",
+    "origin": [-20, 64, -20],
+    "entrance": [20, 2, 34],
+    "boss_spawn": [20, 2, 14]
+  },
+  "boss": {
+    "name": "boss.terres_brisees.final",
+    "model": "terres_brisees:gardien_final",
+    "scale": 1.6,
+    "health": 600,
+    "damage": 14,
+    "speed": 0.3,
+    "armor": 12,
+    "scaling": {
+      "health": 0,
+      "damage": 0,
+      "loot_rolls": 0
+    },
+    "enrage_at": 0.5,
+    "slam": {
+      "interval": 100,
+      "radius": 6,
+      "damage": 12
+    },
+    "minion": "minecraft:wither_skeleton",
+    "minions": 3,
+    "on_hit_effect": "minecraft:wither",
+    "loot_table": "terres_brisees:boss/final",
+    "ability": {
+      "type": "nova",
+      "interval": 140,
+      "power": 10,
+      "radius": 7
+    }
+  },
+  "ending": {
+    "title": "book.terres_brisees.fin.title",
+    "text": "book.terres_brisees.fin.text",
+    "page": "terres_brisees:fin",
+    "advancement": "terres_brisees:serveur/fin",
+    "reward": [
+      {
+        "item": "minecraft:totem_of_undying",
+        "count": 1
+      }
+    ]
+  },
+  "secret_ending": {
+    "title": "book.terres_brisees.fin_secrete.title",
+    "text": "book.terres_brisees.fin_secrete.text",
+    "page": "terres_brisees:fin_secrete",
+    "advancement": "terres_brisees:serveur/fin_secrete",
+    "reward": [
+      {
+        "item": "minecraft:elytra",
+        "count": 1
+      },
+      {
+        "item": "minecraft:nether_star",
+        "count": 1
+      }
+    ]
+  }
+}

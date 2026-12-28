@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_coeur_50",
+  "description": "achievement.terres_brisees.monument_coeur_50.description",
+  "category": "monument",
+  "icon": "minecraft:amethyst_shard",
+  "order": 15,
+  "type": "building",
+  "count": 50,
+  "advancement": "terres_brisees:serveur/monument_coeur_50",
+  "target": "terres_brisees:coeur"
+}

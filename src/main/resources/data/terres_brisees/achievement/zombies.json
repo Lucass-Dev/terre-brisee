@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.zombies",
+  "description": "achievement.terres_brisees.zombies.description",
+  "category": "challenge",
+  "icon": "minecraft:rotten_flesh",
+  "order": 35,
+  "type": "kill",
+  "count": 100,
+  "advancement": "terres_brisees:serveur/zombies",
+  "target": "minecraft:zombie"
+}

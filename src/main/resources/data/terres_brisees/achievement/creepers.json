@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.creepers",
+  "description": "achievement.terres_brisees.creepers.description",
+  "category": "challenge",
+  "icon": "minecraft:gunpowder",
+  "order": 36,
+  "type": "kill",
+  "count": 50,
+  "advancement": "terres_brisees:serveur/creepers",
+  "target": "minecraft:creeper"
+}

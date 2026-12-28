@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "terres_brisees:item/page_journal",
+    "layer1": "terres_brisees:item/page_journal_papier"
+  }
+}

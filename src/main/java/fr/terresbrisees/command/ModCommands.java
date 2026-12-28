@@ -59,6 +59,30 @@ public final class ModCommands {
                             ctx.getSource().sendSuccess(() -> Component.literal(fr.terresbrisees.activity.ActivityManager.describe(player)), false);
                             return 1;
                         })))
+                .then(Commands.literal("completion").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
+                    ctx.getSource().sendSuccess(() -> Component.literal(fr.terresbrisees.completion.CompletionManager.describe()), false);
+                    return 1;
+                }))
+                .then(Commands.literal("achever").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("partie", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.List.of("quetes", "boss", "salles", "musee", "succes"), b))
+                                .executes(ctx -> force(ctx.getSource(), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "partie"), ""))
+                                .then(Commands.literal("sauf").then(Commands.argument("element", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
+                                        .executes(ctx -> force(ctx.getSource(), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "partie"),
+                                                com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "element")))))))
+                .then(Commands.literal("niveau").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("batiment", IdentifierArgument.id())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggestResource(BuildingManager.state().sites.keySet(), b))
+                                .then(Commands.argument("niveau", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1)).executes(ctx -> {
+                                    int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "niveau");
+                                    return run(ctx, (src, site) -> {
+                                        if (!BuildingManager.setLevel(site, n)) {
+                                            return fail(src, "bad_level", n);
+                                        }
+                                        src.sendSuccess(() -> Component.literal(BuildingManager.describe(site)), false);
+                                        return 1;
+                                    });
+                                }))))
                 .then(Commands.literal("eclats").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
                     var s = BuildingManager.state().shards;
                     String got = s.obtained.stream().map(id -> id.getPath() + " (" + s.victories.getOrDefault(id, 0) + ")")
@@ -134,6 +158,14 @@ public final class ModCommands {
                 .then(Commands.argument("batiment", IdentifierArgument.id())
                         .suggests((ctx, b) -> SharedSuggestionProvider.suggestResource(BuildingManager.state().sites.keySet(), b))
                         .executes(ctx -> run(ctx, action)));
+    }
+
+    private static int force(CommandSourceStack src, String part, String except) {
+        if (!fr.terresbrisees.completion.CompletionManager.forcePart(part, except)) {
+            return fail(src, "unknown_part", part);
+        }
+        src.sendSuccess(() -> Component.literal(fr.terresbrisees.completion.CompletionManager.describe()), false);
+        return 1;
     }
 
     private static int run(CommandContext<CommandSourceStack> ctx, BiFunction<CommandSourceStack, Site, Integer> action) {

@@ -172,7 +172,22 @@ public final class ClientState {
         return left <= 0 ? 0 : (int) Math.max(0, left - (System.currentTimeMillis() - activityTime) / 1000);
     }
 
+    public static fr.terresbrisees.data.Completion completion = fr.terresbrisees.data.Completion.EMPTY;
+    public static Payloads.CompletionView completed = Payloads.CompletionView.EMPTY;
+
+    public static void setCompletion(Payloads.CompletionContent c) {
+        completion = fr.terresbrisees.data.CompletionLoader.parse(c.sources(), null);
+        revision++;
+    }
+
+    public static void setCompleted(Payloads.CompletionView v) {
+        completed = v;
+        revision++;
+    }
+
     public static void clear() {
+        completion = fr.terresbrisees.data.Completion.EMPTY;
+        completed = Payloads.CompletionView.EMPTY;
         activities = fr.terresbrisees.data.Activities.EMPTY;
         activity = Payloads.ActivityView.EMPTY;
         content = ContentLoader.Content.EMPTY;

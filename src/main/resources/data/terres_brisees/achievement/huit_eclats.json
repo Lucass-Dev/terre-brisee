@@ -1,0 +1,10 @@
+{
+  "name": "achievement.terres_brisees.huit_eclats",
+  "description": "achievement.terres_brisees.huit_eclats.description",
+  "category": "challenge",
+  "icon": "terres_brisees:eclat_bleu",
+  "order": 28,
+  "type": "shards",
+  "count": 8,
+  "advancement": "terres_brisees:serveur/huit_eclats"
+}

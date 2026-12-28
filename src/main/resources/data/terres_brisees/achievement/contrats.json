@@ -1,0 +1,10 @@
+{
+  "name": "achievement.terres_brisees.contrats",
+  "description": "achievement.terres_brisees.contrats.description",
+  "category": "challenge",
+  "icon": "minecraft:bow",
+  "order": 33,
+  "type": "contracts",
+  "count": 10,
+  "advancement": "terres_brisees:serveur/contrats"
+}

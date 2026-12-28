@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_forge_5",
+  "description": "achievement.terres_brisees.monument_forge_5.description",
+  "category": "monument",
+  "icon": "minecraft:anvil",
+  "order": 21,
+  "type": "building",
+  "count": 5,
+  "advancement": "terres_brisees:serveur/monument_forge_5",
+  "target": "terres_brisees:forge"
+}

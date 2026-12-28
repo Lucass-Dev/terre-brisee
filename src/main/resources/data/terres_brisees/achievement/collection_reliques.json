@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.collection_reliques",
+  "description": "achievement.terres_brisees.collection_reliques.description",
+  "category": "challenge",
+  "icon": "terres_brisees:relique_jaune",
+  "order": 23,
+  "type": "collection",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/collection_reliques",
+  "target": "terres_brisees:reliques"
+}
