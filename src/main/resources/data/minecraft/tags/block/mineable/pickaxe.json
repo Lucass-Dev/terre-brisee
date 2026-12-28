@@ -36,6 +36,16 @@
     "terres_brisees:brique_prairie",
     "terres_brisees:brique_verger",
     "terres_brisees:pierre_braise",
-    "terres_brisees:brique_braise"
+    "terres_brisees:brique_braise",
+    "terres_brisees:soufre_marais",
+    "terres_brisees:brique_soufre",
+    "terres_brisees:pierre_echo",
+    "terres_brisees:brique_echo",
+    "terres_brisees:marbre_nuee",
+    "terres_brisees:brique_nuee",
+    "terres_brisees:encre_puits",
+    "terres_brisees:brique_encre",
+    "terres_brisees:pierre_fracture",
+    "terres_brisees:brique_fracture"
   ]
 }

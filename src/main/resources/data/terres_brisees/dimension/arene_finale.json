@@ -3,7 +3,7 @@
   "generator": {
     "type": "minecraft:flat",
     "settings": {
-      "biome": "minecraft:the_void",
+      "biome": "terres_brisees:arene_fracture",
       "features": false,
       "lakes": false,
       "layers": [

@@ -1,0 +1,15 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:the_end",
+  "targets": [
+    "minecraft:end_midlands",
+    "minecraft:end_barrens"
+  ],
+  "replacement": "terres_brisees:iles_d_echo",
+  "parameters": {
+    "terres_brisees:eclat_violet": {
+      "min_inclusive": -0.15,
+      "max_inclusive": 0.05
+    }
+  }
+}

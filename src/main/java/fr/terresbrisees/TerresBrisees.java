@@ -90,6 +90,7 @@ public final class TerresBrisees {
         fr.terresbrisees.workshop.ExtensionItems.register(ITEMS, BLOCKS);
         fr.terresbrisees.expansion.ExpansionRegistry.register(ITEMS, BLOCKS, ENTITIES);
         fr.terresbrisees.biome.BiomeBlocks.register(ITEMS, BLOCKS);
+        fr.terresbrisees.wildlife.Wildlife.register(ITEMS, ENTITIES);
     }
 
     public TerresBrisees(IEventBus modBus) {
@@ -104,7 +105,9 @@ public final class TerresBrisees {
                     fr.terresbrisees.expansion.ExpansionRegistry.ALLY)) {
                 e.put(t.get(), fr.terresbrisees.expansion.Companion.attributes().build());
             }
+            fr.terresbrisees.wildlife.Wildlife.attributes(e);
         });
+        modBus.addListener(fr.terresbrisees.wildlife.Wildlife::placements);
         modBus.addListener(ModNetwork::register);
         modBus.addListener(ExternalDataPack::register);
         modBus.addListener(TerresBrisees::creativeTab);
@@ -120,6 +123,8 @@ public final class TerresBrisees {
         fr.terresbrisees.completion.CompletionManager.register(bus);
         fr.terresbrisees.workshop.WorkshopManager.register(bus);
         fr.terresbrisees.expansion.ExpansionManager.register(bus);
+        fr.terresbrisees.wildlife.Wildlife.listen(bus);
+        fr.terresbrisees.wildlife.Landmarks.register(bus);
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -132,6 +137,8 @@ public final class TerresBrisees {
             JOURNAL_PAGES.values().forEach(i -> event.accept(i.get()));
             fr.terresbrisees.workshop.ExtensionItems.ALL.forEach(i -> event.accept(i.get()));
             fr.terresbrisees.expansion.ExpansionRegistry.ALL.forEach(i -> event.accept(i.get()));
+            event.accept(fr.terresbrisees.wildlife.Wildlife.MARK.get());
+            fr.terresbrisees.wildlife.Wildlife.DROPS.forEach(i -> event.accept(i.get()));
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(HEART_CRYSTAL_ITEM.get());
             event.accept(PARADISE_PORTAL_ITEM.get());

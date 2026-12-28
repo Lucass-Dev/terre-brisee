@@ -8,8 +8,8 @@
   "logical_height": 256,
   "infiniburn": "#minecraft:infiniburn_end",
   "ambient_light": 0.6,
-  "monster_spawn_light_level": 0,
-  "monster_spawn_block_light_limit": 0,
+  "monster_spawn_light_level": 7,
+  "monster_spawn_block_light_limit": 15,
   "has_fixed_time": true,
   "skybox": "end",
   "attributes": {

@@ -44,7 +44,14 @@
   "spawners": {
     "ambient": [],
     "axolotls": [],
-    "creature": [],
+    "creature": [
+      {
+        "type": "terres_brisees:luciole_du_vide",
+        "weight": 14,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
     "misc": [],
     "monster": [
       {
@@ -56,6 +63,12 @@
       {
         "type": "minecraft:endermite",
         "weight": 2,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "terres_brisees:voile_du_vide",
+        "weight": 30,
         "minCount": 1,
         "maxCount": 2
       }

@@ -62,7 +62,14 @@
   "spawners": {
     "ambient": [],
     "axolotls": [],
-    "creature": [],
+    "creature": [
+      {
+        "type": "terres_brisees:chauve_souris_des_cendres",
+        "weight": 14,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
     "misc": [],
     "monster": [
       {
@@ -94,6 +101,12 @@
         "weight": 30,
         "minCount": 2,
         "maxCount": 3
+      },
+      {
+        "type": "terres_brisees:larve_abyssale",
+        "weight": 30,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "underground_water_creature": [],

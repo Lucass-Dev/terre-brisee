@@ -1,0 +1,51 @@
+{
+  "type": "lithostitched:add_surface_rule",
+  "levels": [
+    "minecraft:overworld"
+  ],
+  "surface_rule": {
+    "type": "minecraft:condition",
+    "if_true": {
+      "type": "minecraft:biome",
+      "biome_is": [
+        "terres_brisees:bois_des_lanternes"
+      ]
+    },
+    "then_run": {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:stone_depth",
+        "offset": 0,
+        "add_surface_depth": false,
+        "secondary_depth_range": 0,
+        "surface_type": "floor"
+      },
+      "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "minecraft:surface",
+              "min_threshold": 0.35,
+              "max_threshold": 9
+            },
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+                "Name": "terres_brisees:bois_lanterne"
+              }
+            }
+          },
+          {
+            "type": "minecraft:block",
+            "result_state": {
+              "Name": "minecraft:grass_block"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

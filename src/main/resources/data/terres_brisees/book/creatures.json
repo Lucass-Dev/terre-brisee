@@ -1,0 +1,9 @@
+{
+  "order": 71,
+  "title": "book.terres_brisees.creatures.title",
+  "text": "book.terres_brisees.creatures.text",
+  "requires": {
+    "building": "terres_brisees:tour_marees",
+    "level": 1
+  }
+}

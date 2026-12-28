@@ -161,6 +161,90 @@
       "count": 1,
       "name": "collection.terres_brisees.especes.shulker",
       "hint": "collection.terres_brisees.especes.shulker.hint"
+    },
+    {
+      "id": "bois_de_cerf",
+      "item": "terres_brisees:bois_de_cerf",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.bois_de_cerf",
+      "hint": "collection.terres_brisees.especes.bois_de_cerf.hint"
+    },
+    {
+      "id": "griffe_de_rodeur",
+      "item": "terres_brisees:griffe_de_rodeur",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.griffe_de_rodeur",
+      "hint": "collection.terres_brisees.especes.griffe_de_rodeur.hint"
+    },
+    {
+      "id": "flocon_de_cendre",
+      "item": "terres_brisees:flocon_de_cendre",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.flocon_de_cendre",
+      "hint": "collection.terres_brisees.especes.flocon_de_cendre.hint"
+    },
+    {
+      "id": "ecaille_de_braise",
+      "item": "terres_brisees:ecaille_de_braise",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.ecaille_de_braise",
+      "hint": "collection.terres_brisees.especes.ecaille_de_braise.hint"
+    },
+    {
+      "id": "aile_de_luciole",
+      "item": "terres_brisees:aile_de_luciole",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.aile_de_luciole",
+      "hint": "collection.terres_brisees.especes.aile_de_luciole.hint"
+    },
+    {
+      "id": "lambeau_de_voile",
+      "item": "terres_brisees:lambeau_de_voile",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.lambeau_de_voile",
+      "hint": "collection.terres_brisees.especes.lambeau_de_voile.hint"
+    },
+    {
+      "id": "plume_celeste",
+      "item": "terres_brisees:plume_celeste",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.plume_celeste",
+      "hint": "collection.terres_brisees.especes.plume_celeste.hint"
+    },
+    {
+      "id": "eclat_de_marbre",
+      "item": "terres_brisees:eclat_de_marbre",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.eclat_de_marbre",
+      "hint": "collection.terres_brisees.especes.eclat_de_marbre.hint"
+    },
+    {
+      "id": "membrane_cendreuse",
+      "item": "terres_brisees:membrane_cendreuse",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.membrane_cendreuse",
+      "hint": "collection.terres_brisees.especes.membrane_cendreuse.hint"
+    },
+    {
+      "id": "croc_abyssal",
+      "item": "terres_brisees:croc_abyssal",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.croc_abyssal",
+      "hint": "collection.terres_brisees.especes.croc_abyssal.hint"
+    },
+    {
+      "id": "etincelle_douce",
+      "item": "terres_brisees:etincelle_douce",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.etincelle_douce",
+      "hint": "collection.terres_brisees.especes.etincelle_douce.hint"
+    },
+    {
+      "id": "fragment_d_echo",
+      "item": "terres_brisees:fragment_d_echo",
+      "count": 1,
+      "name": "collection.terres_brisees.especes.fragment_d_echo",
+      "hint": "collection.terres_brisees.especes.fragment_d_echo.hint"
     }
   ],
   "reward": [

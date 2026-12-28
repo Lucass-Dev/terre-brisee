@@ -32,6 +32,7 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Vocations ajoutées en 1.3.0 : six métiers et six classes cumulables, liés à un bâtiment, choisis au début puis débloqués par des quêtes. Le musée gagne une aile de collection par niveau, avec des trophées de chasse.
 - Blocs de biome ajoutés en 1.4.0 : chaque biome personnalisé fournit un bloc à récolter, taillé en un bloc de construction demandé par les plans des bâtiments.
 - Livre d'aventure en 1.5.0 : chaque section s'ouvre avec le bâtiment qui lui correspond. Les sections encore fermées restent visibles et indiquent le bâtiment à terminer. L'atelier de taille, la maison des vocations et la tour des marées portent les sections qui n'avaient pas de bâtiment.
+- Mondes en 1.6.0 : six biomes nouveaux, douze créatures, donjons d'éclat qui ne se dressent plus dans chaque parcelle, entrée scellée ouverte par une marque de gardien.
 - Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences, depuis le bouton Familiers du livre.
 - Agriculture avancée : aquaculture, champs irrigués, serres, cultures des dimensions, élevage saisonnier et transformation à la ferme, à la serre et à la taverne.
 - État sauvegardé avec le monde.
@@ -156,6 +157,10 @@ Les schémas sont gardés en mémoire sous leur forme compressée : une ressourc
 ### Extension 1.5.0
 
 `tools/generate_livre.py` produit l’atelier de taille, la maison des vocations et la tour des marées, puis relie chaque section du livre à un bâtiment. Relancez-le après `tools/generate_biome_blocks.py` : il ne retouche que les schémas des trois nouveaux bâtiments.
+
+### Extension 1.6.0
+
+`tools/generate_mondes.py` produit les biomes secondaires, les créatures, la page du livre et les pièces de collection. Relancez-le seulement pour régénérer ce contenu : il redessine aussi les textures 16×16 des blocs.
 
 ## Commandes d'administration
 

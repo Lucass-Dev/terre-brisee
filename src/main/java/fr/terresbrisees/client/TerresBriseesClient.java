@@ -46,6 +46,9 @@ public final class TerresBriseesClient {
                     e.registerEntityRenderer(fr.terresbrisees.expansion.ExpansionRegistry.FAMILIAR.get(), CompanionRenderer::create);
                     e.registerEntityRenderer(fr.terresbrisees.expansion.ExpansionRegistry.CARAVAN.get(), CompanionRenderer::create);
                     e.registerEntityRenderer(fr.terresbrisees.expansion.ExpansionRegistry.ALLY.get(), CompanionRenderer::create);
+                    for (var type : fr.terresbrisees.wildlife.Wildlife.TYPES.values()) {
+                        e.registerEntityRenderer(type.get(), WildMobRenderer::create);
+                    }
                 });
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener(TerresBriseesClient::tick);

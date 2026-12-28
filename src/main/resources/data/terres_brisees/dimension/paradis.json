@@ -41,6 +41,21 @@
           "parameters": {
             "temperature": [
               0.2,
+              0.85
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "depth": 0,
+            "weirdness": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "terres_brisees:nuees_d_argent",
+          "parameters": {
+            "temperature": [
+              0.85,
               2
             ],
             "humidity": 0,

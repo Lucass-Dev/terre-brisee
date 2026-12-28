@@ -1,0 +1,12 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:the_nether",
+  "targets": "#minecraft:is_nether",
+  "replacement": "terres_brisees:marais_de_soufre",
+  "parameters": {
+    "terres_brisees:eclat_orange": {
+      "min_inclusive": -0.2,
+      "max_inclusive": 0.05
+    }
+  }
+}

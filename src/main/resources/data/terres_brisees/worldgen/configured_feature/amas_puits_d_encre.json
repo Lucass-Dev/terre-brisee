@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block_blob",
+  "config": {
+    "state": {
+      "Name": "terres_brisees:encre_puits"
+    },
+    "can_place_on": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "minecraft:deepslate",
+        "minecraft:blackstone"
+      ]
+    }
+  }
+}

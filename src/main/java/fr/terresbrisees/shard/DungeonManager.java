@@ -62,6 +62,7 @@ public final class DungeonManager {
 
     public static void register(IEventBus bus) {
         bus.addListener(DungeonManager::onTick);
+        bus.addListener(DungeonManager::onUseSeal);
     }
 
     private static MinecraftServer server() {
@@ -112,12 +113,15 @@ public final class DungeonManager {
                 TerresBrisees.LOGGER.error("Donjon {} : dimension ou schéma introuvable", def.id());
                 continue;
             }
-            BlockPos origin = locate(level, def, template.getSize());
+            BlockPos origin = locate(level, def, template.getSize(), true);
+            if (origin == null) {
+                origin = locate(level, def, template.getSize(), false);
+            }
             if (origin == null) {
                 TerresBrisees.LOGGER.warn("Donjon {} : aucun emplacement trouvé dans le biome {}", def.id(), def.biome());
                 continue;
             }
-            Dungeon d = new Dungeon(def.id(), def.dimension(), origin, Status.READY, false, 0, false);
+            Dungeon d = new Dungeon(def.id(), def.dimension(), origin, Status.READY, false, 0, false, true);
             state().dungeons.put(def.id(), d);
             dirty();
             located++;
@@ -126,6 +130,55 @@ public final class DungeonManager {
         if (located > 0) {
             TerresBrisees.LOGGER.info("{} donjon(s) situé(s) en {} ms", located, (System.nanoTime() - t0) / 1_000_000);
         }
+        census();
+    }
+
+    /**
+     * Counts custom biome patches around spawn and how many of them hold a dungeon.
+     * A patch is a 384-block cell, the same grid the biome injector uses.
+     */
+    public static void census() {
+        ServerLevel level = server().overworld();
+        if (level == null) {
+            return;
+        }
+        ChunkGenerator gen = level.getChunkSource().getGenerator();
+        RandomState rs = level.getChunkSource().randomState();
+        java.util.Set<String> patches = new java.util.LinkedHashSet<>();
+        java.util.Set<Identifier> biomes = new java.util.LinkedHashSet<>();
+        for (ShardDefinition def : ContentLoader.get().shards().values()) {
+            if (def.dimension() == Level.OVERWORLD) {
+                biomes.add(def.biome());
+            }
+        }
+        int radius = 2048;
+        for (int x = -radius; x <= radius; x += 64) {
+            for (int z = -radius; z <= radius; z += 64) {
+                Holder<Biome> here = biomeAt(gen, rs, x, 80, z);
+                for (Identifier biome : biomes) {
+                    if (here.is(biome)) {
+                        patches.add(biome + "@" + Math.floorDiv(x, 384) + "," + Math.floorDiv(z, 384));
+                    }
+                }
+            }
+        }
+        int occupied = 0;
+        for (Dungeon d : state().dungeons.values()) {
+            if (d.dimension != Level.OVERWORLD) {
+                continue;
+            }
+            ShardDefinition def = definition(d.shard);
+            if (def == null) {
+                continue;
+            }
+            String key = def.biome() + "@" + Math.floorDiv(d.origin.getX(), 384) + "," + Math.floorDiv(d.origin.getZ(), 384);
+            if (patches.contains(key)) {
+                occupied++;
+            }
+        }
+        TerresBrisees.LOGGER.info(
+                "Recensement des donjons : {} parcelle(s) de biome d'éclat dans un rayon de {}, {} donjon(s) de surface, {} parcelle(s) sans donjon",
+                patches.size(), radius, occupied, Math.max(0, patches.size() - occupied));
     }
 
     private static void ensureBuilt(ServerLevel level, ShardDefinition def, Dungeon d) {
@@ -139,6 +192,9 @@ public final class DungeonManager {
         loadChunks(level, d.origin, template.getSize());
         foundation(level, def, d.origin, template.getSize());
         build(level, def, d, template);
+        if (d.sealed) {
+            seal(level, def, d);
+        }
         d.built = true;
         dirty();
         TerresBrisees.LOGGER.info("Donjon placé : {}", describe(d));
@@ -149,7 +205,7 @@ public final class DungeonManager {
     }
 
     /** Finds a spot inside the shard's biome, preferring flat dry ground well inside it. */
-    private static BlockPos locate(ServerLevel level, ShardDefinition def, Vec3i size) {
+    private static BlockPos locate(ServerLevel level, ShardDefinition def, Vec3i size, boolean sparse) {
         ChunkGenerator gen = level.getChunkSource().getGenerator();
         RandomState rs = level.getChunkSource().randomState();
         if (gen.getBiomeSource().possibleBiomes().stream().noneMatch(h -> h.is(def.biome()))) {
@@ -170,6 +226,9 @@ public final class DungeonManager {
                 int x = spawn.getX() + (int) (Math.cos(a) * r);
                 int z = spawn.getZ() + (int) (Math.sin(a) * r);
                 if (!biomeAt(gen, rs, x, probe, z).is(def.biome())) {
+                    continue;
+                }
+                if (sparse && !patchMayHold(level, def, x, z)) {
                     continue;
                 }
                 int ox = x - size.getX() / 2, oz = z - size.getZ() / 2;
@@ -203,6 +262,14 @@ public final class DungeonManager {
             }
         }
         return fallback;
+    }
+
+    /** Only one biome patch in three may receive the dungeon. The shard still keeps exactly one dungeon. */
+    private static boolean patchMayHold(ServerLevel level, ShardDefinition def, int x, int z) {
+        int cx = Math.floorDiv(x, 384);
+        int cz = Math.floorDiv(z, 384);
+        long h = level.getSeed() ^ (cx * 341873128712L) ^ (cz * 132897987541L) ^ def.id().hashCode();
+        return Math.floorMod(h, 3) == 0;
     }
 
     /** The height of the first free block above the ground at this column. */
@@ -295,7 +362,8 @@ public final class DungeonManager {
         BlockPos e = o.offset(def.dungeon().entrance());
         boolean cave = pl.terrain() == ShardDefinition.Terrain.CAVE;
         int open = 0;
-        for (int dz = 1; dz <= (cave ? 40 : 6); dz++) {
+        // A narrow, uncleared approach: the old five-block trench is gone.
+        for (int dz = 1; dz <= (cave ? 18 : 3); dz++) {
             if (cave && dz > 6) {
                 BlockPos ahead = new BlockPos(e.getX(), e.getY(), o.getZ() + s.getZ() - 1 + dz);
                 open = level.getBlockState(ahead).isAir() && level.getBlockState(ahead.above(2)).isAir() ? open + 1 : 0;
@@ -303,13 +371,17 @@ public final class DungeonManager {
                     break;
                 }
             }
-            for (int dx = -2; dx <= 2; dx++) {
+            for (int dx = -1; dx <= 1; dx++) {
                 BlockPos base = new BlockPos(e.getX() + dx, e.getY() - 1, o.getZ() + s.getZ() - 1 + dz);
-                if (level.getBlockState(base).canBeReplaced()) {
+                if (dz == 1 && level.getBlockState(base).canBeReplaced()) {
                     level.setBlock(base, path, FLAGS);
                 }
-                for (int dy = 1; dy <= 5; dy++) {
-                    level.setBlock(base.above(dy), Blocks.AIR.defaultBlockState(), FLAGS);
+                if (cave) {
+                    for (int dy = 1; dy <= 4; dy++) {
+                        if (!level.getBlockState(base.above(dy)).isAir()) {
+                            level.setBlock(base.above(dy), Blocks.AIR.defaultBlockState(), FLAGS);
+                        }
+                    }
                 }
                 if (cave) {
                     if (level.getBlockState(base.above(6)).canBeReplaced()) {
@@ -549,6 +621,8 @@ public final class DungeonManager {
         loadChunks(level, d.origin, template.getSize());
         clearMobs(level, def, d);
         build(level, def, d, template);
+        d.sealed = true;
+        seal(level, def, d);
         d.status = Status.READY;
         d.populated = false;
         d.emptySeconds = 0;
@@ -630,6 +704,60 @@ public final class DungeonManager {
         progress.getRemainingCriteria().forEach(remaining::add);
         for (String c : remaining) {
             player.getAdvancements().award(adv, c);
+        }
+    }
+
+    private static void seal(ServerLevel level, ShardDefinition def, Dungeon d) {
+        BlockPos e = d.origin.offset(def.dungeon().entrance());
+        BlockState bars = Blocks.IRON_BARS.defaultBlockState();
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = 0; dy <= 2; dy++) {
+                level.setBlock(e.offset(dx, dy, 0), bars, FLAGS);
+            }
+        }
+        level.setBlock(e.offset(0, 3, 0), Blocks.CHISELED_STONE_BRICKS.defaultBlockState(), FLAGS);
+        TerresBrisees.LOGGER.info("Entrée scellée : {}", describe(d));
+    }
+
+    private static void onUseSeal(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || state() == null) {
+            return;
+        }
+        if (!event.getItemStack().is(fr.terresbrisees.wildlife.Wildlife.MARK.get())) {
+            return;
+        }
+        BlockPos clicked = event.getPos();
+        for (Dungeon d : state().dungeons.values()) {
+            if (!d.sealed || d.dimension != level.dimension()) {
+                continue;
+            }
+            ShardDefinition def = definition(d.shard);
+            if (def == null) {
+                continue;
+            }
+            BlockPos e = d.origin.offset(def.dungeon().entrance());
+            if (clicked.distSqr(e) > 16) {
+                continue;
+            }
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dy = 0; dy <= 3; dy++) {
+                    BlockPos p = e.offset(dx, dy, 0);
+                    if (level.getBlockState(p).is(Blocks.IRON_BARS) || level.getBlockState(p).is(Blocks.CHISELED_STONE_BRICKS)) {
+                        level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                    }
+                }
+            }
+            d.sealed = false;
+            dirty();
+            event.getItemStack().shrink(1);
+            event.setCanceled(true);
+            event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            if (event.getEntity() instanceof ServerPlayer player) {
+                player.sendSystemMessage(Component.translatable("message.terres_brisees.donjon_ouvert",
+                        Component.translatable(def.dungeon().name())));
+            }
+            TerresBrisees.LOGGER.info("Entrée ouverte : {}", describe(d));
+            return;
         }
     }
 

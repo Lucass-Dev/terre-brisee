@@ -1,0 +1,18 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "priority": 140,
+  "targets": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:flower_forest",
+    "minecraft:plains"
+  ],
+  "replacement": "terres_brisees:bois_des_lanternes",
+  "parameters": {
+    "terres_brisees:regions_eclats": {
+      "min_inclusive": 0.6,
+      "max_inclusive": 0.6499
+    }
+  }
+}

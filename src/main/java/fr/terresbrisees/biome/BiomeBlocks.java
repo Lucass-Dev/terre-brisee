@@ -36,7 +36,13 @@ public final class BiomeBlocks {
             spec("marbre_celeste", "brique_celeste", MapColor.QUARTZ, SoundType.STONE, SoundType.STONE, 1.5f),
             spec("pierre_prairie", "brique_prairie", MapColor.COLOR_LIGHT_GREEN, SoundType.STONE, SoundType.STONE, 1.5f),
             spec("terre_verger", "brique_verger", MapColor.COLOR_YELLOW, SoundType.ROOTED_DIRT, SoundType.STONE, 0.6f),
-            spec("pierre_braise", "brique_braise", MapColor.COLOR_ORANGE, SoundType.STONE, SoundType.STONE, 1.5f));
+            spec("pierre_braise", "brique_braise", MapColor.COLOR_ORANGE, SoundType.STONE, SoundType.STONE, 1.5f),
+            spec("bois_lanterne", "planche_lanterne", MapColor.COLOR_YELLOW, SoundType.WOOD, SoundType.WOOD, 1.2f),
+            spec("soufre_marais", "brique_soufre", MapColor.COLOR_YELLOW, SoundType.STONE, SoundType.STONE, 1.2f),
+            spec("pierre_echo", "brique_echo", MapColor.COLOR_PURPLE, SoundType.STONE, SoundType.STONE, 1.5f),
+            spec("marbre_nuee", "brique_nuee", MapColor.SNOW, SoundType.STONE, SoundType.STONE, 1.5f),
+            spec("encre_puits", "brique_encre", MapColor.COLOR_BLACK, SoundType.DEEPSLATE, SoundType.DEEPSLATE, 1.8f),
+            spec("pierre_fracture", "brique_fracture", MapColor.COLOR_PURPLE, SoundType.STONE, SoundType.STONE, 1.5f));
 
     public static final Map<String, DeferredBlock<Block>> BLOCKS = new LinkedHashMap<>();
     public static final List<DeferredItem<BlockItem>> ITEMS = new ArrayList<>();

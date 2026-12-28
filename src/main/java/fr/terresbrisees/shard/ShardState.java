@@ -26,7 +26,8 @@ public final class ShardState {
                 Codec.STRING.xmap(Status::valueOf, Status::name).fieldOf("status").forGetter(d -> d.status),
                 Codec.BOOL.optionalFieldOf("populated", false).forGetter(d -> d.populated),
                 Codec.INT.optionalFieldOf("runs", 0).forGetter(d -> d.runs),
-                Codec.BOOL.optionalFieldOf("built", true).forGetter(d -> d.built)
+                Codec.BOOL.optionalFieldOf("built", true).forGetter(d -> d.built),
+                Codec.BOOL.optionalFieldOf("sealed", false).forGetter(d -> d.sealed)
         ).apply(i, Dungeon::new));
 
         public final Identifier shard;
@@ -39,8 +40,15 @@ public final class ShardState {
         /** Whether the template has been placed in the world yet. */
         public boolean built;
         public int emptySeconds;
+        /** New dungeons start sealed. Older saves leave this false so their entrance stays open. */
+        public boolean sealed;
 
         public Dungeon(Identifier shard, ResourceKey<Level> dimension, BlockPos origin, Status status, boolean populated, int runs, boolean built) {
+            this(shard, dimension, origin, status, populated, runs, built, false);
+        }
+
+        public Dungeon(Identifier shard, ResourceKey<Level> dimension, BlockPos origin, Status status, boolean populated, int runs, boolean built,
+                boolean sealed) {
             this.shard = shard;
             this.dimension = dimension;
             this.origin = origin;
@@ -48,6 +56,7 @@ public final class ShardState {
             this.populated = populated;
             this.runs = runs;
             this.built = built;
+            this.sealed = sealed;
         }
     }
 
