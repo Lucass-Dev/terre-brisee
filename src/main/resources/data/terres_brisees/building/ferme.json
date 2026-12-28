@@ -128,15 +128,15 @@
       "cost": [
         {
           "item": "minecraft:iron_ingot",
-          "count": 18
+          "count": 49
         },
         {
           "item": "minecraft:gold_ingot",
-          "count": 5
+          "count": 16
         },
         {
           "item": "minecraft:diamond",
-          "count": 1
+          "count": 3
         }
       ]
     },
@@ -152,15 +152,15 @@
       "cost": [
         {
           "item": "minecraft:iron_ingot",
-          "count": 20
+          "count": 50
         },
         {
           "item": "minecraft:gold_ingot",
-          "count": 6
+          "count": 16
         },
         {
           "item": "minecraft:diamond",
-          "count": 1
+          "count": 3
         }
       ]
     },
@@ -176,15 +176,15 @@
       "cost": [
         {
           "item": "minecraft:iron_ingot",
-          "count": 22
+          "count": 51
         },
         {
           "item": "minecraft:gold_ingot",
-          "count": 7
+          "count": 16
         },
         {
           "item": "minecraft:diamond",
-          "count": 1
+          "count": 3
         }
       ]
     },
@@ -200,15 +200,15 @@
       "cost": [
         {
           "item": "minecraft:iron_ingot",
-          "count": 24
+          "count": 52
         },
         {
           "item": "minecraft:gold_ingot",
-          "count": 8
+          "count": 16
         },
         {
           "item": "minecraft:diamond",
-          "count": 1
+          "count": 3
         }
       ]
     },
@@ -224,7 +224,7 @@
       "cost": [
         {
           "item": "minecraft:iron_ingot",
-          "count": 42
+          "count": 52
         },
         {
           "item": "minecraft:gold_ingot",
@@ -248,15 +248,15 @@
       "cost": [
         {
           "item": "minecraft:iron_ingot",
-          "count": 28
+          "count": 53
         },
         {
           "item": "minecraft:gold_ingot",
-          "count": 10
+          "count": 17
         },
         {
           "item": "minecraft:diamond",
-          "count": 2
+          "count": 3
         }
       ]
     },
@@ -272,15 +272,15 @@
       "cost": [
         {
           "item": "minecraft:iron_ingot",
-          "count": 30
+          "count": 54
         },
         {
           "item": "minecraft:gold_ingot",
-          "count": 11
+          "count": 17
         },
         {
           "item": "minecraft:diamond",
-          "count": 2
+          "count": 3
         }
       ]
     },
@@ -296,15 +296,15 @@
       "cost": [
         {
           "item": "minecraft:iron_ingot",
-          "count": 32
+          "count": 55
         },
         {
           "item": "minecraft:gold_ingot",
-          "count": 12
+          "count": 17
         },
         {
           "item": "minecraft:diamond",
-          "count": 2
+          "count": 3
         }
       ]
     },
@@ -320,15 +320,15 @@
       "cost": [
         {
           "item": "minecraft:iron_ingot",
-          "count": 34
+          "count": 56
         },
         {
           "item": "minecraft:gold_ingot",
-          "count": 13
+          "count": 17
         },
         {
           "item": "minecraft:diamond",
-          "count": 2
+          "count": 3
         }
       ]
     },
@@ -344,7 +344,7 @@
       "cost": [
         {
           "item": "minecraft:iron_ingot",
-          "count": 52
+          "count": 56
         },
         {
           "item": "minecraft:gold_ingot",
@@ -372,15 +372,19 @@
       "cost": [
         {
           "item": "minecraft:iron_ingot",
-          "count": 38
+          "count": 57
         },
         {
           "item": "minecraft:gold_ingot",
-          "count": 15
+          "count": 22
         },
         {
           "item": "minecraft:diamond",
-          "count": 3
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:plan_ancien",
+          "count": 1
         }
       ]
     },
@@ -396,15 +400,19 @@
       "cost": [
         {
           "item": "minecraft:iron_ingot",
-          "count": 40
+          "count": 58
         },
         {
           "item": "minecraft:gold_ingot",
-          "count": 16
+          "count": 22
         },
         {
           "item": "minecraft:diamond",
-          "count": 3
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:plan_ancien",
+          "count": 1
         }
       ]
     },
@@ -420,15 +428,19 @@
       "cost": [
         {
           "item": "minecraft:iron_ingot",
-          "count": 42
+          "count": 59
         },
         {
           "item": "minecraft:gold_ingot",
-          "count": 17
+          "count": 22
         },
         {
           "item": "minecraft:diamond",
-          "count": 3
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:plan_ancien",
+          "count": 1
         }
       ]
     },
@@ -444,15 +456,19 @@
       "cost": [
         {
           "item": "minecraft:iron_ingot",
-          "count": 44
+          "count": 60
         },
         {
           "item": "minecraft:gold_ingot",
-          "count": 18
+          "count": 22
         },
         {
           "item": "minecraft:diamond",
-          "count": 3
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:plan_ancien",
+          "count": 1
         }
       ]
     },
@@ -480,6 +496,10 @@
         },
         {
           "item": "minecraft:netherite_scrap",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:plan_ancien",
           "count": 1
         }
       ]

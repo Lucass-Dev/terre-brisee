@@ -212,6 +212,163 @@
         {
           "item": "minecraft:diamond",
           "count": 2
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 26
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 32
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 32
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 33
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 32
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 34
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 32
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 35
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 32
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 36
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 32
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 37
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 32
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 38
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 32
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 39
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 32
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 40
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 32
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
         }
       ]
     },
@@ -221,6 +378,199 @@
         {
           "item": "minecraft:amethyst_shard",
           "count": 38
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 40
+        }
+      ]
+    },
+    {
+      "level": 21,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 40
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 38
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 8
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 22,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 41
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 38
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 8
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 23,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 41
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 38
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 9
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 24,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 42
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 38
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 9
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 25,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 43
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 38
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 9
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 26,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 43
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 38
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 10
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 27,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 44
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 38
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 10
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 28,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 45
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 38
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 10
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 29,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 46
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 38
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 10
         },
         {
           "item": "minecraft:diamond",
@@ -238,6 +588,203 @@
         {
           "item": "minecraft:diamond",
           "count": 2
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 46
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "level": 31,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 46
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 41
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 11
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 32,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 47
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 41
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 11
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 33,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 47
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 41
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 12
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 34,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 48
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 41
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 12
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 35,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 49
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 41
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 12
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 36,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 50
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 41
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 12
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 37,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 50
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 41
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 13
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 38,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 51
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 41
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 13
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 39,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 52
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 41
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 13
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
         }
       ]
     },
@@ -247,6 +794,239 @@
         {
           "item": "minecraft:amethyst_shard",
           "count": 44
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 52
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "level": 41,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 52
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 44
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 14
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 42,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 53
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 44
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 14
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 43,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 53
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 44
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 15
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 44,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 54
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 44
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 15
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 45,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 55
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 44
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 15
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 46,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 55
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 44
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 16
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 47,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 55
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 44
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 16
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 3
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 48,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 56
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 44
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 16
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 3
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 49,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 57
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 44
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 16
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 3
         },
         {
           "item": "minecraft:diamond",
@@ -264,6 +1044,279 @@
         {
           "item": "minecraft:diamond",
           "count": 3
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 57
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 16
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 51,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 57
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 47
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 17
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 3
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 8
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 52,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 58
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 47
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 17
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 3
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 8
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 53,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 58
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 47
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 18
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 3
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 9
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 54,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 59
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 47
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 18
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 3
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 9
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 55,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 60
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 47
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 18
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 3
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 9
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 56,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 60
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 47
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 18
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 10
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 57,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 60
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 47
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 19
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 10
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 58,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 61
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 47
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 19
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 10
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 59,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 62
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 47
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 19
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 10
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
         }
       ]
     },
@@ -273,6 +1326,319 @@
         {
           "item": "minecraft:amethyst_shard",
           "count": 50
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 62
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 19
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "level": 61,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 62
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 50
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 20
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 11
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 1
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 62,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 63
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 50
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 20
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 11
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 1
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 63,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 63
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 50
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 21
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 12
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 1
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 64,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 64
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 50
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 21
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 12
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 1
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 65,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 65
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 50
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 21
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 12
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 1
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 66,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 65
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 50
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 22
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 4
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 12
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 67,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 66
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 50
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 22
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 5
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 13
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 68,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 67
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 50
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 22
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 5
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 13
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 69,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 68
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 50
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 22
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 5
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 13
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 2
         },
         {
           "item": "minecraft:diamond",
@@ -290,6 +1656,323 @@
         {
           "item": "minecraft:diamond",
           "count": 4
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 68
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 22
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 5
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 13
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 71,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 68
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 53
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 23
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 5
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 14
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 72,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 69
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 53
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 23
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 5
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 14
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 73,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 69
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 53
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 24
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 5
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 15
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 74,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 70
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 53
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 24
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 5
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 15
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 75,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 71
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 53
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 24
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 5
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 15
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 76,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 71
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 53
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 24
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 6
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 16
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 2
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 77,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 72
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 53
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 25
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 6
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 16
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 3
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 78,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 73
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 53
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 25
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 6
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 16
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 3
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 79,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 74
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 53
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 25
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 6
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 16
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 3
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
         }
       ]
     },
@@ -299,6 +1982,359 @@
         {
           "item": "minecraft:amethyst_shard",
           "count": 56
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 74
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 25
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 6
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 16
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 81,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 74
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 56
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 26
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 6
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 17
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 3
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 8
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 82,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 75
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 56
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 26
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 6
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 17
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 3
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 8
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 83,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 75
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 56
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 27
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 6
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 18
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 3
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 9
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 84,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 76
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 56
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 27
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 6
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 18
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 3
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 9
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 85,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 76
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 56
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 27
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 6
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 18
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 3
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 10
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 86,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 77
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 56
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 28
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 6
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 18
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 4
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 10
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 87,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 78
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 56
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 28
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 7
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 19
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 4
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 10
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 88,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 78
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 56
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 28
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 7
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 19
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 4
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 11
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 89,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 79
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 56
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 28
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 7
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 19
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 4
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 11
         },
         {
           "item": "minecraft:diamond",
@@ -316,12 +2352,402 @@
         {
           "item": "minecraft:diamond",
           "count": 5
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 79
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 28
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 7
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 19
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 4
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "level": 91,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 80
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 59
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 29
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 7
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 20
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 4
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 12
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 92,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 81
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 59
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 29
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 7
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 20
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 4
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 12
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 93,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 81
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 59
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 30
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 7
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 21
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 4
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 13
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 94,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 82
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 59
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 30
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 7
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 21
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 4
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 13
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 95,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 82
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 59
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 30
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 7
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 21
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 4
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 14
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 96,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 83
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 59
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 30
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 8
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 22
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 4
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 14
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 97,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 84
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 59
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 31
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 8
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 22
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 5
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 14
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 98,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 84
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 59
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 31
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 8
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 22
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 5
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 15
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 99,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 85
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 59
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 31
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 8
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 22
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 5
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 15
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
         }
       ]
     },
     {
       "level": 100,
-      "cost": [],
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 86
+        },
+        {
+          "item": "minecraft:amethyst_shard",
+          "count": 59
+        },
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 31
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 8
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 22
+        },
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 5
+        },
+        {
+          "item": "minecraft:chorus_fruit",
+          "count": 15
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ],
       "all_shards": 1
     }
   ]

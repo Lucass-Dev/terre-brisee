@@ -33,6 +33,7 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Blocs de biome ajoutés en 1.4.0 : chaque biome personnalisé fournit un bloc à récolter, taillé en un bloc de construction demandé par les plans des bâtiments.
 - Livre d'aventure en 1.5.0 : chaque section s'ouvre avec le bâtiment qui lui correspond. Les sections encore fermées restent visibles et indiquent le bâtiment à terminer. L'atelier de taille, la maison des vocations et la tour des marées portent les sections qui n'avaient pas de bâtiment.
 - Mondes en 1.6.0 : six biomes nouveaux, douze créatures au modèle propre, donjons et gardiens reconnaissables, donjons d'éclat qui ne se dressent plus dans chaque parcelle, entrée scellée ouverte par une marque de gardien.
+- Matériaux en 1.7.0 : chaque niveau demande un peu plus que le précédent, avec des blocs accessibles à ce stade. Les blocs de biome n'entrent pas au premier niveau d'un bâtiment.
 - Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences, depuis le bouton Familiers du livre.
 - Agriculture avancée : aquaculture, champs irrigués, serres, cultures des dimensions, élevage saisonnier et transformation à la ferme, à la serre et à la taverne.
 - État sauvegardé avec le monde.
@@ -163,6 +164,10 @@ Les schémas sont gardés en mémoire sous leur forme compressée : une ressourc
 `tools/generate_mondes.py` produit les biomes secondaires, les créatures, la page du livre et les pièces de collection. Relancez-le seulement pour régénérer ce contenu : il redessine aussi les textures 16×16 des blocs.
 
 `tools/rework_dungeons.py` ajoute la façade et le couronnement des seize donjons d'éclat, sans déplacer l'entrée, le boss, les coffres ni les portes.
+
+### Extension 1.7.0
+
+`tools/progress_materials.py` remet la palette d'avant la 1.4.0, puis replace les blocs de biome seulement sur les parties ajoutées à un stade où le joueur peut les récolter. Un niveau suivant garde le bloc déjà demandé sur chaque position déjà bâtie. Le script relève aussi un coût de validation qui baissait d'un niveau au suivant. Relancez-le après `tools/generate_biome_blocks.py`, sinon les blocs de biome reviennent dès les premiers plans.
 
 ## Commandes d'administration
 
