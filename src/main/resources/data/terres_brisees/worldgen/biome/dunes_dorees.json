@@ -74,7 +74,8 @@
       "minecraft:underwater_magma",
       "minecraft:disk_sand",
       "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:disk_gravel",
+      "terres_brisees:depot_dunes_dorees"
     ],
     [],
     [
@@ -84,7 +85,8 @@
     [
       "minecraft:glow_lichen",
       "terres_brisees:arbre_jaune",
-      "terres_brisees:plantes_jaune"
+      "terres_brisees:plantes_jaune",
+      "terres_brisees:amas_dunes_dorees"
     ],
     [
       "minecraft:freeze_top_layer"

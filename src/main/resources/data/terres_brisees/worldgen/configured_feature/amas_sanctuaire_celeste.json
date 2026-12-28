@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block_blob",
+  "config": {
+    "state": {
+      "Name": "terres_brisees:marbre_celeste"
+    },
+    "can_place_on": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "minecraft:grass_block",
+        "minecraft:white_concrete",
+        "minecraft:calcite"
+      ]
+    }
+  }
+}

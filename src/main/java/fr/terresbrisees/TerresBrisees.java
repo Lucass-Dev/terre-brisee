@@ -89,6 +89,7 @@ public final class TerresBrisees {
     static {
         fr.terresbrisees.workshop.ExtensionItems.register(ITEMS, BLOCKS);
         fr.terresbrisees.expansion.ExpansionRegistry.register(ITEMS, BLOCKS, ENTITIES);
+        fr.terresbrisees.biome.BiomeBlocks.register(ITEMS, BLOCKS);
     }
 
     public TerresBrisees(IEventBus modBus) {
@@ -137,6 +138,7 @@ public final class TerresBrisees {
             event.accept(HELLS_PORTAL_ITEM.get());
             event.accept(fr.terresbrisees.workshop.ExtensionItems.SHARD_GLASS_ITEM.get());
             fr.terresbrisees.expansion.ExpansionRegistry.BLOCK_ITEMS.forEach(i -> event.accept(i.get()));
+            fr.terresbrisees.biome.BiomeBlocks.ITEMS.forEach(i -> event.accept(i.get()));
         }
     }
 

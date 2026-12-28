@@ -37,7 +37,8 @@
     [],
     [],
     [
-      "terres_brisees:or_celeste"
+      "terres_brisees:or_celeste",
+      "terres_brisees:depot_prairies_celestes"
     ],
     [],
     [],
@@ -45,7 +46,8 @@
       "minecraft:patch_grass_meadow",
       "minecraft:flower_meadow",
       "minecraft:trees_meadow",
-      "minecraft:wildflowers_meadow"
+      "minecraft:wildflowers_meadow",
+      "terres_brisees:amas_prairies_celestes"
     ],
     []
   ],

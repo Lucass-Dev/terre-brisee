@@ -2,7 +2,7 @@
   "type": "minecraft:block_blob",
   "config": {
     "state": {
-      "Name": "minecraft:mossy_cobblestone"
+      "Name": "terres_brisees:ecorce_automne"
     },
     "can_place_on": {
       "type": "minecraft:matching_blocks",

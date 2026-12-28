@@ -35,14 +35,16 @@
     [],
     [],
     [
-      "terres_brisees:or_celeste"
+      "terres_brisees:or_celeste",
+      "terres_brisees:depot_vergers_dores"
     ],
     [],
     [],
     [
       "minecraft:patch_grass_plain",
       "minecraft:flower_cherry",
-      "minecraft:trees_cherry"
+      "minecraft:trees_cherry",
+      "terres_brisees:amas_vergers_dores"
     ],
     []
   ],

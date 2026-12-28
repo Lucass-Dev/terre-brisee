@@ -74,7 +74,8 @@
       "minecraft:underwater_magma",
       "minecraft:disk_sand",
       "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:disk_gravel",
+      "terres_brisees:depot_toundra_gelee"
     ],
     [],
     [
@@ -83,7 +84,8 @@
     ],
     [
       "minecraft:glow_lichen",
-      "terres_brisees:arbre_bleu_clair"
+      "terres_brisees:arbre_bleu_clair",
+      "terres_brisees:amas_toundra_gelee"
     ],
     [
       "minecraft:freeze_top_layer"

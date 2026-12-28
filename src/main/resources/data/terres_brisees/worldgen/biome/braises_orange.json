@@ -48,7 +48,8 @@
     [],
     [
       "terres_brisees:braises_orange",
-      "terres_brisees:cristal_orange"
+      "terres_brisees:cristal_orange",
+      "terres_brisees:depot_braises_orange"
     ],
     [
       "minecraft:spring_open",
@@ -65,7 +66,9 @@
       "minecraft:ore_debris_small"
     ],
     [],
-    [],
+    [
+      "terres_brisees:amas_braises_orange"
+    ],
     []
   ],
   "spawn_costs": {},

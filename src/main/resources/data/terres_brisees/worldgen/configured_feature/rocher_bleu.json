@@ -2,7 +2,7 @@
   "type": "minecraft:block_blob",
   "config": {
     "state": {
-      "Name": "minecraft:blue_concrete"
+      "Name": "terres_brisees:pierre_azur"
     },
     "can_place_on": {
       "type": "minecraft:matching_blocks",

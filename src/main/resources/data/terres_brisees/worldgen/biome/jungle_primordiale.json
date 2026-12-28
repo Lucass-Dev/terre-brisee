@@ -74,7 +74,8 @@
       "minecraft:underwater_magma",
       "minecraft:disk_sand",
       "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:disk_gravel",
+      "terres_brisees:depot_jungle_primordiale"
     ],
     [],
     [
@@ -95,7 +96,8 @@
       "minecraft:vines",
       "minecraft:patch_melon",
       "terres_brisees:fougeres_primordiales",
-      "terres_brisees:lucioles_primordiales"
+      "terres_brisees:lucioles_primordiales",
+      "terres_brisees:amas_jungle_primordiale"
     ],
     [
       "minecraft:freeze_top_layer"

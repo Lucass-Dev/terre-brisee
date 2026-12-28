@@ -2,7 +2,7 @@
   "type": "minecraft:block_blob",
   "config": {
     "state": {
-      "Name": "minecraft:sandstone"
+      "Name": "terres_brisees:gres_dore"
     },
     "can_place_on": {
       "type": "minecraft:matching_blocks",

@@ -1,6 +1,8 @@
 {
   "values": [
     "terres_brisees:bassin_aquaculture",
-    "terres_brisees:mangeoire"
+    "terres_brisees:mangeoire",
+    "terres_brisees:ecorce_automne",
+    "terres_brisees:planche_automne"
   ]
 }

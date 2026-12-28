@@ -38,12 +38,14 @@
     [],
     [],
     [
-      "terres_brisees:or_celeste"
+      "terres_brisees:or_celeste",
+      "terres_brisees:depot_sanctuaire_celeste"
     ],
     [],
     [],
     [
-      "minecraft:flower_meadow"
+      "minecraft:flower_meadow",
+      "terres_brisees:amas_sanctuaire_celeste"
     ],
     []
   ],

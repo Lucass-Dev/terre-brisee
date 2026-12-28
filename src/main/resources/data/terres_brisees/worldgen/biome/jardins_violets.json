@@ -29,11 +29,14 @@
       "minecraft:end_gateway_return"
     ],
     [],
-    [],
+    [
+      "terres_brisees:depot_jardins_violets"
+    ],
     [],
     [],
     [
-      "minecraft:chorus_plant"
+      "minecraft:chorus_plant",
+      "terres_brisees:amas_jardins_violets"
     ],
     []
   ],

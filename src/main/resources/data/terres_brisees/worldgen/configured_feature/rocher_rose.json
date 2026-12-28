@@ -2,7 +2,7 @@
   "type": "minecraft:block_blob",
   "config": {
     "state": {
-      "Name": "minecraft:pink_terracotta"
+      "Name": "terres_brisees:terre_petales"
     },
     "can_place_on": {
       "type": "minecraft:matching_blocks",
