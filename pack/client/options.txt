@@ -1,0 +1,3 @@
+version:4790
+lang:fr_fr
+onboardAccessibility:false

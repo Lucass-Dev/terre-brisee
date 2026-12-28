@@ -1,11 +1,11 @@
 # Terres brisées
 
-Prototype du modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
+Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 
-## Contenu du prototype
+## Contenu
 
 - Livre d'aventure remis à la première connexion. `/terres_brisees livre` le rend s'il est perdu.
-- Mairie et Cœur du monde (niveaux 1 à 10), salle des coffres, forge, cartographe et tour d'alchimie (niveaux 1 et 2).
+- Mairie et Cœur du monde sur 100 niveaux, et salle des coffres, forge, cartographe, tour d'alchimie, ferme et musée sur 5 niveaux.
 - Chaque niveau de la mairie ouvre une quête qui débloque le palier correspondant du Cœur du monde. La mairie suivante demande le palier précédent du Cœur.
 - Quêtes partagées par tout le serveur, à accepter et suivre dans le livre. La salle des coffres et le cartographe s'obtiennent par une quête, la forge en portant un fourneau et la tour d'alchimie en fabriquant un chaudron.
 - Interface de progression ouverte par la mairie : niveau actuel, prochaine grande étape, prérequis manquants et tranches de 10 niveaux.
@@ -25,7 +25,19 @@ Prototype du modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.13
 - Éclats rouge, bleu, jaune, rose, bleu clair, marron, cyan, gris, magenta, vert clair et gris clair dans leurs propres biomes de la surface. Les 16 éclats sont jouables dans n'importe quel ordre.
 - La difficulté et le butin des boss augmentent avec le nombre d'autres couleurs d'éclats obtenues.
 - Activités secondaires dans l'onglet Activités du livre : factions représentées par des PNJ devant la mairie, métiers complémentaires, contrats de chasse et boss optionnels à invoquer.
+- Boss final après le palier 100 du Cœur, collections du musée, salles secrètes, succès serveur, pourcentage de complétion et fin secrète à 100 %.
 - État sauvegardé avec le monde.
+
+## Installation
+
+Le manuel d'installation est dans [`pack/manuel-installation.md`](pack/manuel-installation.md). Pour produire le pack client `.mrpack` et le paquet serveur :
+
+```sh
+./gradlew build
+pack/package.py build/pack
+```
+
+Les mods tiers sont seulement référencés : le lanceur du joueur et l'installeur du serveur les téléchargent depuis Modrinth.
 
 ## Développement
 

@@ -1,0 +1,12 @@
+motd=Terres bris\u00e9es
+gamemode=survival
+difficulty=normal
+online-mode=true
+white-list=true
+enforce-whitelist=true
+max-players=10
+server-port=25565
+view-distance=10
+simulation-distance=8
+spawn-protection=0
+allow-flight=true
