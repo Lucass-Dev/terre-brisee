@@ -1,0 +1,43 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "priority": 106,
+  "targets": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:forest",
+    "minecraft:flower_forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:pale_garden",
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:snowy_taiga",
+    "minecraft:snowy_plains",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:desert",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:bamboo_jungle",
+    "minecraft:meadow",
+    "minecraft:cherry_grove",
+    "minecraft:swamp",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_forest",
+    "minecraft:badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "replacement": "terres_brisees:bois_d_automne",
+  "parameters": {
+    "terres_brisees:regions_eclats": {
+      "min_inclusive": 0.3,
+      "max_inclusive": 0.3499
+    },
+    "terres_brisees:coeur_region": {
+      "max_inclusive": 0.8
+    }
+  }
+}

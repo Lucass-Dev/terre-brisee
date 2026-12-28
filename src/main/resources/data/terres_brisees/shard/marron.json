@@ -1,0 +1,137 @@
+{
+  "color": "marron",
+  "dimension": "minecraft:overworld",
+  "biome": "terres_brisees:bois_d_automne",
+  "advancement": "terres_brisees:eclats/marron",
+  "compass": {
+    "dimension_only": false,
+    "requires": {
+      "building": "terres_brisees:cartographe",
+      "level": 1
+    }
+  },
+  "dungeon": {
+    "template": "terres_brisees:donjon/marron",
+    "name": "dungeon.terres_brisees.marron",
+    "ground": 0,
+    "min_distance": 400,
+    "max_distance": 10000,
+    "entrance": [
+      10,
+      1,
+      36
+    ],
+    "boss_spawn": [
+      10,
+      1,
+      10
+    ],
+    "guards": [
+      {
+        "entity": "minecraft:zombie",
+        "pos": [
+          7,
+          1,
+          31
+        ],
+        "count": 2
+      },
+      {
+        "entity": "minecraft:skeleton",
+        "pos": [
+          13,
+          1,
+          31
+        ],
+        "count": 2
+      },
+      {
+        "entity": "minecraft:cave_spider",
+        "pos": [
+          10,
+          1,
+          23
+        ],
+        "count": 1
+      }
+    ],
+    "chests": [
+      {
+        "pos": [
+          5,
+          1,
+          28
+        ],
+        "loot_table": "terres_brisees:chests/donjon_marron"
+      },
+      {
+        "pos": [
+          15,
+          1,
+          34
+        ],
+        "loot_table": "terres_brisees:chests/donjon_marron"
+      },
+      {
+        "pos": [
+          17,
+          1,
+          22
+        ],
+        "loot_table": "terres_brisees:chests/donjon_marron_secret"
+      }
+    ],
+    "gates": [
+      {
+        "min": [
+          13,
+          1,
+          21
+        ],
+        "max": [
+          13,
+          3,
+          23
+        ],
+        "quest": "terres_brisees:eclat_marron"
+      }
+    ],
+    "reset_delay_seconds": 5,
+    "placement": {
+      "terrain": "surface",
+      "foundation": "minecraft:dirt",
+      "path": "minecraft:grass_block"
+    }
+  },
+  "boss": {
+    "name": "boss.terres_brisees.marron",
+    "model": "terres_brisees:gardien_marron",
+    "scale": 1.4,
+    "health": 170,
+    "damage": 7,
+    "speed": 0.24,
+    "armor": 8,
+    "scaling": {
+      "health": 0.12,
+      "damage": 0.06,
+      "loot_rolls": 0.5
+    },
+    "enrage_at": 0.5,
+    "slam": {
+      "interval": 120,
+      "radius": 5,
+      "damage": 8
+    },
+    "ability": {
+      "type": "pull",
+      "interval": 160,
+      "power": 8,
+      "radius": 10
+    },
+    "minion": "minecraft:zombie",
+    "minions": 2,
+    "on_hit_effect": "minecraft:mining_fatigue",
+    "shards": 1,
+    "loot_table": "terres_brisees:boss/marron"
+  }
+}

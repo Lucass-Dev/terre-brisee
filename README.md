@@ -22,7 +22,7 @@ Prototype du modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.13
 - Un éclat de n'importe quelle couleur et quatre éclats d'améthyste donnent huit cristaux du Cœur, posés dans le Cœur du monde à partir du palier 5 en quantités croissantes.
 - Dimensions du Paradis et des Enfers souterrains, accessibles par des portails à fabriquer, et Nether et End adaptés avec un nouveau biome chacun.
 - Éclats blanc (Paradis), noir (Enfers souterrains), orange (Nether) et violet (End), avec leurs donjons, leurs boss et des boussoles limitées à leur dimension.
-- Éclats rouge, bleu, jaune et rose dans leurs propres biomes de la surface.
+- Éclats rouge, bleu, jaune, rose, bleu clair, marron, cyan et gris dans leurs propres biomes de la surface.
 - La difficulté et le butin des boss augmentent avec le nombre d'autres couleurs d'éclats obtenues.
 - État sauvegardé avec le monde.
 

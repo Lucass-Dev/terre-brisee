@@ -1,0 +1,35 @@
+{
+  "title": "quest.terres_brisees.boussole_bleu_clair",
+  "description": "quest.terres_brisees.boussole_bleu_clair.description",
+  "category": "side",
+  "order": 148,
+  "requires": [
+    {
+      "building": "terres_brisees:cartographe",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:compass",
+      "count": 1
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:snowball",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:boussole_bleu_clair",
+      "count": 1
+    },
+    {
+      "type": "unlock_page",
+      "page": "terres_brisees:eclats"
+    }
+  ]
+}

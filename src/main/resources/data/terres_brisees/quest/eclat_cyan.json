@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.eclat_cyan",
+  "description": "quest.terres_brisees.eclat_cyan.description",
+  "category": "side",
+  "order": 153,
+  "after": [
+    "terres_brisees:boussole_cyan"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "terres_brisees:marais_turquoise"
+    },
+    {
+      "type": "defeat_boss",
+      "shard": "terres_brisees:cyan"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ]
+}

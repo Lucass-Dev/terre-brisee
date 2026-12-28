@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.eclat_marron",
+  "description": "quest.terres_brisees.eclat_marron.description",
+  "category": "side",
+  "order": 151,
+  "after": [
+    "terres_brisees:boussole_marron"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "terres_brisees:bois_d_automne"
+    },
+    {
+      "type": "defeat_boss",
+      "shard": "terres_brisees:marron"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ]
+}

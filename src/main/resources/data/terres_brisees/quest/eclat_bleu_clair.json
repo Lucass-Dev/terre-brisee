@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.eclat_bleu_clair",
+  "description": "quest.terres_brisees.eclat_bleu_clair.description",
+  "category": "side",
+  "order": 149,
+  "after": [
+    "terres_brisees:boussole_bleu_clair"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "terres_brisees:toundra_gelee"
+    },
+    {
+      "type": "defeat_boss",
+      "shard": "terres_brisees:bleu_clair"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ]
+}

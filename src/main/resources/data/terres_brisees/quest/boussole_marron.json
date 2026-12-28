@@ -1,0 +1,35 @@
+{
+  "title": "quest.terres_brisees.boussole_marron",
+  "description": "quest.terres_brisees.boussole_marron.description",
+  "category": "side",
+  "order": 150,
+  "requires": [
+    {
+      "building": "terres_brisees:cartographe",
+      "level": 1
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:compass",
+      "count": 1
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:brown_mushroom",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:boussole_marron",
+      "count": 1
+    },
+    {
+      "type": "unlock_page",
+      "page": "terres_brisees:eclats"
+    }
+  ]
+}
