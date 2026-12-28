@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.eclat_vert_clair",
+  "description": "quest.terres_brisees.eclat_vert_clair.description",
+  "category": "side",
+  "order": 159,
+  "after": [
+    "terres_brisees:boussole_vert_clair"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "terres_brisees:prairies_vives"
+    },
+    {
+      "type": "defeat_boss",
+      "shard": "terres_brisees:vert_clair"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ]
+}

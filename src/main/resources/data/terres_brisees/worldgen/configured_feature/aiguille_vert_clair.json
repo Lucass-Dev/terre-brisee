@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:spike",
+  "config": {
+    "state": {
+      "Name": "minecraft:lime_terracotta"
+    },
+    "can_place_on": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "minecraft:grass_block",
+        "minecraft:moss_block"
+      ]
+    },
+    "can_replace": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "minecraft:grass_block",
+        "minecraft:moss_block",
+        "minecraft:dirt",
+        "minecraft:dirt",
+        "minecraft:stone"
+      ]
+    }
+  }
+}

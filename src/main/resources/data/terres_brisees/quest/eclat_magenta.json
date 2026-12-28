@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.eclat_magenta",
+  "description": "quest.terres_brisees.eclat_magenta.description",
+  "category": "side",
+  "order": 157,
+  "after": [
+    "terres_brisees:boussole_magenta"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "terres_brisees:vallee_arcanique"
+    },
+    {
+      "type": "defeat_boss",
+      "shard": "terres_brisees:magenta"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ]
+}

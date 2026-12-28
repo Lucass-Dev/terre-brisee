@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:compass",
+    "minecraft:map",
+    "minecraft:lime_dye",
+    "minecraft:slime_ball"
+  ],
+  "result": {
+    "id": "terres_brisees:boussole_vert_clair"
+  }
+}

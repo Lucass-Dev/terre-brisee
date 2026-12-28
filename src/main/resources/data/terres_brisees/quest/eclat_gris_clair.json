@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.eclat_gris_clair",
+  "description": "quest.terres_brisees.eclat_gris_clair.description",
+  "category": "side",
+  "order": 161,
+  "after": [
+    "terres_brisees:boussole_gris_clair"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "terres_brisees:foret_blafarde"
+    },
+    {
+      "type": "defeat_boss",
+      "shard": "terres_brisees:gris_clair"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ]
+}

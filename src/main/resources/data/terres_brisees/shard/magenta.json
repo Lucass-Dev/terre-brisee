@@ -1,0 +1,137 @@
+{
+  "color": "magenta",
+  "dimension": "minecraft:overworld",
+  "biome": "terres_brisees:vallee_arcanique",
+  "advancement": "terres_brisees:eclats/magenta",
+  "compass": {
+    "dimension_only": false,
+    "requires": {
+      "building": "terres_brisees:cartographe",
+      "level": 1
+    }
+  },
+  "dungeon": {
+    "template": "terres_brisees:donjon/magenta",
+    "name": "dungeon.terres_brisees.magenta",
+    "ground": 0,
+    "min_distance": 400,
+    "max_distance": 10000,
+    "entrance": [
+      10,
+      1,
+      35
+    ],
+    "boss_spawn": [
+      10,
+      1,
+      10
+    ],
+    "guards": [
+      {
+        "entity": "minecraft:witch",
+        "pos": [
+          7,
+          1,
+          30
+        ],
+        "count": 1
+      },
+      {
+        "entity": "minecraft:evoker",
+        "pos": [
+          13,
+          1,
+          30
+        ],
+        "count": 1
+      },
+      {
+        "entity": "minecraft:skeleton",
+        "pos": [
+          10,
+          1,
+          23
+        ],
+        "count": 1
+      }
+    ],
+    "chests": [
+      {
+        "pos": [
+          6,
+          1,
+          27
+        ],
+        "loot_table": "terres_brisees:chests/donjon_magenta"
+      },
+      {
+        "pos": [
+          14,
+          1,
+          33
+        ],
+        "loot_table": "terres_brisees:chests/donjon_magenta"
+      },
+      {
+        "pos": [
+          17,
+          1,
+          22
+        ],
+        "loot_table": "terres_brisees:chests/donjon_magenta_secret"
+      }
+    ],
+    "gates": [
+      {
+        "min": [
+          13,
+          1,
+          21
+        ],
+        "max": [
+          13,
+          3,
+          23
+        ],
+        "quest": "terres_brisees:eclat_magenta"
+      }
+    ],
+    "reset_delay_seconds": 5,
+    "placement": {
+      "terrain": "surface",
+      "foundation": "minecraft:dirt",
+      "path": "minecraft:grass_block"
+    }
+  },
+  "boss": {
+    "name": "boss.terres_brisees.magenta",
+    "model": "terres_brisees:gardien_magenta",
+    "scale": 1.25,
+    "health": 140,
+    "damage": 7,
+    "speed": 0.28,
+    "armor": 5,
+    "scaling": {
+      "health": 0.12,
+      "damage": 0.06,
+      "loot_rolls": 0.5
+    },
+    "enrage_at": 0.5,
+    "slam": {
+      "interval": 140,
+      "radius": 5,
+      "damage": 7
+    },
+    "ability": {
+      "type": "summon",
+      "interval": 240,
+      "power": 1,
+      "radius": 0
+    },
+    "minion": "minecraft:skeleton",
+    "minions": 2,
+    "on_hit_effect": "minecraft:poison",
+    "shards": 1,
+    "loot_table": "terres_brisees:boss/magenta"
+  }
+}

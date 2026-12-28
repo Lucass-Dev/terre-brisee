@@ -114,7 +114,7 @@ SHARDS = [
          sky='#c050c0', fog='#e090e0', grass='#c050b8', leaves='#a040a0', water='#d050d0', temp=0.8, rain=True,
          music='lush_caves', particle=('witch', 0.006),
          ground=('grass_block', 'magenta_terracotta', 'dirt'),
-         tree=('fancy_oak', 'birch_log', 'birch_leaves', 1), rock='amethyst_block', spike='amethyst_block',
+         tree=('fancy_oak', 'birch_log', 'oak_leaves', 1), rock='amethyst_block', spike='amethyst_block',
          plants=['allium', 'pink_tulip'], mobs=['zombie', 'skeleton'], animals=['sheep', 'rabbit'],
          dungeon='Tour arcanique', style='tower',
          pal=('magenta_terracotta', 'purple_terracotta', 'polished_deepslate', 'amethyst_block', 'magenta_concrete', 'pearlescent_froglight', 'amethyst_block', 'magenta_concrete'),
