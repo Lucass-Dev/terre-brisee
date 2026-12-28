@@ -14,7 +14,7 @@ public final class ModNetwork {
     private ModNetwork() {}
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar r = event.registrar("3");
+        PayloadRegistrar r = event.registrar("4");
         r.playToClient(Payloads.Content.TYPE, Payloads.Content.CODEC);
         r.playToClient(Payloads.Sites.TYPE, Payloads.Sites.CODEC);
         r.playToClient(Payloads.StorageView.TYPE, Payloads.StorageView.CODEC);

@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "terres_brisees:cristal_du_coeur"
+    },
+    "title": {
+      "translate": "advancement.terres_brisees.eclats"
+    },
+    "description": {
+      "translate": "advancement.terres_brisees.eclats.description"
+    },
+    "background": "minecraft:gui/advancements/backgrounds/adventure",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "E": "#terres_brisees:eclats",
+    "A": "minecraft:amethyst_shard"
+  },
+  "pattern": [
+    " A ",
+    "AEA",
+    " A "
+  ],
+  "result": {
+    "id": "terres_brisees:cristal_du_coeur",
+    "count": 8
+  }
+}

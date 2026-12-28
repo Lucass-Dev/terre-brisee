@@ -86,6 +86,7 @@ public final class BuildingManager {
             TerresBrisees.LOGGER.info("Bâtiment restauré : {}", describe(site));
         }
         ProgressionManager.refresh();
+        fr.terresbrisees.shard.DungeonManager.start();
     }
 
     private static void onStopped(ServerStoppedEvent event) {
@@ -102,6 +103,7 @@ public final class BuildingManager {
         PacketDistributor.sendToAllPlayers(fullSites());
         syncStorage();
         ProgressionManager.refresh();
+        fr.terresbrisees.shard.DungeonManager.start();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             ProgressionManager.sync(p);
         }
@@ -168,6 +170,7 @@ public final class BuildingManager {
         PacketDistributor.sendToPlayer(player, storageView());
         syncRefunds(player);
         ProgressionManager.sync(player);
+        fr.terresbrisees.shard.DungeonManager.onLogin(player);
         if (state.bookRecipients.add(player.getUUID())) {
             state.setDirty();
             giveBook(player);
@@ -340,6 +343,11 @@ public final class BuildingManager {
                 error(player, "overlap", Component.translatable(other.definition.name()));
                 return false;
             }
+        }
+        var dungeon = fr.terresbrisees.shard.DungeonManager.intersecting(level.dimension(), box);
+        if (dungeon != null) {
+            error(player, "overlap", Component.translatable(dungeon.dungeon().name()));
+            return false;
         }
         return true;
     }

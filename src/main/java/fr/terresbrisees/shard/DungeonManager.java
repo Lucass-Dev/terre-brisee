@@ -1,0 +1,496 @@
+package fr.terresbrisees.shard;
+
+import fr.terresbrisees.TerresBrisees;
+import fr.terresbrisees.building.BuildingManager;
+import fr.terresbrisees.building.Site;
+import fr.terresbrisees.data.ContentLoader;
+import fr.terresbrisees.data.ShardDefinition;
+import fr.terresbrisees.progression.ProgressState;
+import fr.terresbrisees.progression.ProgressionManager;
+import fr.terresbrisees.shard.ShardState.Dungeon;
+import fr.terresbrisees.shard.ShardState.Status;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
+import net.minecraft.core.Vec3i;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/** Places the guaranteed dungeon of each shard, runs it and resets it after each victory. */
+public final class DungeonManager {
+    private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS
+            | Block.UPDATE_SKIP_BLOCK_ENTITY_SIDEEFFECTS | Block.UPDATE_SKIP_ON_PLACE;
+    private static int ticks;
+
+    private DungeonManager() {}
+
+    public static void register(IEventBus bus) {
+        bus.addListener(DungeonManager::onTick);
+    }
+
+    private static MinecraftServer server() {
+        return BuildingManager.server();
+    }
+
+    public static ShardState state() {
+        var w = BuildingManager.state();
+        return w == null ? null : w.shards;
+    }
+
+    private static void dirty() {
+        BuildingManager.state().setDirty();
+    }
+
+    public static ShardDefinition definition(Identifier id) {
+        return ContentLoader.get().shards().get(id);
+    }
+
+    public static ShardDefinition byColor(ShardColor color) {
+        for (ShardDefinition d : ContentLoader.get().shards().values()) {
+            if (d.color() == color) {
+                return d;
+            }
+        }
+        return null;
+    }
+
+    public static String tag(Identifier shard) {
+        return "terres_brisees.dungeon." + shard.getPath();
+    }
+
+    // ------------------------------------------------------------------ placement
+
+    public static void start() {
+        for (ShardDefinition def : ContentLoader.get().shards().values()) {
+            Dungeon existing = state().dungeons.get(def.id());
+            if (existing != null) {
+                TerresBrisees.LOGGER.info("Donjon restauré : {}", describe(existing));
+                continue;
+            }
+            ServerLevel level = server().getLevel(def.dimension());
+            StructureTemplate template = server().getStructureManager().get(def.dungeon().template()).orElse(null);
+            if (level == null || template == null) {
+                TerresBrisees.LOGGER.error("Donjon {} : dimension ou schéma introuvable", def.id());
+                continue;
+            }
+            BlockPos origin = locate(level, def, template.getSize());
+            if (origin == null) {
+                TerresBrisees.LOGGER.warn("Donjon {} : aucun emplacement trouvé dans le biome {}", def.id(), def.biome());
+                continue;
+            }
+            Dungeon d = new Dungeon(def.id(), def.dimension(), origin, Status.READY, false, 0);
+            state().dungeons.put(def.id(), d);
+            loadChunks(level, origin, template.getSize());
+            foundation(level, def, origin, template.getSize());
+            build(level, def, d, template);
+            dirty();
+            TerresBrisees.LOGGER.info("Donjon placé : {}", describe(d));
+        }
+    }
+
+    private static Holder<Biome> biomeAt(ChunkGenerator gen, RandomState rs, int x, int y, int z) {
+        return gen.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y), QuartPos.fromBlock(z), rs.sampler());
+    }
+
+    /** Finds a spot inside the shard's biome, preferring flat dry ground well inside it. */
+    private static BlockPos locate(ServerLevel level, ShardDefinition def, Vec3i size) {
+        ChunkGenerator gen = level.getChunkSource().getGenerator();
+        RandomState rs = level.getChunkSource().randomState();
+        if (gen.getBiomeSource().possibleBiomes().stream().noneMatch(h -> h.is(def.biome()))) {
+            return null;
+        }
+        BlockPos spawn = level.getRespawnData().pos();
+        ShardDefinition.Dungeon dd = def.dungeon();
+        int step = 96;
+        int probe = gen.getSeaLevel() + 16;
+        BlockPos fallback = null;
+        int tried = 0;
+        for (int r = dd.minDistance(); r <= dd.maxDistance(); r += step) {
+            int samples = Math.max(8, (int) (2 * Math.PI * r / step));
+            for (int i = 0; i < samples; i++) {
+                double a = 2 * Math.PI * i / samples;
+                int x = spawn.getX() + (int) (Math.cos(a) * r);
+                int z = spawn.getZ() + (int) (Math.sin(a) * r);
+                if (!biomeAt(gen, rs, x, probe, z).is(def.biome())) {
+                    continue;
+                }
+                int ox = x - size.getX() / 2, oz = z - size.getZ() / 2;
+                int[][] corners = {{ox, oz}, {ox + size.getX() - 1, oz}, {ox, oz + size.getZ() - 1}, {ox + size.getX() - 1, oz + size.getZ() - 1}};
+                boolean inside = true;
+                for (int[] c : corners) {
+                    inside &= biomeAt(gen, rs, c[0], probe, c[1]).is(def.biome());
+                }
+                if (!inside && fallback != null) {
+                    continue;
+                }
+                int y = gen.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, rs);
+                if (!biomeAt(gen, rs, x, y, z).is(def.biome())) {
+                    continue;
+                }
+                BlockPos origin = new BlockPos(ox, y - 1 - dd.ground(), oz);
+                if (overlaps(level, origin, size)) {
+                    continue;
+                }
+                if (fallback == null) {
+                    fallback = origin;
+                }
+                if (inside && suitable(level, gen, rs, def, x, z, y, corners)) {
+                    return origin;
+                }
+                if (++tried >= 24) {
+                    return fallback;
+                }
+            }
+        }
+        return fallback;
+    }
+
+    private static boolean suitable(ServerLevel level, ChunkGenerator gen, RandomState rs, ShardDefinition def, int x, int z, int y, int[][] corners) {
+        if (y <= gen.getSeaLevel() || gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, rs) < y) {
+            return false;
+        }
+        for (int[] c : corners) {
+            int h = gen.getBaseHeight(c[0], c[1], Heightmap.Types.OCEAN_FLOOR_WG, level, rs);
+            if (Math.abs(h - y) > 10 || !biomeAt(gen, rs, c[0], h, c[1]).is(def.biome())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean overlaps(ServerLevel level, BlockPos o, Vec3i s) {
+        BoundingBox box = new BoundingBox(o.getX(), o.getY(), o.getZ(), o.getX() + s.getX() - 1, o.getY() + s.getY() - 1, o.getZ() + s.getZ() - 1)
+                .inflatedBy(64);
+        for (Site site : BuildingManager.state().sites.values()) {
+            if (site.dimension == level.dimension() && site.bounds.intersects(box)) {
+                return true;
+            }
+        }
+        for (Dungeon d : state().dungeons.values()) {
+            if (d.dimension == level.dimension() && box.isInside(d.origin)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void loadChunks(ServerLevel level, BlockPos o, Vec3i s) {
+        for (int cx = o.getX() >> 4; cx <= (o.getX() + s.getX()) >> 4; cx++) {
+            for (int cz = o.getZ() >> 4; cz <= (o.getZ() + s.getZ()) >> 4; cz++) {
+                level.getChunk(cx, cz);
+            }
+        }
+    }
+
+    /** Fills the space under the dungeon and clears the terrain in front of its entrance. */
+    private static void foundation(ServerLevel level, ShardDefinition def, BlockPos o, Vec3i s) {
+        BlockState fill = Blocks.DIRT.defaultBlockState();
+        for (int x = 0; x < s.getX(); x++) {
+            for (int z = 0; z < s.getZ(); z++) {
+                BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(o.getX() + x, o.getY() - 1, o.getZ() + z);
+                for (int i = 0; i < 24 && level.getBlockState(p).canBeReplaced(); i++) {
+                    level.setBlock(p, fill, FLAGS);
+                    p.move(0, -1, 0);
+                }
+            }
+        }
+        BlockPos e = o.offset(def.dungeon().entrance());
+        for (int dz = 1; dz <= 6; dz++) {
+            for (int dx = -2; dx <= 2; dx++) {
+                BlockPos base = new BlockPos(e.getX() + dx, e.getY() - 1, o.getZ() + s.getZ() - 1 + dz);
+                if (level.getBlockState(base).canBeReplaced()) {
+                    level.setBlock(base, Blocks.GRASS_BLOCK.defaultBlockState(), FLAGS);
+                }
+                for (int dy = 1; dy <= 5; dy++) {
+                    level.setBlock(base.above(dy), Blocks.AIR.defaultBlockState(), FLAGS);
+                }
+            }
+        }
+    }
+
+    private static void build(ServerLevel level, ShardDefinition def, Dungeon d, StructureTemplate template) {
+        Vec3i s = template.getSize();
+        BlockPos o = d.origin;
+        // Empty containers first so that restoring the template drops nothing.
+        for (BlockPos p : BlockPos.betweenClosed(o, o.offset(s.getX() - 1, s.getY() - 1, s.getZ() - 1))) {
+            if (level.getBlockEntity(p) != null) {
+                level.setBlock(p, Blocks.AIR.defaultBlockState(), FLAGS);
+            }
+        }
+        StructurePlaceSettings settings = new StructurePlaceSettings().setIgnoreEntities(true).setKnownShape(true)
+                .setLiquidSettings(net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings.IGNORE_WATERLOGGING);
+        template.placeInWorld(level, o, o, settings, level.getRandom(), FLAGS);
+        for (ShardDefinition.Chest c : def.dungeon().chests()) {
+            if (level.getBlockEntity(o.offset(c.pos())) instanceof RandomizableContainer rc) {
+                rc.setLootTable(ResourceKey.create(Registries.LOOT_TABLE, c.lootTable()), level.getRandom().nextLong());
+            }
+        }
+        openGates(level, def, d);
+    }
+
+    private static void openGates(ServerLevel level, ShardDefinition def, Dungeon d) {
+        for (ShardDefinition.Gate g : def.dungeon().gates()) {
+            ProgressState.Quest q = BuildingManager.state().progress.quests.get(g.quest());
+            if (q == null || q.status != ProgressState.Status.DONE) {
+                continue;
+            }
+            for (BlockPos p : BlockPos.betweenClosed(d.origin.offset(g.min()), d.origin.offset(g.max()))) {
+                if (!level.getBlockState(p).isAir()) {
+                    level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                }
+            }
+        }
+    }
+
+    public static BoundingBox bounds(ShardDefinition def, Dungeon d) {
+        Vec3i s = server().getStructureManager().get(def.dungeon().template()).map(StructureTemplate::getSize).orElse(new Vec3i(1, 1, 1));
+        return new BoundingBox(d.origin.getX(), d.origin.getY(), d.origin.getZ(),
+                d.origin.getX() + s.getX() - 1, d.origin.getY() + s.getY() - 1, d.origin.getZ() + s.getZ() - 1);
+    }
+
+    public static GlobalPos target(ShardDefinition def) {
+        Dungeon d = state() == null ? null : state().dungeons.get(def.id());
+        return d == null ? null : GlobalPos.of(d.dimension, d.origin.offset(def.dungeon().entrance()));
+    }
+
+    // ------------------------------------------------------------------ lifecycle
+
+    private static void onTick(ServerTickEvent.Post event) {
+        if (state() == null || ++ticks % 20 != 0) {
+            return;
+        }
+        for (Dungeon d : state().dungeons.values()) {
+            ShardDefinition def = definition(d.shard);
+            ServerLevel level = server().getLevel(d.dimension);
+            if (def == null || level == null) {
+                continue;
+            }
+            BoundingBox box = bounds(def, d);
+            BoundingBox near = box.inflatedBy(8);
+            boolean inside = false, nearby = false;
+            for (ServerPlayer p : level.players()) {
+                if (p.isSpectator()) {
+                    continue;
+                }
+                if (near.isInside(p.blockPosition())) {
+                    inside = true;
+                }
+                if (p.blockPosition().distSqr(box.getCenter()) < 64 * 64) {
+                    nearby = true;
+                }
+            }
+            BlockPos bossPos = d.origin.offset(def.dungeon().bossSpawn());
+            boolean loaded = level.areEntitiesLoaded(ChunkPos.pack(bossPos)) && level.isPositionEntityTicking(bossPos);
+            if (loaded) {
+                openGates(level, def, d);
+            }
+            if (d.status == Status.CLEARED) {
+                d.emptySeconds = inside ? 0 : d.emptySeconds + 1;
+                if (d.emptySeconds >= def.dungeon().resetDelaySeconds()) {
+                    reset(def, d);
+                }
+                continue;
+            }
+            if (!loaded) {
+                continue;
+            }
+            if (!d.populated && nearby) {
+                populate(level, def, d);
+            } else if (d.populated && nearby && boss(level, def, d) == null) {
+                spawnBoss(level, def, d);
+            }
+        }
+    }
+
+    private static ShardBoss boss(ServerLevel level, ShardDefinition def, Dungeon d) {
+        AABB area = AABB.of(bounds(def, d)).inflate(32);
+        List<ShardBoss> found = level.getEntitiesOfClass(ShardBoss.class, area, b -> b.isAlive() && def.id().equals(b.shard()));
+        return found.isEmpty() ? null : found.getFirst();
+    }
+
+    private static void populate(ServerLevel level, ShardDefinition def, Dungeon d) {
+        clearMobs(level, def, d);
+        for (ShardDefinition.Spawn g : def.dungeon().guards()) {
+            for (int i = 0; i < g.count(); i++) {
+                spawnMob(level, def, g.entity(), d.origin.offset(g.pos()));
+            }
+        }
+        spawnBoss(level, def, d);
+        d.populated = true;
+        dirty();
+    }
+
+    public static Mob spawnMob(ServerLevel level, ShardDefinition def, Identifier type, BlockPos pos) {
+        Entity e = BuiltInRegistries.ENTITY_TYPE.getValue(type).create(level, EntitySpawnReason.STRUCTURE);
+        if (!(e instanceof Mob mob)) {
+            return null;
+        }
+        mob.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, level.getRandom().nextFloat() * 360, 0);
+        net.neoforged.neoforge.event.EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.STRUCTURE, null);
+        mob.setPersistenceRequired();
+        mob.addTag(tag(def.id()));
+        level.addFreshEntity(mob);
+        return mob;
+    }
+
+    private static void spawnBoss(ServerLevel level, ShardDefinition def, Dungeon d) {
+        ShardBoss boss = TerresBrisees.SHARD_BOSS.get().create(level, EntitySpawnReason.STRUCTURE);
+        if (boss == null) {
+            return;
+        }
+        BlockPos pos = d.origin.offset(def.dungeon().bossSpawn());
+        boss.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
+        int others = otherColors(def);
+        boss.setup(def, others);
+        boss.addTag(tag(def.id()));
+        level.addFreshEntity(boss);
+        TerresBrisees.LOGGER.info("Boss apparu : {} ({} PV, {} autre(s) couleur(s) obtenue(s))", def.id(), (int) boss.getMaxHealth(), others);
+    }
+
+    /** Colors obtained besides this one, so that replaying a dungeon never raises its own difficulty. */
+    private static int otherColors(ShardDefinition def) {
+        var o = state().obtained;
+        return o.size() - (o.contains(def.id()) ? 1 : 0);
+    }
+
+    private static void clearMobs(ServerLevel level, ShardDefinition def, Dungeon d) {
+        String tag = tag(def.id());
+        for (Mob m : level.getEntitiesOfClass(Mob.class, AABB.of(bounds(def, d)).inflate(48), m -> m.entityTags().contains(tag))) {
+            m.discard();
+        }
+    }
+
+    public static void reset(ShardDefinition def, Dungeon d) {
+        ServerLevel level = server().getLevel(d.dimension);
+        StructureTemplate template = server().getStructureManager().get(def.dungeon().template()).orElse(null);
+        if (level == null || template == null) {
+            return;
+        }
+        loadChunks(level, d.origin, template.getSize());
+        clearMobs(level, def, d);
+        build(level, def, d, template);
+        d.status = Status.READY;
+        d.populated = false;
+        d.emptySeconds = 0;
+        dirty();
+        TerresBrisees.LOGGER.info("Donjon réinitialisé : {}", describe(d));
+    }
+
+    // ------------------------------------------------------------------ victory
+
+    public static void onBossDefeated(ServerLevel level, ShardBoss boss, ShardDefinition def) {
+        ShardState s = state();
+        if (s == null) {
+            return;
+        }
+        int colors = otherColors(def);
+        ItemEntity drop = boss.spawnAtLocation(level, new ItemStack(TerresBrisees.shard(def.color()), def.boss().shards()));
+        if (drop != null) {
+            drop.setUnlimitedLifetime();
+            drop.setGlowingTag(true);
+        }
+        if (def.boss().lootTable() != null) {
+            LootTable table = server().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, def.boss().lootTable()));
+            LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, boss.position())
+                    .create(LootContextParamSets.CHEST);
+            int rolls = 1 + (int) Math.floor(colors * def.boss().scaling().lootRolls());
+            for (int i = 0; i < rolls; i++) {
+                table.getRandomItems(params, stack -> boss.spawnAtLocation(level, stack));
+            }
+        }
+        int wins = s.victories.merge(def.id(), 1, Integer::sum);
+        Dungeon d = s.dungeons.get(def.id());
+        if (d != null) {
+            d.status = Status.CLEARED;
+            d.runs++;
+            d.emptySeconds = 0;
+        }
+        TerresBrisees.LOGGER.info("Boss vaincu : {} (victoire n°{}), éclat lâché x{}", def.id(), wins, def.boss().shards());
+        server().getPlayerList().broadcastSystemMessage(Component.translatable("message.terres_brisees.boss_defeated",
+                Component.translatable(def.boss().name())).withStyle(ChatFormatting.GOLD), false);
+        if (s.obtained.add(def.id())) {
+            TerresBrisees.LOGGER.info("Succès d'éclat obtenu : {}", def.advancement());
+            for (ServerPlayer p : server().getPlayerList().getPlayers()) {
+                grant(p, def);
+            }
+        }
+        dirty();
+        ProgressionManager.onBossDefeated(def.id(), boss.getKillCredit() instanceof ServerPlayer p ? p : null);
+        ProgressionManager.syncAll();
+    }
+
+    public static void onLogin(ServerPlayer player) {
+        for (Identifier id : state().obtained) {
+            ShardDefinition def = definition(id);
+            if (def != null) {
+                grant(player, def);
+            }
+        }
+    }
+
+    private static void grant(ServerPlayer player, ShardDefinition def) {
+        AdvancementHolder adv = server().getAdvancements().get(def.advancement());
+        if (adv == null) {
+            return;
+        }
+        var progress = player.getAdvancements().getOrStartProgress(adv);
+        List<String> remaining = new ArrayList<>();
+        progress.getRemainingCriteria().forEach(remaining::add);
+        for (String c : remaining) {
+            player.getAdvancements().award(adv, c);
+        }
+    }
+
+    public static String describe(Dungeon d) {
+        ShardDefinition def = definition(d.shard);
+        BlockPos entrance = def == null ? d.origin : d.origin.offset(def.dungeon().entrance());
+        return d.shard + " [" + (d.status == Status.READY ? "prêt" : "terminé, en attente de réinitialisation") + "] en "
+                + entrance.toShortString() + " (" + d.dimension.identifier() + "), " + d.runs + " victoire(s)";
+    }
+
+    public static ShardDefinition intersecting(ResourceKey<Level> dimension, BoundingBox box) {
+        for (Dungeon d : state().dungeons.values()) {
+            ShardDefinition def = definition(d.shard);
+            if (def != null && d.dimension == dimension && bounds(def, d).intersects(box)) {
+                return def;
+            }
+        }
+        return null;
+    }
+}

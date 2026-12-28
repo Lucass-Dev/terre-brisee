@@ -53,6 +53,33 @@ public final class ModCommands {
                     reply(ctx.getSource(), "comforts", ProgressionManager.comfortsText());
                     return 1;
                 }))
+                .then(Commands.literal("eclats").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
+                    var s = BuildingManager.state().shards;
+                    String got = s.obtained.stream().map(id -> id.getPath() + " (" + s.victories.getOrDefault(id, 0) + ")")
+                            .collect(java.util.stream.Collectors.joining(", "));
+                    reply(ctx.getSource(), "shards", s.obtained.size(), got.isEmpty() ? "aucun" : got);
+                    for (var d : s.dungeons.values()) {
+                        ctx.getSource().sendSuccess(() -> Component.literal(fr.terresbrisees.shard.DungeonManager.describe(d)), false);
+                    }
+                    return s.obtained.size();
+                }))
+                .then(Commands.literal("reinitialiser_donjon").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("eclat", IdentifierArgument.id())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggestResource(ContentLoader.get().shards().keySet(), b))
+                                .executes(ctx -> {
+                                    Identifier id = IdentifierArgument.getId(ctx, "eclat");
+                                    if (!ContentLoader.get().shards().containsKey(id) && id.getNamespace().equals(Identifier.DEFAULT_NAMESPACE)) {
+                                        id = TerresBrisees.id(id.getPath());
+                                    }
+                                    var def = ContentLoader.get().shards().get(id);
+                                    var d = BuildingManager.state().shards.dungeons.get(id);
+                                    if (def == null || d == null) {
+                                        return fail(ctx.getSource(), "unknown_shard", id.toString());
+                                    }
+                                    fr.terresbrisees.shard.DungeonManager.reset(def, d);
+                                    ctx.getSource().sendSuccess(() -> Component.literal(fr.terresbrisees.shard.DungeonManager.describe(d)), false);
+                                    return 1;
+                                })))
                 .then(Commands.literal("terminer_quete").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("quete", IdentifierArgument.id())
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggestResource(ContentLoader.get().quests().keySet(), b))

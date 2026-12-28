@@ -1,0 +1,27 @@
+{
+  "title": "quest.terres_brisees.eclat_vert",
+  "description": "quest.terres_brisees.eclat_vert.description",
+  "category": "side",
+  "order": 111,
+  "after": [
+    "terres_brisees:boussole_vert"
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "visit_biome",
+      "biome": "terres_brisees:jungle_primordiale"
+    },
+    {
+      "type": "defeat_boss",
+      "shard": "terres_brisees:vert"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ]
+}

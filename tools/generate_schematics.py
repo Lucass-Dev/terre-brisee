@@ -18,7 +18,7 @@ blocks = {}
 
 
 def put(x, y, z, name, **props):
-    blocks[(x, y, z)] = ("minecraft:" + name, tuple(sorted(props.items())))
+    blocks[(x, y, z)] = (name if ":" in name else "minecraft:" + name, tuple(sorted(props.items())))
 
 
 def stairs(x, y, z, name, facing, half="bottom"):
@@ -408,33 +408,44 @@ step()
 disc(1, 1, "polished_andesite")
 put(C, 2, C, "amethyst_block")
 step()
-# 5 : marches
+K = "terres_brisees:cristal_du_coeur"
+
+
+def crystals(points):
+    for x, y, z in points:
+        put(C + x, y, C + z, K)
+
+
+# 5 : marches (2 cristaux)
 for i in range(-1, 2):
     stairs(C + i, 0, C + 6, "stone_brick_stairs", "north")
     stairs(C + i, 0, C - 6, "stone_brick_stairs", "south")
     stairs(C + 6, 0, C + i, "stone_brick_stairs", "west")
     stairs(C - 6, 0, C + i, "stone_brick_stairs", "east")
+crystals([(0, 1, 4), (0, 1, -4)])
 step()
-# 6 : arches
+# 6 : arches (3 cristaux)
 ring(4, 5, "stone_bricks")
+crystals([(0, 5, 4), (0, 5, -4), (4, 5, 0)])
 step()
-# 7 : colonnes intérieures
+# 7 : colonnes intérieures (4 cristaux)
 for dx, dz in ((-2, -2), (2, -2), (-2, 2), (2, 2)):
     for y in range(1, 7):
         put(C + dx, y, C + dz, "waxed_copper_block")
+crystals([(dx, 6, dz) for dx in (-2, 2) for dz in (-2, 2)])
 step()
-# 8 : couronne
+# 8 : couronne (6 cristaux)
 ring(2, 7, "waxed_cut_copper")
+crystals([(-2, 7, -2), (2, 7, -2), (-2, 7, 2), (2, 7, 2), (0, 7, -2), (0, 7, 2)])
 step()
-# 9 : cristal
-for y in range(3, 7):
-    put(C, y, C, "amethyst_block")
+# 9 : cristal (8 cristaux)
+crystals([(0, y, 0) for y in range(3, 7)] + [(1, 4, 0), (-1, 4, 0), (0, 4, 1), (0, 4, -1)])
 step()
-# 10 : sommet
+# 10 : sommet (10 cristaux)
 disc(1, 8, "waxed_cut_copper")
 for dx, dz in ((-2, 0), (2, 0), (0, -2), (0, 2)):
     put(C + dx, 8, C + dz, "waxed_cut_copper")
-put(C, 9, C, "glowstone")
+crystals([(dx, 8, dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1)] + [(0, 9, 0)])
 put(C, 10, C, "waxed_lightning_rod", facing="up", powered="false", waterlogged="false")
 step()
 write("coeur/etape_1", (17, 24, 17))
@@ -531,3 +542,98 @@ for x in range(1, 6):
                 put(x, y, z, "glass" if (x == 3 or z == 3) and y == 6 else "mossy_stone_bricks")
         put(x, 7, z, "spruce_slab", type="bottom", waterlogged="false")
 write("tour_alchimie/niveau_2", (7, 10, 7))
+
+
+# Donjon de l'éclat vert : un temple envahi par la végétation. L'entrée est au sud (z maximal).
+import random
+rng = random.Random(7)
+DX, DY, DZ = 25, 14, 37
+blocks.clear()
+for x in range(DX):
+    for y in range(DY):
+        for z in range(DZ):
+            put(x, y, z, "air")
+
+
+def stone():
+    r = rng.random()
+    return "mossy_stone_bricks" if r < 0.55 else "cracked_stone_bricks" if r < 0.7 else "stone_bricks"
+
+
+def box(x0, y0, z0, x1, y1, z1, name):
+    for x in range(x0, x1 + 1):
+        for y in range(y0, y1 + 1):
+            for z in range(z0, z1 + 1):
+                put(x, y, z, name() if callable(name) else name)
+
+
+def room(x0, z0, x1, z1, h):
+    box(x0, 0, z0, x1, h, z1, stone)
+    box(x0 + 1, 1, z0 + 1, x1 - 1, h - 1, z1 - 1, "air")
+    for x in range(x0 + 1, x1):
+        for z in range(z0 + 1, z1):
+            if rng.random() < 0.25:
+                put(x, 0, z, "moss_block")
+
+
+# Arène du boss, couloir, antichambre et entrée.
+room(0, 0, 24, 20, 10)
+room(9, 20, 15, 26, 5)
+room(5, 26, 19, 34, 6)
+box(11, 1, 20, 13, 4, 20, "air")
+box(11, 1, 26, 13, 4, 26, "air")
+box(11, 1, 34, 13, 3, 34, "air")
+box(10, 0, 35, 14, 0, 36, "mossy_cobblestone")
+for x in (10, 14):
+    box(x, 1, 35, x, 4, 35, "chiseled_stone_bricks")
+    put(x, 5, 35, "lantern", hanging="false", waterlogged="false")
+box(11, 4, 35, 13, 4, 35, "mossy_stone_bricks")
+
+# Piliers et éclairage de l'arène.
+for x, z in ((4, 4), (20, 4), (4, 16), (20, 16)):
+    box(x, 1, z, x, 9, z, "mossy_stone_bricks")
+    put(x, 4, z, "verdant_froglight", axis="y")
+for x in range(3, 22, 3):
+    put(x, 6, 0, "green_stained_glass")
+    put(x, 7, 0, "green_stained_glass")
+for z in range(3, 18, 3):
+    for x in (0, 24):
+        put(x, 6, z, "green_stained_glass")
+        put(x, 7, z, "green_stained_glass")
+for x in range(4, 21, 4):
+    for z in range(3, 19, 5):
+        put(x, 10, z, "verdant_froglight", axis="y")
+for dx in range(-2, 3):
+    for dz in range(-2, 3):
+        if abs(dx) + abs(dz) <= 3:
+            put(12 + dx, 0, 10 + dz, "emerald_block" if dx == 0 and dz == 0 else "mossy_cobblestone")
+
+# Toit végétal.
+for x in range(0, 25):
+    for z in range(0, 21):
+        if rng.random() < 0.3:
+            put(x, 11, z, "jungle_leaves", distance="1", persistent="true", waterlogged="false")
+for x, z in ((0, 0), (24, 0), (0, 20), (24, 20)):
+    box(x, 11, z, x, 12, z, "mossy_stone_bricks")
+    put(x, 13, z, "verdant_froglight", axis="y")
+
+# Antichambre.
+for x, z in ((7, 28), (17, 28), (7, 32), (17, 32)):
+    put(x, 6, z, "verdant_froglight", axis="y")
+put(12, 5, 23, "verdant_froglight", axis="y")
+put(6, 1, 27, "chest", facing="east", type="single", waterlogged="false")
+put(18, 1, 33, "chest", facing="west", type="single", waterlogged="false")
+
+# Salle secrète à l'ouest du couloir, fermée par une porte scellée.
+room(4, 21, 9, 25, 4)
+box(9, 1, 22, 9, 3, 24, "chiseled_stone_bricks")
+put(5, 1, 23, "chest", facing="east", type="single", waterlogged="false")
+put(6, 4, 23, "verdant_froglight", axis="y")
+for x in range(DX):
+    for z in range(DZ):
+        if blocks[(x, 0, z)][0] == "minecraft:air":
+            if rng.random() < 0.4:
+                put(x, 0, z, "moss_block")
+            else:
+                put(x, 0, z, "grass_block", snowy="false")
+write("donjon/vert", (DX, DY, DZ))

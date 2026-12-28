@@ -515,7 +515,11 @@ public class BookScreen extends BaseScreen {
         return switch (o.kind()) {
             case COLLECT -> t("objective.collect", o.count(), new ItemStack(BuiltInRegistries.ITEM.getValue(o.id())).getHoverName());
             case KILL -> t("objective.kill", o.count(), BuiltInRegistries.ENTITY_TYPE.getValue(o.id()).getDescription());
-            case DEFEAT_BOSS -> t("objective.defeat_boss", BuiltInRegistries.ENTITY_TYPE.getValue(o.id()).getDescription());
+            case DEFEAT_BOSS -> {
+                var shard = ClientState.content.shards().get(o.id());
+                yield t("objective.defeat_boss", shard != null ? Component.translatable(shard.boss().name())
+                        : BuiltInRegistries.ENTITY_TYPE.getValue(o.id()).getDescription());
+            }
             case VISIT_BIOME -> t("objective.visit_biome", place("biome", o));
             case FIND_STRUCTURE -> t("objective.find_structure", place("structure", o));
             case BUILD -> t("objective.build", ClientState.name(o.id()), o.count());
@@ -561,6 +565,7 @@ public class BookScreen extends BaseScreen {
         int percent = total == 0 ? 0 : done * 100 / total;
         g.text(font, t("progress_total", percent, questsDone), x, y, Theme.TEXT, false);
         Theme.progress(g, x, y + 11, w, 4, done, total);
+        drawShards(g, x + w, y);
 
         int top = y + 22;
         int tw = (w - 4 * (tracks.size() - 1)) / tracks.size();
@@ -684,6 +689,34 @@ public class BookScreen extends BaseScreen {
                 break;
             }
             cy = drawComfort(g, cd, dx, cy, dw) + 2;
+        }
+    }
+
+    /** The 16 shard colors, filled once their achievement is obtained. */
+    private void drawShards(GuiGraphicsExtractor g, int right, int y) {
+        var colors = fr.terresbrisees.shard.ShardColor.values();
+        int sx = right - colors.length * 9;
+        Component label = t("shards_count", ClientState.progress.shards().size(), colors.length);
+        g.text(font, label, sx - font.width(label) - 4, y, Theme.MUTED, false);
+        for (int i = 0; i < colors.length; i++) {
+            var color = colors[i];
+            int cx = sx + i * 9;
+            var def = ClientState.content.shards().values().stream().filter(s -> s.color() == color).findFirst().orElse(null);
+            Integer wins = def == null ? null : ClientState.progress.shards().get(def.id());
+            g.fill(cx, y, cx + 8, y + 8, wins != null ? 0xFF000000 | color.rgb : Theme.PANEL);
+            g.outline(cx, y, 8, 8, 0xFF000000 | color.rgb);
+            if (hovered(cx, y, 8, 8)) {
+                MutableComponent tip = new ItemStack(fr.terresbrisees.TerresBrisees.shard(color)).getHoverName().copy().append("\n");
+                if (def == null) {
+                    tip.append(t("shard_unknown"));
+                } else {
+                    Identifier b = def.biome();
+                    tip.append(Component.translatable("biome." + b.getNamespace() + "." + b.getPath())).append("\n")
+                            .append(Component.translatable(def.dungeon().name())).append("\n")
+                            .append(wins != null ? t("shard_obtained", wins) : t("shard_missing"));
+                }
+                g.setTooltipForNextFrame(font, font.split(tip, 200), mouseX, mouseY);
+            }
         }
     }
 

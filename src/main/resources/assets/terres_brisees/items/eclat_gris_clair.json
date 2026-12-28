@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "terres_brisees:item/eclat",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -4934482
+      }
+    ]
+  }
+}

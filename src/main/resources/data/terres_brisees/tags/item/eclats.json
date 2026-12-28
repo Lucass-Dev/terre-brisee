@@ -1,1 +1,20 @@
-{ "values": [] }
+{
+  "values": [
+    "terres_brisees:eclat_blanc",
+    "terres_brisees:eclat_orange",
+    "terres_brisees:eclat_magenta",
+    "terres_brisees:eclat_bleu_clair",
+    "terres_brisees:eclat_jaune",
+    "terres_brisees:eclat_vert_clair",
+    "terres_brisees:eclat_rose",
+    "terres_brisees:eclat_gris",
+    "terres_brisees:eclat_gris_clair",
+    "terres_brisees:eclat_cyan",
+    "terres_brisees:eclat_violet",
+    "terres_brisees:eclat_bleu",
+    "terres_brisees:eclat_marron",
+    "terres_brisees:eclat_vert",
+    "terres_brisees:eclat_rouge",
+    "terres_brisees:eclat_noir"
+  ]
+}

@@ -8,7 +8,23 @@ import fr.terresbrisees.command.ModCommands;
 import fr.terresbrisees.data.ContentLoader;
 import fr.terresbrisees.data.ExternalDataPack;
 import fr.terresbrisees.network.ModNetwork;
+import fr.terresbrisees.shard.DungeonManager;
+import fr.terresbrisees.shard.ShardBoss;
+import fr.terresbrisees.shard.ShardColor;
+import fr.terresbrisees.shard.ShardCompassItem;
+import java.util.EnumMap;
+import java.util.Map;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -28,8 +44,36 @@ public final class TerresBrisees {
     public static final DeferredItem<Item> ADVENTURE_BOOK =
             ITEMS.registerItem("livre_aventure", AdventureBookItem::new, p -> p.stacksTo(1));
 
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MOD_ID);
+    private static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(MOD_ID);
+
+    public static final Map<ShardColor, DeferredItem<Item>> SHARDS = new EnumMap<>(ShardColor.class);
+    public static final Map<ShardColor, DeferredItem<Item>> COMPASSES = new EnumMap<>(ShardColor.class);
+
+    static {
+        for (ShardColor c : ShardColor.values()) {
+            SHARDS.put(c, ITEMS.registerSimpleItem("eclat_" + c.id(), p -> p.rarity(Rarity.EPIC).fireResistant()));
+            COMPASSES.put(c, ITEMS.registerItem("boussole_" + c.id(), p -> new ShardCompassItem(c, p),
+                    p -> p.stacksTo(1).rarity(Rarity.RARE)));
+        }
+    }
+
+    public static final DeferredBlock<Block> HEART_CRYSTAL = BLOCKS.registerSimpleBlock("cristal_du_coeur",
+            p -> p.mapColor(MapColor.COLOR_PURPLE).strength(2.0f, 6.0f).sound(SoundType.AMETHYST).lightLevel(s -> 12));
+    public static final DeferredItem<BlockItem> HEART_CRYSTAL_ITEM = ITEMS.registerSimpleBlockItem(HEART_CRYSTAL, p -> p.rarity(Rarity.RARE));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ShardBoss>> SHARD_BOSS = ENTITIES.registerEntityType("boss_eclat",
+            ShardBoss::new, MobCategory.MONSTER, b -> b.sized(1.2f, 2.6f).fireImmune().noLootTable().clientTrackingRange(10));
+
+    public static Item shard(ShardColor c) {
+        return SHARDS.get(c).get();
+    }
+
     public TerresBrisees(IEventBus modBus) {
+        BLOCKS.register(modBus);
         ITEMS.register(modBus);
+        ENTITIES.register(modBus);
+        modBus.addListener((EntityAttributeCreationEvent e) -> e.put(SHARD_BOSS.get(), ShardBoss.attributes().build()));
         modBus.addListener(ModNetwork::register);
         modBus.addListener(ExternalDataPack::register);
         modBus.addListener(TerresBrisees::creativeTab);
@@ -40,11 +84,17 @@ public final class TerresBrisees {
         BuildingManager.register(bus);
         Protection.register(bus);
         fr.terresbrisees.progression.ProgressionManager.register(bus);
+        DungeonManager.register(bus);
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ADVENTURE_BOOK.get());
+            COMPASSES.values().forEach(i -> event.accept(i.get()));
+        } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            SHARDS.values().forEach(i -> event.accept(i.get()));
+        } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(HEART_CRYSTAL_ITEM.get());
         }
     }
 

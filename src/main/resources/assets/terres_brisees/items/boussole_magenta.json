@@ -1,0 +1,439 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:compass",
+    "scale": 32.0,
+    "target": "lodestone",
+    "entries": [
+      {
+        "threshold": 0.0,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_16",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 0.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_17",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 1.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_18",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 2.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_19",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 3.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_20",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 4.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_21",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 5.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_22",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 6.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_23",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 7.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_24",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 8.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_25",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 9.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_26",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 10.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_27",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 11.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_28",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 12.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_29",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 13.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_30",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 14.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_31",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 15.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_00",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 16.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_01",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 17.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_02",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 18.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_03",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 19.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_04",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 20.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_05",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 21.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_06",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 22.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_07",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 23.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_08",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 24.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_09",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 25.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_10",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 26.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_11",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 27.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_12",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 28.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_13",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 29.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_14",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 30.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_15",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      },
+      {
+        "threshold": 31.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "terres_brisees:item/boussole_16",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3715395
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

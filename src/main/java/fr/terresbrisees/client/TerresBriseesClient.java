@@ -37,6 +37,8 @@ public final class TerresBriseesClient {
         modBus.addListener(TerresBriseesClient::payloads);
         modBus.addListener(TerresBriseesClient::keys);
         modBus.addListener(TerresBriseesClient::layers);
+        modBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) ->
+                e.registerEntityRenderer(TerresBrisees.SHARD_BOSS.get(), ShardBossRenderer::create));
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener(TerresBriseesClient::tick);
         bus.addListener(TerresBriseesClient::interact);

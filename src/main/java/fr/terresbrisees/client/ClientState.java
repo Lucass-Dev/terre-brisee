@@ -27,7 +27,7 @@ public final class ClientState {
 
     private ClientState() {}
 
-    public static Payloads.Progress progress = new Payloads.Progress(List.of(), List.of(), List.of(), List.of(), Map.of());
+    public static Payloads.Progress progress = new Payloads.Progress(List.of(), List.of(), List.of(), List.of(), Map.of(), Map.of());
     public static long progressTime;
     private static final Set<String> REQUESTED = new HashSet<>();
     private static final ArrayDeque<BuildingDefinition.Level> LOADED = new ArrayDeque<>();
@@ -157,7 +157,7 @@ public final class ClientState {
         SITES.clear();
         storage = new Payloads.StorageView(0, 0, List.of());
         refunds = List.of();
-        progress = new Payloads.Progress(List.of(), List.of(), List.of(), List.of(), Map.of());
+        progress = new Payloads.Progress(List.of(), List.of(), List.of(), List.of(), Map.of(), Map.of());
         REQUESTED.clear();
         LOADED.clear();
         revision++;

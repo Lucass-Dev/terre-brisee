@@ -46,8 +46,8 @@ import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 public final class ContentLoader extends SimplePreparableReloadListener<ContentLoader.Content> {
     public record Content(Map<Identifier, BuildingDefinition> buildings, List<BookPage> pages, MoveCost moveCost,
             StorageDefinition storage, Map<Identifier, QuestDefinition> quests, List<ComfortDefinition> comforts,
-            ProgressionDefinition progression) {
-        public static final Content EMPTY = new Content(Map.of(), List.of(), MoveCost.FREE, null, Map.of(), List.of(), null);
+            ProgressionDefinition progression, Map<Identifier, ShardDefinition> shards) {
+        public static final Content EMPTY = new Content(Map.of(), List.of(), MoveCost.FREE, null, Map.of(), List.of(), null, Map.of());
     }
 
     public static final Identifier MOVE_COST = TerresBrisees.id("deplacement");
@@ -63,6 +63,7 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
     private static final FileToIdConverter TEMPLATES = FileToIdConverter.json("quest_template");
     private static final FileToIdConverter COMFORTS = FileToIdConverter.json("comfort");
     private static final FileToIdConverter PROGRESSION = FileToIdConverter.json("progression");
+    private static final FileToIdConverter SHARD_DEFS = FileToIdConverter.json("shard");
     private static final FileToIdConverter SCHEMATICS = new FileToIdConverter("structure", ".nbt");
 
     private static volatile Content content = Content.EMPTY;
@@ -179,9 +180,31 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
             progression = p;
         }
 
+        Map<Identifier, ShardDefinition> shardDefs = new LinkedHashMap<>();
+        Set<fr.terresbrisees.shard.ShardColor> colors = new HashSet<>();
+        for (ShardDefinition sd : load(SHARD_DEFS, manager, "Éclat", (id, o) -> ShardParser.parse(id, o, manager, quests)).values()) {
+            if (!colors.add(sd.color())) {
+                TerresBrisees.LOGGER.error("Éclat {} : couleur {} déjà utilisée", sd.id(), sd.color().id());
+                continue;
+            }
+            var req = sd.compass().requires();
+            if (req != null && (buildings.get(req.building()) == null || buildings.get(req.building()).level(req.level()) == null)) {
+                TerresBrisees.LOGGER.error("Éclat {} : bâtiment requis par la boussole inconnu {}", sd.id(), req.building());
+            }
+            shardDefs.put(sd.id(), sd);
+        }
+        for (QuestDefinition q : quests.values()) {
+            for (QuestDefinition.Objective o : q.objectives()) {
+                if (o.kind() == QuestDefinition.ObjectiveKind.DEFEAT_BOSS && !BuiltInRegistries.ENTITY_TYPE.containsKey(o.id())
+                        && !shardDefs.containsKey(o.id())) {
+                    TerresBrisees.LOGGER.error("Quête {} : boss inconnu {}", q.id(), o.id());
+                }
+            }
+        }
+
         validate(buildings, quests);
         return new Content(Collections.unmodifiableMap(buildings), List.copyOf(pages), moveCost[0], storage,
-                Collections.unmodifiableMap(quests), comforts, progression);
+                Collections.unmodifiableMap(quests), comforts, progression, Collections.unmodifiableMap(shardDefs));
     }
 
     private static void validate(Map<Identifier, BuildingDefinition> buildings, Map<Identifier, QuestDefinition> quests) {
@@ -230,8 +253,9 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
         SchematicRef.clearCache();
         content = prepared;
         int levels = prepared.buildings().values().stream().mapToInt(b -> b.levels().size()).sum();
-        TerresBrisees.LOGGER.info("Données chargées : {} bâtiment(s), {} niveau(x), {} quête(s), {} confort(s), {} page(s) du livre",
-                prepared.buildings().size(), levels, prepared.quests().size(), prepared.comforts().size(), prepared.pages().size());
+        TerresBrisees.LOGGER.info("Données chargées : {} bâtiment(s), {} niveau(x), {} quête(s), {} confort(s), {} éclat(s), {} page(s) du livre",
+                prepared.buildings().size(), levels, prepared.quests().size(), prepared.comforts().size(), prepared.shards().size(),
+                prepared.pages().size());
         BuildingManager.onContentReloaded();
     }
 
@@ -481,6 +505,14 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
                     }
                 }
             }
+            if (l.has("all_shards")) {
+                int n = Math.max(1, GsonHelper.getAsInt(l, "all_shards"));
+                List<Cost> all = new ArrayList<>(cost);
+                for (fr.terresbrisees.shard.ShardColor c : fr.terresbrisees.shard.ShardColor.values()) {
+                    all.add(new Cost(TerresBrisees.shard(c), n));
+                }
+                cost = List.copyOf(all);
+            }
             List<Identifier> opens = new ArrayList<>();
             if (!questPattern.isEmpty()) {
                 opens.add(Identifier.parse(questPattern.replace("{level}", String.valueOf(number))));
@@ -535,7 +567,8 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
     private static volatile Set<Identifier> shardItems = Set.of();
 
     private static boolean isShard(Identifier id) {
-        if (shardItems.contains(id) || id.getNamespace().equals(TerresBrisees.MOD_ID) && id.getPath().startsWith("eclat")) {
+        if (shardItems.contains(id) || id.getNamespace().equals(TerresBrisees.MOD_ID)
+                && (id.getPath().startsWith("eclat") || id.getPath().equals("cristal_du_coeur"))) {
             return true;
         }
         try {
@@ -565,7 +598,9 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
                     item(i.toString());
                     yield i.toString();
                 }
-                case KILL, DEFEAT_BOSS -> entity(GsonHelper.getAsString(j, "entity")).toString();
+                case KILL -> entity(GsonHelper.getAsString(j, "entity")).toString();
+                case DEFEAT_BOSS -> j.has("shard") ? Identifier.parse(GsonHelper.getAsString(j, "shard")).toString()
+                        : entity(GsonHelper.getAsString(j, "entity")).toString();
                 case VISIT_BIOME -> target(GsonHelper.getAsString(j, "biome"));
                 case FIND_STRUCTURE -> target(GsonHelper.getAsString(j, "structure"));
                 case BUILD -> {

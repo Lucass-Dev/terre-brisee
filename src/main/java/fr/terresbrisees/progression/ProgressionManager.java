@@ -388,6 +388,25 @@ public final class ProgressionManager {
         countAction(BuildingDefinition.ActionKind.KILL, type, 1);
     }
 
+    public static void onBossDefeated(Identifier shard, ServerPlayer by) {
+        for (Quest q : List.copyOf(state().quests.values())) {
+            QuestDefinition def = ContentLoader.get().quests().get(q.id);
+            if (def == null || q.status != Status.ACTIVE) {
+                continue;
+            }
+            for (int i = 0; i < def.objectives().size(); i++) {
+                QuestDefinition.Objective o = def.objectives().get(i);
+                if (o.kind() == QuestDefinition.ObjectiveKind.DEFEAT_BOSS && o.id().equals(shard)) {
+                    advance(q, def, i, 1, by);
+                }
+            }
+        }
+    }
+
+    public static void syncAll() {
+        changed();
+    }
+
     // ------------------------------------------------------------------ comfort
 
     private static ComfortDefinition.Tier tier(ComfortDefinition cd) {
@@ -532,8 +551,13 @@ public final class ProgressionManager {
                 cooldowns.put(cd.id(), (int) left);
             }
         }
+        Map<Identifier, Integer> shards = new HashMap<>();
+        var ss = BuildingManager.state().shards;
+        for (Identifier id : ss.obtained) {
+            shards.put(id, ss.victories.getOrDefault(id, 1));
+        }
         PacketDistributor.sendToPlayer(player, new Payloads.Progress(quests, List.copyOf(s.schematics), List.copyOf(s.pages),
-                List.copyOf(s.comforts), cooldowns));
+                List.copyOf(s.comforts), cooldowns, shards));
     }
 
     public static MutableComponent text(QuestDefinition.Text t) {

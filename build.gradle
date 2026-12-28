@@ -60,3 +60,15 @@ neoForge.ideSyncTask generateModMetadata
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { name = "Modrinth"; url = "https://api.modrinth.com/maven" } }
+        filter { includeGroup "maven.modrinth" }
+    }
+}
+
+dependencies {
+    // GeckoLib 5.5.3 for NeoForge 26.1.2, the version pinned in pack/mods.json.
+    compileOnly "maven.modrinth:geckolib:1MNDO4Vd"
+}

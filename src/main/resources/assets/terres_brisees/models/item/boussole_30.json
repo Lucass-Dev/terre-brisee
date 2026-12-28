@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "terres_brisees:item/boussole_anneau",
+    "layer1": "terres_brisees:item/boussole_30"
+  }
+}

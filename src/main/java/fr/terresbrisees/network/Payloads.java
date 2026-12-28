@@ -312,6 +312,13 @@ public final class Payloads {
                 writeList((FriendlyByteBuf) b, pr.tracks(), FriendlyByteBuf::writeIdentifier);
                 b.writeVarInt(pr.sliceSize());
             }
+            writeList((FriendlyByteBuf) b, List.copyOf(p.content.shards().values()), (c, s) -> {
+                c.writeIdentifier(s.id());
+                c.writeEnum(s.color());
+                c.writeIdentifier(s.biome());
+                c.writeUtf(s.dungeon().name());
+                c.writeUtf(s.boss().name());
+            });
         }, b -> {
             FriendlyByteBuf f = b;
             Map<Identifier, BuildingDefinition> map = new LinkedHashMap<>();
@@ -328,7 +335,16 @@ public final class Payloads {
             var comforts = readList(f, Payloads::readComfort);
             ProgressionDefinition pr = f.readBoolean()
                     ? new ProgressionDefinition(readReq(f), readList(f, FriendlyByteBuf::readIdentifier), f.readVarInt()) : null;
-            return new Content(new ContentLoader.Content(map, pages, move, storage, quests, comforts, pr));
+            Map<Identifier, fr.terresbrisees.data.ShardDefinition> shards = new LinkedHashMap<>();
+            int n = f.readVarInt();
+            for (int i = 0; i < n; i++) {
+                Identifier id = f.readIdentifier();
+                var color = f.readEnum(fr.terresbrisees.shard.ShardColor.class);
+                Identifier biome = f.readIdentifier();
+                String dungeon = f.readUtf(), boss = f.readUtf();
+                shards.put(id, fr.terresbrisees.data.ShardDefinition.clientView(id, color, biome, dungeon, boss));
+            }
+            return new Content(new ContentLoader.Content(map, pages, move, storage, quests, comforts, pr, shards));
         });
 
         @Override
@@ -582,7 +598,7 @@ public final class Payloads {
     }
 
     public record Progress(List<QuestView> quests, List<String> schematics, List<Identifier> pages,
-            List<Identifier> comforts, Map<Identifier, Integer> cooldowns) implements CustomPacketPayload {
+            List<Identifier> comforts, Map<Identifier, Integer> cooldowns, Map<Identifier, Integer> shards) implements CustomPacketPayload {
         public static final Type<Progress> TYPE = Payloads.type("progress");
         public static final StreamCodec<RegistryFriendlyByteBuf, Progress> CODEC = codec((rb, p) -> {
             FriendlyByteBuf b = rb;
@@ -598,6 +614,10 @@ public final class Payloads {
                 c.writeIdentifier(e.getKey());
                 c.writeVarInt(e.getValue());
             });
+            writeList(b, List.copyOf(p.shards.entrySet()), (c, e) -> {
+                c.writeIdentifier(e.getKey());
+                c.writeVarInt(e.getValue());
+            });
         }, rb -> {
             FriendlyByteBuf b = rb;
             var quests = readList(b, c -> new QuestView(c.readIdentifier(), c.readEnum(ProgressState.Status.class),
@@ -610,7 +630,12 @@ public final class Payloads {
             for (int i = 0; i < n; i++) {
                 cooldowns.put(b.readIdentifier(), b.readVarInt());
             }
-            return new Progress(quests, schematics, pages, comforts, cooldowns);
+            Map<Identifier, Integer> shards = new HashMap<>();
+            int m = b.readVarInt();
+            for (int i = 0; i < m; i++) {
+                shards.put(b.readIdentifier(), b.readVarInt());
+            }
+            return new Progress(quests, schematics, pages, comforts, cooldowns, shards);
         });
 
         @Override

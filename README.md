@@ -18,6 +18,8 @@ Prototype du modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.13
 - Déplacement d'un bâtiment terminé avec son niveau et son contenu, contre un coût qui dépend de la distance et du niveau.
 - Salle des coffres : stockage commun trié par catégorie, accessible depuis le livre.
 - Validation du chantier après confirmation, puis protection des blocs de structure.
+- Éclat vert pilote : biome Jungle primordiale, boussole fournie par le cartographe, Temple des racines rejouable gardé par le Gardien des racines, objet éclat et succès serveur.
+- Un éclat de n'importe quelle couleur et quatre éclats d'améthyste donnent huit cristaux du Cœur, posés dans le Cœur du monde à partir du palier 5 en quantités croissantes.
 - État sauvegardé avec le monde.
 
 ## Développement
@@ -28,7 +30,7 @@ Prototype du modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.13
 ./gradlew runServer
 ```
 
-Les mods du pack sont figés dans `pack/mods.json`. Pour les télécharger :
+GeckoLib et Lithostitched sont nécessaires pour lancer le jeu. Les mods du pack sont figés dans `pack/mods.json`. Pour les télécharger :
 
 ```sh
 pack/fetch-mods.py server run/mods
@@ -50,6 +52,12 @@ Les fichiers de `src/main/resources/data/terres_brisees/` définissent le conten
 | `cost/` | Coûts supplémentaires payés à la validation, et barème de déplacement dans `deplacement.json` |
 | `structure/` | Schémas au format `.nbt` vanilla |
 | `book/` | Pages du livre |
+| `shard/` | Éclats : couleur, biome, boussole, donjon et boss |
+| `worldgen/` | Biomes des éclats et leurs éléments de génération |
+| `lithostitched/biome_injector/` | Placement des biomes des éclats dans le monde |
+| `advancement/eclats/` | Succès de chaque éclat |
+| `loot_table/` | Butin des donjons et des boss |
+| `recipe/` | Recettes à base d'éclats et de boussoles |
 | `storage/` | Capacité et catégories de tri de la salle des coffres |
 
 Le dossier `config/terres_brisees/datapack/` est chargé comme datapack prioritaire. Un fichier placé dans `data/terres_brisees/` à l'intérieur remplace celui du mod après un `/reload`.
@@ -57,10 +65,19 @@ Le dossier `config/terres_brisees/datapack/` est chargé comme datapack priorita
 Les schémas sont produits par `tools/generate_schematics.py`, qui écrit aussi le découpage des grandes étapes dans `building/`.
 `tools/generate_quests.py` enregistre les quêtes issues des gabarits dans `quest/`. Un gabarit dont les quêtes ne sont pas enregistrées est développé au chargement.
 
+### Ajouter un éclat
+
+Les 16 objets `eclat_<couleur>` et `boussole_<couleur>` existent déjà. Pour rendre une couleur jouable, copiez `shard/vert.json` sous le nom de la couleur et fournissez son biome, son injecteur Lithostitched, son schéma de donjon, son succès, ses tables de butin et ses textes.
+Le boss est une entité commune réglée par la section `boss`. Son modèle GeckoLib va dans `assets/terres_brisees/geckolib/models/entity/<modèle>.geo.json`, ses animations `idle`, `walk`, `attack` et `slam` dans `geckolib/animations/entity/<modèle>.animation.json` et sa texture dans `textures/entity/<texture>.png`.
+Le champ `all_shards` d'un niveau de bâtiment exige ce nombre d'éclats de chacune des 16 couleurs.
+`tools/generate_shard_assets.py` et `tools/generate_boss.py` produisent les textures et le modèle du boss pilote.
+
 ## Commandes d'administration
 
 - `/terres_brisees etat`
 - `/terres_brisees progression`
+- `/terres_brisees eclats`
+- `/terres_brisees reinitialiser_donjon <eclat>`
 - `/terres_brisees terminer_quete <quete>`
 - `/terres_brisees deverrouiller <batiment>`
 - `/terres_brisees verrouiller <batiment>`
