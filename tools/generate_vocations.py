@@ -449,7 +449,7 @@ GUI = {
     'completion.part.vocations': 'Vocations',
     'completion.gallery': 'Galerie',
     'completion.wings': 'Ailes',
-    'completion.wing_locked': 'Musée niv. %s',
+    'completion.wing_locked': '%s niv. %s',
 }
 MSG = {
     'choice_incomplete': 'Choisissez une classe et un métier.',

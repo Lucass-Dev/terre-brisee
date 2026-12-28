@@ -200,10 +200,11 @@ public class CompletionScreen extends BaseScreen {
             }
             g.item(new ItemStack(k.icon()), x + 4, ly + 2);
             long n = k.entries().stream().filter(e -> given.contains(e.key(k.id()))).count();
-            String cnt = locked ? t("wing_locked", k.requires().level()).getString() : n + " / " + k.entries().size();
+            String cnt = locked ? t("wing_locked", ClientState.name(k.requires().building()), k.requires().level()).getString()
+                    : n + " / " + k.entries().size();
             int color = locked ? Theme.DISABLED : n == k.entries().size() ? Theme.GOOD : Theme.MUTED;
             g.text(font, Theme.fit(font, Component.translatable(k.name()).getString(), rw - 27), x + 23, ly + 1, locked ? Theme.MUTED : Theme.TEXT, false);
-            g.text(font, cnt, x + 23, ly + 11, color, false);
+            g.text(font, Theme.fit(font, cnt, rw - 27), x + 23, ly + 11, color, false);
             clickable(x, ly, rw, rh, () -> {
                 lastCollection = k.id();
                 entry = null;

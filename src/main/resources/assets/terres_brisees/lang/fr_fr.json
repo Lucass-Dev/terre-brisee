@@ -3303,7 +3303,7 @@
   "gui.terres_brisees.completion.part.vocations": "Vocations",
   "gui.terres_brisees.completion.gallery": "Galerie",
   "gui.terres_brisees.completion.wings": "Ailes",
-  "gui.terres_brisees.completion.wing_locked": "Musée niv. %s",
+  "gui.terres_brisees.completion.wing_locked": "%s niv. %s",
   "message.terres_brisees.vocation.choice_incomplete": "Choisissez une classe et un métier.",
   "message.terres_brisees.vocation.chosen": "Votre voie : %s. Les autres classes et métiers se débloquent par des quêtes, dans le livre.",
   "message.terres_brisees.vocation.building": "Il faut d’abord construire : %s (niveau %s).",
