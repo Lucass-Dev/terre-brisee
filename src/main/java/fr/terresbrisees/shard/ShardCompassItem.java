@@ -57,7 +57,9 @@ public class ShardCompassItem extends Item {
 
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, EquipmentSlot slot) {
-        if (owner.tickCount % 20 != 0 && stack.has(DataComponents.LODESTONE_TRACKER)) {
+        LodestoneTracker current = stack.get(DataComponents.LODESTONE_TRACKER);
+        boolean stale = current == null || current.target().map(t -> t.dimension() != level.dimension()).orElse(false);
+        if (owner.tickCount % 20 != 0 && !stale) {
             return;
         }
         LodestoneTracker next = new LodestoneTracker(Optional.ofNullable(target(level, DungeonManager.byColor(color))), false);

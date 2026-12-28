@@ -445,10 +445,26 @@ public final class DungeonManager {
         for (ServerPlayer p : level.players()) {
             double dx = p.getX() - d.origin.getX(), dz = p.getZ() - d.origin.getZ();
             if (dx * dx + dz * dz < 192 * 192) {
-                ensureBuilt(level, def, d);
+                if (chunksReady(level, def, d)) {
+                    ensureBuilt(level, def, d);
+                }
                 return;
             }
         }
+    }
+
+    /** Waits until the player's surroundings have loaded the dungeon's chunks, so that placing it does not stall the server. */
+    private static boolean chunksReady(ServerLevel level, ShardDefinition def, Dungeon d) {
+        BoundingBox b = bounds(def, d);
+        int extra = def.dungeon().placement().terrain() == ShardDefinition.Terrain.CAVE ? 40 : 8;
+        for (int cx = b.minX() >> 4; cx <= b.maxX() >> 4; cx++) {
+            for (int cz = b.minZ() >> 4; cz <= (b.maxZ() + extra) >> 4; cz++) {
+                if (level.getChunkSource().getChunkNow(cx, cz) == null) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     private static ShardBoss boss(ServerLevel level, ShardDefinition def, Dungeon d) {
