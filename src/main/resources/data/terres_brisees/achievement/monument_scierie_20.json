@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_scierie_20",
+  "description": "achievement.terres_brisees.monument_scierie_20.description",
+  "category": "monument",
+  "icon": "minecraft:iron_axe",
+  "order": 200,
+  "type": "building",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/monument_scierie_20",
+  "target": "terres_brisees:scierie"
+}

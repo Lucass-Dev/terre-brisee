@@ -3,12 +3,6 @@
   "description": "activity.terres_brisees.profession.forgeron.desc",
   "icon": "minecraft:blast_furnace",
   "order": 5,
-  "requires": [
-    {
-      "building": "terres_brisees:mairie",
-      "level": 1
-    }
-  ],
   "sources": [
     {
       "type": "smelt",
@@ -71,7 +65,8 @@
           "item": "minecraft:iron_ingot",
           "count": 12
         }
-      ]
+      ],
+      "building": 1
     },
     {
       "xp": 700,
@@ -83,7 +78,8 @@
           "item": "minecraft:diamond",
           "count": 2
         }
-      ]
+      ],
+      "building": 4
     },
     {
       "xp": 1200,
@@ -95,7 +91,8 @@
           "item": "minecraft:iron_ingot",
           "count": 12
         }
-      ]
+      ],
+      "building": 8
     },
     {
       "xp": 2000,
@@ -107,7 +104,8 @@
           "item": "minecraft:diamond",
           "count": 3
         }
-      ]
+      ],
+      "building": 14
     },
     {
       "xp": 3200,
@@ -119,7 +117,30 @@
           "item": "minecraft:iron_ingot",
           "count": 18
         }
-      ]
+      ],
+      "building": 20
     }
-  ]
+  ],
+  "building": "terres_brisees:forge",
+  "bonus": "drops",
+  "quest": {
+    "objectives": [
+      {
+        "type": "collect",
+        "item": "minecraft:iron_ingot",
+        "count": 24
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:coal",
+        "count": 16
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:anvil",
+        "count": 1
+      }
+    ]
+  }
 }

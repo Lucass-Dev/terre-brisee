@@ -1,0 +1,47 @@
+{
+  "name": "collection.terres_brisees.aile_poteries",
+  "description": "collection.terres_brisees.aile_poteries.description",
+  "icon": "minecraft:archer_pottery_sherd",
+  "order": 16,
+  "wing": 6,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 6
+  },
+  "entries": [
+    {
+      "id": "angler_pottery_sherd",
+      "item": "minecraft:angler_pottery_sherd"
+    },
+    {
+      "id": "archer_pottery_sherd",
+      "item": "minecraft:archer_pottery_sherd"
+    },
+    {
+      "id": "arms_up_pottery_sherd",
+      "item": "minecraft:arms_up_pottery_sherd"
+    },
+    {
+      "id": "miner_pottery_sherd",
+      "item": "minecraft:miner_pottery_sherd"
+    },
+    {
+      "id": "prize_pottery_sherd",
+      "item": "minecraft:prize_pottery_sherd"
+    },
+    {
+      "id": "heart_pottery_sherd",
+      "item": "minecraft:heart_pottery_sherd"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 40
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 10
+    }
+  ]
+}

@@ -28,7 +28,7 @@ import net.minecraft.world.item.Item;
 
 /** Loads the side activities from data files. */
 public final class ActivityLoader extends SimplePreparableReloadListener<Activities> {
-    private static final List<String> KINDS = List.of("faction", "profession", "contract", "optional_boss");
+    private static final List<String> KINDS = List.of("faction", "profession", "classe", "contract", "optional_boss");
     private static volatile Activities current = Activities.EMPTY;
 
     public static Activities get() {
@@ -57,11 +57,13 @@ public final class ActivityLoader extends SimplePreparableReloadListener<Activit
                 TerresBrisees.LOGGER.error("Faction {} : bâtiment du PNJ inconnu {}", f.id(), f.npc().building());
             }
         });
-        prepared.professions().values().forEach(p -> check(p.id(), p.requires(), buildings));
+        prepared.vocations().values().forEach(v -> check(v.id(),
+                List.of(new Requirement(v.building(), v.levels().getLast().building())), buildings));
         prepared.contracts().values().forEach(c -> check(c.id(), c.requires(), buildings));
         prepared.bosses().values().forEach(b -> check(b.id(), b.requires(), buildings));
-        TerresBrisees.LOGGER.info("Activités chargées : {} faction(s), {} métier(s), {} contrat(s) de chasse, {} boss optionnel(s)",
-                prepared.factions().size(), prepared.professions().size(), prepared.contracts().size(), prepared.bosses().size());
+        long classes = prepared.vocations().values().stream().filter(v -> v.family() == Family.CLASSE).count();
+        TerresBrisees.LOGGER.info("Activités chargées : {} faction(s), {} métier(s), {} classe(s), {} contrat(s) de chasse, {} boss optionnel(s)",
+                prepared.factions().size(), prepared.vocations().size() - classes, classes, prepared.contracts().size(), prepared.bosses().size());
         fr.terresbrisees.activity.ActivityManager.onReloaded();
     }
 
@@ -77,7 +79,7 @@ public final class ActivityLoader extends SimplePreparableReloadListener<Activit
     /** Rebuilds the definitions on the client from the JSON the server sent. */
     public static Activities parse(List<Source> sources, ResourceManager rm) {
         List<Faction> factions = new ArrayList<>();
-        List<Profession> professions = new ArrayList<>();
+        List<Vocation> vocations = new ArrayList<>();
         List<Contract> contracts = new ArrayList<>();
         List<OptionalBoss> bosses = new ArrayList<>();
         List<Source> valid = new ArrayList<>();
@@ -86,7 +88,8 @@ public final class ActivityLoader extends SimplePreparableReloadListener<Activit
                 JsonObject o = StrictJsonParser.parse(s.json()).getAsJsonObject();
                 switch (s.kind()) {
                     case "faction" -> factions.add(faction(s.id(), o));
-                    case "profession" -> professions.add(profession(s.id(), o));
+                    case "profession" -> vocations.add(vocation(s.id(), Family.METIER, o));
+                    case "classe" -> vocations.add(vocation(s.id(), Family.CLASSE, o));
                     case "contract" -> contracts.add(contract(s.id(), o));
                     case "optional_boss" -> bosses.add(boss(s.id(), o, rm));
                     default -> throw new IllegalArgumentException("type inconnu " + s.kind());
@@ -107,7 +110,7 @@ public final class ActivityLoader extends SimplePreparableReloadListener<Activit
                 TerresBrisees.LOGGER.error("Boss optionnel {} : faction inconnue {}", b.id(), b.faction());
             }
         }
-        return new Activities(f, index(professions, Profession::id, Profession::order), index(contracts, Contract::id, Contract::order),
+        return new Activities(f, index(vocations, Vocation::id, Vocation::order), index(contracts, Contract::id, Contract::order),
                 index(bosses, OptionalBoss::id, OptionalBoss::order), List.copyOf(valid));
     }
 
@@ -176,7 +179,7 @@ public final class ActivityLoader extends SimplePreparableReloadListener<Activit
                 requires(o), npc, List.copyOf(ranks), List.copyOf(requests), List.copyOf(trades));
     }
 
-    private static Profession profession(Identifier id, JsonObject o) {
+    private static Vocation vocation(Identifier id, Family family, JsonObject o) {
         List<XpSource> sources = new ArrayList<>();
         for (JsonElement e : GsonHelper.getAsJsonArray(o, "sources")) {
             JsonObject s = e.getAsJsonObject();
@@ -189,7 +192,7 @@ public final class ActivityLoader extends SimplePreparableReloadListener<Activit
                 } else {
                     switch (kind) {
                         case BREAK -> ShardParser.block(v);
-                        case KILL -> ContentLoader.entity(v);
+                        case KILL, MELEE_KILL, RANGED_KILL, SHIELD_KILL, ARCANE_KILL, FAMILIAR_KILL, SHIELD, BREED, TAME -> ContentLoader.entity(v);
                         default -> ContentLoader.item(v);
                     }
                 }
@@ -202,7 +205,7 @@ public final class ActivityLoader extends SimplePreparableReloadListener<Activit
             sources.add(new XpSource(kind, List.copyOf(targets), xp, GsonHelper.getAsBoolean(s, "mature", false),
                     GsonHelper.getAsBoolean(s, "ignore_same_drop", false)));
         }
-        List<ProfessionLevel> levels = new ArrayList<>();
+        List<VocationLevel> levels = new ArrayList<>();
         for (JsonElement e : GsonHelper.getAsJsonArray(o, "levels")) {
             JsonObject l = e.getAsJsonObject();
             Identifier effect = null;
@@ -212,15 +215,40 @@ public final class ActivityLoader extends SimplePreparableReloadListener<Activit
                     throw new IllegalArgumentException("effet inconnu " + effect);
                 }
             }
-            levels.add(new ProfessionLevel(GsonHelper.getAsInt(l, "xp"), Math.clamp(GsonHelper.getAsDouble(l, "bonus", 0), 0, 1), effect,
-                    Math.max(0, GsonHelper.getAsInt(l, "amplifier", 0)), items(l, "reward")));
+            levels.add(new VocationLevel(GsonHelper.getAsInt(l, "xp"), Math.clamp(GsonHelper.getAsDouble(l, "bonus", 0), 0, 1), effect,
+                    Math.max(0, GsonHelper.getAsInt(l, "amplifier", 0)), items(l, "reward"), Math.max(0, GsonHelper.getAsInt(l, "building", 0))));
         }
-        levels.sort(Comparator.comparingInt(ProfessionLevel::xp));
-        if (sources.isEmpty() || levels.size() < 2 || levels.getFirst().xp() != 0) {
-            throw new IllegalArgumentException("il faut une source et au moins deux niveaux, le premier à 0");
+        levels.sort(Comparator.comparingInt(VocationLevel::xp));
+        if (sources.isEmpty() || levels.size() < 2 || levels.getFirst().xp() != 0 || levels.getFirst().building() != 0) {
+            throw new IllegalArgumentException("il faut une source et au moins deux rangs, le premier à 0 et sans bâtiment");
         }
-        return new Profession(id, GsonHelper.getAsString(o, "name"), GsonHelper.getAsString(o, "description", ""), icon(o), order(o),
-                requires(o), List.copyOf(sources), List.copyOf(levels));
+        return new Vocation(id, family, GsonHelper.getAsString(o, "name"), GsonHelper.getAsString(o, "description", ""), icon(o), order(o),
+                Identifier.parse(GsonHelper.getAsString(o, "building")),
+                ContentLoader.kind(Bonus.class, GsonHelper.getAsString(o, "bonus", "drops")), List.copyOf(sources), List.copyOf(levels),
+                vocationQuest(GsonHelper.getAsJsonObject(o, "quest")));
+    }
+
+    private static VocationQuest vocationQuest(JsonObject o) {
+        List<Goal> goals = new ArrayList<>();
+        for (JsonElement e : GsonHelper.getAsJsonArray(o, "objectives")) {
+            JsonObject g = e.getAsJsonObject();
+            GoalKind kind = ContentLoader.kind(GoalKind.class, GsonHelper.getAsString(g, "type"));
+            String target = GsonHelper.getAsString(g, kind == GoalKind.KILL ? "entity" : "item");
+            if (kind == GoalKind.KILL) {
+                ContentLoader.entity(target);
+            } else {
+                ContentLoader.item(target);
+            }
+            int count = GsonHelper.getAsInt(g, "count");
+            if (count <= 0) {
+                throw new IllegalArgumentException("quantité invalide");
+            }
+            goals.add(new Goal(kind, target, count));
+        }
+        if (goals.isEmpty()) {
+            throw new IllegalArgumentException("quête de vocation sans objectif");
+        }
+        return new VocationQuest(List.copyOf(goals), items(o, "reward"));
     }
 
     private static Contract contract(Identifier id, JsonObject o) {

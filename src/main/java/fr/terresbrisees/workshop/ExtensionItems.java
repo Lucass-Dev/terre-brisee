@@ -71,6 +71,9 @@ public final class ExtensionItems {
             put(items, id, p -> p.stacksTo(16).rarity(SHARD_DERIVED.contains(id) ? Rarity.RARE : Rarity.UNCOMMON)
                     .component(DataComponents.CONSUMABLE, Consumables.DEFAULT_DRINK).usingConvertsTo(Items.GLASS_BOTTLE));
         }
+        for (String id : fr.terresbrisees.completion.Trophies.itemIds()) {
+            put(items, id, p -> p.rarity(Rarity.UNCOMMON));
+        }
         tool(items, "baguette_lumiere", 64);
         tool(items, "orbe_rappel", 16);
         tool(items, "sceptre_bond", 48);

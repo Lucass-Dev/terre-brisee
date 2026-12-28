@@ -1,0 +1,39 @@
+{
+  "name": "collection.terres_brisees.aile_netherite",
+  "description": "collection.terres_brisees.aile_netherite.description",
+  "icon": "minecraft:netherite_chestplate",
+  "order": 29,
+  "wing": 19,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 19
+  },
+  "entries": [
+    {
+      "id": "netherite_helmet",
+      "item": "minecraft:netherite_helmet"
+    },
+    {
+      "id": "netherite_chestplate",
+      "item": "minecraft:netherite_chestplate"
+    },
+    {
+      "id": "netherite_leggings",
+      "item": "minecraft:netherite_leggings"
+    },
+    {
+      "id": "netherite_boots",
+      "item": "minecraft:netherite_boots"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 92
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 23
+    }
+  ]
+}

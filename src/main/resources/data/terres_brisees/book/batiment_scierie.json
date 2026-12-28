@@ -1,0 +1,9 @@
+{
+  "order": 80,
+  "title": "book.terres_brisees.batiment_scierie.title",
+  "text": "book.terres_brisees.batiment_scierie.text",
+  "requires": {
+    "building": "terres_brisees:scierie",
+    "level": 1
+  }
+}

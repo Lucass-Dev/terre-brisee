@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.ailes_5",
+  "description": "achievement.terres_brisees.ailes_5.description",
+  "category": "challenge",
+  "icon": "minecraft:armor_stand",
+  "order": 205,
+  "type": "wings",
+  "count": 5,
+  "advancement": "terres_brisees:serveur/ailes_5",
+  "target": "wings"
+}

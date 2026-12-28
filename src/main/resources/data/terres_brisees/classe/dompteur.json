@@ -1,0 +1,134 @@
+{
+  "name": "activity.terres_brisees.classe.dompteur",
+  "description": "activity.terres_brisees.classe.dompteur.desc",
+  "icon": "minecraft:lead",
+  "order": 25,
+  "building": "terres_brisees:menagerie",
+  "bonus": "familiar",
+  "sources": [
+    {
+      "type": "breed",
+      "xp": 6
+    },
+    {
+      "type": "tame",
+      "xp": 20
+    },
+    {
+      "type": "familiar_kill",
+      "xp": 3
+    }
+  ],
+  "levels": [
+    {
+      "xp": 0,
+      "bonus": 0
+    },
+    {
+      "xp": 50,
+      "bonus": 0.1,
+      "reward": [
+        {
+          "item": "minecraft:bone",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "xp": 150,
+      "bonus": 0.15,
+      "reward": [
+        {
+          "item": "minecraft:lead",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "xp": 350,
+      "bonus": 0.2,
+      "reward": [
+        {
+          "item": "minecraft:name_tag",
+          "count": 1
+        }
+      ],
+      "building": 1
+    },
+    {
+      "xp": 700,
+      "bonus": 0.25,
+      "reward": [
+        {
+          "item": "minecraft:golden_carrot",
+          "count": 8
+        }
+      ],
+      "building": 4
+    },
+    {
+      "xp": 1200,
+      "bonus": 0.3,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ],
+      "building": 8
+    },
+    {
+      "xp": 2000,
+      "bonus": 0.4,
+      "reward": [
+        {
+          "item": "minecraft:golden_carrot",
+          "count": 16
+        }
+      ],
+      "building": 14
+    },
+    {
+      "xp": 3200,
+      "bonus": 0.5,
+      "effect": "minecraft:hero_of_the_village",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ],
+      "building": 20
+    }
+  ],
+  "quest": {
+    "objectives": [
+      {
+        "type": "kill",
+        "entity": "minecraft:zombie",
+        "count": 5
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:bone",
+        "count": 16
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:wheat",
+        "count": 24
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:lead",
+        "count": 2
+      },
+      {
+        "item": "minecraft:name_tag",
+        "count": 1
+      }
+    ]
+  }
+}

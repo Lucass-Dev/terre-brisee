@@ -1,0 +1,9 @@
+{
+  "order": 83,
+  "title": "book.terres_brisees.batiment_pavillon_chasse.title",
+  "text": "book.terres_brisees.batiment_pavillon_chasse.text",
+  "requires": {
+    "building": "terres_brisees:pavillon_chasse",
+    "level": 1
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "collection.terres_brisees.aile_chasse_commune",
+  "description": "collection.terres_brisees.aile_chasse_commune.description",
+  "icon": "terres_brisees:trophee_zombie",
+  "order": 12,
+  "wing": 2,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 2
+  },
+  "entries": [
+    {
+      "id": "trophee_zombie",
+      "item": "terres_brisees:trophee_zombie",
+      "hint": "tooltip.terres_brisees.trophee_zombie"
+    },
+    {
+      "id": "trophee_skeleton",
+      "item": "terres_brisees:trophee_skeleton",
+      "hint": "tooltip.terres_brisees.trophee_skeleton"
+    },
+    {
+      "id": "trophee_spider",
+      "item": "terres_brisees:trophee_spider",
+      "hint": "tooltip.terres_brisees.trophee_spider"
+    },
+    {
+      "id": "trophee_creeper",
+      "item": "terres_brisees:trophee_creeper",
+      "hint": "tooltip.terres_brisees.trophee_creeper"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 24
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 6
+    }
+  ]
+}

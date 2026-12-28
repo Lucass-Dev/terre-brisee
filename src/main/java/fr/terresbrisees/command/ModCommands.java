@@ -96,7 +96,7 @@ public final class ModCommands {
                 }))
                 .then(Commands.literal("achever").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("partie", com.mojang.brigadier.arguments.StringArgumentType.word())
-                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.List.of("quetes", "boss", "salles", "musee", "succes", "familiers", "terroir", "monde", "epilogue"), b))
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.List.of("quetes", "boss", "salles", "musee", "succes", "familiers", "terroir", "monde", "epilogue", "vocations"), b))
                                 .executes(ctx -> force(ctx.getSource(), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "partie"), ""))
                                 .then(Commands.literal("sauf").then(Commands.argument("element", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
                                         .executes(ctx -> force(ctx.getSource(), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "partie"),

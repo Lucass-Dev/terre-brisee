@@ -1,0 +1,496 @@
+{
+  "name": "building.terres_brisees.scierie",
+  "description": "building.terres_brisees.scierie.description",
+  "footprint": [17, 36, 13],
+  "order": 25,
+  "max_level": 20,
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:scierie/niveau_1",
+      "unlock": {
+        "type": "quest"
+      },
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 2
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 8
+        },
+        {
+          "item": "minecraft:oak_log",
+          "count": 32
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:scierie/niveau_2",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 7
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 16
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:scierie/niveau_3",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 12
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 24
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 8
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "schematic": "terres_brisees:scierie/niveau_4",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 17
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 32
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 12
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "schematic": "terres_brisees:scierie/niveau_5",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 23
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 48
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 16
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "schematic": "terres_brisees:scierie/niveau_6",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 28
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 18
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 5
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "schematic": "terres_brisees:scierie/niveau_7",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 33
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 20
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 6
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "schematic": "terres_brisees:scierie/niveau_8",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 38
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 22
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 7
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "schematic": "terres_brisees:scierie/niveau_9",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 43
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 24
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 8
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "schematic": "terres_brisees:scierie/niveau_10",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 48
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 42
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 17
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "schematic": "terres_brisees:scierie/niveau_11",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 54
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 28
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 10
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "schematic": "terres_brisees:scierie/niveau_12",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 59
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 30
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 11
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:plan_ancien",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "schematic": "terres_brisees:scierie/niveau_13",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 64
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 32
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 12
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "schematic": "terres_brisees:scierie/niveau_14",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 69
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 34
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 13
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "schematic": "terres_brisees:scierie/niveau_15",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 74
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 52
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 22
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "schematic": "terres_brisees:scierie/niveau_16",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 79
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 38
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 15
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "schematic": "terres_brisees:scierie/niveau_17",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 85
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 40
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 16
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "schematic": "terres_brisees:scierie/niveau_18",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 90
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 42
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 17
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "schematic": "terres_brisees:scierie/niveau_19",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 95
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 44
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 18
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "schematic": "terres_brisees:scierie/niveau_20",
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 100
+        }
+      ],
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 62
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 27
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        },
+        {
+          "item": "minecraft:netherite_scrap",
+          "count": 1
+        },
+        {
+          "item": "terres_brisees:cle_architecte",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

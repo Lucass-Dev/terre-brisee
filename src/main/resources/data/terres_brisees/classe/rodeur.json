@@ -1,0 +1,134 @@
+{
+  "name": "activity.terres_brisees.classe.rodeur",
+  "description": "activity.terres_brisees.classe.rodeur.desc",
+  "icon": "minecraft:bow",
+  "order": 21,
+  "building": "terres_brisees:cartographe",
+  "bonus": "ranged",
+  "sources": [
+    {
+      "type": "ranged_kill",
+      "xp": 5
+    }
+  ],
+  "levels": [
+    {
+      "xp": 0,
+      "bonus": 0
+    },
+    {
+      "xp": 50,
+      "bonus": 0.06,
+      "reward": [
+        {
+          "item": "minecraft:arrow",
+          "count": 32
+        }
+      ]
+    },
+    {
+      "xp": 150,
+      "bonus": 0.1,
+      "reward": [
+        {
+          "item": "minecraft:arrow",
+          "count": 48
+        }
+      ]
+    },
+    {
+      "xp": 350,
+      "bonus": 0.12,
+      "effect": "minecraft:jump_boost",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:golden_carrot",
+          "count": 8
+        }
+      ],
+      "building": 1
+    },
+    {
+      "xp": 700,
+      "bonus": 0.15,
+      "effect": "minecraft:jump_boost",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:spectral_arrow",
+          "count": 32
+        }
+      ],
+      "building": 4
+    },
+    {
+      "xp": 1200,
+      "bonus": 0.18,
+      "effect": "minecraft:jump_boost",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ],
+      "building": 8
+    },
+    {
+      "xp": 2000,
+      "bonus": 0.22,
+      "effect": "minecraft:jump_boost",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:arrow",
+          "count": 64
+        }
+      ],
+      "building": 14
+    },
+    {
+      "xp": 3200,
+      "bonus": 0.28,
+      "effect": "minecraft:night_vision",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ],
+      "building": 20
+    }
+  ],
+  "quest": {
+    "objectives": [
+      {
+        "type": "kill",
+        "entity": "minecraft:skeleton",
+        "count": 8
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:arrow",
+        "count": 32
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:feather",
+        "count": 16
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:bow",
+        "count": 1
+      },
+      {
+        "item": "minecraft:arrow",
+        "count": 64
+      }
+    ]
+  }
+}

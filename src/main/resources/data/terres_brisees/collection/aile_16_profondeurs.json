@@ -1,0 +1,48 @@
+{
+  "name": "collection.terres_brisees.aile_profondeurs",
+  "description": "collection.terres_brisees.aile_profondeurs.description",
+  "icon": "terres_brisees:trophee_warden",
+  "order": 26,
+  "wing": 16,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 16
+  },
+  "entries": [
+    {
+      "id": "trophee_warden",
+      "item": "terres_brisees:trophee_warden",
+      "hint": "tooltip.terres_brisees.trophee_warden"
+    },
+    {
+      "id": "trophee_breeze",
+      "item": "terres_brisees:trophee_breeze",
+      "hint": "tooltip.terres_brisees.trophee_breeze"
+    },
+    {
+      "id": "trophee_piglin_brute",
+      "item": "terres_brisees:trophee_piglin_brute",
+      "hint": "tooltip.terres_brisees.trophee_piglin_brute"
+    },
+    {
+      "id": "trophee_shulker",
+      "item": "terres_brisees:trophee_shulker",
+      "hint": "tooltip.terres_brisees.trophee_shulker"
+    },
+    {
+      "id": "trophee_elder_guardian",
+      "item": "terres_brisees:trophee_elder_guardian",
+      "hint": "tooltip.terres_brisees.trophee_elder_guardian"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 80
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 20
+    }
+  ]
+}

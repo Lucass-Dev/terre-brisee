@@ -1,0 +1,55 @@
+{
+  "name": "collection.terres_brisees.aile_honneur",
+  "description": "collection.terres_brisees.aile_honneur.description",
+  "icon": "minecraft:nether_star",
+  "order": 30,
+  "wing": 20,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 20
+  },
+  "entries": [
+    {
+      "id": "trophee_loup_des_brumes",
+      "item": "terres_brisees:trophee_loup_des_brumes",
+      "hint": "tooltip.terres_brisees.trophee_loup_des_brumes"
+    },
+    {
+      "id": "trophee_colosse_des_moissons",
+      "item": "terres_brisees:trophee_colosse_des_moissons",
+      "hint": "tooltip.terres_brisees.trophee_colosse_des_moissons"
+    },
+    {
+      "id": "trophee_forgeron_dechu",
+      "item": "terres_brisees:trophee_forgeron_dechu",
+      "hint": "tooltip.terres_brisees.trophee_forgeron_dechu"
+    },
+    {
+      "id": "trophee_spectre_des_cartes",
+      "item": "terres_brisees:trophee_spectre_des_cartes",
+      "hint": "tooltip.terres_brisees.trophee_spectre_des_cartes"
+    },
+    {
+      "id": "nether_star",
+      "item": "minecraft:nether_star"
+    },
+    {
+      "id": "dragon_egg",
+      "item": "minecraft:dragon_egg"
+    },
+    {
+      "id": "heavy_core",
+      "item": "minecraft:heavy_core"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 96
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 24
+    }
+  ]
+}

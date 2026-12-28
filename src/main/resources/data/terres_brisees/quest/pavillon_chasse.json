@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.pavillon_chasse",
+  "description": "quest.terres_brisees.pavillon_chasse.description",
+  "category": "side",
+  "order": 753,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 5
+    }
+  ],
+  "objectives": [
+    {
+      "type": "kill",
+      "entity": "minecraft:zombie",
+      "count": 5
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:leather",
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:pavillon_chasse",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:arrow",
+      "count": 32
+    }
+  ]
+}

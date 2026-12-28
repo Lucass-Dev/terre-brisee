@@ -1,0 +1,32 @@
+{
+  "title": "quest.terres_brisees.scierie_20",
+  "description": "quest.terres_brisees.scierie_20.description",
+  "category": "side",
+  "order": 761,
+  "requires": [
+    {
+      "building": "terres_brisees:scierie",
+      "level": 10
+    }
+  ],
+  "auto_start": true,
+  "objectives": [
+    {
+      "type": "build",
+      "building": "terres_brisees:scierie",
+      "level": 20
+    }
+  ],
+  "rewards": [
+    {
+      "type": "give_item",
+      "item": "terres_brisees:denier",
+      "count": 128
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:netherite_scrap",
+      "count": 2
+    }
+  ]
+}

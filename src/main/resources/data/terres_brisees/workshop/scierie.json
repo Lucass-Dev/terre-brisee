@@ -1,0 +1,157 @@
+{
+  "building": "terres_brisees:scierie",
+  "description": "workshop.terres_brisees.scierie",
+  "icon": "minecraft:iron_axe",
+  "order": 30,
+  "station": [8, 1, 2],
+  "services": [
+    {
+      "id": "planches",
+      "type": "craft",
+      "name": "workshop.terres_brisees.scierie.planches",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:oak_log",
+          "count": 16
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:oak_planks",
+          "count": 80
+        }
+      ],
+      "description": "workshop.terres_brisees.scierie.planches.desc"
+    },
+    {
+      "id": "batons",
+      "type": "craft",
+      "name": "workshop.terres_brisees.scierie.batons",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:oak_planks",
+          "count": 16
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:stick",
+          "count": 40
+        }
+      ]
+    },
+    {
+      "id": "pousses",
+      "type": "craft",
+      "name": "workshop.terres_brisees.scierie.pousses",
+      "level": 3,
+      "cost": [
+        {
+          "item": "minecraft:stick",
+          "count": 8
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:oak_sapling",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "bouleau",
+      "type": "craft",
+      "name": "workshop.terres_brisees.scierie.bouleau",
+      "level": 6,
+      "cost": [
+        {
+          "item": "minecraft:stick",
+          "count": 8
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 3
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:birch_sapling",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "charbon",
+      "type": "craft",
+      "name": "workshop.terres_brisees.scierie.charbon",
+      "level": 8,
+      "cost": [
+        {
+          "item": "minecraft:oak_log",
+          "count": 16
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:charcoal",
+          "count": 20
+        }
+      ],
+      "description": "workshop.terres_brisees.scierie.charbon.desc"
+    },
+    {
+      "id": "etageres",
+      "type": "craft",
+      "name": "workshop.terres_brisees.scierie.etageres",
+      "level": 12,
+      "cost": [
+        {
+          "item": "minecraft:oak_planks",
+          "count": 36
+        },
+        {
+          "item": "minecraft:book",
+          "count": 9
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:bookshelf",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "sapins",
+      "type": "craft",
+      "name": "workshop.terres_brisees.scierie.sapins",
+      "level": 16,
+      "cost": [
+        {
+          "item": "minecraft:stick",
+          "count": 16
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:spruce_sapling",
+          "count": 6
+        },
+        {
+          "item": "minecraft:cherry_sapling",
+          "count": 2
+        }
+      ]
+    }
+  ]
+}

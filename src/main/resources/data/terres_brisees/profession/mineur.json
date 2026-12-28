@@ -3,12 +3,6 @@
   "description": "activity.terres_brisees.profession.mineur.desc",
   "icon": "minecraft:iron_pickaxe",
   "order": 0,
-  "requires": [
-    {
-      "building": "terres_brisees:mairie",
-      "level": 1
-    }
-  ],
   "sources": [
     {
       "type": "break",
@@ -82,7 +76,8 @@
           "item": "minecraft:iron_ingot",
           "count": 8
         }
-      ]
+      ],
+      "building": 1
     },
     {
       "xp": 700,
@@ -94,7 +89,8 @@
           "item": "minecraft:diamond",
           "count": 2
         }
-      ]
+      ],
+      "building": 4
     },
     {
       "xp": 1200,
@@ -106,7 +102,8 @@
           "item": "minecraft:iron_ingot",
           "count": 8
         }
-      ]
+      ],
+      "building": 8
     },
     {
       "xp": 2000,
@@ -118,7 +115,8 @@
           "item": "minecraft:diamond",
           "count": 3
         }
-      ]
+      ],
+      "building": 14
     },
     {
       "xp": 3200,
@@ -130,7 +128,34 @@
           "item": "minecraft:iron_ingot",
           "count": 12
         }
-      ]
+      ],
+      "building": 20
     }
-  ]
+  ],
+  "building": "terres_brisees:mine",
+  "bonus": "drops",
+  "quest": {
+    "objectives": [
+      {
+        "type": "collect",
+        "item": "minecraft:cobblestone",
+        "count": 64
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:coal",
+        "count": 24
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:iron_pickaxe",
+        "count": 1
+      },
+      {
+        "item": "minecraft:torch",
+        "count": 32
+      }
+    ]
+  }
 }

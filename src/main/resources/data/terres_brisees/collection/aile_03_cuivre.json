@@ -1,0 +1,39 @@
+{
+  "name": "collection.terres_brisees.aile_cuivre",
+  "description": "collection.terres_brisees.aile_cuivre.description",
+  "icon": "minecraft:copper_chestplate",
+  "order": 13,
+  "wing": 3,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 3
+  },
+  "entries": [
+    {
+      "id": "copper_helmet",
+      "item": "minecraft:copper_helmet"
+    },
+    {
+      "id": "copper_chestplate",
+      "item": "minecraft:copper_chestplate"
+    },
+    {
+      "id": "copper_leggings",
+      "item": "minecraft:copper_leggings"
+    },
+    {
+      "id": "copper_boots",
+      "item": "minecraft:copper_boots"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 28
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 7
+    }
+  ]
+}

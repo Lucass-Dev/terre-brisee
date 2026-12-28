@@ -3,12 +3,6 @@
   "description": "activity.terres_brisees.profession.pecheur.desc",
   "icon": "minecraft:fishing_rod",
   "order": 4,
-  "requires": [
-    {
-      "building": "terres_brisees:mairie",
-      "level": 1
-    }
-  ],
   "sources": [
     {
       "type": "fish",
@@ -55,7 +49,8 @@
           "item": "minecraft:cooked_cod",
           "count": 16
         }
-      ]
+      ],
+      "building": 1
     },
     {
       "xp": 700,
@@ -67,7 +62,8 @@
           "item": "minecraft:emerald",
           "count": 8
         }
-      ]
+      ],
+      "building": 4
     },
     {
       "xp": 1200,
@@ -79,7 +75,8 @@
           "item": "minecraft:cooked_cod",
           "count": 16
         }
-      ]
+      ],
+      "building": 8
     },
     {
       "xp": 2000,
@@ -91,7 +88,8 @@
           "item": "minecraft:emerald",
           "count": 12
         }
-      ]
+      ],
+      "building": 14
     },
     {
       "xp": 3200,
@@ -103,7 +101,34 @@
           "item": "minecraft:cooked_cod",
           "count": 24
         }
-      ]
+      ],
+      "building": 20
     }
-  ]
+  ],
+  "building": "terres_brisees:cabane_peche",
+  "bonus": "drops",
+  "quest": {
+    "objectives": [
+      {
+        "type": "collect",
+        "item": "minecraft:cod",
+        "count": 12
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:salmon",
+        "count": 4
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:fishing_rod",
+        "count": 1
+      },
+      {
+        "item": "minecraft:bread",
+        "count": 8
+      }
+    ]
+  }
 }

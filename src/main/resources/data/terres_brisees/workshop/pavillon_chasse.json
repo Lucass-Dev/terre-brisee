@@ -1,0 +1,425 @@
+{
+  "building": "terres_brisees:pavillon_chasse",
+  "description": "workshop.terres_brisees.pavillon_chasse",
+  "icon": "minecraft:bow",
+  "order": 33,
+  "station": [8, 1, 2],
+  "services": [
+    {
+      "id": "fleches",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.fleches",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:flint",
+          "count": 8
+        },
+        {
+          "item": "minecraft:stick",
+          "count": 8
+        },
+        {
+          "item": "minecraft:feather",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:arrow",
+          "count": 48
+        }
+      ]
+    },
+    {
+      "id": "arc",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.arc",
+      "level": 4,
+      "cost": [
+        {
+          "item": "minecraft:stick",
+          "count": 3
+        },
+        {
+          "item": "minecraft:string",
+          "count": 3
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:bow",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "spectrales",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.spectrales",
+      "level": 8,
+      "cost": [
+        {
+          "item": "minecraft:arrow",
+          "count": 16
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:spectral_arrow",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "id": "trophee_zombie",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_zombie",
+      "level": 2,
+      "cost": [
+        {
+          "item": "minecraft:rotten_flesh",
+          "count": 32
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_zombie",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophee_skeleton",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_skeleton",
+      "level": 2,
+      "cost": [
+        {
+          "item": "minecraft:bone",
+          "count": 32
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_skeleton",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophee_spider",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_spider",
+      "level": 2,
+      "cost": [
+        {
+          "item": "minecraft:string",
+          "count": 24
+        },
+        {
+          "item": "minecraft:spider_eye",
+          "count": 6
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_spider",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophee_creeper",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_creeper",
+      "level": 2,
+      "cost": [
+        {
+          "item": "minecraft:gunpowder",
+          "count": 24
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_creeper",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophee_slime",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_slime",
+      "level": 6,
+      "cost": [
+        {
+          "item": "minecraft:slime_ball",
+          "count": 24
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_slime",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophee_enderman",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_enderman",
+      "level": 6,
+      "cost": [
+        {
+          "item": "minecraft:ender_pearl",
+          "count": 12
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_enderman",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophee_witch",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_witch",
+      "level": 9,
+      "cost": [
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 16
+        },
+        {
+          "item": "minecraft:redstone",
+          "count": 16
+        },
+        {
+          "item": "minecraft:sugar",
+          "count": 16
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_witch",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophee_phantom",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_phantom",
+      "level": 9,
+      "cost": [
+        {
+          "item": "minecraft:phantom_membrane",
+          "count": 8
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_phantom",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophee_drowned",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_drowned",
+      "level": 9,
+      "cost": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 24
+        },
+        {
+          "item": "minecraft:rotten_flesh",
+          "count": 16
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_drowned",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophee_squid",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_squid",
+      "level": 9,
+      "cost": [
+        {
+          "item": "minecraft:ink_sac",
+          "count": 16
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_squid",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophee_glow_squid",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_glow_squid",
+      "level": 12,
+      "cost": [
+        {
+          "item": "minecraft:glow_ink_sac",
+          "count": 16
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_glow_squid",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophee_guardian",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_guardian",
+      "level": 12,
+      "cost": [
+        {
+          "item": "minecraft:prismarine_shard",
+          "count": 24
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_guardian",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophee_blaze",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_blaze",
+      "level": 15,
+      "cost": [
+        {
+          "item": "minecraft:blaze_rod",
+          "count": 12
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_blaze",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophee_magma_cube",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_magma_cube",
+      "level": 15,
+      "cost": [
+        {
+          "item": "minecraft:magma_cream",
+          "count": 16
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_magma_cube",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "trophee_ghast",
+      "type": "craft",
+      "name": "workshop.terres_brisees.pavillon_chasse.trophee_ghast",
+      "level": 17,
+      "cost": [
+        {
+          "item": "minecraft:ghast_tear",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:trophee_ghast",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

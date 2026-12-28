@@ -3,12 +3,6 @@
   "description": "activity.terres_brisees.profession.fermier.desc",
   "icon": "minecraft:iron_hoe",
   "order": 2,
-  "requires": [
-    {
-      "building": "terres_brisees:mairie",
-      "level": 1
-    }
-  ],
   "sources": [
     {
       "type": "break",
@@ -69,7 +63,8 @@
           "item": "minecraft:bone_meal",
           "count": 32
         }
-      ]
+      ],
+      "building": 1
     },
     {
       "xp": 700,
@@ -81,7 +76,8 @@
           "item": "minecraft:golden_carrot",
           "count": 16
         }
-      ]
+      ],
+      "building": 4
     },
     {
       "xp": 1200,
@@ -93,7 +89,8 @@
           "item": "minecraft:bone_meal",
           "count": 32
         }
-      ]
+      ],
+      "building": 8
     },
     {
       "xp": 2000,
@@ -105,7 +102,8 @@
           "item": "minecraft:golden_carrot",
           "count": 24
         }
-      ]
+      ],
+      "building": 14
     },
     {
       "xp": 3200,
@@ -117,7 +115,34 @@
           "item": "minecraft:bone_meal",
           "count": 48
         }
-      ]
+      ],
+      "building": 20
     }
-  ]
+  ],
+  "building": "terres_brisees:ferme",
+  "bonus": "drops",
+  "quest": {
+    "objectives": [
+      {
+        "type": "collect",
+        "item": "minecraft:wheat",
+        "count": 32
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:carrot",
+        "count": 16
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:iron_hoe",
+        "count": 1
+      },
+      {
+        "item": "minecraft:bone_meal",
+        "count": 16
+      }
+    ]
+  }
 }

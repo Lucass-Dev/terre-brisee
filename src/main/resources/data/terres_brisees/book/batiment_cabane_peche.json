@@ -1,0 +1,9 @@
+{
+  "order": 82,
+  "title": "book.terres_brisees.batiment_cabane_peche.title",
+  "text": "book.terres_brisees.batiment_cabane_peche.text",
+  "requires": {
+    "building": "terres_brisees:cabane_peche",
+    "level": 1
+  }
+}

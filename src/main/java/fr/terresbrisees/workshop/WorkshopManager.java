@@ -307,6 +307,7 @@ public final class WorkshopManager {
             ActivityManager.sync(player);
         }
         fr.terresbrisees.expansion.ExpansionManager.afterService(player, w, s);
+        fr.terresbrisees.activity.Vocations.onService(player, w.building());
         count(s.kind().name().toLowerCase(Locale.ROOT), 1);
         count("atelier_" + w.id().getPath(), 1);
         TerresBrisees.LOGGER.info("Atelier {} : {} utilise {} ({})", w.id().getPath(), player.getScoreboardName(), s.id(),
@@ -1287,6 +1288,7 @@ public final class WorkshopManager {
         }
         TerresBrisees.LOGGER.info("{} utilise {} ({})", player.getScoreboardName(), BuiltInRegistries.ITEM.getKey(use.item()),
                 use.power().name().toLowerCase(Locale.ROOT));
+        fr.terresbrisees.activity.Vocations.onMagicUsed(player, use.item());
         if (use.cooldown() > 0) {
             player.getCooldowns().addCooldown(stack, use.cooldown() * 20);
         }

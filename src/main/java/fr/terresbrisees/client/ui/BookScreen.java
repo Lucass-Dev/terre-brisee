@@ -1139,7 +1139,7 @@ public class BookScreen extends BaseScreen {
     @Override
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
         if (tab == Tab.ACTIVITIES) {
-            activities.scroll(-(int) Math.signum(sy));
+            activities.scroll(-(int) Math.signum(sy), mx);
             return true;
         }
         if (tab == Tab.BUILDINGS && mx < listRight) {

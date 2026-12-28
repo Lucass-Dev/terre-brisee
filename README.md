@@ -29,6 +29,7 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Onze bâtiments ajoutés en 1.1.0, sur 20 niveaux : taverne, marché, caserne, alchimiste, serre des cendres, laboratoire, verrerie, bibliothèque, observatoire, école des arcanes et sanctuaire des fragments. Leurs services s'ouvrent depuis le bouton Ateliers du livre ou par un clic droit sur leur poste de travail.
 - Certains paliers des bâtiments secondaires exigent une quête terminée ou un trésor trouvé dans les coffres des donjons et des structures.
 - Monde vivant ajouté en 1.2.0 : marées de fracture, saisons, expéditions de caravane, relais entre dimensions, alliances de faction, cartes dessinées, défis de village, reliques de bâtisseur et épilogue après La Fracture. Le bouton Monde du livre en donne l'état.
+- Vocations ajoutées en 1.3.0 : six métiers et six classes cumulables, liés à un bâtiment, choisis au début puis débloqués par des quêtes. Le musée gagne une aile de collection par niveau, avec des trophées de chasse.
 - Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences, depuis le bouton Familiers du livre.
 - Agriculture avancée : aquaculture, champs irrigués, serres, cultures des dimensions, élevage saisonnier et transformation à la ferme, à la serre et à la taverne.
 - État sauvegardé avec le monde.
@@ -124,7 +125,7 @@ La section `boss` d'un boss optionnel reprend le format de celle des éclats.
 ### Complétion
 
 `tools/generate_completion.py` produit le combat final, les collections du musée, les salles secrètes et les succès serveur.
-Le pourcentage de complétion compte à parts égales chaque quête, chaque boss, chaque salle secrète, chaque pièce du musée, chaque succès serveur et chaque jalon de la 1.2.0. La fin secrète se débloque à 100 % et n'entre pas dans ce calcul.
+Le pourcentage de complétion compte à parts égales chaque quête, chaque boss, chaque salle secrète, chaque pièce du musée, chaque succès serveur, chaque vocation et chaque jalon de la 1.2.0. La fin secrète se débloque à 100 % et n'entre pas dans ce calcul.
 Un succès serveur a un `type` parmi `structure`, `building`, `kill`, `collection`, `secret_rooms`, `shards`, `optional_bosses`, `reputation`, `profession`, `contracts`, `quests`, `final_boss` et `workshop`, avec `target` et `count`. Pour `workshop`, `target` est un compteur d'atelier : un type de service, `atelier_<bâtiment>`, `experiment_ok`, `exhibited_max` ou `harvest`.
 
 ### Ateliers
@@ -138,8 +139,13 @@ Un palier conditionné utilise soit un `unlock` de type `quest` débloqué par u
 ### Extension 1.2.0
 
 `tools/generate_expansion.py` produit le contenu de la 1.2.0 décrit dans `tools/expansion_catalog.py`, et `tools/generate_expansion_assets.py` ses textures et ses modèles. Relancez-le après `tools/generate_extension.py`, car il complète les ateliers existants.
+
+### Extension 1.3.0
+
+`tools/generate_vocations.py` produit les bâtiments, les ateliers, les vocations, les ailes du musée et les trophées de la 1.3.0. Relancez-le après `tools/generate_expansion.py`.
 Un service d'atelier de type `expansion` déclenche l'action nommée par son `target`.
 Les jalons de `expansion/monde.json` forment les parts de complétion `familiers`, `terroir`, `monde` et `epilogue`.
+Les schémas sont gardés en mémoire sous leur forme compressée : une ressource ne doit pas être relue après le chargement, car le jeu peut avoir refermé son archive.
 
 ## Commandes d'administration
 

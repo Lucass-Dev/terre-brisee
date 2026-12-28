@@ -741,17 +741,17 @@ public final class Payloads {
     }
 
     /** Cooldowns are seconds left when the view was sent. */
-    public record ActivityView(Map<Identifier, Integer> reputation, Map<Identifier, Integer> requests, Identifier profession,
+    public record ActivityView(Map<Identifier, Integer> reputation, Map<Identifier, Integer> requests,
             Map<Identifier, Integer> xp, Identifier contract, int kills, Map<Identifier, Integer> contractsDone,
             Map<Identifier, Integer> contractCooldowns, List<Identifier> activeBosses, Map<Identifier, Integer> victories,
-            Map<Identifier, Integer> bossCooldowns) implements CustomPacketPayload {
-        public static final ActivityView EMPTY = new ActivityView(Map.of(), Map.of(), null, Map.of(), null, 0, Map.of(), Map.of(),
-                List.of(), Map.of(), Map.of());
+            Map<Identifier, Integer> bossCooldowns, List<Identifier> vocations, boolean chosen,
+            Map<Identifier, List<Integer>> quests) implements CustomPacketPayload {
+        public static final ActivityView EMPTY = new ActivityView(Map.of(), Map.of(), Map.of(), null, 0, Map.of(), Map.of(),
+                List.of(), Map.of(), Map.of(), List.of(), true, Map.of());
         public static final Type<ActivityView> TYPE = Payloads.type("activity_view");
         public static final StreamCodec<RegistryFriendlyByteBuf, ActivityView> CODEC = codec((b, p) -> {
             writeInts(b, p.reputation);
             writeInts(b, p.requests);
-            writeOpt(b, p.profession);
             writeInts(b, p.xp);
             writeOpt(b, p.contract);
             b.writeVarInt(p.kills);
@@ -760,8 +760,16 @@ public final class Payloads {
             writeList(b, p.activeBosses, FriendlyByteBuf::writeIdentifier);
             writeInts(b, p.victories);
             writeInts(b, p.bossCooldowns);
-        }, b -> new ActivityView(readInts(b), readInts(b), readOpt(b), readInts(b), readOpt(b), b.readVarInt(), readInts(b), readInts(b),
-                readList(b, FriendlyByteBuf::readIdentifier), readInts(b), readInts(b)));
+            writeList(b, p.vocations, FriendlyByteBuf::writeIdentifier);
+            b.writeBoolean(p.chosen);
+            writeList(b, List.copyOf(p.quests.entrySet()), (bb, e) -> {
+                bb.writeIdentifier(e.getKey());
+                writeList(bb, e.getValue(), FriendlyByteBuf::writeVarInt);
+            });
+        }, b -> new ActivityView(readInts(b), readInts(b), readInts(b), readOpt(b), b.readVarInt(), readInts(b), readInts(b),
+                readList(b, FriendlyByteBuf::readIdentifier), readInts(b), readInts(b), readList(b, FriendlyByteBuf::readIdentifier),
+                b.readBoolean(), readList(b, bb -> Map.entry(bb.readIdentifier(), readList(bb, FriendlyByteBuf::readVarInt))).stream()
+                        .collect(java.util.stream.Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue))));
 
         @Override
         public Type<ActivityView> type() {
@@ -781,7 +789,21 @@ public final class Payloads {
         }
     }
 
-    public enum ActivityKind { FULFILL, TRADE, CHOOSE_PROFESSION, ACCEPT_CONTRACT, ABANDON_CONTRACT, SUMMON_BOSS }
+    public enum ActivityKind { FULFILL, TRADE, ACCEPT_CONTRACT, ABANDON_CONTRACT, SUMMON_BOSS, START_VOCATION_QUEST, DELIVER_VOCATION }
+
+    /** The starting choice of one class and one profession. An absent one was already held. */
+    public record VocationChoice(Identifier classe, Identifier profession) implements CustomPacketPayload {
+        public static final Type<VocationChoice> TYPE = Payloads.type("vocation_choice");
+        public static final StreamCodec<RegistryFriendlyByteBuf, VocationChoice> CODEC = codec((b, p) -> {
+            writeOpt(b, p.classe);
+            writeOpt(b, p.profession);
+        }, b -> new VocationChoice(readOpt(b), readOpt(b)));
+
+        @Override
+        public Type<VocationChoice> type() {
+            return TYPE;
+        }
+    }
 
     public record ActivityAction(ActivityKind kind, Identifier id, int index) implements CustomPacketPayload {
         public static final Type<ActivityAction> TYPE = Payloads.type("activity_action");

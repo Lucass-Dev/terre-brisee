@@ -1,0 +1,130 @@
+{
+  "name": "activity.terres_brisees.classe.gardien",
+  "description": "activity.terres_brisees.classe.gardien.desc",
+  "icon": "minecraft:shield",
+  "order": 22,
+  "building": "terres_brisees:bastion_gardiens",
+  "bonus": "guard",
+  "sources": [
+    {
+      "type": "shield",
+      "xp": 3
+    },
+    {
+      "type": "shield_kill",
+      "xp": 4
+    }
+  ],
+  "levels": [
+    {
+      "xp": 0,
+      "bonus": 0
+    },
+    {
+      "xp": 50,
+      "bonus": 0.03,
+      "reward": [
+        {
+          "item": "minecraft:bread",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "xp": 150,
+      "bonus": 0.05,
+      "reward": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "xp": 350,
+      "bonus": 0.07,
+      "reward": [
+        {
+          "item": "minecraft:golden_apple",
+          "count": 2
+        }
+      ],
+      "building": 1
+    },
+    {
+      "xp": 700,
+      "bonus": 0.09,
+      "reward": [
+        {
+          "item": "minecraft:shield",
+          "count": 1
+        }
+      ],
+      "building": 4
+    },
+    {
+      "xp": 1200,
+      "bonus": 0.11,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ],
+      "building": 8
+    },
+    {
+      "xp": 2000,
+      "bonus": 0.13,
+      "reward": [
+        {
+          "item": "minecraft:golden_apple",
+          "count": 4
+        }
+      ],
+      "building": 14
+    },
+    {
+      "xp": 3200,
+      "bonus": 0.16,
+      "effect": "minecraft:resistance",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ],
+      "building": 20
+    }
+  ],
+  "quest": {
+    "objectives": [
+      {
+        "type": "kill",
+        "entity": "minecraft:zombie",
+        "count": 10
+      },
+      {
+        "type": "kill",
+        "entity": "minecraft:creeper",
+        "count": 4
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:iron_ingot",
+        "count": 16
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:shield",
+        "count": 1
+      },
+      {
+        "item": "minecraft:iron_chestplate",
+        "count": 1
+      }
+    ]
+  }
+}

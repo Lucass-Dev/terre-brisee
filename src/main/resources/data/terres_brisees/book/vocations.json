@@ -1,0 +1,9 @@
+{
+  "order": 90,
+  "title": "book.terres_brisees.vocations.title",
+  "text": "book.terres_brisees.vocations.text",
+  "requires": {
+    "building": "terres_brisees:mairie",
+    "level": 1
+  }
+}

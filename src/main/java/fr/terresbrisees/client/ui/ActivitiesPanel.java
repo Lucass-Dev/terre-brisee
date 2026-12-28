@@ -8,10 +8,12 @@ import fr.terresbrisees.data.BuildingDefinition.Requirement;
 import fr.terresbrisees.network.Payloads;
 import fr.terresbrisees.network.Payloads.ActivityKind;
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,9 +24,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
-/** The activities tab of the book: factions, professions, hunting contracts and optional bosses. */
+/** The activities tab of the book: factions, classes, professions, hunting contracts and optional bosses. */
 final class ActivitiesPanel {
-    private enum Section { FACTIONS, PROFESSIONS, CONTRACTS, BOSSES }
+    private enum Section { FACTIONS, CLASSES, METIERS, CONTRACTS, BOSSES }
 
     private static Section last = Section.FACTIONS;
     private static final Map<Section, Identifier> SELECTED = new EnumMap<>(Section.class);
@@ -34,6 +36,11 @@ final class ActivitiesPanel {
     private final BookScreen s;
     private Section section = last;
     private int scroll;
+    private int bottom;
+    private int detailLeft;
+    private int detailScroll;
+    private int detailMax;
+    private Identifier detailShown;
     private Font font;
 
     ActivitiesPanel(BookScreen screen) {
@@ -45,8 +52,12 @@ final class ActivitiesPanel {
         SELECTED.put(Section.FACTIONS, id);
     }
 
-    void scroll(int d) {
-        scroll = Math.max(0, scroll + d);
+    void scroll(int d, double mouseX) {
+        if (section != Section.CLASSES && section != Section.METIERS || mouseX < detailLeft) {
+            scroll = Math.max(0, scroll + d);
+        } else {
+            detailScroll = Math.clamp(detailScroll + d * 11, 0, detailMax);
+        }
     }
 
     private static Component t(String key, Object... args) {
@@ -72,6 +83,8 @@ final class ActivitiesPanel {
 
     void draw(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         font = s.font();
+        bottom = y + h;
+        detailLeft = x + LIST_W + 10;
         Section[] all = Section.values();
         int tw = w / all.length;
         for (int i = 0; i < all.length; i++) {
@@ -94,15 +107,8 @@ final class ActivitiesPanel {
                     faction(g, f, v, x + LIST_W + 10, top, w - LIST_W - 10, hh);
                 }
             }
-            case PROFESSIONS -> {
-                var p = list(g, a.professions(), x, top, hh, Activities.Profession::name, Activities.Profession::icon,
-                        k -> !met(k.requires()) ? t("locked") : t(k.id().equals(v.profession()) ? "level_active" : "level",
-                                k.level(v.xp().getOrDefault(k.id(), 0))),
-                        k -> !met(k.requires()) ? Theme.DISABLED : k.id().equals(v.profession()) ? Theme.GOOD : Theme.MUTED);
-                if (p != null) {
-                    profession(g, p, v, x + LIST_W + 10, top, w - LIST_W - 10, hh);
-                }
-            }
+            case CLASSES -> vocations(g, Activities.Family.CLASSE, x, top, w, hh);
+            case METIERS -> vocations(g, Activities.Family.METIER, x, top, w, hh);
             case CONTRACTS -> {
                 var c = list(g, a.contracts(), x, top, hh, Activities.Contract::name, k -> egg(k.target()),
                         k -> !met(k.requires()) ? t("locked") : k.id().equals(v.contract()) ? t("contract_progress", v.kills(), k.count())
@@ -278,48 +284,140 @@ final class ActivitiesPanel {
         }
     }
 
-    private void profession(GuiGraphicsExtractor g, Activities.Profession p, Payloads.ActivityView v, int x, int y, int w, int h) {
+    private void vocations(GuiGraphicsExtractor g, Activities.Family family, int x, int y, int w, int h) {
+        Payloads.ActivityView v = ClientState.activity;
+        Map<Identifier, Activities.Vocation> map = new LinkedHashMap<>();
+        ClientState.activities.vocations().values().stream().filter(k -> k.family() == family).forEach(k -> map.put(k.id(), k));
+        var sel = list(g, map, x, y, h, Activities.Vocation::name, Activities.Vocation::icon,
+                k -> v.vocations().contains(k.id()) ? t("level", k.level(v.xp().getOrDefault(k.id(), 0)))
+                        : v.quests().containsKey(k.id()) ? t("quest_running") : t("to_unlock"),
+                k -> v.vocations().contains(k.id()) ? Theme.GOOD : v.quests().containsKey(k.id()) ? Theme.ACCENT : Theme.MUTED);
+        if (sel != null) {
+            vocation(g, sel, v, x + LIST_W + 10, y, w - LIST_W - 10, h);
+        }
+    }
+
+    /** The sheet of a class or profession scrolls, so a long rank description never leaves the window. */
+    private void vocation(GuiGraphicsExtractor g, Activities.Vocation p, Payloads.ActivityView v, int x, int y, int w, int h) {
+        if (!p.id().equals(detailShown)) {
+            detailShown = p.id();
+            detailScroll = 0;
+        }
+        boolean held = v.vocations().contains(p.id());
+        int view = held && v.chosen() ? h : h - 22;
+        int building = ClientState.levelOf(p.building());
+        g.enableScissor(x, y, x + w, y + view);
+        int cy = header(g, p.name(), p.description(), x, y - detailScroll, w);
+        g.text(font, Theme.fit(font, t("linked_building", ClientState.name(p.building()), building).getString(), w), x, cy,
+                building > 0 ? Theme.TEXT : Theme.MUTED, false);
+        cy += 12;
+        cy = held ? held(g, p, v, building, x, cy, w) : quest(g, p, v, x, cy, w);
+        g.disableScissor();
+        detailMax = Math.max(0, cy + detailScroll - y - view);
+        detailScroll = Math.min(detailScroll, detailMax);
+        if (detailMax > 0) {
+            int bar = Math.max(12, view * view / (view + detailMax));
+            int by = y + (view - bar) * detailScroll / detailMax;
+            g.fill(x + w + 2, y, x + w + 5, y + view, Theme.PANEL);
+            g.fill(x + w + 2, by, x + w + 5, by + bar, Theme.ACCENT);
+        }
+        if (!v.chosen()) {
+            s.button(g, x, y + h - 18, w, 18, t("start_choice"), true,
+                    () -> Minecraft.getInstance().setScreen(new VocationStartScreen(s)));
+        } else if (!held) {
+            questButton(g, p, v, building, x, w);
+        }
+    }
+
+    private int held(GuiGraphicsExtractor g, Activities.Vocation p, Payloads.ActivityView v, int building, int x, int cy, int w) {
         int xp = v.xp().getOrDefault(p.id(), 0);
         int level = p.level(xp);
-        Activities.ProfessionLevel lv = p.at(level);
-        int cy = header(g, p.name(), p.description(), x, y, w);
-        cy = requires(g, p.requires(), x, cy, w);
-        g.text(font, t("level_of", level, p.levels().size()), x, cy, Theme.TEXT, false);
+        Activities.VocationLevel lv = p.at(level);
         boolean max = level >= p.levels().size();
+        boolean capped = !max && level >= p.cap(building);
+        g.text(font, t("level_of", level, p.levels().size()), x, cy, Theme.TEXT, false);
         String count = max ? t("max_level").getString() : xp + " / " + p.at(level + 1).xp() + " XP";
         g.text(font, count, x + w - font.width(count), cy, Theme.MUTED, false);
         cy += 11;
         Theme.progress(g, x, cy, w, 4, max ? 1 : xp - lv.xp(), max ? 1 : p.at(level + 1).xp() - lv.xp());
         cy += 9;
+        if (capped) {
+            for (var line : font.split(t("capped", level + 1, ClientState.name(p.building()), p.at(level + 1).building()), w)) {
+                g.text(font, line, x, cy, Theme.BAD, false);
+                cy += 10;
+            }
+            cy += 2;
+        }
         g.text(font, t("bonus_current"), x, cy, Theme.ACCENT, false);
         cy += 11;
-        cy = bonus(g, lv, x, cy, w);
+        cy = bonus(g, p, lv, x, cy, w);
         if (!max) {
             cy += 3;
-            g.text(font, t("bonus_next", level + 1), x, cy, Theme.ACCENT, false);
+            Activities.VocationLevel n = p.at(level + 1);
+            g.text(font, Theme.fit(font, (n.building() > 0 ? t("bonus_next_building", level + 1, n.building()) : t("bonus_next", level + 1))
+                    .getString(), w), x, cy, Theme.ACCENT, false);
             cy += 11;
-            Activities.ProfessionLevel n = p.at(level + 1);
-            cy = bonus(g, n, x, cy, w);
+            cy = bonus(g, p, n, x, cy, w);
             if (!n.reward().isEmpty()) {
                 cy = labeled(g, t("reward"), n.reward(), x, cy, w, false);
             }
         }
-        int by = y + h - 18;
-        if (p.id().equals(v.profession())) {
-            g.text(font, t("profession_active"), x, by + 5, Theme.GOOD, false);
+        return cy;
+    }
+
+    private int quest(GuiGraphicsExtractor g, Activities.Vocation p, Payloads.ActivityView v, int x, int cy, int w) {
+        List<Integer> progress = v.quests().get(p.id());
+        g.text(font, t("unlock_quest"), x, cy, Theme.ACCENT, false);
+        cy += 11;
+        for (int i = 0; i < p.quest().goals().size(); i++) {
+            Activities.Goal goal = p.quest().goals().get(i);
+            int done = progress == null || i >= progress.size() ? 0 : progress.get(i);
+            boolean kill = goal.kind() == Activities.GoalKind.KILL;
+            Identifier target = Identifier.parse(goal.target());
+            Item icon = kill ? egg(target) : BuiltInRegistries.ITEM.getValue(target);
+            Component name = kill ? BuiltInRegistries.ENTITY_TYPE.getValue(target).getDescription() : new ItemStack(icon).getHoverName();
+            g.item(new ItemStack(icon), x, cy - 1);
+            String count = done + " / " + goal.count();
+            g.text(font, Theme.fit(font, t(kill ? "goal_kill" : "goal_collect", name).getString(), w - 26 - font.width(count)),
+                    x + 20, cy + 3, done >= goal.count() ? Theme.GOOD : Theme.TEXT, false);
+            g.text(font, count, x + w - font.width(count), cy + 3, done >= goal.count() ? Theme.GOOD : Theme.MUTED, false);
+            cy += 17;
+        }
+        if (!p.quest().reward().isEmpty()) {
+            cy = labeled(g, t("reward"), p.quest().reward(), x, cy, w, false);
+        }
+        return cy;
+    }
+
+    private void questButton(GuiGraphicsExtractor g, Activities.Vocation p, Payloads.ActivityView v, int building, int x, int w) {
+        List<Integer> progress = v.quests().get(p.id());
+        boolean deliverable = false;
+        for (int i = 0; i < p.quest().goals().size(); i++) {
+            Activities.Goal goal = p.quest().goals().get(i);
+            int done = progress == null || i >= progress.size() ? 0 : progress.get(i);
+            deliverable |= goal.kind() == Activities.GoalKind.COLLECT && done < goal.count()
+                    && (s.player().hasInfiniteMaterials() || BuildingManager.countPlain(s.player().getInventory(),
+                            BuiltInRegistries.ITEM.getValue(Identifier.parse(goal.target()))) > 0);
+        }
+        int by = bottom - 18;
+        if (progress == null) {
+            s.button(g, x, by, w, 18, building > 0 ? t("start_quest") : t("build_first", ClientState.name(p.building())), building > 0,
+                    () -> send(ActivityKind.START_VOCATION_QUEST, p.id()));
+        } else if (p.quest().goals().stream().anyMatch(goal -> goal.kind() == Activities.GoalKind.COLLECT)) {
+            s.button(g, x, by, w, 18, t("deliver"), deliverable, () -> send(ActivityKind.DELIVER_VOCATION, p.id()));
         } else {
-            s.button(g, x, by, w, 18, t(v.profession() == null ? "choose" : "switch"), met(p.requires()),
-                    () -> send(ActivityKind.CHOOSE_PROFESSION, p.id()));
+            g.text(font, t("quest_running"), x, by + 5, Theme.ACCENT, false);
         }
     }
 
-    private int bonus(GuiGraphicsExtractor g, Activities.ProfessionLevel lv, int x, int y, int w) {
+    private int bonus(GuiGraphicsExtractor g, Activities.Vocation p, Activities.VocationLevel lv, int x, int y, int w) {
         if (lv.bonus() <= 0 && lv.effect() == null) {
             g.text(font, t("no_bonus"), x, y, Theme.MUTED, false);
             return y + 11;
         }
         if (lv.bonus() > 0) {
-            g.text(font, Theme.fit(font, t("bonus_drop", Math.round(lv.bonus() * 100)).getString(), w), x, y, Theme.GOOD, false);
+            g.text(font, Theme.fit(font, t("bonus." + p.bonus().name().toLowerCase(Locale.ROOT), Math.round(lv.bonus() * 100)).getString(), w),
+                    x, y, Theme.GOOD, false);
             y += 11;
         }
         if (lv.effect() != null) {

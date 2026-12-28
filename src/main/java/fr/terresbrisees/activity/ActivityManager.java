@@ -7,9 +7,6 @@ import fr.terresbrisees.data.Activities;
 import fr.terresbrisees.data.Activities.Contract;
 import fr.terresbrisees.data.Activities.Faction;
 import fr.terresbrisees.data.Activities.OptionalBoss;
-import fr.terresbrisees.data.Activities.Profession;
-import fr.terresbrisees.data.Activities.SourceKind;
-import fr.terresbrisees.data.Activities.XpSource;
 import fr.terresbrisees.data.ActivityLoader;
 import fr.terresbrisees.data.BuildingDefinition.Cost;
 import fr.terresbrisees.data.BuildingDefinition.Requirement;
@@ -20,7 +17,6 @@ import fr.terresbrisees.progression.ProgressionManager;
 import fr.terresbrisees.shard.DungeonManager;
 import fr.terresbrisees.shard.ShardBoss;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -31,7 +27,6 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -52,8 +47,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -63,16 +56,11 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.BlockDropsEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** Runs factions, professions, hunting contracts and optional bosses on the server. */
+/** Runs factions, hunting contracts and optional bosses on the server. */
 public final class ActivityManager {
     private static final String NPC_TAG = "terres_brisees.faction.";
     /** An optional boss left alone this long disappears, so that it can be summoned again. */
@@ -80,21 +68,14 @@ public final class ActivityManager {
 
     private static int ticks;
     private static final Set<UUID> PENDING = new HashSet<>();
-    /** Blocks placed by players, which earn no profession experience when broken again. */
-    private static final Set<GlobalPos> PLACED = new LinkedHashSet<>();
 
     private ActivityManager() {}
 
     public static void register(IEventBus bus) {
         bus.addListener(ActivityManager::onTick);
         bus.addListener(EventPriority.LOWEST, ActivityManager::onDeath);
-        bus.addListener(EventPriority.LOWEST, ActivityManager::onBlockDrops);
-        bus.addListener(EventPriority.LOWEST, ActivityManager::onLivingDrops);
-        bus.addListener(EventPriority.LOWEST, ActivityManager::onFish);
-        bus.addListener(EventPriority.LOWEST, ActivityManager::onPlace);
-        bus.addListener(ActivityManager::onCraft);
-        bus.addListener(ActivityManager::onSmelt);
         bus.addListener(ActivityManager::onInteract);
+        Vocations.register(bus);
     }
 
     private static ActivityState state() {
@@ -152,9 +133,16 @@ public final class ActivityManager {
         }
         PENDING.remove(player.getUUID());
         ActivityState.Player p = s.player(player.getUUID());
-        PacketDistributor.sendToPlayer(player, new Payloads.ActivityView(Map.copyOf(p.reputation), Map.copyOf(p.requests), p.profession,
+        Map<Identifier, List<Integer>> quests = new HashMap<>();
+        p.quests.forEach((k, v) -> quests.put(k, List.copyOf(v)));
+        PacketDistributor.sendToPlayer(player, new Payloads.ActivityView(Map.copyOf(p.reputation), Map.copyOf(p.requests),
                 Map.copyOf(p.xp), p.contract, p.kills, Map.copyOf(p.contractsDone), left(p.contractCooldowns),
-                List.copyOf(s.active.keySet()), Map.copyOf(s.victories), left(s.bossCooldowns)));
+                List.copyOf(s.active.keySet()), Map.copyOf(s.victories), left(s.bossCooldowns), List.copyOf(p.vocations), p.chosen, quests));
+    }
+
+    /** Sends the view again in a moment, grouping frequent small changes. */
+    static void pending(ServerPlayer player) {
+        PENDING.add(player.getUUID());
     }
 
     private static Map<Identifier, Integer> left(Map<Identifier, Long> cooldowns) {
@@ -181,10 +169,11 @@ public final class ActivityManager {
         switch (a.kind()) {
             case FULFILL -> fulfill(player, a.id());
             case TRADE -> trade(player, a.id(), a.index());
-            case CHOOSE_PROFESSION -> choose(player, a.id());
             case ACCEPT_CONTRACT -> accept(player, a.id());
             case ABANDON_CONTRACT -> abandon(player);
             case SUMMON_BOSS -> summon(player, a.id());
+            case START_VOCATION_QUEST -> Vocations.startQuest(player, a.id());
+            case DELIVER_VOCATION -> Vocations.deliver(player, a.id());
         }
         sync(player);
     }
@@ -349,125 +338,7 @@ public final class ActivityManager {
         }
     }
 
-    // ------------------------------------------------------------------ professions
-
-    private static void choose(ServerPlayer player, Identifier id) {
-        Profession pr = defs().professions().get(id);
-        if (pr == null || !allowed(player, pr.requires())) {
-            return;
-        }
-        ActivityState.Player p = state().player(player.getUUID());
-        p.profession = id;
-        dirty();
-        TerresBrisees.LOGGER.info("Métier choisi par {} : {} (niveau {})", player.getScoreboardName(), id, pr.level(p.xp(id)));
-        player.sendSystemMessage(msg("profession_chosen", Component.translatable(pr.name())).withStyle(ChatFormatting.GREEN));
-    }
-
-    private static Profession profession(ServerPlayer player) {
-        ActivityState.Player p = state().players.get(player.getUUID());
-        return p == null || p.profession == null ? null : defs().professions().get(p.profession);
-    }
-
-    private static void earn(ServerPlayer player, Profession pr, int xp) {
-        ActivityState.Player p = state().player(player.getUUID());
-        int before = p.xp(pr.id());
-        int max = pr.levels().getLast().xp();
-        int after = Math.min(max, before + xp);
-        if (after == before) {
-            return;
-        }
-        p.xp.put(pr.id(), after);
-        dirty();
-        int from = pr.level(before), to = pr.level(after);
-        for (int l = from + 1; l <= to; l++) {
-            Activities.ProfessionLevel lv = pr.at(l);
-            TerresBrisees.LOGGER.info("Métier {} de {} passé au niveau {} : bonus {} %{}", pr.id(), player.getScoreboardName(), l,
-                    Math.round(lv.bonus() * 100), lv.effect() == null ? "" : ", effet " + lv.effect() + " " + (lv.amplifier() + 1));
-            player.sendSystemMessage(msg("profession_level", Component.translatable(pr.name()), l, Math.round(lv.bonus() * 100))
-                    .withStyle(ChatFormatting.GOLD));
-            give(player, lv.reward());
-        }
-        if (to > from) {
-            applyEffect(player, pr);
-            sync(player);
-        } else {
-            PENDING.add(player.getUUID());
-        }
-    }
-
-    private static void applyEffect(ServerPlayer player, Profession pr) {
-        Activities.ProfessionLevel lv = pr.at(pr.level(state().player(player.getUUID()).xp(pr.id())));
-        if (lv.effect() == null) {
-            return;
-        }
-        BuiltInRegistries.MOB_EFFECT.get(lv.effect()).ifPresent(e -> {
-            MobEffectInstance cur = player.getEffect(e);
-            if (cur == null || cur.getAmplifier() < lv.amplifier() || (cur.getAmplifier() == lv.amplifier() && cur.getDuration() < 260)) {
-                player.addEffect(new MobEffectInstance(e, 320, lv.amplifier(), true, false, true));
-            }
-        });
-    }
-
-    private static boolean roll(ServerPlayer player, Profession pr) {
-        double bonus = pr.at(pr.level(state().player(player.getUUID()).xp(pr.id()))).bonus();
-        return bonus > 0 && player.getRandom().nextDouble() < bonus;
-    }
-
-    private static void bonusDrops(ServerPlayer player, Profession pr, Collection<ItemEntity> drops) {
-        if (drops.isEmpty() || !roll(player, pr)) {
-            return;
-        }
-        List<ItemEntity> extra = new ArrayList<>();
-        for (ItemEntity d : drops) {
-            ItemEntity copy = new ItemEntity(d.level(), d.getX(), d.getY(), d.getZ(), d.getItem().copy());
-            copy.setDefaultPickUpDelay();
-            extra.add(copy);
-        }
-        drops.addAll(extra);
-        TerresBrisees.LOGGER.info("Bonus de métier {} pour {} : {}", pr.id(), player.getScoreboardName(),
-                extra.stream().map(e -> stack(e.getItem())).collect(Collectors.joining(", ")));
-    }
-
-    private static void onPlace(BlockEvent.EntityPlaceEvent event) {
-        if (event.isCanceled() || !(event.getEntity() instanceof ServerPlayer) || !(event.getLevel() instanceof ServerLevel level)) {
-            return;
-        }
-        if (event.getPlacedBlock().getBlock() instanceof CropBlock) {
-            return;
-        }
-        PLACED.add(GlobalPos.of(level.dimension(), event.getPos().immutable()));
-        if (PLACED.size() > 20000) {
-            PLACED.remove(PLACED.iterator().next());
-        }
-    }
-
-    private static void onBlockDrops(BlockDropsEvent event) {
-        if (state() == null || event.isCanceled() || !(event.getBreaker() instanceof ServerPlayer player)) {
-            return;
-        }
-        if (PLACED.remove(GlobalPos.of(event.getLevel().dimension(), event.getPos()))) {
-            return;
-        }
-        Profession pr = profession(player);
-        if (pr == null) {
-            return;
-        }
-        BlockState st = event.getState();
-        for (XpSource s : pr.sources()) {
-            if (s.kind() != SourceKind.BREAK || !s.matches(st.typeHolder(), Registries.BLOCK)) {
-                continue;
-            }
-            if (s.mature() && st.getBlock() instanceof CropBlock c && !c.isMaxAge(st)) {
-                continue;
-            }
-            if (s.ignoreSameDrop() && event.getDrops().stream().anyMatch(d -> d.getItem().is(st.getBlock().asItem()))) {
-                continue;
-            }
-            earn(player, pr, s.xp());
-            bonusDrops(player, pr, event.getDrops());
-            return;
-        }
-    }
+    // ------------------------------------------------------------------ kills and contracts
 
     private static ServerPlayer killer(net.minecraft.world.entity.LivingEntity e, net.minecraft.world.damagesource.DamageSource src) {
         Entity k = src.getEntity();
@@ -477,87 +348,6 @@ public final class ActivityManager {
         return k instanceof ServerPlayer p ? p : null;
     }
 
-    private static void onLivingDrops(LivingDropsEvent event) {
-        if (state() == null || event.isCanceled() || event.getEntity().level().isClientSide() || event.getEntity() instanceof ShardBoss) {
-            return;
-        }
-        ServerPlayer player = killer(event.getEntity(), event.getSource());
-        Profession pr = player == null ? null : profession(player);
-        if (pr == null) {
-            return;
-        }
-        for (XpSource s : pr.sources()) {
-            if (s.kind() == SourceKind.KILL && s.matches(event.getEntity().typeHolder(), Registries.ENTITY_TYPE)) {
-                bonusDrops(player, pr, event.getDrops());
-                return;
-            }
-        }
-    }
-
-    private static void onFish(ItemFishedEvent event) {
-        if (state() == null || event.isCanceled() || !(event.getEntity() instanceof ServerPlayer player)) {
-            return;
-        }
-        Profession pr = profession(player);
-        if (pr == null) {
-            return;
-        }
-        for (XpSource s : pr.sources()) {
-            if (s.kind() == SourceKind.FISH && event.getDrops().stream().anyMatch(d -> s.matches(d.typeHolder(), Registries.ITEM))) {
-                earn(player, pr, s.xp());
-                if (roll(player, pr)) {
-                    List<ItemStack> extra = event.getDrops().stream().map(ItemStack::copy).toList();
-                    extra.forEach(e -> player.getInventory().placeItemBackInInventory(e.copy()));
-                    TerresBrisees.LOGGER.info("Bonus de métier {} pour {} : {}", pr.id(), player.getScoreboardName(),
-                            extra.stream().map(ActivityManager::stack).collect(Collectors.joining(", ")));
-                }
-                return;
-            }
-        }
-    }
-
-    private static void onCraft(PlayerEvent.ItemCraftedEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            made(player, SourceKind.CRAFT, event.getCrafting(), event.getCrafting().getCount());
-        }
-    }
-
-    private static void onSmelt(PlayerEvent.ItemSmeltedEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            made(player, SourceKind.SMELT, event.getSmelting(), Math.max(1, event.getAmountRemoved()));
-        }
-    }
-
-    private static void made(ServerPlayer player, SourceKind kind, ItemStack stack, int count) {
-        if (state() == null || stack.isEmpty()) {
-            return;
-        }
-        Profession pr = profession(player);
-        if (pr == null) {
-            return;
-        }
-        for (XpSource s : pr.sources()) {
-            if (s.kind() == kind && s.matches(stack.typeHolder(), Registries.ITEM)) {
-                earn(player, pr, s.xp() * count);
-                int extra = 0;
-                // Crafted gear is never duplicated, only smelted goods.
-                for (int i = 0; kind == SourceKind.SMELT && i < count; i++) {
-                    if (roll(player, pr)) {
-                        extra++;
-                    }
-                }
-                if (extra > 0) {
-                    ItemStack copy = stack.copyWithCount(Math.min(extra, stack.getMaxStackSize()));
-                    TerresBrisees.LOGGER.info("Bonus de métier {} pour {} : {}", pr.id(), player.getScoreboardName(), stack(copy));
-                    player.getInventory().placeItemBackInInventory(copy);
-                }
-                return;
-            }
-        }
-    }
-
-    // ------------------------------------------------------------------ kills and contracts
-
     private static void onDeath(LivingDeathEvent event) {
         if (state() == null || event.isCanceled() || event.getEntity().level().isClientSide() || event.getEntity() instanceof ServerPlayer) {
             return;
@@ -565,15 +355,6 @@ public final class ActivityManager {
         ServerPlayer player = killer(event.getEntity(), event.getSource());
         if (player == null) {
             return;
-        }
-        Profession pr = profession(player);
-        if (pr != null) {
-            for (XpSource s : pr.sources()) {
-                if (s.kind() == SourceKind.KILL && s.matches(event.getEntity().typeHolder(), Registries.ENTITY_TYPE)) {
-                    earn(player, pr, s.xp());
-                    break;
-                }
-            }
         }
         ActivityState.Player p = state().players.get(player.getUUID());
         Contract c = p == null || p.contract == null ? null : defs().contracts().get(p.contract);
@@ -763,6 +544,13 @@ public final class ActivityManager {
             s.bossCooldowns.put(def.id(), now() + b.cooldownSeconds());
         }
         dirty();
+        if (fr.terresbrisees.completion.Trophies.BOSSES.contains(def.id().getPath())) {
+            ItemEntity trophy = boss.spawnAtLocation(level,
+                    new ItemStack(fr.terresbrisees.workshop.ExtensionItems.get("trophee_" + def.id().getPath())));
+            if (trophy != null) {
+                trophy.setUnlimitedLifetime();
+            }
+        }
         clearMinions(level, boss.position(), def.id());
         TerresBrisees.LOGGER.info("Boss optionnel vaincu : {} (victoire n°{}), butin lâché : {}", def.id(), wins, String.join(", ", loot));
         server().getPlayerList().broadcastSystemMessage(msg("boss_defeated", Component.translatable(b.name())).withStyle(ChatFormatting.GOLD), false);
@@ -807,12 +595,7 @@ public final class ActivityManager {
             return;
         }
         keepNpcs();
-        for (ServerPlayer p : server().getPlayerList().getPlayers()) {
-            Profession pr = profession(p);
-            if (pr != null && p.isAlive()) {
-                applyEffect(p, pr);
-            }
-        }
+        Vocations.tick(server().getPlayerList().getPlayers());
         boolean expired = false;
         for (ActivityState.Active a : List.copyOf(s.active.values())) {
             if (now() - a.since() > BOSS_TIMEOUT) {
@@ -859,9 +642,7 @@ public final class ActivityManager {
             out.append("\n  faction ").append(f.id().getPath()).append(" réputation ").append(p.reputation(f.id()))
                     .append(" (").append(p.requests(f.id())).append(" requête(s))");
         }
-        Profession pr = profession(player);
-        out.append("\n  métier ").append(pr == null ? "aucun" : pr.id().getPath() + " niveau " + pr.level(p.xp(pr.id())) + " (" + p.xp(pr.id())
-                + " XP, bonus " + Math.round(pr.at(pr.level(p.xp(pr.id()))).bonus() * 100) + " %)");
+        out.append(Vocations.describe(player));
         Contract c = p.contract == null ? null : defs().contracts().get(p.contract);
         out.append("\n  contrat ").append(c == null ? "aucun" : c.id().getPath() + " " + p.kills + "/" + c.count());
         for (OptionalBoss b : defs().bosses().values()) {

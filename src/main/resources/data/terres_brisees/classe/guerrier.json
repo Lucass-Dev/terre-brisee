@@ -1,0 +1,132 @@
+{
+  "name": "activity.terres_brisees.classe.guerrier",
+  "description": "activity.terres_brisees.classe.guerrier.desc",
+  "icon": "minecraft:iron_sword",
+  "order": 20,
+  "building": "terres_brisees:caserne",
+  "bonus": "melee",
+  "sources": [
+    {
+      "type": "melee_kill",
+      "xp": 4
+    }
+  ],
+  "levels": [
+    {
+      "xp": 0,
+      "bonus": 0
+    },
+    {
+      "xp": 50,
+      "bonus": 0.05,
+      "reward": [
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "xp": 150,
+      "bonus": 0.08,
+      "reward": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "xp": 350,
+      "bonus": 0.1,
+      "reward": [
+        {
+          "item": "minecraft:golden_apple",
+          "count": 2
+        }
+      ],
+      "building": 1
+    },
+    {
+      "xp": 700,
+      "bonus": 0.12,
+      "effect": "minecraft:health_boost",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 32
+        }
+      ],
+      "building": 4
+    },
+    {
+      "xp": 1200,
+      "bonus": 0.15,
+      "effect": "minecraft:health_boost",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ],
+      "building": 8
+    },
+    {
+      "xp": 2000,
+      "bonus": 0.18,
+      "effect": "minecraft:health_boost",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:golden_apple",
+          "count": 4
+        }
+      ],
+      "building": 14
+    },
+    {
+      "xp": 3200,
+      "bonus": 0.22,
+      "effect": "minecraft:health_boost",
+      "amplifier": 1,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ],
+      "building": 20
+    }
+  ],
+  "quest": {
+    "objectives": [
+      {
+        "type": "kill",
+        "entity": "minecraft:zombie",
+        "count": 10
+      },
+      {
+        "type": "kill",
+        "entity": "minecraft:spider",
+        "count": 5
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:iron_ingot",
+        "count": 16
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:iron_sword",
+        "count": 1
+      },
+      {
+        "item": "minecraft:shield",
+        "count": 1
+      }
+    ]
+  }
+}

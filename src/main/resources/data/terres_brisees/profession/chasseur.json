@@ -3,12 +3,6 @@
   "description": "activity.terres_brisees.profession.chasseur.desc",
   "icon": "minecraft:bow",
   "order": 3,
-  "requires": [
-    {
-      "building": "terres_brisees:mairie",
-      "level": 1
-    }
-  ],
   "sources": [
     {
       "type": "kill",
@@ -95,7 +89,8 @@
           "item": "minecraft:arrow",
           "count": 64
         }
-      ]
+      ],
+      "building": 1
     },
     {
       "xp": 700,
@@ -107,7 +102,8 @@
           "item": "minecraft:golden_apple",
           "count": 2
         }
-      ]
+      ],
+      "building": 4
     },
     {
       "xp": 1200,
@@ -119,7 +115,8 @@
           "item": "minecraft:arrow",
           "count": 64
         }
-      ]
+      ],
+      "building": 8
     },
     {
       "xp": 2000,
@@ -131,7 +128,8 @@
           "item": "minecraft:golden_apple",
           "count": 3
         }
-      ]
+      ],
+      "building": 14
     },
     {
       "xp": 3200,
@@ -143,7 +141,39 @@
           "item": "minecraft:arrow",
           "count": 96
         }
-      ]
+      ],
+      "building": 20
     }
-  ]
+  ],
+  "building": "terres_brisees:pavillon_chasse",
+  "bonus": "drops",
+  "quest": {
+    "objectives": [
+      {
+        "type": "kill",
+        "entity": "minecraft:zombie",
+        "count": 8
+      },
+      {
+        "type": "kill",
+        "entity": "minecraft:skeleton",
+        "count": 5
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:leather",
+        "count": 8
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:bow",
+        "count": 1
+      },
+      {
+        "item": "minecraft:arrow",
+        "count": 32
+      }
+    ]
+  }
 }

@@ -29,6 +29,10 @@ public class CompletionScreen extends BaseScreen {
 
     private static Tab last = Tab.OVERVIEW;
     private static Identifier lastCollection;
+    private static boolean wings;
+    private int listScroll;
+    private int listMax;
+    private int listWidth;
 
     private final Screen parent;
     private Tab tab = last;
@@ -56,7 +60,11 @@ public class CompletionScreen extends BaseScreen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
-        scroll = Math.clamp(scroll - (int) Math.signum(sy), 0, maxScroll);
+        if (tab == Tab.MUSEUM && mx < listWidth) {
+            listScroll = Math.clamp(listScroll - (int) Math.signum(sy), 0, listMax);
+        } else {
+            scroll = Math.clamp(scroll - (int) Math.signum(sy), 0, maxScroll);
+        }
         return true;
     }
 
@@ -149,7 +157,7 @@ public class CompletionScreen extends BaseScreen {
     }
 
     private boolean has(Completion.Entry e) {
-        return minecraft.player.hasInfiniteMaterials() || BuildingManager.count(minecraft.player.getInventory(), e.item()) >= e.count();
+        return minecraft.player.hasInfiniteMaterials() || BuildingManager.countPlain(minecraft.player.getInventory(), e.item()) >= e.count();
     }
 
     private static Component entryName(Completion.Entry e) {
@@ -157,40 +165,57 @@ public class CompletionScreen extends BaseScreen {
     }
 
     private void museum(GuiGraphicsExtractor g, Completion c, int x, int y, int w, int h) {
-        List<Completion.Collection> cols = List.copyOf(c.collections().values());
+        List<Completion.Collection> cols = c.collections().values().stream().filter(k -> (k.wing() > 0) == wings)
+                .sorted(java.util.Comparator.comparingInt(Completion.Collection::wing)).toList();
+        int lw = 130;
+        listWidth = x + lw;
+        for (int i = 0; i < 2; i++) {
+            boolean on = wings == (i == 1);
+            tab(g, x + i * (lw / 2), y, lw / 2, 14, t(i == 0 ? "gallery" : "wings"), on, () -> {
+                if (wings != !on) {
+                    wings = !wings;
+                    lastCollection = null;
+                    entry = null;
+                    listScroll = 0;
+                }
+            });
+        }
         if (cols.isEmpty()) {
             return;
         }
         Completion.Collection col = cols.stream().filter(k -> k.id().equals(lastCollection)).findFirst().orElse(cols.getFirst());
         lastCollection = col.id();
         var given = ClientState.completed.donations();
-        int lw = 130;
-        int step = Math.clamp((h - 14) / cols.size(), 18, 28), rh = step - 2;
-        for (int i = 0; i < cols.size(); i++) {
-            Completion.Collection k = cols.get(i);
-            int ly = y + i * step;
-            boolean on = k == col;
-            g.fill(x, ly, x + lw, ly + rh, on ? Theme.PANEL_LIGHT : Theme.PANEL);
+        int top = y + 18, rh = 20, step = 22;
+        int visible = Math.max(1, (h - 18 - 12) / step);
+        listMax = Math.max(0, cols.size() - visible);
+        listScroll = Math.clamp(listScroll, 0, listMax);
+        for (int r = 0; r < visible && listScroll + r < cols.size(); r++) {
+            Completion.Collection k = cols.get(listScroll + r);
+            int ly = top + r * step, rw = listMax > 0 ? lw - 5 : lw;
+            boolean on = k == col, locked = !ClientState.met(k.requires());
+            g.fill(x, ly, x + rw, ly + rh, on ? Theme.PANEL_LIGHT : Theme.PANEL);
             if (on) {
                 g.fill(x, ly, x + 2, ly + rh, Theme.ACCENT);
             }
-            g.item(new ItemStack(k.icon()), x + 4, ly + (rh - 16) / 2);
+            g.item(new ItemStack(k.icon()), x + 4, ly + 2);
             long n = k.entries().stream().filter(e -> given.contains(e.key(k.id()))).count();
-            String cnt = n + " / " + k.entries().size();
-            int col2 = n == k.entries().size() ? Theme.GOOD : Theme.MUTED;
-            if (rh >= 22) {
-                g.text(font, Theme.fit(font, Component.translatable(k.name()).getString(), lw - 28), x + 24, ly + (rh - 19) / 2, Theme.TEXT, false);
-                g.text(font, cnt, x + 24, ly + (rh - 19) / 2 + 11, col2, false);
-            } else {
-                g.text(font, Theme.fit(font, Component.translatable(k.name()).getString(), lw - 32 - font.width(cnt)), x + 24, ly + (rh - 8) / 2, Theme.TEXT, false);
-                g.text(font, cnt, x + lw - 4 - font.width(cnt), ly + (rh - 8) / 2, col2, false);
-            }
-            clickable(x, ly, lw, rh, () -> {
+            String cnt = locked ? t("wing_locked", k.requires().level()).getString() : n + " / " + k.entries().size();
+            int color = locked ? Theme.DISABLED : n == k.entries().size() ? Theme.GOOD : Theme.MUTED;
+            g.text(font, Theme.fit(font, Component.translatable(k.name()).getString(), rw - 27), x + 23, ly + 1, locked ? Theme.MUTED : Theme.TEXT, false);
+            g.text(font, cnt, x + 23, ly + 11, color, false);
+            clickable(x, ly, rw, rh, () -> {
                 lastCollection = k.id();
                 entry = null;
             });
         }
-        g.text(font, t("percent_short", CompletionManager.percent(ClientState.completed.parts())), x, y + h - 10, Theme.ACCENT, false);
+        if (listMax > 0) {
+            int track = visible * step - 2, bar = Math.max(10, track * visible / cols.size());
+            int by = top + (track - bar) * listScroll / listMax;
+            g.fill(x + lw - 3, top, x + lw, top + track, Theme.PANEL);
+            g.fill(x + lw - 3, by, x + lw, by + bar, Theme.ACCENT);
+        }
+        g.text(font, t("percent_short", CompletionManager.percent(ClientState.completed.parts())), x, y + h - 9, Theme.ACCENT, false);
 
         int dx = x + lw + 10, dw = w - lw - 10;
         int cy = y;

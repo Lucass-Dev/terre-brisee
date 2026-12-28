@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.ailes_20",
+  "description": "achievement.terres_brisees.ailes_20.description",
+  "category": "challenge",
+  "icon": "minecraft:dragon_egg",
+  "order": 207,
+  "type": "wings",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/ailes_20",
+  "target": "wings"
+}

@@ -1,0 +1,145 @@
+{
+  "building": "terres_brisees:cabane_peche",
+  "description": "workshop.terres_brisees.cabane_peche",
+  "icon": "minecraft:fishing_rod",
+  "order": 32,
+  "station": [8, 1, 2],
+  "services": [
+    {
+      "id": "canne",
+      "type": "craft",
+      "name": "workshop.terres_brisees.cabane_peche.canne",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:stick",
+          "count": 3
+        },
+        {
+          "item": "minecraft:string",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:fishing_rod",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "fumage_morue",
+      "type": "craft",
+      "name": "workshop.terres_brisees.cabane_peche.fumage_morue",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:cod",
+          "count": 8
+        },
+        {
+          "item": "minecraft:charcoal",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:cooked_cod",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "fumage_saumon",
+      "type": "craft",
+      "name": "workshop.terres_brisees.cabane_peche.fumage_saumon",
+      "level": 4,
+      "cost": [
+        {
+          "item": "minecraft:salmon",
+          "count": 8
+        },
+        {
+          "item": "minecraft:charcoal",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:cooked_salmon",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "encre",
+      "type": "craft",
+      "name": "workshop.terres_brisees.cabane_peche.encre",
+      "level": 7,
+      "cost": [
+        {
+          "item": "minecraft:cod",
+          "count": 6
+        },
+        {
+          "item": "minecraft:salmon",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:ink_sac",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "etiquette",
+      "type": "craft",
+      "name": "workshop.terres_brisees.cabane_peche.etiquette",
+      "level": 10,
+      "cost": [
+        {
+          "item": "minecraft:paper",
+          "count": 4
+        },
+        {
+          "item": "minecraft:string",
+          "count": 4
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:name_tag",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "nautile",
+      "type": "craft",
+      "name": "workshop.terres_brisees.cabane_peche.nautile",
+      "level": 14,
+      "cost": [
+        {
+          "item": "minecraft:cod",
+          "count": 24
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 24
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:nautilus_shell",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

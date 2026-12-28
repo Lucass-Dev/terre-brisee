@@ -14,7 +14,7 @@ public final class ModNetwork {
     private ModNetwork() {}
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar r = event.registrar("8");
+        PayloadRegistrar r = event.registrar("9");
         r.playToClient(Payloads.ExpansionView.TYPE, Payloads.ExpansionView.CODEC);
         toServer(r, Payloads.ExpansionAction.TYPE, Payloads.ExpansionAction.CODEC, fr.terresbrisees.expansion.ExpansionManager::handle);
         r.playToClient(Payloads.WorkshopContent.TYPE, Payloads.WorkshopContent.CODEC);
@@ -36,6 +36,7 @@ public final class ModNetwork {
         r.playToClient(Payloads.ShowEnding.TYPE, Payloads.ShowEnding.CODEC);
         toServer(r, Payloads.CompletionAction.TYPE, Payloads.CompletionAction.CODEC, fr.terresbrisees.completion.CompletionManager::handle);
         toServer(r, Payloads.ActivityAction.TYPE, Payloads.ActivityAction.CODEC, fr.terresbrisees.activity.ActivityManager::handle);
+        toServer(r, Payloads.VocationChoice.TYPE, Payloads.VocationChoice.CODEC, fr.terresbrisees.activity.Vocations::choose);
         toServer(r, Payloads.RequestSchematic.TYPE, Payloads.RequestSchematic.CODEC,
                 (pl, p) -> BuildingManager.sendSchematic(pl, p.building(), p.level()));
         toServer(r, Payloads.ProgressAction.TYPE, Payloads.ProgressAction.CODEC, (pl, p) -> {

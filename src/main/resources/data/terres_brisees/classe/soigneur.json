@@ -1,0 +1,137 @@
+{
+  "name": "activity.terres_brisees.classe.soigneur",
+  "description": "activity.terres_brisees.classe.soigneur.desc",
+  "icon": "minecraft:glistering_melon_slice",
+  "order": 24,
+  "building": "terres_brisees:alchimiste",
+  "bonus": "healing",
+  "sources": [
+    {
+      "type": "brew",
+      "xp": 8
+    },
+    {
+      "type": "drink",
+      "xp": 4,
+      "targets": [
+        "minecraft:potion",
+        "terres_brisees:remede",
+        "terres_brisees:grand_remede",
+        "terres_brisees:antidote",
+        "terres_brisees:antidote_majeur",
+        "terres_brisees:infusion_feu",
+        "terres_brisees:infusion_eau",
+        "terres_brisees:infusion_terre",
+        "terres_brisees:infusion_air"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "xp": 0,
+      "bonus": 0
+    },
+    {
+      "xp": 50,
+      "bonus": 0.1,
+      "reward": [
+        {
+          "item": "minecraft:glass_bottle",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "xp": 150,
+      "bonus": 0.15,
+      "reward": [
+        {
+          "item": "minecraft:spider_eye",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "xp": 350,
+      "bonus": 0.2,
+      "reward": [
+        {
+          "item": "minecraft:golden_carrot",
+          "count": 8
+        }
+      ],
+      "building": 1
+    },
+    {
+      "xp": 700,
+      "bonus": 0.25,
+      "reward": [
+        {
+          "item": "minecraft:glistering_melon_slice",
+          "count": 8
+        }
+      ],
+      "building": 4
+    },
+    {
+      "xp": 1200,
+      "bonus": 0.3,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ],
+      "building": 8
+    },
+    {
+      "xp": 2000,
+      "bonus": 0.4,
+      "reward": [
+        {
+          "item": "minecraft:golden_apple",
+          "count": 4
+        }
+      ],
+      "building": 14
+    },
+    {
+      "xp": 3200,
+      "bonus": 0.5,
+      "effect": "minecraft:regeneration",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ],
+      "building": 20
+    }
+  ],
+  "quest": {
+    "objectives": [
+      {
+        "type": "collect",
+        "item": "minecraft:glass_bottle",
+        "count": 8
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:spider_eye",
+        "count": 6
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:golden_carrot",
+        "count": 4
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:brewing_stand",
+        "count": 1
+      }
+    ]
+  }
+}

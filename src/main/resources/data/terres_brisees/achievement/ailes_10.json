@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.ailes_10",
+  "description": "achievement.terres_brisees.ailes_10.description",
+  "category": "challenge",
+  "icon": "terres_brisees:trophee_zombie",
+  "order": 206,
+  "type": "wings",
+  "count": 10,
+  "advancement": "terres_brisees:serveur/ailes_10",
+  "target": "wings"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "collection.terres_brisees.aile_abysses",
+  "description": "collection.terres_brisees.aile_abysses.description",
+  "icon": "minecraft:trident",
+  "order": 27,
+  "wing": 17,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 17
+  },
+  "entries": [
+    {
+      "id": "turtle_helmet",
+      "item": "minecraft:turtle_helmet"
+    },
+    {
+      "id": "elytra",
+      "item": "minecraft:elytra"
+    },
+    {
+      "id": "shield",
+      "item": "minecraft:shield"
+    },
+    {
+      "id": "trident",
+      "item": "minecraft:trident"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 84
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 21
+    }
+  ]
+}

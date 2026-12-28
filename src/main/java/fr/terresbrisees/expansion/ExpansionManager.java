@@ -1252,6 +1252,11 @@ public final class ExpansionManager {
 
     // ------------------------------------------------------------------ relics
 
+    /** Whether the player's familiar is at their side. */
+    public static boolean familiarOut(ServerPlayer player) {
+        return Familiars.out(player);
+    }
+
     public static boolean relic(Identifier building) {
         ExpansionState s = state();
         if (s == null || s.relics.isEmpty()) {

@@ -10,6 +10,7 @@ import fr.terresbrisees.data.BuildingDefinition.Cost;
 import fr.terresbrisees.data.BuildingDefinition.Requirement;
 import fr.terresbrisees.data.BuildingDefinition.Unlock;
 import fr.terresbrisees.data.BuildingDefinition.UnlockKind;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Reader;
@@ -357,11 +358,8 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
 
     // ------------------------------------------------------------------ buildings
 
-    private static Schematic readSchematic(Resource resource, Identifier id, Vec3i footprint, Vec3i offset) throws IOException {
-        Schematic raw;
-        try (InputStream in = resource.open()) {
-            raw = Schematic.fromNbt(NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap()));
-        }
+    private static Schematic readSchematic(byte[] data, Identifier id, Vec3i footprint, Vec3i offset) throws IOException {
+        Schematic raw = Schematic.fromNbt(NbtIo.readCompressed(new ByteArrayInputStream(data), NbtAccounter.unlimitedHeap()));
         if (offset.getX() < 0 || offset.getY() < 0 || offset.getZ() < 0
                 || offset.getX() + raw.size().getX() > footprint.getX()
                 || offset.getY() + raw.size().getY() > footprint.getY()
@@ -376,15 +374,23 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
                 .map(b -> new Schematic.Entry(b.pos().offset(shift), b.state())).toList());
     }
 
-    /** Checks a schematic once and returns a loader that reads it again on demand. */
+    /**
+     * Checks a schematic once and returns a loader that decodes it again on demand. The loader keeps the file's bytes and not
+     * the resource: the game may close the pack it came from while the data stays in use, as it does after a new world is
+     * created in solo.
+     */
     private static Supplier<Schematic> schematicSource(ResourceManager manager, Identifier id, Vec3i footprint, Vec3i offset)
             throws IOException {
         Resource resource = manager.getResource(SCHEMATICS.idToFile(id))
                 .orElseThrow(() -> new IllegalArgumentException("schéma introuvable " + id));
-        readSchematic(resource, id, footprint, offset);
+        byte[] data;
+        try (InputStream in = resource.open()) {
+            data = in.readAllBytes();
+        }
+        readSchematic(data, id, footprint, offset);
         return () -> {
             try {
-                return readSchematic(resource, id, footprint, offset);
+                return readSchematic(data, id, footprint, offset);
             } catch (IOException e) {
                 throw new IllegalStateException("schéma illisible " + id, e);
             }

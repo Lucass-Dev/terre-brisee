@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.mine",
+  "description": "quest.terres_brisees.mine.description",
+  "category": "side",
+  "order": 751,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 3
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:cobblestone",
+      "count": 64
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:coal",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:mine",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:torch",
+      "count": 32
+    }
+  ]
+}

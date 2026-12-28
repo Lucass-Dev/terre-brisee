@@ -29,8 +29,9 @@ public record Completion(Finale finale, Map<Identifier, Collection> collections,
         }
     }
 
+    /** {@code wing} is the museum wing number opened by an upgrade, or 0 for the permanent gallery. */
     public record Collection(Identifier id, String name, String description, Item icon, int order, Requirement requires,
-            List<Entry> entries, List<Cost> reward) {
+            List<Entry> entries, List<Cost> reward, int wing) {
         public Entry entry(String id) {
             for (Entry e : entries) {
                 if (e.id().equals(id)) {
@@ -44,7 +45,7 @@ public record Completion(Finale finale, Map<Identifier, Collection> collections,
     /** A region of a shard's dungeon, relative to its template origin. */
     public record SecretRoom(Identifier id, String name, String hint, int order, Identifier shard, BlockPos min, BlockPos max) {}
 
-    public enum Kind { STRUCTURE, BUILDING, KILL, COLLECTION, SECRET_ROOMS, SHARDS, OPTIONAL_BOSSES, REPUTATION, PROFESSION, CONTRACTS, QUESTS, FINAL_BOSS, WORKSHOP }
+    public enum Kind { STRUCTURE, BUILDING, KILL, COLLECTION, SECRET_ROOMS, SHARDS, OPTIONAL_BOSSES, REPUTATION, PROFESSION, CONTRACTS, QUESTS, FINAL_BOSS, WORKSHOP, WINGS }
 
     public record Achievement(Identifier id, String name, String description, String category, Item icon, int order, Kind kind,
             String target, int count, Identifier advancement) {}

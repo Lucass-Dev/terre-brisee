@@ -1,0 +1,51 @@
+{
+  "name": "collection.terres_brisees.aile_musique",
+  "description": "collection.terres_brisees.aile_musique.description",
+  "icon": "minecraft:music_disc_cat",
+  "order": 19,
+  "wing": 9,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 9
+  },
+  "entries": [
+    {
+      "id": "music_disc_13",
+      "item": "minecraft:music_disc_13"
+    },
+    {
+      "id": "music_disc_cat",
+      "item": "minecraft:music_disc_cat"
+    },
+    {
+      "id": "music_disc_blocks",
+      "item": "minecraft:music_disc_blocks"
+    },
+    {
+      "id": "music_disc_chirp",
+      "item": "minecraft:music_disc_chirp"
+    },
+    {
+      "id": "music_disc_far",
+      "item": "minecraft:music_disc_far"
+    },
+    {
+      "id": "music_disc_mall",
+      "item": "minecraft:music_disc_mall"
+    },
+    {
+      "id": "music_disc_pigstep",
+      "item": "minecraft:music_disc_pigstep"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 52
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 13
+    }
+  ]
+}

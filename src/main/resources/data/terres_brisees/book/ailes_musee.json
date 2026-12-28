@@ -1,0 +1,9 @@
+{
+  "order": 91,
+  "title": "book.terres_brisees.ailes_musee.title",
+  "text": "book.terres_brisees.ailes_musee.text",
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 1
+  }
+}

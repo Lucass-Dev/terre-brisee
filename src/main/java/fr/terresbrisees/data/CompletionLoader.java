@@ -189,7 +189,7 @@ public final class CompletionLoader extends SimplePreparableReloadListener<Compl
         return new Collection(id, GsonHelper.getAsString(o, "name"), GsonHelper.getAsString(o, "description", ""),
                 ContentLoader.item(GsonHelper.getAsString(o, "icon", "minecraft:item_frame")), GsonHelper.getAsInt(o, "order", 0),
                 ContentLoader.requirement(GsonHelper.getAsJsonObject(o, "requires")), List.copyOf(entries),
-                ContentLoader.parseItems(ContentLoader.array(o, "reward")));
+                ContentLoader.parseItems(ContentLoader.array(o, "reward")), Math.max(0, GsonHelper.getAsInt(o, "wing", 0)));
     }
 
     private static SecretRoom room(Identifier id, JsonObject o) {

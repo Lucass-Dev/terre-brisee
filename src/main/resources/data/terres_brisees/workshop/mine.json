@@ -1,0 +1,164 @@
+{
+  "building": "terres_brisees:mine",
+  "description": "workshop.terres_brisees.mine",
+  "icon": "minecraft:iron_pickaxe",
+  "order": 31,
+  "station": [8, 1, 2],
+  "services": [
+    {
+      "id": "torches",
+      "type": "craft",
+      "name": "workshop.terres_brisees.mine.torches",
+      "level": 1,
+      "cost": [
+        {
+          "item": "minecraft:coal",
+          "count": 8
+        },
+        {
+          "item": "minecraft:stick",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:torch",
+          "count": 48
+        }
+      ]
+    },
+    {
+      "id": "cuivre",
+      "type": "craft",
+      "name": "workshop.terres_brisees.mine.cuivre",
+      "level": 3,
+      "cost": [
+        {
+          "item": "minecraft:raw_copper",
+          "count": 16
+        },
+        {
+          "item": "minecraft:coal",
+          "count": 2
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 22
+        }
+      ],
+      "description": "workshop.terres_brisees.mine.cuivre.desc"
+    },
+    {
+      "id": "rails",
+      "type": "craft",
+      "name": "workshop.terres_brisees.mine.rails",
+      "level": 5,
+      "cost": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 6
+        },
+        {
+          "item": "minecraft:stick",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:rail",
+          "count": 24
+        }
+      ]
+    },
+    {
+      "id": "lanternes",
+      "type": "craft",
+      "name": "workshop.terres_brisees.mine.lanternes",
+      "level": 8,
+      "cost": [
+        {
+          "item": "minecraft:iron_nugget",
+          "count": 32
+        },
+        {
+          "item": "minecraft:torch",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:lantern",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "lapis",
+      "type": "craft",
+      "name": "workshop.terres_brisees.mine.lapis",
+      "level": 11,
+      "cost": [
+        {
+          "item": "minecraft:cobblestone",
+          "count": 64
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 6
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "tnt",
+      "type": "craft",
+      "name": "workshop.terres_brisees.mine.tnt",
+      "level": 14,
+      "cost": [
+        {
+          "item": "minecraft:gunpowder",
+          "count": 20
+        },
+        {
+          "item": "minecraft:sand",
+          "count": 16
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:tnt",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "diamant",
+      "type": "craft",
+      "name": "workshop.terres_brisees.mine.diamant",
+      "level": 18,
+      "cost": [
+        {
+          "item": "minecraft:cobblestone",
+          "count": 192
+        },
+        {
+          "item": "terres_brisees:denier",
+          "count": 24
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

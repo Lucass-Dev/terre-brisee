@@ -125,7 +125,15 @@ public final class TerresBriseesClient {
             Placement.update();
         }
         SchematicRenderer.tick();
+        if (!choiceShown && mc.screen == null && !ClientState.activity.chosen() && !ClientState.activities.vocations().isEmpty()
+                && !mc.player.isSpectator()) {
+            choiceShown = true;
+            mc.setScreen(new fr.terresbrisees.client.ui.VocationStartScreen(null));
+        }
     }
+
+    /** The starting choice opens by itself once per connection; afterwards the book reopens it. */
+    private static boolean choiceShown;
 
     /** Swallows a still-held button after placement ends, so the book does not reopen. */
     private static KeyMapping swallowed;
@@ -161,6 +169,7 @@ public final class TerresBriseesClient {
 
     private static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
         ClientState.clear();
+        choiceShown = false;
         ExpansionClient.clear();
         Placement.cancel();
         SchematicRenderer.clear();

@@ -1,0 +1,43 @@
+{
+  "name": "collection.terres_brisees.aile_nuit",
+  "description": "collection.terres_brisees.aile_nuit.description",
+  "icon": "terres_brisees:trophee_enderman",
+  "order": 14,
+  "wing": 4,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 4
+  },
+  "entries": [
+    {
+      "id": "trophee_enderman",
+      "item": "terres_brisees:trophee_enderman",
+      "hint": "tooltip.terres_brisees.trophee_enderman"
+    },
+    {
+      "id": "trophee_witch",
+      "item": "terres_brisees:trophee_witch",
+      "hint": "tooltip.terres_brisees.trophee_witch"
+    },
+    {
+      "id": "trophee_slime",
+      "item": "terres_brisees:trophee_slime",
+      "hint": "tooltip.terres_brisees.trophee_slime"
+    },
+    {
+      "id": "trophee_phantom",
+      "item": "terres_brisees:trophee_phantom",
+      "hint": "tooltip.terres_brisees.trophee_phantom"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 32
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.monument_pavillon_chasse_20",
+  "description": "achievement.terres_brisees.monument_pavillon_chasse_20.description",
+  "category": "monument",
+  "icon": "minecraft:bow",
+  "order": 203,
+  "type": "building",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/monument_pavillon_chasse_20",
+  "target": "terres_brisees:pavillon_chasse"
+}

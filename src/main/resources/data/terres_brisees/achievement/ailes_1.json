@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.ailes_1",
+  "description": "achievement.terres_brisees.ailes_1.description",
+  "category": "challenge",
+  "icon": "minecraft:item_frame",
+  "order": 204,
+  "type": "wings",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/ailes_1",
+  "target": "wings"
+}

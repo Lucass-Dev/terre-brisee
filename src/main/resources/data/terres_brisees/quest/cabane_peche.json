@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.cabane_peche",
+  "description": "quest.terres_brisees.cabane_peche.description",
+  "category": "side",
+  "order": 752,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 4
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:oak_planks",
+      "count": 32
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:string",
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:cabane_peche",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:fishing_rod",
+      "count": 1
+    }
+  ]
+}

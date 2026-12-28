@@ -1,0 +1,36 @@
+{
+  "title": "quest.terres_brisees.scierie",
+  "description": "quest.terres_brisees.scierie.description",
+  "category": "side",
+  "order": 750,
+  "requires": [
+    {
+      "building": "terres_brisees:mairie",
+      "level": 2
+    }
+  ],
+  "objectives": [
+    {
+      "type": "collect",
+      "item": "minecraft:oak_log",
+      "count": 32
+    },
+    {
+      "type": "collect",
+      "item": "minecraft:stone",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "unlock_schematic",
+      "building": "terres_brisees:scierie",
+      "level": 1
+    },
+    {
+      "type": "give_item",
+      "item": "minecraft:iron_axe",
+      "count": 1
+    }
+  ]
+}

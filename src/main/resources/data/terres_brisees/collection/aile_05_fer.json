@@ -1,0 +1,39 @@
+{
+  "name": "collection.terres_brisees.aile_fer",
+  "description": "collection.terres_brisees.aile_fer.description",
+  "icon": "minecraft:iron_chestplate",
+  "order": 15,
+  "wing": 5,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 5
+  },
+  "entries": [
+    {
+      "id": "iron_helmet",
+      "item": "minecraft:iron_helmet"
+    },
+    {
+      "id": "iron_chestplate",
+      "item": "minecraft:iron_chestplate"
+    },
+    {
+      "id": "iron_leggings",
+      "item": "minecraft:iron_leggings"
+    },
+    {
+      "id": "iron_boots",
+      "item": "minecraft:iron_boots"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 36
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 9
+    }
+  ]
+}

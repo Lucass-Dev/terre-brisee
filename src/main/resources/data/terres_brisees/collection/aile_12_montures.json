@@ -1,0 +1,43 @@
+{
+  "name": "collection.terres_brisees.aile_montures",
+  "description": "collection.terres_brisees.aile_montures.description",
+  "icon": "minecraft:saddle",
+  "order": 22,
+  "wing": 12,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 12
+  },
+  "entries": [
+    {
+      "id": "saddle",
+      "item": "minecraft:saddle"
+    },
+    {
+      "id": "leather_horse_armor",
+      "item": "minecraft:leather_horse_armor"
+    },
+    {
+      "id": "iron_horse_armor",
+      "item": "minecraft:iron_horse_armor"
+    },
+    {
+      "id": "golden_horse_armor",
+      "item": "minecraft:golden_horse_armor"
+    },
+    {
+      "id": "diamond_horse_armor",
+      "item": "minecraft:diamond_horse_armor"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 64
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 16
+    }
+  ]
+}

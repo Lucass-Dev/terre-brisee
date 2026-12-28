@@ -74,6 +74,7 @@ public final class CompletionManager {
     private CompletionManager() {}
 
     public static void register(IEventBus bus) {
+        bus.addListener(Trophies::onDrops);
         bus.addListener(CompletionManager::onTick);
         bus.addListener(EventPriority.LOWEST, CompletionManager::onDeath);
     }
@@ -232,7 +233,8 @@ public final class CompletionManager {
                 new Part("bosses", (int) bosses.stream().filter(CompletionManager::bossDone).count(), bosses.size()),
                 new Part("rooms", (int) d.rooms().keySet().stream().filter(s.rooms::contains).count(), d.rooms().size()),
                 new Part("museum", given, entries),
-                new Part("achievements", (int) d.achievements().keySet().stream().filter(s.achievements::contains).count(), d.achievements().size())));
+                new Part("achievements", (int) d.achievements().keySet().stream().filter(s.achievements::contains).count(), d.achievements().size()),
+                new Part("vocations", fr.terresbrisees.activity.Vocations.unlockedByAnyone(), ActivityLoader.get().vocations().size())));
         out.addAll(fr.terresbrisees.expansion.ExpansionManager.parts());
         return out;
     }
@@ -333,8 +335,8 @@ public final class CompletionManager {
                 int best = 0;
                 for (ActivityState.Player p : w.activities.players.values()) {
                     for (var e : p.xp.entrySet()) {
-                        Activities.Profession pr = acts.professions().get(e.getKey());
-                        if (pr != null) {
+                        Activities.Vocation pr = acts.vocations().get(e.getKey());
+                        if (pr != null && pr.family() == Activities.Family.METIER) {
                             best = Math.max(best, pr.level(e.getValue()));
                         }
                     }
@@ -345,6 +347,7 @@ public final class CompletionManager {
             case QUESTS -> questsDone();
             case FINAL_BOSS -> w.completion.finale == CompletionState.Finale.DONE ? 1 : 0;
             case WORKSHOP -> w.workshops.counters.getOrDefault(a.target(), 0);
+            case WINGS -> (int) defs().collections().values().stream().filter(c -> c.wing() > 0 && donated(c) == c.entries().size()).count();
         };
     }
 
@@ -455,11 +458,11 @@ public final class CompletionManager {
             if ((only != null && !only.equals(e.id())) || s.donations.contains(e.key(id))) {
                 continue;
             }
-            if (!player.hasInfiniteMaterials() && BuildingManager.count(player.getInventory(), e.item()) < e.count()) {
+            if (!player.hasInfiniteMaterials() && BuildingManager.countPlain(player.getInventory(), e.item()) < e.count()) {
                 continue;
             }
             if (!player.hasInfiniteMaterials()) {
-                BuildingManager.consume(player.getInventory(), e.item(), e.count());
+                BuildingManager.consumePlain(player.getInventory(), e.item(), e.count());
             }
             s.donations.add(e.key(id));
             n++;
@@ -663,6 +666,14 @@ public final class CompletionManager {
                             s.donations.add(e.key(c.id()));
                         }
                     }
+                }
+            }
+            case "vocations" -> {
+                for (ServerPlayer p : server().getPlayerList().getPlayers()) {
+                    ActivityState.Player a = w.activities.player(p.getUUID());
+                    ActivityLoader.get().vocations().keySet().stream().filter(id -> !id.getPath().equals(except)).forEach(a.vocations::add);
+                    a.chosen = true;
+                    fr.terresbrisees.activity.ActivityManager.sync(p);
                 }
             }
             default -> {

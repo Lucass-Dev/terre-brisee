@@ -1,0 +1,39 @@
+{
+  "name": "collection.terres_brisees.aile_mailles",
+  "description": "collection.terres_brisees.aile_mailles.description",
+  "icon": "minecraft:chainmail_chestplate",
+  "order": 18,
+  "wing": 8,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 8
+  },
+  "entries": [
+    {
+      "id": "chainmail_helmet",
+      "item": "minecraft:chainmail_helmet"
+    },
+    {
+      "id": "chainmail_chestplate",
+      "item": "minecraft:chainmail_chestplate"
+    },
+    {
+      "id": "chainmail_leggings",
+      "item": "minecraft:chainmail_leggings"
+    },
+    {
+      "id": "chainmail_boots",
+      "item": "minecraft:chainmail_boots"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 48
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 12
+    }
+  ]
+}

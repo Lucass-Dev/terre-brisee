@@ -589,6 +589,34 @@ public final class BuildingManager {
         inv.setChanged();
     }
 
+    /** Like {@link #count}, ignoring worn equipment and anything enchanted or renamed, which a player would not want to give away. */
+    public static int countPlain(Inventory inv, Item item) {
+        int n = 0;
+        for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
+            ItemStack s = inv.getItem(i);
+            if (s.is(item) && plain(s)) {
+                n += s.getCount();
+            }
+        }
+        return n;
+    }
+
+    public static void consumePlain(Inventory inv, Item item, int amount) {
+        for (int i = 0; i < Inventory.INVENTORY_SIZE && amount > 0; i++) {
+            ItemStack s = inv.getItem(i);
+            if (s.is(item) && plain(s)) {
+                int take = Math.min(amount, s.getCount());
+                s.shrink(take);
+                amount -= take;
+            }
+        }
+        inv.setChanged();
+    }
+
+    public static boolean plain(ItemStack s) {
+        return !s.isEnchanted() && !s.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME);
+    }
+
     // ---------------------------------------------------------------- cancellation
 
     private static boolean soleContributor(Site site, UUID player) {

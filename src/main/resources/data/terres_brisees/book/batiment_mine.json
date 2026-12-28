@@ -1,0 +1,9 @@
+{
+  "order": 81,
+  "title": "book.terres_brisees.batiment_mine.title",
+  "text": "book.terres_brisees.batiment_mine.text",
+  "requires": {
+    "building": "terres_brisees:mine",
+    "level": 1
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "collection.terres_brisees.aile_nether",
+  "description": "collection.terres_brisees.aile_nether.description",
+  "icon": "terres_brisees:trophee_blaze",
+  "order": 23,
+  "wing": 13,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 13
+  },
+  "entries": [
+    {
+      "id": "trophee_blaze",
+      "item": "terres_brisees:trophee_blaze",
+      "hint": "tooltip.terres_brisees.trophee_blaze"
+    },
+    {
+      "id": "trophee_ghast",
+      "item": "terres_brisees:trophee_ghast",
+      "hint": "tooltip.terres_brisees.trophee_ghast"
+    },
+    {
+      "id": "trophee_magma_cube",
+      "item": "terres_brisees:trophee_magma_cube",
+      "hint": "tooltip.terres_brisees.trophee_magma_cube"
+    },
+    {
+      "id": "trophee_hoglin",
+      "item": "terres_brisees:trophee_hoglin",
+      "hint": "tooltip.terres_brisees.trophee_hoglin"
+    },
+    {
+      "id": "trophee_wither_skeleton",
+      "item": "terres_brisees:trophee_wither_skeleton",
+      "hint": "tooltip.terres_brisees.trophee_wither_skeleton"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 68
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 17
+    }
+  ]
+}

@@ -131,7 +131,7 @@ public final class Familiars {
         if (mine.level >= max) {
             return;
         }
-        mine.xp += xp;
+        mine.xp += fr.terresbrisees.activity.Vocations.familiarXp(player, xp);
         while (mine.level < max && mine.xp >= Expansion.xpFor(mine.level)) {
             mine.xp -= Expansion.xpFor(mine.level);
             mine.level++;
@@ -169,6 +169,11 @@ public final class Familiars {
                 ExpansionManager.touch(player);
             }
         }
+    }
+
+    static boolean out(ServerPlayer player) {
+        Companion c = LIVE.get(player.getUUID());
+        return c != null && !c.isRemoved() && c.level() == player.level() && c.distanceTo(player) < 24;
     }
 
     /** Keeps the active familiar beside its owner. */

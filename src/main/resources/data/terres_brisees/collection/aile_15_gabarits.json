@@ -1,0 +1,47 @@
+{
+  "name": "collection.terres_brisees.aile_gabarits",
+  "description": "collection.terres_brisees.aile_gabarits.description",
+  "icon": "minecraft:sentry_armor_trim_smithing_template",
+  "order": 25,
+  "wing": 15,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 15
+  },
+  "entries": [
+    {
+      "id": "coast_armor_trim_smithing_template",
+      "item": "minecraft:coast_armor_trim_smithing_template"
+    },
+    {
+      "id": "dune_armor_trim_smithing_template",
+      "item": "minecraft:dune_armor_trim_smithing_template"
+    },
+    {
+      "id": "eye_armor_trim_smithing_template",
+      "item": "minecraft:eye_armor_trim_smithing_template"
+    },
+    {
+      "id": "sentry_armor_trim_smithing_template",
+      "item": "minecraft:sentry_armor_trim_smithing_template"
+    },
+    {
+      "id": "snout_armor_trim_smithing_template",
+      "item": "minecraft:snout_armor_trim_smithing_template"
+    },
+    {
+      "id": "wild_armor_trim_smithing_template",
+      "item": "minecraft:wild_armor_trim_smithing_template"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 76
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 19
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "collection.terres_brisees.aile_diamant",
+  "description": "collection.terres_brisees.aile_diamant.description",
+  "icon": "minecraft:diamond_chestplate",
+  "order": 24,
+  "wing": 14,
+  "requires": {
+    "building": "terres_brisees:musee",
+    "level": 14
+  },
+  "entries": [
+    {
+      "id": "diamond_helmet",
+      "item": "minecraft:diamond_helmet"
+    },
+    {
+      "id": "diamond_chestplate",
+      "item": "minecraft:diamond_chestplate"
+    },
+    {
+      "id": "diamond_leggings",
+      "item": "minecraft:diamond_leggings"
+    },
+    {
+      "id": "diamond_boots",
+      "item": "minecraft:diamond_boots"
+    }
+  ],
+  "reward": [
+    {
+      "item": "terres_brisees:denier",
+      "count": 72
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 18
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "name": "activity.terres_brisees.classe.arcaniste",
+  "description": "activity.terres_brisees.classe.arcaniste.desc",
+  "icon": "minecraft:enchanted_book",
+  "order": 23,
+  "building": "terres_brisees:ecole_des_arcanes",
+  "bonus": "arcane",
+  "sources": [
+    {
+      "type": "enchant",
+      "xp": 15
+    },
+    {
+      "type": "kill",
+      "xp": 6,
+      "targets": [
+        "minecraft:witch",
+        "minecraft:evoker",
+        "minecraft:vex",
+        "minecraft:enderman",
+        "minecraft:blaze",
+        "minecraft:breeze"
+      ]
+    },
+    {
+      "type": "arcane_kill",
+      "xp": 4
+    },
+    {
+      "type": "use_item",
+      "xp": 5,
+      "targets": [
+        "terres_brisees:baguette_lumiere",
+        "terres_brisees:orbe_rappel",
+        "terres_brisees:sceptre_bond",
+        "terres_brisees:talisman_garde",
+        "terres_brisees:grimoire_tempete"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "xp": 0,
+      "bonus": 0
+    },
+    {
+      "xp": 50,
+      "bonus": 0.08,
+      "reward": [
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "xp": 150,
+      "bonus": 0.12,
+      "reward": [
+        {
+          "item": "minecraft:experience_bottle",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "xp": 350,
+      "bonus": 0.16,
+      "effect": "minecraft:luck",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:experience_bottle",
+          "count": 16
+        }
+      ],
+      "building": 1
+    },
+    {
+      "xp": 700,
+      "bonus": 0.2,
+      "effect": "minecraft:luck",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 32
+        }
+      ],
+      "building": 4
+    },
+    {
+      "xp": 1200,
+      "bonus": 0.25,
+      "effect": "minecraft:luck",
+      "amplifier": 0,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ],
+      "building": 8
+    },
+    {
+      "xp": 2000,
+      "bonus": 0.3,
+      "effect": "minecraft:luck",
+      "amplifier": 1,
+      "reward": [
+        {
+          "item": "minecraft:experience_bottle",
+          "count": 32
+        }
+      ],
+      "building": 14
+    },
+    {
+      "xp": 3200,
+      "bonus": 0.4,
+      "effect": "minecraft:luck",
+      "amplifier": 1,
+      "reward": [
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ],
+      "building": 20
+    }
+  ],
+  "quest": {
+    "objectives": [
+      {
+        "type": "kill",
+        "entity": "minecraft:enderman",
+        "count": 3
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:book",
+        "count": 8
+      },
+      {
+        "type": "collect",
+        "item": "minecraft:lapis_lazuli",
+        "count": 24
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:experience_bottle",
+        "count": 16
+      }
+    ]
+  }
+}

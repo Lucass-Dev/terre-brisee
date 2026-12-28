@@ -2,11 +2,14 @@ package fr.terresbrisees.activity;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.resources.Identifier;
@@ -26,7 +29,11 @@ public final class ActivityState {
                 Identifier.CODEC.optionalFieldOf("contract").forGetter(p -> Optional.ofNullable(p.contract)),
                 Codec.INT.optionalFieldOf("kills", 0).forGetter(p -> p.kills),
                 INTS.optionalFieldOf("contracts_done", Map.of()).forGetter(p -> Map.copyOf(p.contractsDone)),
-                LONGS.optionalFieldOf("contract_cooldowns", Map.of()).forGetter(p -> Map.copyOf(p.contractCooldowns))
+                LONGS.optionalFieldOf("contract_cooldowns", Map.of()).forGetter(p -> Map.copyOf(p.contractCooldowns)),
+                Identifier.CODEC.listOf().optionalFieldOf("vocations", List.of()).forGetter(p -> List.copyOf(p.vocations)),
+                Codec.BOOL.optionalFieldOf("chosen", false).forGetter(p -> p.chosen),
+                Codec.unboundedMap(Identifier.CODEC, Codec.INT.listOf()).optionalFieldOf("vocation_quests", Map.of())
+                        .forGetter(p -> Map.copyOf(p.quests))
         ).apply(i, Player::new));
 
         public final UUID id;
@@ -38,6 +45,12 @@ public final class ActivityState {
         public int kills;
         public final Map<Identifier, Integer> contractsDone = new HashMap<>();
         public final Map<Identifier, Long> contractCooldowns = new HashMap<>();
+        /** Every profession and class the player holds; all of them are active. */
+        public final Set<Identifier> vocations = new LinkedHashSet<>();
+        /** Whether the player made the starting choice of a class and a profession. */
+        public boolean chosen;
+        /** Started vocation quests, with the progress of each objective. */
+        public final Map<Identifier, List<Integer>> quests = new HashMap<>();
 
         public Player(UUID id) {
             this.id = id;
@@ -45,7 +58,7 @@ public final class ActivityState {
 
         private Player(UUID id, Map<Identifier, Integer> reputation, Map<Identifier, Integer> requests, Optional<Identifier> profession,
                 Map<Identifier, Integer> xp, Optional<Identifier> contract, int kills, Map<Identifier, Integer> done,
-                Map<Identifier, Long> cooldowns) {
+                Map<Identifier, Long> cooldowns, List<Identifier> vocations, boolean chosen, Map<Identifier, List<Integer>> quests) {
             this.id = id;
             this.reputation.putAll(reputation);
             this.requests.putAll(requests);
@@ -55,6 +68,18 @@ public final class ActivityState {
             this.kills = kills;
             this.contractsDone.putAll(done);
             this.contractCooldowns.putAll(cooldowns);
+            this.vocations.addAll(vocations);
+            this.chosen = chosen;
+            quests.forEach((k, v) -> this.quests.put(k, new ArrayList<>(v)));
+            // Before 1.3.0 a player had one active profession at a time; every practised one is kept.
+            if (this.profession != null) {
+                this.vocations.add(this.profession);
+            }
+            this.xp.forEach((k, v) -> {
+                if (v > 0) {
+                    this.vocations.add(k);
+                }
+            });
         }
 
         public int reputation(Identifier faction) {
