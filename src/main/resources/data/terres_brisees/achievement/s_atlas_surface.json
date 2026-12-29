@@ -1,0 +1,25 @@
+{
+  "name": "achievement.terres_brisees.s_atlas_surface",
+  "description": "achievement.terres_brisees.s_atlas_surface.description",
+  "category": "exploration",
+  "icon": "minecraft:filled_map",
+  "order": 315,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_atlas_surface",
+  "target": "discoveries",
+  "targets": [
+    "biome|terres_brisees:jungle_primordiale",
+    "biome|terres_brisees:prairies_vives",
+    "biome|terres_brisees:vallee_arcanique",
+    "biome|terres_brisees:toundra_gelee",
+    "biome|terres_brisees:dunes_dorees",
+    "biome|terres_brisees:jardins_de_petales",
+    "biome|terres_brisees:landes_de_pierre",
+    "biome|terres_brisees:foret_blafarde",
+    "biome|terres_brisees:marais_turquoise",
+    "biome|terres_brisees:foret_azur",
+    "biome|terres_brisees:bois_d_automne",
+    "biome|terres_brisees:terres_ecarlates",
+    "biome|terres_brisees:bois_des_lanternes"
+  ]
+}

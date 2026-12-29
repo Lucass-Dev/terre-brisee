@@ -1,0 +1,14 @@
+{
+  "name": "achievement.terres_brisees.s_routes_lointaines",
+  "description": "achievement.terres_brisees.s_routes_lointaines.description",
+  "category": "challenge",
+  "icon": "terres_brisees:ambre_routes",
+  "order": 364,
+  "type": "progress",
+  "count": 3,
+  "advancement": "terres_brisees:serveur/s_routes_lointaines",
+  "target": "discovered",
+  "targets": [
+    "caravane"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_tournee_ateliers",
+  "description": "achievement.terres_brisees.s_tournee_ateliers.description",
+  "category": "challenge",
+  "icon": "minecraft:stonecutter",
+  "order": 379,
+  "type": "progress",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/s_tournee_ateliers",
+  "target": "workshops"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "achievement.terres_brisees.s_enfers",
+  "description": "achievement.terres_brisees.s_enfers.description",
+  "category": "exploration",
+  "icon": "terres_brisees:pierre_abime",
+  "order": 313,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_enfers",
+  "target": "discoveries",
+  "targets": [
+    "monde|terres_brisees:enfers"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "achievement.terres_brisees.s_trace_marees",
+  "description": "achievement.terres_brisees.s_trace_marees.description",
+  "category": "challenge",
+  "icon": "minecraft:crying_obsidian",
+  "order": 361,
+  "type": "progress",
+  "count": 3,
+  "advancement": "terres_brisees:serveur/s_trace_marees",
+  "target": "discovered",
+  "targets": [
+    "maree"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_mains_or",
+  "description": "achievement.terres_brisees.s_mains_or.description",
+  "category": "challenge",
+  "icon": "minecraft:smithing_table",
+  "order": 378,
+  "type": "workshop",
+  "count": 200,
+  "advancement": "terres_brisees:serveur/s_mains_or",
+  "target": "craft"
+}

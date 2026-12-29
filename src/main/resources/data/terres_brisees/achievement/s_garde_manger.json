@@ -1,0 +1,24 @@
+{
+  "name": "achievement.terres_brisees.s_garde_manger",
+  "description": "achievement.terres_brisees.s_garde_manger.description",
+  "category": "challenge",
+  "icon": "terres_brisees:fromage_affine",
+  "order": 347,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_garde_manger",
+  "target": "milestones",
+  "targets": [
+    "produit_farine_azur",
+    "produit_fromage_affine",
+    "produit_sauce_arcanique",
+    "produit_confiture_celeste",
+    "produit_poisson_fume",
+    "produit_soupe_lotus",
+    "produit_brochette_abyssale",
+    "produit_galette_doree",
+    "produit_nectar_vide",
+    "produit_cidre_declin",
+    "produit_the_givre",
+    "produit_ragout_saisons"
+  ]
+}

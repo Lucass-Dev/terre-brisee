@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_aquarium",
+  "description": "achievement.terres_brisees.s_aquarium.description",
+  "category": "challenge",
+  "icon": "terres_brisees:alevin_koi_celeste",
+  "order": 343,
+  "type": "progress",
+  "count": 6,
+  "advancement": "terres_brisees:serveur/s_aquarium",
+  "target": "fish"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "achievement.terres_brisees.s_accords",
+  "description": "achievement.terres_brisees.s_accords.description",
+  "category": "challenge",
+  "icon": "terres_brisees:eclat_cyan",
+  "order": 374,
+  "type": "progress",
+  "count": 8,
+  "advancement": "terres_brisees:serveur/s_accords",
+  "target": "services",
+  "targets": [
+    "sanctuaire_des_fragments/attune_blanc",
+    "sanctuaire_des_fragments/attune_orange",
+    "sanctuaire_des_fragments/attune_magenta",
+    "sanctuaire_des_fragments/attune_bleu_clair",
+    "sanctuaire_des_fragments/attune_jaune",
+    "sanctuaire_des_fragments/attune_vert_clair",
+    "sanctuaire_des_fragments/attune_rose",
+    "sanctuaire_des_fragments/attune_gris",
+    "sanctuaire_des_fragments/attune_gris_clair",
+    "sanctuaire_des_fragments/attune_cyan",
+    "sanctuaire_des_fragments/attune_violet",
+    "sanctuaire_des_fragments/attune_bleu",
+    "sanctuaire_des_fragments/attune_marron",
+    "sanctuaire_des_fragments/attune_vert",
+    "sanctuaire_des_fragments/attune_rouge",
+    "sanctuaire_des_fragments/attune_noir"
+  ]
+}

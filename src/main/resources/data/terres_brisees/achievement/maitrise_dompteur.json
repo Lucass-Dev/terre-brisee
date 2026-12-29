@@ -1,0 +1,14 @@
+{
+  "name": "achievement.terres_brisees.maitrise_dompteur",
+  "description": "achievement.terres_brisees.maitrise_dompteur.description",
+  "category": "mastery",
+  "icon": "minecraft:lead",
+  "order": 432,
+  "type": "progress",
+  "count": 8,
+  "advancement": "terres_brisees:serveur/maitrise_dompteur",
+  "target": "mastery",
+  "targets": [
+    "terres_brisees:dompteur"
+  ]
+}

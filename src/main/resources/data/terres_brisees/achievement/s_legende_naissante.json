@@ -1,0 +1,10 @@
+{
+  "name": "achievement.terres_brisees.s_legende_naissante",
+  "description": "achievement.terres_brisees.s_legende_naissante.description",
+  "category": "challenge",
+  "icon": "terres_brisees:trophee_loup_des_brumes",
+  "order": 326,
+  "type": "optional_bosses",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/s_legende_naissante"
+}

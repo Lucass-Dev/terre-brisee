@@ -1,0 +1,10 @@
+{
+  "name": "achievement.terres_brisees.s_passage_derobe",
+  "description": "achievement.terres_brisees.s_passage_derobe.description",
+  "category": "challenge",
+  "icon": "minecraft:iron_door",
+  "order": 322,
+  "type": "secret_rooms",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/s_passage_derobe"
+}

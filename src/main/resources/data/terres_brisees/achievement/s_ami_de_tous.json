@@ -1,0 +1,12 @@
+{
+  "name": "achievement.terres_brisees.s_ami_de_tous",
+  "description": "achievement.terres_brisees.s_ami_de_tous.description",
+  "category": "challenge",
+  "icon": "minecraft:cake",
+  "order": 358,
+  "type": "progress",
+  "count": 4,
+  "advancement": "terres_brisees:serveur/s_ami_de_tous",
+  "target": "factions",
+  "threshold": 160
+}

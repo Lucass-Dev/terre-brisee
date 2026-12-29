@@ -26,18 +26,32 @@ public record Expansion(int seasonDays, List<Season> seasons, List<Identifier> b
 
     public record Fish(String id, Item fry, Item product, List<Identifier> biomes, Identifier dimension, int color) {}
 
-    public record Skin(String id, String name, String hint, String unlock, int level, Identifier biome, Requirement requires,
-            int color, int accent, int glow) {}
+    /**
+     * An appearance is unlocked by paying {@code cost} ({@code unlock} = cost), or earned through the quest or the
+     * achievement named by {@code target} ({@code unlock} = quest or achievement).
+     */
+    public record Skin(String id, String name, String hint, String unlock, List<Cost> cost, Identifier target,
+            int color, int accent, int glow) {
+        public boolean forSale() {
+            return unlock.equals("cost") && !cost.isEmpty();
+        }
+    }
 
     public record Familiar(String id, String name, String role, String description, String kind, Requirement requires,
             List<Cost> cost, List<Skin> skins) {
+        /** The appearance with this id, or null when the familiar wears none. */
         public Skin skin(String sid) {
             for (Skin s : skins) {
                 if (s.id().equals(sid)) {
                     return s;
                 }
             }
-            return skins.getFirst();
+            return null;
+        }
+
+        /** The texture of an appearance, or the plain look of a familiar wearing none. */
+        public String texture(Skin s) {
+            return "familier_" + id + "_" + (s == null ? "neutre" : s.id());
         }
     }
 
@@ -166,8 +180,7 @@ public record Expansion(int seasonDays, List<Season> seasons, List<Identifier> b
                         GsonHelper.getAsInt(f, "color"))),
                 list(o, "familiars", f -> new Familiar(str(f, "id"), str(f, "name"), str(f, "role"), str(f, "description"), str(f, "kind"),
                         req(f, "requires"), costs(f, "cost"), list(f, "skins", s -> new Skin(str(s, "id"), str(s, "name"), str(s, "hint"),
-                                str(s, "unlock"), GsonHelper.getAsInt(s, "level", 0), s.has("biome") ? id(s, "biome") : null,
-                                s.has("requires") ? req(s, "requires") : null, GsonHelper.getAsInt(s, "color"), GsonHelper.getAsInt(s, "accent"),
+                                str(s, "unlock"), costs(s, "cost"), s.has("target") ? id(s, "target") : null, GsonHelper.getAsInt(s, "color"), GsonHelper.getAsInt(s, "accent"),
                                 GsonHelper.getAsInt(s, "glow"))))),
                 list(o, "relics", r -> new Relic(str(r, "id"), id(r, "room"), item(r, "item"), id(r, "building"), str(r, "effect"))),
                 list(o, "alliances", a -> new Alliance(id(a, "faction"), id(a, "building"), str(a, "ally"), GsonHelper.getAsInt(a, "trust", 30))),

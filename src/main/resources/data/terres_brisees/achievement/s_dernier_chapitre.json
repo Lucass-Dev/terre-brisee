@@ -1,0 +1,13 @@
+{
+  "name": "achievement.terres_brisees.s_dernier_chapitre",
+  "description": "achievement.terres_brisees.s_dernier_chapitre.description",
+  "category": "challenge",
+  "icon": "minecraft:written_book",
+  "order": 385,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_dernier_chapitre",
+  "target": "quests",
+  "targets": [
+    "terres_brisees:epilogue_3"
+  ]
+}

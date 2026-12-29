@@ -45,8 +45,12 @@ public record Completion(Finale finale, Map<Identifier, Collection> collections,
     /** A region of a shard's dungeon, relative to its template origin. */
     public record SecretRoom(Identifier id, String name, String hint, int order, Identifier shard, BlockPos min, BlockPos max) {}
 
-    public enum Kind { STRUCTURE, BUILDING, KILL, COLLECTION, SECRET_ROOMS, SHARDS, OPTIONAL_BOSSES, REPUTATION, PROFESSION, CONTRACTS, QUESTS, FINAL_BOSS, WORKSHOP, WINGS }
+    public enum Kind { STRUCTURE, BUILDING, KILL, COLLECTION, SECRET_ROOMS, SHARDS, OPTIONAL_BOSSES, REPUTATION, PROFESSION, CONTRACTS, QUESTS, FINAL_BOSS, WORKSHOP, WINGS, PROGRESS }
 
+    /**
+     * For {@code progress}, {@code target} names a measure of {@code AchievementProgress}, {@code targets} lists its members
+     * and {@code threshold} qualifies them. For {@code kill}, {@code targets} adds species to {@code target}.
+     */
     public record Achievement(Identifier id, String name, String description, String category, Item icon, int order, Kind kind,
-            String target, int count, Identifier advancement) {}
+            String target, int count, Identifier advancement, List<String> targets, int threshold) {}
 }

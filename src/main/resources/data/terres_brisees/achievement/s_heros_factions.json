@@ -1,0 +1,10 @@
+{
+  "name": "achievement.terres_brisees.s_heros_factions",
+  "description": "achievement.terres_brisees.s_heros_factions.description",
+  "category": "challenge",
+  "icon": "minecraft:golden_helmet",
+  "order": 357,
+  "type": "reputation",
+  "count": 300,
+  "advancement": "terres_brisees:serveur/s_heros_factions"
+}

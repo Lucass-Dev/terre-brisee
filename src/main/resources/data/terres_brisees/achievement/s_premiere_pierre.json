@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_premiere_pierre",
+  "description": "achievement.terres_brisees.s_premiere_pierre.description",
+  "category": "monument",
+  "icon": "minecraft:bricks",
+  "order": 301,
+  "type": "building",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/s_premiere_pierre",
+  "target": "terres_brisees:mairie"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "achievement.terres_brisees.s_pacte_scelle",
+  "description": "achievement.terres_brisees.s_pacte_scelle.description",
+  "category": "challenge",
+  "icon": "minecraft:white_banner",
+  "order": 353,
+  "type": "progress",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/s_pacte_scelle",
+  "target": "milestones",
+  "targets": [
+    "alliance_gardiens",
+    "alliance_moissonneurs",
+    "alliance_artisans",
+    "alliance_arpenteurs"
+  ]
+}

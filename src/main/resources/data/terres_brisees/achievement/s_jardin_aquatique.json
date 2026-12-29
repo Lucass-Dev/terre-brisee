@@ -1,0 +1,15 @@
+{
+  "name": "achievement.terres_brisees.s_jardin_aquatique",
+  "description": "achievement.terres_brisees.s_jardin_aquatique.description",
+  "category": "challenge",
+  "icon": "terres_brisees:lotus_celeste",
+  "order": 342,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_jardin_aquatique",
+  "target": "discoveries",
+  "targets": [
+    "recolte|algue_turquoise",
+    "recolte|lotus_celeste",
+    "recolte|corail_noir"
+  ]
+}

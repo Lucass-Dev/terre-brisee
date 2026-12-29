@@ -1,0 +1,18 @@
+{
+  "name": "achievement.terres_brisees.s_bestiaire",
+  "description": "achievement.terres_brisees.s_bestiaire.description",
+  "category": "challenge",
+  "icon": "terres_brisees:griffe_de_rodeur",
+  "order": 330,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_bestiaire",
+  "target": "discoveries",
+  "targets": [
+    "vaincu|terres_brisees:rodeur_des_racines",
+    "vaincu|terres_brisees:salamandre_de_braise",
+    "vaincu|terres_brisees:voile_du_vide",
+    "vaincu|terres_brisees:sentinelle_egaree",
+    "vaincu|terres_brisees:larve_abyssale",
+    "vaincu|terres_brisees:echo_de_fracture"
+  ]
+}

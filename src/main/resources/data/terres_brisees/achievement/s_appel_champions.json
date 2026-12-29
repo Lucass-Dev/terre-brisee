@@ -1,0 +1,16 @@
+{
+  "name": "achievement.terres_brisees.s_appel_champions",
+  "description": "achievement.terres_brisees.s_appel_champions.description",
+  "category": "challenge",
+  "icon": "minecraft:goat_horn",
+  "order": 355,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_appel_champions",
+  "target": "milestones",
+  "targets": [
+    "allie_gardiens",
+    "allie_moissonneurs",
+    "allie_artisans",
+    "allie_arpenteurs"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "achievement.terres_brisees.maitrise_guerrier",
+  "description": "achievement.terres_brisees.maitrise_guerrier.description",
+  "category": "mastery",
+  "icon": "minecraft:iron_sword",
+  "order": 427,
+  "type": "progress",
+  "count": 8,
+  "advancement": "terres_brisees:serveur/maitrise_guerrier",
+  "target": "mastery",
+  "targets": [
+    "terres_brisees:guerrier"
+  ]
+}

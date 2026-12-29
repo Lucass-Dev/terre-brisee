@@ -1,0 +1,14 @@
+{
+  "name": "achievement.terres_brisees.maitrise_arcaniste",
+  "description": "achievement.terres_brisees.maitrise_arcaniste.description",
+  "category": "mastery",
+  "icon": "minecraft:enchanted_book",
+  "order": 430,
+  "type": "progress",
+  "count": 8,
+  "advancement": "terres_brisees:serveur/maitrise_arcaniste",
+  "target": "mastery",
+  "targets": [
+    "terres_brisees:arcaniste"
+  ]
+}

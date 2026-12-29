@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_lien_indefectible",
+  "description": "achievement.terres_brisees.s_lien_indefectible.description",
+  "category": "challenge",
+  "icon": "minecraft:golden_carrot",
+  "order": 335,
+  "type": "progress",
+  "count": 10,
+  "advancement": "terres_brisees:serveur/s_lien_indefectible",
+  "target": "familiar_level"
+}

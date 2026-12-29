@@ -4,8 +4,8 @@
   "category": "challenge",
   "icon": "terres_brisees:denier",
   "order": 58,
-  "type": "workshop",
+  "type": "progress",
   "count": 50,
   "advancement": "terres_brisees:serveur/atelier_marche",
-  "target": "atelier_marche"
+  "target": "trades"
 }

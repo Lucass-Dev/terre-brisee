@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_collection_eaux",
+  "description": "achievement.terres_brisees.s_collection_eaux.description",
+  "category": "challenge",
+  "icon": "terres_brisees:carpe_turquoise",
+  "order": 365,
+  "type": "collection",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/s_collection_eaux",
+  "target": "terres_brisees:eaux_brisees"
+}

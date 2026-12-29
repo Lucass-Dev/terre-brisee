@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_porte_marques",
+  "description": "achievement.terres_brisees.s_porte_marques.description",
+  "category": "challenge",
+  "icon": "terres_brisees:marque_gardien",
+  "order": 332,
+  "type": "workshop",
+  "count": 10,
+  "advancement": "terres_brisees:serveur/s_porte_marques",
+  "target": "s_marques"
+}

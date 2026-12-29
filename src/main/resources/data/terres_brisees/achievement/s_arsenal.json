@@ -1,0 +1,17 @@
+{
+  "name": "achievement.terres_brisees.s_arsenal",
+  "description": "achievement.terres_brisees.s_arsenal.description",
+  "category": "challenge",
+  "icon": "terres_brisees:sceptre_bond",
+  "order": 377,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_arsenal",
+  "target": "discoveries",
+  "targets": [
+    "utilise|terres_brisees:baguette_lumiere",
+    "utilise|terres_brisees:orbe_rappel",
+    "utilise|terres_brisees:sceptre_bond",
+    "utilise|terres_brisees:talisman_garde",
+    "utilise|terres_brisees:grimoire_tempete"
+  ]
+}

@@ -4,8 +4,26 @@
   "category": "challenge",
   "icon": "terres_brisees:echo_fracture",
   "order": 116,
-  "type": "workshop",
+  "type": "progress",
   "count": 16,
   "advancement": "terres_brisees:serveur/x_echos",
-  "target": "x_echo"
+  "target": "milestones",
+  "targets": [
+    "echo_blanc",
+    "echo_orange",
+    "echo_magenta",
+    "echo_bleu_clair",
+    "echo_jaune",
+    "echo_vert_clair",
+    "echo_rose",
+    "echo_gris",
+    "echo_gris_clair",
+    "echo_cyan",
+    "echo_violet",
+    "echo_bleu",
+    "echo_marron",
+    "echo_vert",
+    "echo_rouge",
+    "echo_noir"
+  ]
 }

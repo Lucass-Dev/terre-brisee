@@ -1,0 +1,18 @@
+{
+  "name": "achievement.terres_brisees.s_nouveau_compagnon",
+  "description": "achievement.terres_brisees.s_nouveau_compagnon.description",
+  "category": "challenge",
+  "icon": "terres_brisees:lien_familier",
+  "order": 333,
+  "type": "progress",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/s_nouveau_compagnon",
+  "target": "milestones",
+  "targets": [
+    "familier_glaneur",
+    "familier_eclaireur",
+    "familier_gardien",
+    "familier_ondin",
+    "familier_passeur"
+  ]
+}

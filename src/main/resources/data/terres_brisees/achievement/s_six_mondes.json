@@ -1,0 +1,18 @@
+{
+  "name": "achievement.terres_brisees.s_six_mondes",
+  "description": "achievement.terres_brisees.s_six_mondes.description",
+  "category": "exploration",
+  "icon": "minecraft:recovery_compass",
+  "order": 314,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_six_mondes",
+  "target": "discoveries",
+  "targets": [
+    "monde|minecraft:overworld",
+    "monde|minecraft:the_nether",
+    "monde|minecraft:the_end",
+    "monde|terres_brisees:paradis",
+    "monde|terres_brisees:enfers",
+    "monde|terres_brisees:arene_finale"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_cite_complete",
+  "description": "achievement.terres_brisees.s_cite_complete.description",
+  "category": "monument",
+  "icon": "minecraft:gold_block",
+  "order": 305,
+  "type": "progress",
+  "count": 30,
+  "advancement": "terres_brisees:serveur/s_cite_complete",
+  "target": "buildings"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "achievement.terres_brisees.s_guide_mondes",
+  "description": "achievement.terres_brisees.s_guide_mondes.description",
+  "category": "challenge",
+  "icon": "minecraft:ender_eye",
+  "order": 338,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_guide_mondes",
+  "target": "discoveries",
+  "targets": [
+    "guide_passeur|minecraft:the_nether",
+    "guide_passeur|minecraft:the_end",
+    "guide_passeur|terres_brisees:paradis",
+    "guide_passeur|terres_brisees:enfers"
+  ]
+}

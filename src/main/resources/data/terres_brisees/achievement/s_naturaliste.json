@@ -1,0 +1,18 @@
+{
+  "name": "achievement.terres_brisees.s_naturaliste",
+  "description": "achievement.terres_brisees.s_naturaliste.description",
+  "category": "exploration",
+  "icon": "terres_brisees:bois_de_cerf",
+  "order": 329,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_naturaliste",
+  "target": "discoveries",
+  "targets": [
+    "approche|terres_brisees:cerf_des_brumes",
+    "approche|terres_brisees:esprit_de_cendre",
+    "approche|terres_brisees:luciole_du_vide",
+    "approche|terres_brisees:bergeronnette_celeste",
+    "approche|terres_brisees:chauve_souris_des_cendres",
+    "approche|terres_brisees:etincelle_du_coeur"
+  ]
+}

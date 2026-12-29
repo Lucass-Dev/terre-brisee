@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_lecteur_etoiles",
+  "description": "achievement.terres_brisees.s_lecteur_etoiles.description",
+  "category": "challenge",
+  "icon": "minecraft:spyglass",
+  "order": 372,
+  "type": "workshop",
+  "count": 5,
+  "advancement": "terres_brisees:serveur/s_lecteur_etoiles",
+  "target": "clue"
+}

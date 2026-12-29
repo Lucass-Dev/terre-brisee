@@ -1,0 +1,16 @@
+{
+  "name": "achievement.terres_brisees.s_potager_mondes",
+  "description": "achievement.terres_brisees.s_potager_mondes.description",
+  "category": "challenge",
+  "icon": "terres_brisees:lys_celeste",
+  "order": 341,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_potager_mondes",
+  "target": "discoveries",
+  "targets": [
+    "recolte|lys_celeste",
+    "recolte|spore_abyssale",
+    "recolte|poivre_infernal",
+    "recolte|fruit_du_vide"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_heritage",
+  "description": "achievement.terres_brisees.s_heritage.description",
+  "category": "challenge",
+  "icon": "terres_brisees:relique_batisseur_bleu",
+  "order": 324,
+  "type": "workshop",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/s_heritage",
+  "target": "x_relique"
+}

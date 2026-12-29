@@ -1,0 +1,13 @@
+{
+  "name": "achievement.terres_brisees.s_maitre_queux",
+  "description": "achievement.terres_brisees.s_maitre_queux.description",
+  "category": "challenge",
+  "icon": "terres_brisees:ragout_saisons",
+  "order": 346,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_maitre_queux",
+  "target": "services",
+  "targets": [
+    "taverne/x_ragout_saisons"
+  ]
+}

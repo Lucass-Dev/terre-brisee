@@ -185,43 +185,59 @@
           "id": "mousse",
           "name": "expansion.terres_brisees.familiar.glaneur.mousse",
           "hint": "expansion.terres_brisees.familiar.glaneur.mousse.hint",
-          "unlock": "base",
+          "unlock": "cost",
           "color": 7381056,
           "accent": 12623968,
-          "glow": 15786112
+          "glow": 15786112,
+          "cost": [
+            {
+              "item": "terres_brisees:denier",
+              "count": 8
+            },
+            {
+              "item": "minecraft:wheat",
+              "count": 16
+            }
+          ]
         },
         {
           "id": "moisson",
           "name": "expansion.terres_brisees.familiar.glaneur.moisson",
           "hint": "expansion.terres_brisees.familiar.glaneur.moisson.hint",
-          "unlock": "level",
+          "unlock": "cost",
           "color": 13672512,
           "accent": 9067054,
           "glow": 16773280,
-          "level": 5
+          "cost": [
+            {
+              "item": "terres_brisees:denier",
+              "count": 24
+            },
+            {
+              "item": "minecraft:hay_block",
+              "count": 4
+            }
+          ]
         },
         {
           "id": "petales",
           "name": "expansion.terres_brisees.familiar.glaneur.petales",
           "hint": "expansion.terres_brisees.familiar.glaneur.petales.hint",
-          "unlock": "biome",
+          "unlock": "quest",
           "color": 15765696,
           "accent": 6332496,
           "glow": 16773368,
-          "biome": "terres_brisees:jardins_de_petales"
+          "target": "terres_brisees:eclat_rose"
         },
         {
           "id": "serre",
           "name": "expansion.terres_brisees.familiar.glaneur.serre",
           "hint": "expansion.terres_brisees.familiar.glaneur.serre.hint",
-          "unlock": "building",
+          "unlock": "achievement",
           "color": 8442016,
           "accent": 15268080,
           "glow": 15777856,
-          "requires": {
-            "building": "terres_brisees:serre_des_cendres",
-            "level": 5
-          }
+          "target": "terres_brisees:atelier_recoltes"
         }
       ]
     },
@@ -250,43 +266,59 @@
           "id": "plume",
           "name": "expansion.terres_brisees.familiar.eclaireur.plume",
           "hint": "expansion.terres_brisees.familiar.eclaireur.plume.hint",
-          "unlock": "base",
+          "unlock": "cost",
           "color": 10518624,
           "accent": 14733488,
-          "glow": 15777856
+          "glow": 15777856,
+          "cost": [
+            {
+              "item": "terres_brisees:denier",
+              "count": 12
+            },
+            {
+              "item": "minecraft:feather",
+              "count": 12
+            }
+          ]
         },
         {
           "id": "faucon",
           "name": "expansion.terres_brisees.familiar.eclaireur.faucon",
           "hint": "expansion.terres_brisees.familiar.eclaireur.faucon.hint",
-          "unlock": "level",
+          "unlock": "cost",
           "color": 6967360,
           "accent": 12624000,
           "glow": 15761472,
-          "level": 5
+          "cost": [
+            {
+              "item": "terres_brisees:denier",
+              "count": 32
+            },
+            {
+              "item": "minecraft:spyglass",
+              "count": 1
+            }
+          ]
         },
         {
           "id": "azur",
           "name": "expansion.terres_brisees.familiar.eclaireur.azur",
           "hint": "expansion.terres_brisees.familiar.eclaireur.azur.hint",
-          "unlock": "biome",
+          "unlock": "quest",
           "color": 4219072,
           "accent": 10535152,
           "glow": 16777215,
-          "biome": "terres_brisees:foret_azur"
+          "target": "terres_brisees:eclat_bleu"
         },
         {
           "id": "astral",
           "name": "expansion.terres_brisees.familiar.eclaireur.astral",
           "hint": "expansion.terres_brisees.familiar.eclaireur.astral.hint",
-          "unlock": "building",
+          "unlock": "achievement",
           "color": 3158112,
           "accent": 14729312,
           "glow": 16777215,
-          "requires": {
-            "building": "terres_brisees:observatoire",
-            "level": 5
-          }
+          "target": "terres_brisees:s_lecteur_etoiles"
         }
       ]
     },
@@ -315,43 +347,59 @@
           "id": "croc",
           "name": "expansion.terres_brisees.familiar.gardien.croc",
           "hint": "expansion.terres_brisees.familiar.gardien.croc.hint",
-          "unlock": "base",
+          "unlock": "cost",
           "color": 9079440,
           "accent": 5263448,
-          "glow": 15781984
+          "glow": 15781984,
+          "cost": [
+            {
+              "item": "terres_brisees:denier",
+              "count": 16
+            },
+            {
+              "item": "minecraft:iron_ingot",
+              "count": 8
+            }
+          ]
         },
         {
           "id": "veteran",
           "name": "expansion.terres_brisees.familiar.gardien.veteran",
           "hint": "expansion.terres_brisees.familiar.gardien.veteran.hint",
-          "unlock": "level",
+          "unlock": "cost",
           "color": 10498096,
           "accent": 4210760,
           "glow": 15777856,
-          "level": 5
+          "cost": [
+            {
+              "item": "terres_brisees:denier",
+              "count": 40
+            },
+            {
+              "item": "minecraft:diamond",
+              "count": 2
+            }
+          ]
         },
         {
           "id": "ecarlate",
           "name": "expansion.terres_brisees.familiar.gardien.ecarlate",
           "hint": "expansion.terres_brisees.familiar.gardien.ecarlate.hint",
-          "unlock": "biome",
+          "unlock": "quest",
           "color": 13647920,
           "accent": 6299680,
           "glow": 16760896,
-          "biome": "terres_brisees:terres_ecarlates"
+          "target": "terres_brisees:eclat_rouge"
         },
         {
           "id": "caserne",
           "name": "expansion.terres_brisees.familiar.gardien.caserne",
           "hint": "expansion.terres_brisees.familiar.gardien.caserne.hint",
-          "unlock": "building",
+          "unlock": "achievement",
           "color": 12634320,
           "accent": 3166368,
           "glow": 15777856,
-          "requires": {
-            "building": "terres_brisees:caserne",
-            "level": 5
-          }
+          "target": "terres_brisees:contrats"
         }
       ]
     },
@@ -380,43 +428,59 @@
           "id": "ecume",
           "name": "expansion.terres_brisees.familiar.ondin.ecume",
           "hint": "expansion.terres_brisees.familiar.ondin.ecume.hint",
-          "unlock": "base",
+          "unlock": "cost",
           "color": 4235472,
           "accent": 12644607,
-          "glow": 16777215
+          "glow": 16777215,
+          "cost": [
+            {
+              "item": "terres_brisees:denier",
+              "count": 20
+            },
+            {
+              "item": "minecraft:prismarine_shard",
+              "count": 8
+            }
+          ]
         },
         {
           "id": "corail",
           "name": "expansion.terres_brisees.familiar.ondin.corail",
           "hint": "expansion.terres_brisees.familiar.ondin.corail.hint",
-          "unlock": "level",
+          "unlock": "cost",
           "color": 15761536,
           "accent": 16769216,
           "glow": 16777215,
-          "level": 5
+          "cost": [
+            {
+              "item": "terres_brisees:denier",
+              "count": 48
+            },
+            {
+              "item": "minecraft:nautilus_shell",
+              "count": 2
+            }
+          ]
         },
         {
           "id": "turquoise",
           "name": "expansion.terres_brisees.familiar.ondin.turquoise",
           "hint": "expansion.terres_brisees.familiar.ondin.turquoise.hint",
-          "unlock": "biome",
+          "unlock": "quest",
           "color": 2146480,
           "accent": 1073248,
           "glow": 14745592,
-          "biome": "terres_brisees:marais_turquoise"
+          "target": "terres_brisees:eclat_cyan"
         },
         {
           "id": "alchimie",
           "name": "expansion.terres_brisees.familiar.ondin.alchimie",
           "hint": "expansion.terres_brisees.familiar.ondin.alchimie.hint",
-          "unlock": "building",
+          "unlock": "quest",
           "color": 6344832,
           "accent": 8413376,
           "glow": 15794112,
-          "requires": {
-            "building": "terres_brisees:alchimiste",
-            "level": 5
-          }
+          "target": "terres_brisees:alchimiste_3"
         }
       ]
     },
@@ -445,43 +509,59 @@
           "id": "brume",
           "name": "expansion.terres_brisees.familiar.passeur.brume",
           "hint": "expansion.terres_brisees.familiar.passeur.brume.hint",
-          "unlock": "base",
+          "unlock": "cost",
           "color": 8413376,
           "accent": 3153984,
-          "glow": 14729471
+          "glow": 14729471,
+          "cost": [
+            {
+              "item": "terres_brisees:denier",
+              "count": 24
+            },
+            {
+              "item": "minecraft:ender_pearl",
+              "count": 4
+            }
+          ]
         },
         {
           "id": "faille",
           "name": "expansion.terres_brisees.familiar.passeur.faille",
           "hint": "expansion.terres_brisees.familiar.passeur.faille.hint",
-          "unlock": "level",
+          "unlock": "cost",
           "color": 12599520,
           "accent": 2101296,
           "glow": 16769279,
-          "level": 5
+          "cost": [
+            {
+              "item": "terres_brisees:denier",
+              "count": 64
+            },
+            {
+              "item": "minecraft:ender_eye",
+              "count": 4
+            }
+          ]
         },
         {
           "id": "celeste",
           "name": "expansion.terres_brisees.familiar.passeur.celeste",
           "hint": "expansion.terres_brisees.familiar.passeur.celeste.hint",
-          "unlock": "biome",
+          "unlock": "quest",
           "color": 16315624,
           "accent": 14729312,
           "glow": 16777215,
-          "biome": "terres_brisees:prairies_celestes"
+          "target": "terres_brisees:eclat_blanc"
         },
         {
           "id": "relais",
           "name": "expansion.terres_brisees.familiar.passeur.relais",
           "hint": "expansion.terres_brisees.familiar.passeur.relais.hint",
-          "unlock": "building",
+          "unlock": "achievement",
           "color": 4214912,
           "accent": 9490687,
           "glow": 16777215,
-          "requires": {
-            "building": "terres_brisees:relais_dimensions",
-            "level": 5
-          }
+          "target": "terres_brisees:s_guide_mondes"
         }
       ]
     }

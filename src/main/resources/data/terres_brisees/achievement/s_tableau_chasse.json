@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_tableau_chasse",
+  "description": "achievement.terres_brisees.s_tableau_chasse.description",
+  "category": "challenge",
+  "icon": "minecraft:crossbow",
+  "order": 359,
+  "type": "progress",
+  "count": 10,
+  "advancement": "terres_brisees:serveur/s_tableau_chasse",
+  "target": "contracts"
+}

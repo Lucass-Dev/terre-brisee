@@ -207,14 +207,25 @@ public final class CompletionLoader extends SimplePreparableReloadListener<Compl
             case STRUCTURE -> Identifier.parse(target.startsWith("#") ? target.substring(1) : target);
             case KILL -> ContentLoader.entity(target);
             case BUILDING, COLLECTION -> Identifier.parse(target);
+            case PROGRESS -> {
+                if (!fr.terresbrisees.completion.AchievementProgress.known(target)) {
+                    throw new IllegalArgumentException("mesure inconnue " + target);
+                }
+            }
             default -> {}
         }
-        int count = GsonHelper.getAsInt(o, "count", 1);
+        List<String> targets = new ArrayList<>();
+        for (JsonElement el : ContentLoader.array(o, "targets")) {
+            String t = el.getAsString();
+            targets.add(kind == Kind.KILL ? ContentLoader.entity(t).toString() : t);
+        }
+        int count = GsonHelper.getAsInt(o, "count", targets.isEmpty() || kind == Kind.KILL ? 1 : targets.size());
         if (count <= 0) {
             throw new IllegalArgumentException("quantité invalide");
         }
         return new Achievement(id, GsonHelper.getAsString(o, "name"), GsonHelper.getAsString(o, "description", ""),
                 GsonHelper.getAsString(o, "category", "challenge"), ContentLoader.item(GsonHelper.getAsString(o, "icon", "minecraft:gold_ingot")),
-                GsonHelper.getAsInt(o, "order", 0), kind, target, count, advancement(o, rm));
+                GsonHelper.getAsInt(o, "order", 0), kind, target, count, advancement(o, rm), List.copyOf(targets),
+                GsonHelper.getAsInt(o, "threshold", 1));
     }
 }

@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_compagnon_bataille",
+  "description": "achievement.terres_brisees.s_compagnon_bataille.description",
+  "category": "challenge",
+  "icon": "minecraft:wolf_armor",
+  "order": 328,
+  "type": "workshop",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/s_compagnon_bataille",
+  "target": "s_compagnon"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_seize_voix",
+  "description": "achievement.terres_brisees.s_seize_voix.description",
+  "category": "challenge",
+  "icon": "terres_brisees:eclat_magenta",
+  "order": 375,
+  "type": "workshop",
+  "count": 16,
+  "advancement": "terres_brisees:serveur/s_seize_voix",
+  "target": "exhibited_max"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_combattant",
+  "description": "achievement.terres_brisees.s_combattant.description",
+  "category": "challenge",
+  "icon": "minecraft:iron_chestplate",
+  "order": 348,
+  "type": "progress",
+  "count": 5,
+  "advancement": "terres_brisees:serveur/s_combattant",
+  "target": "class_rank"
+}

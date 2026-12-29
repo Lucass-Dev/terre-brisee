@@ -158,6 +158,10 @@ public class WildMob extends PathfinderMob implements GeoEntity {
             Item mark = BuiltInRegistries.ITEM.getValue(TerresBrisees.id("marque_gardien"));
             if (mark != null) {
                 spawnAtLocation(level, new ItemStack(mark));
+                if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer
+                        || getKillCredit() instanceof net.minecraft.server.level.ServerPlayer) {
+                    fr.terresbrisees.completion.AchievementProgress.count("s_marques");
+                }
             }
         }
     }

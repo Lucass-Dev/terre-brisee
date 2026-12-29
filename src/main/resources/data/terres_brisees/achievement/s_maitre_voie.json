@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_maitre_voie",
+  "description": "achievement.terres_brisees.s_maitre_voie.description",
+  "category": "challenge",
+  "icon": "minecraft:diamond_pickaxe",
+  "order": 349,
+  "type": "progress",
+  "count": 8,
+  "advancement": "terres_brisees:serveur/s_maitre_voie",
+  "target": "rank"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.maitrise_totale",
+  "description": "achievement.terres_brisees.maitrise_totale.description",
+  "category": "mastery",
+  "icon": "minecraft:nether_star",
+  "order": 450,
+  "type": "progress",
+  "count": 44,
+  "advancement": "terres_brisees:serveur/maitrise_totale",
+  "target": "mastery_all"
+}

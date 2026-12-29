@@ -1,0 +1,14 @@
+{
+  "name": "achievement.terres_brisees.maitrise_soigneur",
+  "description": "achievement.terres_brisees.maitrise_soigneur.description",
+  "category": "mastery",
+  "icon": "minecraft:glistering_melon_slice",
+  "order": 431,
+  "type": "progress",
+  "count": 8,
+  "advancement": "terres_brisees:serveur/maitrise_soigneur",
+  "target": "mastery",
+  "targets": [
+    "terres_brisees:soigneur"
+  ]
+}

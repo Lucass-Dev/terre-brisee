@@ -155,6 +155,110 @@
           "count": 8
         }
       ]
+    },
+    {
+      "id": "secours_pigstep",
+      "type": "craft",
+      "name": "workshop.terres_brisees.musee.secours_pigstep",
+      "level": 9,
+      "description": "workshop.terres_brisees.musee.secours_pigstep.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 96
+        },
+        {
+          "item": "minecraft:gold_block",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:music_disc_pigstep",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:music_disc_pigstep",
+      "cooldown_seconds": 1200
+    },
+    {
+      "id": "secours_tete_dragon",
+      "type": "craft",
+      "name": "workshop.terres_brisees.musee.secours_tete_dragon",
+      "level": 18,
+      "description": "workshop.terres_brisees.musee.secours_tete_dragon.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 128
+        },
+        {
+          "item": "minecraft:dragon_breath",
+          "count": 4
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:dragon_head",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:dragon_head",
+      "cooldown_seconds": 1200
+    },
+    {
+      "id": "secours_noyau",
+      "type": "craft",
+      "name": "workshop.terres_brisees.musee.secours_noyau",
+      "level": 20,
+      "description": "workshop.terres_brisees.musee.secours_noyau.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 128
+        },
+        {
+          "item": "minecraft:breeze_rod",
+          "count": 16
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:heavy_core",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:heavy_core",
+      "cooldown_seconds": 1200
+    },
+    {
+      "id": "secours_oeuf",
+      "type": "craft",
+      "name": "workshop.terres_brisees.musee.secours_oeuf",
+      "level": 20,
+      "description": "workshop.terres_brisees.musee.secours_oeuf.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:denier",
+          "count": 192
+        },
+        {
+          "item": "terres_brisees:echo_fracture",
+          "count": 4
+        },
+        {
+          "item": "minecraft:dragon_breath",
+          "count": 8
+        }
+      ],
+      "output": [
+        {
+          "item": "minecraft:dragon_egg",
+          "count": 1
+        }
+      ],
+      "icon": "minecraft:dragon_egg",
+      "cooldown_seconds": 1200
     }
   ]
 }

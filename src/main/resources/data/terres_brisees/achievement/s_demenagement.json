@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_demenagement",
+  "description": "achievement.terres_brisees.s_demenagement.description",
+  "category": "challenge",
+  "icon": "minecraft:piston",
+  "order": 307,
+  "type": "workshop",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/s_demenagement",
+  "target": "s_deplacement"
+}

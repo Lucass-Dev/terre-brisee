@@ -1,0 +1,17 @@
+{
+  "name": "achievement.terres_brisees.s_grande_alliance",
+  "description": "achievement.terres_brisees.s_grande_alliance.description",
+  "category": "challenge",
+  "icon": "terres_brisees:sceau_alliance",
+  "order": 356,
+  "type": "progress",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/s_grande_alliance",
+  "target": "services",
+  "targets": [
+    "bastion_gardiens/x_commun_2",
+    "comptoir_arpenteurs/x_commun_2",
+    "forge_artisans/x_commun_2",
+    "grange_moissonneurs/x_commun_2"
+  ]
+}

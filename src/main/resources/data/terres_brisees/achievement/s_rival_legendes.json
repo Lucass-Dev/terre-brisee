@@ -1,0 +1,12 @@
+{
+  "name": "achievement.terres_brisees.s_rival_legendes",
+  "description": "achievement.terres_brisees.s_rival_legendes.description",
+  "category": "challenge",
+  "icon": "terres_brisees:trophee_forgeron_dechu",
+  "order": 327,
+  "type": "progress",
+  "count": 4,
+  "advancement": "terres_brisees:serveur/s_rival_legendes",
+  "target": "boss_wins",
+  "threshold": 3
+}

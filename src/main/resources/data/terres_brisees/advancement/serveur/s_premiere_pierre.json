@@ -1,0 +1,28 @@
+{
+  "parent": "terres_brisees:serveur/racine",
+  "criteria": {
+    "obtenu": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:bricks"
+    },
+    "title": {
+      "translate": "achievement.terres_brisees.s_premiere_pierre"
+    },
+    "description": {
+      "translate": "achievement.terres_brisees.s_premiere_pierre.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "obtenu"
+    ]
+  ]
+}

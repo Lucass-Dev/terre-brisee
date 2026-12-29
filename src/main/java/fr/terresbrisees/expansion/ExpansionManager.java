@@ -387,6 +387,7 @@ public final class ExpansionManager {
     public static void startTide(Identifier biome) {
         ExpansionState s = state();
         s.texts.put("tide", biome.toString());
+        s.numbers.put("tide_kills", 0L);
         s.numbers.put("tide_end", day() + defs().tideDays());
         dirty();
         broadcast("tide_start", biomeName(biome), defs().tideDays());
@@ -527,6 +528,7 @@ public final class ExpansionManager {
     static void harvested(ServerPlayer player, ServerLevel level, BlockPos pos, BlockState st) {
         if (st.getBlock() instanceof AdvancedCrop a) {
             count("x_culture");
+            fr.terresbrisees.completion.AchievementProgress.discover("recolte", a.crop);
             obtained(ExpansionRegistry.item(a.crop));
         }
         progress(player, "harvest", 1);
@@ -541,7 +543,7 @@ public final class ExpansionManager {
     }
 
     private static void onLivingDrops(LivingDropsEvent event) {
-        if (!ready() || event.isCanceled() || !(event.getEntity().level() instanceof ServerLevel level) || !(event.getEntity() instanceof Enemy)) {
+        if (!ready() || event.isCanceled() || !(event.getEntity().level() instanceof ServerLevel level) || !fr.terresbrisees.completion.AchievementProgress.hostile(event.getEntity())) {
             return;
         }
         ServerPlayer p = killer(event.getEntity(), event.getSource());
@@ -554,6 +556,13 @@ public final class ExpansionManager {
                 drop(level, event.getEntity().position(), defs().fragment(), 1, event.getDrops());
             }
             count("x_maree");
+            Identifier tide = tide();
+            if (tide != null) {
+                long kills = state().num("tide_kills", 0) + 1;
+                state().numbers.put("tide_kills", kills);
+                fr.terresbrisees.completion.AchievementProgress.best("s_maree_max", (int) kills);
+                fr.terresbrisees.completion.AchievementProgress.discover("maree", tide);
+            }
             milestone("maree");
         }
         Identifier b = biome(level, pos);
@@ -563,7 +572,7 @@ public final class ExpansionManager {
     }
 
     private static void onDeath(LivingDeathEvent event) {
-        if (!ready() || event.isCanceled() || event.getEntity().level().isClientSide() || !(event.getEntity() instanceof Enemy)) {
+        if (!ready() || event.isCanceled() || event.getEntity().level().isClientSide() || !fr.terresbrisees.completion.AchievementProgress.hostile(event.getEntity())) {
             return;
         }
         ServerPlayer p = killer(event.getEntity(), event.getSource());
@@ -753,8 +762,17 @@ public final class ExpansionManager {
                 h.unwrapKey().map(ResourceKey::identifier).filter(wanted::contains).ifPresent(id -> found.putIfAbsent(id, new BlockPos(x, sampleY, z)));
             }
         }
+        // The first caravans come from different biomes, so that every world can see three of them.
+        Set<Identifier> skip = new HashSet<>();
+        if (fr.terresbrisees.completion.AchievementProgress.discoveredCount("caravane") < 3) {
+            for (ShardDefinition d : options) {
+                if (fr.terresbrisees.completion.AchievementProgress.discovered("caravane", d.biome())) {
+                    skip.add(d.biome());
+                }
+            }
+        }
         for (ShardDefinition d : options) {
-            if (found.containsKey(d.biome())) {
+            if (found.containsKey(d.biome()) && !skip.contains(d.biome())) {
                 biome = d.biome();
                 dest = found.get(biome);
                 break;
@@ -764,7 +782,7 @@ public final class ExpansionManager {
             double best = Double.MAX_VALUE;
             for (ShardDefinition d : options) {
                 GlobalPos t = DungeonManager.target(d);
-                if (t == null) {
+                if (t == null || skip.contains(d.biome())) {
                     continue;
                 }
                 double dx = t.pos().getX() - home.getX(), dz = t.pos().getZ() - home.getZ();
@@ -776,6 +794,11 @@ public final class ExpansionManager {
                     dest = new BlockPos(home.getX() + (int) (dx * k), t.pos().getY(), home.getZ() + (int) (dz * k));
                 }
             }
+        }
+        if (dest == null && !found.isEmpty()) {
+            var any = found.entrySet().iterator().next();
+            biome = any.getKey();
+            dest = any.getValue();
         }
         if (dest == null) {
             error(p, "caravan_none_found");
@@ -927,6 +950,7 @@ public final class ExpansionManager {
         state().caravan = null;
         keepCaravan();
         count("x_caravane");
+        fr.terresbrisees.completion.AchievementProgress.discover("caravane", c.biome);
         milestone("caravane");
         dirty();
     }
@@ -960,9 +984,12 @@ public final class ExpansionManager {
             s.gates.put(dim, gate);
             dirty();
         }
+        boolean crossed = p.level() != to;
         PortalManager.carry(p, to, gate.pos());
         tell(p, "relay", Component.translatableWithFallback("dimension_name.terres_brisees." + dim.getNamespace() + "." + dim.getPath(), dim.getPath()));
-        count("x_relais");
+        if (crossed) {
+            count("x_relais");
+        }
         milestone("relais_" + where);
         TerresBrisees.LOGGER.info("Relais : {} passe vers {} en {}", p.getScoreboardName(), dim, gate.pos().toShortString());
         return true;
@@ -981,11 +1008,14 @@ public final class ExpansionManager {
         BlockPos front = WorkshopManager.front(relay, 0);
         level.getChunkAt(front);
         BlockPos spot = ProgressionManager.landing(level, front);
+        boolean crossed = p.level() != level;
         p.teleportTo(level, spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, Set.of(), p.getYRot(), p.getXRot(), true);
         p.resetFallDistance();
         Identifier dim = level.dimension().identifier();
         tell(p, "relay", Component.translatableWithFallback("dimension_name.terres_brisees." + dim.getNamespace() + "." + dim.getPath(), dim.getPath()));
-        count("x_relais");
+        if (crossed) {
+            count("x_relais");
+        }
         TerresBrisees.LOGGER.info("Relais : {} revient au relais", p.getScoreboardName());
     }
 
@@ -1468,6 +1498,7 @@ public final class ExpansionManager {
             case "adopt" -> Familiars.adopt(p, a.arg());
             case "summon" -> Familiars.summon(p, a.arg());
             case "skin" -> Familiars.skin(p, a.arg());
+            case "buy_skin" -> Familiars.buySkin(p, a.arg());
             case "feed" -> Familiars.feed(p, a.arg());
             case "challenge" -> startChallenge(p);
             case "deliver" -> deliver(p);
@@ -1671,7 +1702,7 @@ public final class ExpansionManager {
         out.append("\n  épilogue : ").append(epilogue() ? "ouvert" : "fermé");
         for (ExpansionState.Player p : s.players.values()) {
             for (ExpansionState.Familiar f : p.familiars.values()) {
-                out.append("\n  familier ").append(f.id).append(" niveau ").append(f.level).append(", apparence ").append(f.skin)
+                out.append("\n  familier ").append(f.id).append(" niveau ").append(f.level).append(", apparence ").append(f.skin.isEmpty() ? "aucune" : f.skin)
                         .append(" ").append(f.skins).append(f.id.equals(p.active) ? " (actif)" : "");
             }
         }

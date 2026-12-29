@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_memoire_retrouvee",
+  "description": "achievement.terres_brisees.s_memoire_retrouvee.description",
+  "category": "challenge",
+  "icon": "minecraft:decorated_pot",
+  "order": 367,
+  "type": "progress",
+  "count": 7,
+  "advancement": "terres_brisees:serveur/s_memoire_retrouvee",
+  "target": "gallery"
+}

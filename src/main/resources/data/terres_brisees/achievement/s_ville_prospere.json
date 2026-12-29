@@ -1,0 +1,12 @@
+{
+  "name": "achievement.terres_brisees.s_ville_prospere",
+  "description": "achievement.terres_brisees.s_ville_prospere.description",
+  "category": "monument",
+  "icon": "minecraft:emerald_block",
+  "order": 306,
+  "type": "progress",
+  "count": 15,
+  "advancement": "terres_brisees:serveur/s_ville_prospere",
+  "target": "buildings",
+  "threshold": 10
+}

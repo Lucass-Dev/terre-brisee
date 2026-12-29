@@ -47,9 +47,9 @@ public class FamiliarScreen extends BaseScreen {
     }
 
     private void preview(GuiGraphicsExtractor g, Expansion.Familiar f, Expansion.Skin s, int x, int y, int w, int h, int size) {
-        Companion c = previews.computeIfAbsent(f.id() + "/" + s.id(), k -> {
+        Companion c = previews.computeIfAbsent(f.texture(s), k -> {
             Companion e = ExpansionRegistry.FAMILIAR.get().create(minecraft.level, EntitySpawnReason.LOAD);
-            e.look("familier_" + f.id(), "familier_" + f.id() + "_" + s.id());
+            e.look("familier_" + f.id(), f.texture(s));
             e.setId(-1000 - previews.size());
             return e;
         });
@@ -89,8 +89,8 @@ public class FamiliarScreen extends BaseScreen {
                 g.fill(cx, ly, cx + 2, ly + rh - 2, Theme.ACCENT);
             }
             Expansion.Skin sk = f.skin(mine ? str(obj(owned, f.id()), "skin") : "");
-            g.fill(cx + 5, ly + 4, cx + 15, ly + rh - 6, 0xFF000000 | sk.color());
-            g.fill(cx + 5, ly + rh - 10, cx + 15, ly + rh - 6, 0xFF000000 | sk.accent());
+            g.fill(cx + 5, ly + 4, cx + 15, ly + rh - 6, 0xFF000000 | (sk == null ? 0x8C847A : sk.color()));
+            g.fill(cx + 5, ly + rh - 10, cx + 15, ly + rh - 6, 0xFF000000 | (sk == null ? 0x5E5852 : sk.accent()));
             g.text(font, Theme.fit(font, Component.translatable(f.name()).getString(), lw - 24), cx + 20, ly + 3, mine ? Theme.TEXT : Theme.MUTED, false);
             g.text(font, Theme.fit(font, Component.translatable(f.role()).getString(), lw - 24), cx + 20, ly + 13, Theme.ACCENT, false);
             Component st = f.id().equals(active) ? t("active") : mine ? t("level", num(obj(owned, f.id()), "level")) : t("not_owned");
@@ -151,6 +151,10 @@ public class FamiliarScreen extends BaseScreen {
         }
         int sy = y + 94;
         g.text(font, t("skins"), x, sy, Theme.ACCENT, false);
+        if (mine != null && skin == null) {
+            int hx = x + font.width(t("skins")) + 6;
+            g.text(font, Theme.fit(font, t("no_skin").getString(), w - (hx - x)), hx, sy, Theme.MUTED, false);
+        }
         sy += 12;
         Set<String> unlocked = mine == null ? Set.of() : strings(mine, "skins");
         int n = f.skins().size();
@@ -160,7 +164,8 @@ public class FamiliarScreen extends BaseScreen {
             Expansion.Skin s = f.skins().get(i);
             int sx = x + i * (cw + 4);
             boolean ok = unlocked.contains(s.id());
-            boolean chosen = mine != null && s.id().equals(skin.id());
+            boolean chosen = mine != null && skin != null && s.id().equals(skin.id());
+            boolean sale = !ok && s.forSale();
             g.fill(sx, sy, sx + cw, sy + chh, chosen ? Theme.PANEL_LIGHT : Theme.PANEL);
             g.outline(sx, sy, cw, chh, chosen ? Theme.ACCENT : ok ? Theme.BORDER : Theme.DISABLED);
             int ph = Math.max(20, chh - 36);
@@ -168,12 +173,31 @@ public class FamiliarScreen extends BaseScreen {
             if (!ok) {
                 g.fill(sx + 1, sy + 1, sx + cw - 1, sy + ph, 0xA01C1714);
             }
+            if (sale && ph >= 18 * s.cost().size()) {
+                int py = sy + ph - 18 * s.cost().size();
+                for (Cost c : s.cost()) {
+                    g.item(new ItemStack(c.item()), sx + 3, py);
+                    g.text(font, String.valueOf(c.count()), sx + 21, py + 4, has(List.of(c)) ? Theme.GOOD : Theme.BAD, true);
+                    py += 18;
+                }
+            }
             String name = Theme.fit(font, Component.translatable(s.name()).getString(), cw - 4);
             g.text(font, name, sx + (cw - font.width(name)) / 2, sy + ph + 3, ok ? Theme.TEXT : Theme.MUTED, false);
-            button(g, sx + 3, sy + chh - 19, cw - 6, 16, t(chosen ? "chosen" : ok ? "choose" : "locked"), ok && !chosen,
-                    () -> send("skin", f.id() + "/" + s.id()));
+            if (sale && mine != null) {
+                button(g, sx + 3, sy + chh - 19, cw - 6, 16, t("buy"), has(s.cost()), () -> send("buy_skin", f.id() + "/" + s.id()));
+            } else {
+                button(g, sx + 3, sy + chh - 19, cw - 6, 16, t(chosen ? "chosen" : ok ? "choose" : "locked"), ok && !chosen,
+                        () -> send("skin", f.id() + "/" + s.id()));
+            }
             if (hovered(sx, sy, cw, chh)) {
-                g.setTooltipForNextFrame(font, font.split(Component.translatable(s.hint()), 200), mouseX, mouseY);
+                var tip = Component.translatable(s.hint()).copy();
+                if (sale) {
+                    for (Cost c : s.cost()) {
+                        tip.append("\n").append(Component.literal(c.count() + " × ").append(new ItemStack(c.item()).getHoverName())
+                                .withStyle(has(List.of(c)) ? net.minecraft.ChatFormatting.GREEN : net.minecraft.ChatFormatting.RED));
+                    }
+                }
+                g.setTooltipForNextFrame(font, font.split(tip, 200), mouseX, mouseY);
             }
         }
     }

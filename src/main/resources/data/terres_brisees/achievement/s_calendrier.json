@@ -1,0 +1,16 @@
+{
+  "name": "achievement.terres_brisees.s_calendrier",
+  "description": "achievement.terres_brisees.s_calendrier.description",
+  "category": "challenge",
+  "icon": "minecraft:clock",
+  "order": 363,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_calendrier",
+  "target": "milestones",
+  "targets": [
+    "saison_floraison",
+    "saison_ardeur",
+    "saison_declin",
+    "saison_givre"
+  ]
+}

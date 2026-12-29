@@ -166,6 +166,7 @@ public final class Farming {
         s.plots.remove(plot);
         show(level, pos, 0);
         ExpansionManager.count("x_elevage");
+        fr.terresbrisees.completion.AchievementProgress.best("s_troupeau", herd);
         ExpansionManager.tell(player, "trough_harvest", Component.translatable(season.name()), ExpansionManager.items(out));
         TerresBrisees.LOGGER.info("Récolte d’élevage de {} : {}", player.getScoreboardName(), fr.terresbrisees.activity.ActivityManager.text(out));
     }

@@ -4,8 +4,14 @@
   "category": "challenge",
   "icon": "minecraft:shield",
   "order": 109,
-  "type": "workshop",
+  "type": "progress",
   "count": 4,
   "advancement": "terres_brisees:serveur/x_defis",
-  "target": "x_defi"
+  "target": "milestones",
+  "targets": [
+    "defi_defense",
+    "defi_livraison",
+    "defi_moisson",
+    "defi_chasse"
+  ]
 }

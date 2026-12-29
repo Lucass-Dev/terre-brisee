@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_coeur_eveille",
+  "description": "achievement.terres_brisees.s_coeur_eveille.description",
+  "category": "monument",
+  "icon": "minecraft:amethyst_block",
+  "order": 302,
+  "type": "building",
+  "count": 10,
+  "advancement": "terres_brisees:serveur/s_coeur_eveille",
+  "target": "terres_brisees:coeur"
+}

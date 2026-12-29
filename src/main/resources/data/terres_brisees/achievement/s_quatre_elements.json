@@ -1,0 +1,16 @@
+{
+  "name": "achievement.terres_brisees.s_quatre_elements",
+  "description": "achievement.terres_brisees.s_quatre_elements.description",
+  "category": "challenge",
+  "icon": "terres_brisees:infusion_feu",
+  "order": 376,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_quatre_elements",
+  "target": "discoveries",
+  "targets": [
+    "utilise|terres_brisees:infusion_feu",
+    "utilise|terres_brisees:infusion_eau",
+    "utilise|terres_brisees:infusion_terre",
+    "utilise|terres_brisees:infusion_air"
+  ]
+}

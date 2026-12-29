@@ -1,0 +1,16 @@
+{
+  "name": "achievement.terres_brisees.s_speleologue",
+  "description": "achievement.terres_brisees.s_speleologue.description",
+  "category": "exploration",
+  "icon": "terres_brisees:scorie_ardente",
+  "order": 317,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_speleologue",
+  "target": "discoveries",
+  "targets": [
+    "biome|terres_brisees:abime_noir",
+    "biome|terres_brisees:galeries_de_cendre",
+    "biome|terres_brisees:fosses_ardentes",
+    "biome|terres_brisees:puits_d_encre"
+  ]
+}

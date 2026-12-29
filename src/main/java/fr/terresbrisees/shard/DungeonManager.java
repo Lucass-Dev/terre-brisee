@@ -663,6 +663,7 @@ public final class DungeonManager {
                 });
             }
         }
+        fr.terresbrisees.completion.AchievementProgress.bossDefeated(level, boss);
         fr.terresbrisees.expansion.ExpansionManager.bossDefeated(level, boss, def);
         int wins = s.victories.merge(def.id(), 1, Integer::sum);
         Dungeon d = s.dungeons.get(def.id());

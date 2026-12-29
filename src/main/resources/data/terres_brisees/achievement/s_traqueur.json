@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_traqueur",
+  "description": "achievement.terres_brisees.s_traqueur.description",
+  "category": "challenge",
+  "icon": "terres_brisees:croc_abyssal",
+  "order": 331,
+  "type": "workshop",
+  "count": 100,
+  "advancement": "terres_brisees:serveur/s_traqueur",
+  "target": "s_creatures"
+}

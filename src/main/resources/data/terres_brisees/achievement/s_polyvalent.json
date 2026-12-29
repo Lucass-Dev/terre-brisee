@@ -1,0 +1,12 @@
+{
+  "name": "achievement.terres_brisees.s_polyvalent",
+  "description": "achievement.terres_brisees.s_polyvalent.description",
+  "category": "challenge",
+  "icon": "minecraft:crafting_table",
+  "order": 352,
+  "type": "progress",
+  "count": 6,
+  "advancement": "terres_brisees:serveur/s_polyvalent",
+  "target": "ranked",
+  "threshold": 3
+}

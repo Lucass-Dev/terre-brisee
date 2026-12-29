@@ -1,0 +1,15 @@
+{
+  "name": "achievement.terres_brisees.s_terres_oubliees",
+  "description": "achievement.terres_brisees.s_terres_oubliees.description",
+  "category": "exploration",
+  "icon": "terres_brisees:bois_lanterne",
+  "order": 318,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_terres_oubliees",
+  "target": "discoveries",
+  "targets": [
+    "biome|terres_brisees:bois_des_lanternes",
+    "biome|terres_brisees:marais_de_soufre",
+    "biome|terres_brisees:iles_d_echo"
+  ]
+}

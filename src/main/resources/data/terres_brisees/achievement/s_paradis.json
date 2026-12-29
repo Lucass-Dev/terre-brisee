@@ -1,0 +1,13 @@
+{
+  "name": "achievement.terres_brisees.s_paradis",
+  "description": "achievement.terres_brisees.s_paradis.description",
+  "category": "exploration",
+  "icon": "terres_brisees:marbre_celeste",
+  "order": 312,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_paradis",
+  "target": "discoveries",
+  "targets": [
+    "monde|terres_brisees:paradis"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_retour_donjon",
+  "description": "achievement.terres_brisees.s_retour_donjon.description",
+  "category": "challenge",
+  "icon": "terres_brisees:sceau_donjon",
+  "order": 325,
+  "type": "progress",
+  "count": 2,
+  "advancement": "terres_brisees:serveur/s_retour_donjon",
+  "target": "shard_wins"
+}

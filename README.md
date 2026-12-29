@@ -41,7 +41,10 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Tri des quêtes en 1.11.0 : l'onglet Quêtes du livre filtre la liste par groupe, En cours, Terminées ou À accepter.
 - Chantiers dégagés en 1.11.0 : les villageois, les représentants de faction et les autres PNJ du village sont écartés du chantier et n'empêchent plus de construire.
 - Plans détaillés en 1.12.0 : les trente bâtiments secondaires reçoivent de grands plans détaillés, construits bloc par bloc sur vingt niveaux.
+- Succès et apparences en 1.13.0 : 98 nouveaux succès, dont la maîtrise de chaque métier et de chaque classe, et des apparences de familiers à acheter ou à gagner.
 - Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences, depuis le bouton Familiers du livre.
+
+- Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences à acheter ou à gagner par une quête ou un succès, depuis le bouton Familiers du livre.
 - Agriculture avancée : aquaculture, champs irrigués, serres, cultures des dimensions, élevage saisonnier et transformation à la ferme, à la serre et à la taverne.
 - État sauvegardé avec le monde.
 
@@ -137,7 +140,7 @@ La section `boss` d'un boss optionnel reprend le format de celle des éclats.
 
 `tools/generate_completion.py` produit le combat final, les collections du musée, les salles secrètes et les succès serveur.
 Le pourcentage de complétion compte à parts égales chaque quête, chaque boss, chaque salle secrète, chaque pièce du musée, chaque succès serveur, chaque vocation et chaque jalon de la 1.2.0. La fin secrète se débloque à 100 % et n'entre pas dans ce calcul.
-Un succès serveur a un `type` parmi `structure`, `building`, `kill`, `collection`, `secret_rooms`, `shards`, `optional_bosses`, `reputation`, `profession`, `contracts`, `quests`, `final_boss` et `workshop`, avec `target` et `count`. Pour `workshop`, `target` est un compteur d'atelier : un type de service, `atelier_<bâtiment>`, `experiment_ok`, `exhibited_max` ou `harvest`.
+Un succès serveur a un `type` parmi `structure`, `building`, `kill`, `collection`, `secret_rooms`, `shards`, `optional_bosses`, `reputation`, `profession`, `contracts`, `quests`, `final_boss`, `workshop`, `wings` et `progress`, avec `target` et `count`. Pour `progress`, `target` nomme une mesure de `AchievementProgress`, `targets` en donne les membres et `threshold` les qualifie ; sans `count`, l'objectif est le nombre de membres. Pour `kill`, `targets` ajoute des espèces. Pour `workshop`, `target` est un compteur d'atelier : un type de service, `atelier_<bâtiment>`, `experiment_ok`, `exhibited_max` ou `harvest`.
 
 ### Ateliers
 
@@ -208,6 +211,14 @@ Le script écrit `data/terres_brisees/design/<bâtiment>.json` et, dans `structu
 
 `DesignWork` prépare le sol, oriente les blocs posés dans un chantier comme le plan l'attend (`BlockItemMixin`), remplit les bassins et raccorde clôtures et vitres. `Site` enregistre le plan suivi. Un bâtiment posé avant la 1.12.0 garde l'ancien plan jusqu'à sa prochaine amélioration, qui le fait passer au nouveau plan à l'emplacement libre le plus proche et réutilise ses blocs. `SchematicRenderer` garde en cache les positions et ne dessine que les faces les plus proches d'un très grand chantier. Le protocole réseau passe en version 10 et la sauvegarde en version 9.
 
+### Extension 1.13.0
+
+`tools/generate_succes.py` écrit 85 succès, un succès de maîtrise par métier et par classe, le succès final « Maîtrise absolue », les corrections des succès existants et les règles de déblocage des apparences. Relancez-le après les générateurs plus anciens. Les identifiants des anciens succès ne changent pas et un succès obtenu le reste.
+
+`AchievementProgress` mesure l'avancement des succès de type `progress`. Les découvertes sont enregistrées dans le champ facultatif `discoveries` de la complétion, et les nouveaux compteurs dans ceux des ateliers sous le préfixe `s_`. Les trois premières caravanes viennent de biomes différents.
+
+Une apparence de familier a un `unlock` parmi `cost` (prix dans `cost`), `quest` et `achievement` (identifiant dans `target`). Tant qu'il n'en porte aucune, le familier garde un aspect terne. Les apparences déjà débloquées dans un monde sont conservées.
+
 ## Commandes de test
 
 Ces commandes servent à tester le jeu. Elles sont réservées aux opérateurs (niveau de permission 2 ou plus, ou commandes autorisées en solo) et aux joueurs en mode créatif. Un joueur en survie qui n'est pas opérateur ne peut pas les utiliser.
@@ -251,6 +262,7 @@ Exemples :
 - `/terres_brisees ateliers <joueur>`
 - `/terres_brisees monde [maree <biome> | defi <defi> | murir | confiance <joueur> <faction> <points>]`
 - `/terres_brisees completion`
+- `/terres_brisees succes [filtre]`
 - `/terres_brisees achever <quetes|boss|salles|musee|succes|familiers|terroir|monde|epilogue> [sauf <element>]`
 - `/terres_brisees niveau <batiment> <niveau>`
 - `/terres_brisees reinitialiser_donjon <eclat>`

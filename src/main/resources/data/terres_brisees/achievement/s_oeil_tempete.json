@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_oeil_tempete",
+  "description": "achievement.terres_brisees.s_oeil_tempete.description",
+  "category": "challenge",
+  "icon": "minecraft:lightning_rod",
+  "order": 360,
+  "type": "workshop",
+  "count": 15,
+  "advancement": "terres_brisees:serveur/s_oeil_tempete",
+  "target": "s_maree_max"
+}

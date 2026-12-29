@@ -544,6 +544,7 @@ public final class ActivityManager {
                 }
             });
         }
+        fr.terresbrisees.completion.AchievementProgress.bossDefeated(level, boss);
         int wins = s.victories.merge(def.id(), 1, Integer::sum);
         if (b.cooldownSeconds() > 0) {
             s.bossCooldowns.put(def.id(), now() + b.cooldownSeconds());

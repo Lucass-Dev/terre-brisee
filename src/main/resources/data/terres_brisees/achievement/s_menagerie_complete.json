@@ -1,0 +1,17 @@
+{
+  "name": "achievement.terres_brisees.s_menagerie_complete",
+  "description": "achievement.terres_brisees.s_menagerie_complete.description",
+  "category": "challenge",
+  "icon": "minecraft:lead",
+  "order": 334,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_menagerie_complete",
+  "target": "milestones",
+  "targets": [
+    "familier_glaneur",
+    "familier_eclaireur",
+    "familier_gardien",
+    "familier_ondin",
+    "familier_passeur"
+  ]
+}

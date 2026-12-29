@@ -1,0 +1,28 @@
+{
+  "parent": "terres_brisees:serveur/racine",
+  "criteria": {
+    "obtenu": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:leather_horse_armor"
+    },
+    "title": {
+      "translate": "achievement.terres_brisees.s_toutes_parures"
+    },
+    "description": {
+      "translate": "achievement.terres_brisees.s_toutes_parures.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "obtenu"
+    ]
+  ]
+}

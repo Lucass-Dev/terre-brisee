@@ -1,0 +1,10 @@
+{
+  "name": "achievement.terres_brisees.s_premiere_lueur",
+  "description": "achievement.terres_brisees.s_premiere_lueur.description",
+  "category": "challenge",
+  "icon": "terres_brisees:eclat_jaune",
+  "order": 321,
+  "type": "shards",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/s_premiere_lueur"
+}

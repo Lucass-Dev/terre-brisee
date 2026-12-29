@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_boussole_parfaite",
+  "description": "achievement.terres_brisees.s_boussole_parfaite.description",
+  "category": "challenge",
+  "icon": "terres_brisees:boussole_bleu",
+  "order": 373,
+  "type": "workshop",
+  "count": 5,
+  "advancement": "terres_brisees:serveur/s_boussole_parfaite",
+  "target": "s_boussole"
+}

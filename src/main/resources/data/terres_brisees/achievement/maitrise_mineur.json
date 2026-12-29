@@ -1,0 +1,14 @@
+{
+  "name": "achievement.terres_brisees.maitrise_mineur",
+  "description": "achievement.terres_brisees.maitrise_mineur.description",
+  "category": "mastery",
+  "icon": "minecraft:iron_pickaxe",
+  "order": 421,
+  "type": "progress",
+  "count": 8,
+  "advancement": "terres_brisees:serveur/maitrise_mineur",
+  "target": "mastery",
+  "targets": [
+    "terres_brisees:mineur"
+  ]
+}

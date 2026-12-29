@@ -1,0 +1,28 @@
+{
+  "parent": "terres_brisees:serveur/racine",
+  "criteria": {
+    "obtenu": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "terres_brisees:bourgeon_floraison"
+    },
+    "title": {
+      "translate": "achievement.terres_brisees.s_annee_champs"
+    },
+    "description": {
+      "translate": "achievement.terres_brisees.s_annee_champs.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "obtenu"
+    ]
+  ]
+}

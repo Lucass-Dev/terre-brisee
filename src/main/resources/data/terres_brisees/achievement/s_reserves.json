@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_reserves",
+  "description": "achievement.terres_brisees.s_reserves.description",
+  "category": "challenge",
+  "icon": "minecraft:barrel",
+  "order": 308,
+  "type": "progress",
+  "count": 100,
+  "advancement": "terres_brisees:serveur/s_reserves",
+  "target": "storage"
+}

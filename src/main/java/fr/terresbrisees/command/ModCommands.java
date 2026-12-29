@@ -94,6 +94,17 @@ public final class ModCommands {
                     ctx.getSource().sendSuccess(() -> Component.literal(fr.terresbrisees.completion.CompletionManager.describe()), false);
                     return 1;
                 }))
+                .then(Commands.literal("succes").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
+                    ctx.getSource().sendSuccess(() -> Component.literal(fr.terresbrisees.completion.CompletionManager.describeAchievements("")), false);
+                    return 1;
+                }).then(Commands.argument("filtre", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .suggests((ctx, b) -> SharedSuggestionProvider.suggest(fr.terresbrisees.data.CompletionLoader.get().achievements().keySet()
+                                .stream().map(Identifier::getPath), b))
+                        .executes(ctx -> {
+                            String filter = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "filtre");
+                            ctx.getSource().sendSuccess(() -> Component.literal(fr.terresbrisees.completion.CompletionManager.describeAchievements(filter)), false);
+                            return 1;
+                        })))
                 .then(Commands.literal("achever").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("partie", com.mojang.brigadier.arguments.StringArgumentType.word())
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.List.of("quetes", "boss", "salles", "musee", "succes", "familiers", "terroir", "monde", "epilogue", "vocations"), b))

@@ -1,0 +1,13 @@
+{
+  "name": "achievement.terres_brisees.s_soudure_mondes",
+  "description": "achievement.terres_brisees.s_soudure_mondes.description",
+  "category": "challenge",
+  "icon": "terres_brisees:pierre_fracture",
+  "order": 311,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_soudure_mondes",
+  "target": "services",
+  "targets": [
+    "forge/pierre_fracture"
+  ]
+}

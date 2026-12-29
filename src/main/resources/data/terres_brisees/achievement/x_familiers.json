@@ -4,8 +4,8 @@
   "category": "challenge",
   "icon": "terres_brisees:friandise",
   "order": 113,
-  "type": "workshop",
+  "type": "progress",
   "count": 20,
   "advancement": "terres_brisees:serveur/x_familiers",
-  "target": "x_friandise"
+  "target": "fed"
 }

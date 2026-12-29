@@ -1,0 +1,25 @@
+{
+  "name": "achievement.terres_brisees.s_gens_du_pays",
+  "description": "achievement.terres_brisees.s_gens_du_pays.description",
+  "category": "challenge",
+  "icon": "minecraft:hay_block",
+  "order": 384,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_gens_du_pays",
+  "target": "quests",
+  "targets": [
+    "terres_brisees:monde_alliance",
+    "terres_brisees:monde_caravane",
+    "terres_brisees:monde_carte",
+    "terres_brisees:monde_familiers",
+    "terres_brisees:monde_maree",
+    "terres_brisees:monde_relais",
+    "terres_brisees:monde_saisons",
+    "terres_brisees:terroir_bassin",
+    "terres_brisees:terroir_champs",
+    "terres_brisees:terroir_cuisine",
+    "terres_brisees:terroir_dimensions",
+    "terres_brisees:terroir_elevage",
+    "terres_brisees:terroir_serre"
+  ]
+}

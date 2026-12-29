@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_grand_conseil",
+  "description": "achievement.terres_brisees.s_grand_conseil.description",
+  "category": "monument",
+  "icon": "minecraft:bell",
+  "order": 303,
+  "type": "building",
+  "count": 30,
+  "advancement": "terres_brisees:serveur/s_grand_conseil",
+  "target": "terres_brisees:mairie"
+}

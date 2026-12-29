@@ -322,7 +322,13 @@ public final class CompletionManager {
         return switch (a.kind()) {
             case STRUCTURE -> 0;
             case BUILDING -> BuildingManager.levelOf(Identifier.parse(a.target()));
-            case KILL -> w.completion.kills.getOrDefault(Identifier.parse(a.target()), 0);
+            case KILL -> {
+                int n = w.completion.kills.getOrDefault(Identifier.parse(a.target()), 0);
+                for (String t : a.targets()) {
+                    n += w.completion.kills.getOrDefault(Identifier.parse(t), 0);
+                }
+                yield n;
+            }
             case COLLECTION -> {
                 Collection c = defs().collections().get(Identifier.parse(a.target()));
                 yield c == null ? 0 : donated(c);
@@ -347,6 +353,7 @@ public final class CompletionManager {
             case QUESTS -> questsDone();
             case FINAL_BOSS -> w.completion.finale == CompletionState.Finale.DONE ? 1 : 0;
             case WORKSHOP -> w.workshops.counters.getOrDefault(a.target(), 0);
+            case PROGRESS -> AchievementProgress.value(w, a);
             case WINGS -> (int) defs().collections().values().stream().filter(c -> c.wing() > 0 && donated(c) == c.entries().size()).count();
         };
     }
@@ -377,8 +384,10 @@ public final class CompletionManager {
             return;
         }
         Identifier type = BuiltInRegistries.ENTITY_TYPE.getKey(event.getEntity().getType());
+        AchievementProgress.killed(event.getEntity(), type);
         for (Achievement a : defs().achievements().values()) {
-            if (a.kind() == Kind.KILL && !s.achievements.contains(a.id()) && Identifier.parse(a.target()).equals(type)) {
+            if (a.kind() == Kind.KILL && !s.achievements.contains(a.id())
+                    && (Identifier.parse(a.target()).equals(type) || a.targets().contains(type.toString()))) {
                 s.kills.merge(type, 1, Integer::sum);
                 world().setDirty();
                 return;
@@ -398,6 +407,7 @@ public final class CompletionManager {
                 continue;
             }
             BlockPos pos = p.blockPosition();
+            AchievementProgress.observe(p);
             for (SecretRoom r : defs().rooms().values()) {
                 if (s.rooms.contains(r.id())) {
                     continue;
@@ -718,6 +728,36 @@ public final class CompletionManager {
         refresh();
         logPercent();
         return true;
+    }
+
+    /** Whether this achievement has been earned in the world. */
+    public static boolean earned(Identifier id) {
+        CompletionState s = state();
+        return s != null && s.achievements.contains(id);
+    }
+
+    /** The list of achievements with their state, or only those whose id contains {@code filter}. */
+    public static String describeAchievements(String filter) {
+        CompletionState s = state();
+        StringBuilder out = new StringBuilder();
+        int shown = 0;
+        for (Achievement a : defs().achievements().values()) {
+            if (!a.id().getPath().contains(filter)) {
+                continue;
+            }
+            shown++;
+            out.append("\n  ").append(a.id().getPath()).append(" (").append(Component.translatable(a.name()).getString()).append(") : ");
+            if (s.achievements.contains(a.id())) {
+                out.append("obtenu");
+            } else {
+                int g = goal(a);
+                out.append("à obtenir ").append(Math.min(value(a), g)).append('/').append(g);
+            }
+            if (!filter.isEmpty()) {
+                out.append(" — ").append(Component.translatable(a.description()).getString());
+            }
+        }
+        return "Succès du serveur : " + shown + " affiché(s) sur " + defs().achievements().size() + out;
     }
 
     public static String describe() {

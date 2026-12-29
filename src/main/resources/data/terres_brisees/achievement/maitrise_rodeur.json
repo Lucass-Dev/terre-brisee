@@ -1,0 +1,14 @@
+{
+  "name": "achievement.terres_brisees.maitrise_rodeur",
+  "description": "achievement.terres_brisees.maitrise_rodeur.description",
+  "category": "mastery",
+  "icon": "minecraft:bow",
+  "order": 428,
+  "type": "progress",
+  "count": 8,
+  "advancement": "terres_brisees:serveur/maitrise_rodeur",
+  "target": "mastery",
+  "targets": [
+    "terres_brisees:rodeur"
+  ]
+}

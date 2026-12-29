@@ -7,5 +7,10 @@
   "type": "kill",
   "count": 100,
   "advancement": "terres_brisees:serveur/zombies",
-  "target": "minecraft:zombie"
+  "target": "minecraft:zombie",
+  "targets": [
+    "minecraft:husk",
+    "minecraft:drowned",
+    "minecraft:zombie_villager"
+  ]
 }

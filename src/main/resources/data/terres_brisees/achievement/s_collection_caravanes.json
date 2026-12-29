@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_collection_caravanes",
+  "description": "achievement.terres_brisees.s_collection_caravanes.description",
+  "category": "challenge",
+  "icon": "terres_brisees:gemme_caravanes",
+  "order": 366,
+  "type": "collection",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/s_collection_caravanes",
+  "target": "terres_brisees:caravanes"
+}

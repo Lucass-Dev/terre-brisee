@@ -1,0 +1,14 @@
+{
+  "name": "achievement.terres_brisees.maitrise_pecheur",
+  "description": "achievement.terres_brisees.maitrise_pecheur.description",
+  "category": "mastery",
+  "icon": "minecraft:fishing_rod",
+  "order": 425,
+  "type": "progress",
+  "count": 8,
+  "advancement": "terres_brisees:serveur/maitrise_pecheur",
+  "target": "mastery",
+  "targets": [
+    "terres_brisees:pecheur"
+  ]
+}

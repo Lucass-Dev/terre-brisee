@@ -1184,6 +1184,7 @@ public final class BuildingManager {
         sync(site);
         TerresBrisees.LOGGER.info("Bâtiment déplacé par {} depuis {} pour {} x{} : {}", player.getScoreboardName(),
                 oldOrigin.toShortString(), BuiltInRegistries.ITEM.getKey(cost.item()).getPath(), price, describe(site));
+        fr.terresbrisees.completion.AchievementProgress.count("s_deplacement");
         broadcast(msg("building_moved", player.getScoreboardName(), name(id)).withStyle(ChatFormatting.AQUA));
     }
 

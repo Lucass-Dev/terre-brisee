@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_nouvelle_voie",
+  "description": "achievement.terres_brisees.s_nouvelle_voie.description",
+  "category": "challenge",
+  "icon": "minecraft:name_tag",
+  "order": 350,
+  "type": "progress",
+  "count": 3,
+  "advancement": "terres_brisees:serveur/s_nouvelle_voie",
+  "target": "vocations"
+}

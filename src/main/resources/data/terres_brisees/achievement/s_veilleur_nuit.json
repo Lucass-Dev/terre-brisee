@@ -1,0 +1,13 @@
+{
+  "name": "achievement.terres_brisees.s_veilleur_nuit",
+  "description": "achievement.terres_brisees.s_veilleur_nuit.description",
+  "category": "challenge",
+  "icon": "minecraft:lantern",
+  "order": 362,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_veilleur_nuit",
+  "target": "milestones",
+  "targets": [
+    "defi_defense"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "achievement.terres_brisees.s_seize_boussoles",
+  "description": "achievement.terres_brisees.s_seize_boussoles.description",
+  "category": "challenge",
+  "icon": "minecraft:compass",
+  "order": 382,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_seize_boussoles",
+  "target": "quests",
+  "targets": [
+    "terres_brisees:boussole_blanc",
+    "terres_brisees:boussole_bleu",
+    "terres_brisees:boussole_bleu_clair",
+    "terres_brisees:boussole_cyan",
+    "terres_brisees:boussole_gris",
+    "terres_brisees:boussole_gris_clair",
+    "terres_brisees:boussole_jaune",
+    "terres_brisees:boussole_magenta",
+    "terres_brisees:boussole_marron",
+    "terres_brisees:boussole_noir",
+    "terres_brisees:boussole_orange",
+    "terres_brisees:boussole_rose",
+    "terres_brisees:boussole_rouge",
+    "terres_brisees:boussole_vert",
+    "terres_brisees:boussole_vert_clair",
+    "terres_brisees:boussole_violet"
+  ]
+}

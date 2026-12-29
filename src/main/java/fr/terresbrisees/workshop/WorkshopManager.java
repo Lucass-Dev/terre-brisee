@@ -1045,6 +1045,7 @@ public final class WorkshopManager {
         }
         int tier = compassTier(target) + 1;
         CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> tag.putInt(COMPASS_TIER, tier));
+        fr.terresbrisees.completion.AchievementProgress.best("s_boussole", tier);
         target.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         inv.setChanged();
         TerresBrisees.LOGGER.info("Boussole améliorée par {} : {} au rang {}", player.getScoreboardName(),
@@ -1125,7 +1126,9 @@ public final class WorkshopManager {
         p.growing.remove(key);
         List<Cost> got = relicYield(w, s.output());
         give(player, got);
-        count("harvest", 1);
+        if (got.stream().anyMatch(c -> ExtensionItems.CROP_IDS.stream().anyMatch(id -> ExtensionItems.get(id) == c.item()))) {
+            count("harvest", 1);
+        }
         TerresBrisees.LOGGER.info("Récolte de {} : {}", player.getScoreboardName(), ActivityManager.text(s.output()));
         result(player, w, msg("harvested", items(got)));
         dirty();
@@ -1222,6 +1225,7 @@ public final class WorkshopManager {
         }
         apply(player, use.effects(), 1);
         TerresBrisees.LOGGER.info("{} consomme {}", player.getScoreboardName(), BuiltInRegistries.ITEM.getKey(use.item()));
+        fr.terresbrisees.completion.AchievementProgress.discover("utilise", BuiltInRegistries.ITEM.getKey(use.item()));
     }
 
     static boolean useItem(ServerPlayer player, ItemStack stack, InteractionHand hand, Use use) {
@@ -1307,6 +1311,7 @@ public final class WorkshopManager {
         TerresBrisees.LOGGER.info("{} utilise {} ({})", player.getScoreboardName(), BuiltInRegistries.ITEM.getKey(use.item()),
                 use.power().name().toLowerCase(Locale.ROOT));
         fr.terresbrisees.activity.Vocations.onMagicUsed(player, use.item());
+        fr.terresbrisees.completion.AchievementProgress.discover("utilise", BuiltInRegistries.ITEM.getKey(use.item()));
         if (use.cooldown() > 0) {
             player.getCooldowns().addCooldown(stack, use.cooldown() * 20);
         }
@@ -1348,6 +1353,9 @@ public final class WorkshopManager {
 
     private static void onPlace(BlockEvent.EntityPlaceEvent event) {
         if (event.isCanceled() || !(event.getEntity() instanceof ServerPlayer) || !(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        if (event.getPlacedBlock().getBlock() instanceof BrokenCrop) {
             return;
         }
         PLACED.add(GlobalPos.of(level.dimension(), event.getPos().immutable()));

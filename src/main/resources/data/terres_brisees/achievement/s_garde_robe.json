@@ -1,0 +1,17 @@
+{
+  "name": "achievement.terres_brisees.s_garde_robe",
+  "description": "achievement.terres_brisees.s_garde_robe.description",
+  "category": "challenge",
+  "icon": "minecraft:pink_dye",
+  "order": 336,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_garde_robe",
+  "target": "milestones",
+  "targets": [
+    "familier_glaneur_petales",
+    "familier_eclaireur_azur",
+    "familier_gardien_ecarlate",
+    "familier_ondin_turquoise",
+    "familier_passeur_celeste"
+  ]
+}

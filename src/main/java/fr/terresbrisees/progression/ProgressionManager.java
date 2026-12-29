@@ -483,6 +483,7 @@ public final class ProgressionManager {
             BlockPos spot = landing(level, out);
             player.teleportTo(level, spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, java.util.Set.of(), player.getYRot(), player.getXRot(), true);
             player.resetFallDistance();
+            fr.terresbrisees.completion.AchievementProgress.count("s_retour");
             TerresBrisees.LOGGER.info("Confort {} utilisé par {}", cd.id(), player.getScoreboardName());
             sync(player);
             return;

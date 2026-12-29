@@ -1,0 +1,28 @@
+{
+  "parent": "terres_brisees:serveur/racine",
+  "criteria": {
+    "obtenu": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "terres_brisees:pierre_prairie"
+    },
+    "title": {
+      "translate": "achievement.terres_brisees.s_jardins_ciel"
+    },
+    "description": {
+      "translate": "achievement.terres_brisees.s_jardins_ciel.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "obtenu"
+    ]
+  ]
+}

@@ -61,13 +61,12 @@ public final class Familiars {
             return;
         }
         ExpansionState.Familiar mine = new ExpansionState.Familiar(id);
-        mine.skin = f.skins().getFirst().id();
         p.familiars.put(id, mine);
         p.active = id;
         ExpansionManager.tell(player, "familiar_adopted", Component.translatable(f.name()));
         TerresBrisees.LOGGER.info("Familier adopté par {} : {}", player.getScoreboardName(), id);
         ExpansionManager.milestone("familier_" + id);
-        unlockSkins(player, f, mine, null);
+        unlockSkins(player, f, mine);
         ExpansionManager.dirty();
         keep(player);
     }
@@ -93,6 +92,27 @@ public final class Familiars {
         mine.skin = a[1];
         ExpansionManager.dirty();
         TerresBrisees.LOGGER.info("Apparence du familier {} de {} : {}", a[0], player.getScoreboardName(), a[1]);
+        keep(player);
+    }
+
+    static void buySkin(ServerPlayer player, String arg) {
+        String[] a = arg.split("/");
+        if (a.length != 2) {
+            return;
+        }
+        Expansion.Familiar f = ExpansionManager.defs().familiar(a[0]);
+        ExpansionState.Familiar mine = ExpansionManager.state().player(player.getUUID()).familiars.get(a[0]);
+        Expansion.Skin s = f == null ? null : f.skin(a[1]);
+        if (mine == null || s == null || !s.forSale() || mine.skins.contains(s.id())) {
+            return;
+        }
+        if (!BuildingManager.pay(player, s.cost())) {
+            return;
+        }
+        TerresBrisees.LOGGER.info("Apparence achetée par {} : {}/{} contre {}", player.getScoreboardName(), f.id(), s.id(),
+                fr.terresbrisees.activity.ActivityManager.text(s.cost()));
+        mine.skin = s.id();
+        grant(player, f, mine, s);
         keep(player);
     }
 
@@ -141,34 +161,45 @@ public final class Familiars {
         if (mine.level >= max) {
             mine.xp = 0;
         }
-        unlockSkins(player, f, mine, null);
+        unlockSkins(player, f, mine);
         ExpansionManager.dirty();
         ExpansionManager.touch(player);
     }
 
-    static void unlockSkins(ServerPlayer player, Expansion.Familiar f, ExpansionState.Familiar mine, Identifier biome) {
+    /** Appearances already unlocked stay unlocked, whatever rule granted them. */
+    static void unlockSkins(ServerPlayer player, Expansion.Familiar f, ExpansionState.Familiar mine) {
         for (Expansion.Skin s : f.skins()) {
-            if (mine.skins.contains(s.id())) {
+            if (mine.skins.contains(s.id()) || s.target() == null) {
                 continue;
             }
             boolean ok = switch (s.unlock()) {
-                case "base" -> true;
-                case "level" -> mine.level >= s.level();
-                case "biome" -> s.biome() != null && s.biome().equals(biome);
-                case "building" -> s.requires() != null && ExpansionManager.met(s.requires());
+                case "quest" -> {
+                    var q = ExpansionManager.world().progress.quests.get(s.target());
+                    yield q != null && q.status == fr.terresbrisees.progression.ProgressState.Status.DONE;
+                }
+                case "achievement" -> fr.terresbrisees.completion.CompletionManager.earned(s.target());
                 default -> false;
             };
             if (ok) {
-                mine.skins.add(s.id());
-                if (!s.unlock().equals("base")) {
-                    ExpansionManager.tell(player, "familiar_skin", Component.translatable(f.name()), Component.translatable(s.name()));
-                }
-                TerresBrisees.LOGGER.info("Apparence débloquée pour {} : {}/{}", player.getScoreboardName(), f.id(), s.id());
-                ExpansionManager.milestone("familier_" + f.id() + "_" + s.id());
-                ExpansionManager.dirty();
-                ExpansionManager.touch(player);
+                grant(player, f, mine, s);
             }
         }
+    }
+
+    private static void grant(ServerPlayer player, Expansion.Familiar f, ExpansionState.Familiar mine, Expansion.Skin s) {
+        mine.skins.add(s.id());
+        if (f.skin(mine.skin) == null) {
+            mine.skin = s.id();
+        }
+        ExpansionManager.tell(player, "familiar_skin", Component.translatable(f.name()), Component.translatable(s.name()));
+        TerresBrisees.LOGGER.info("Apparence débloquée pour {} : {}/{}", player.getScoreboardName(), f.id(), s.id());
+        ExpansionManager.milestone("familier_" + f.id() + "_" + s.id());
+        ExpansionManager.dirty();
+        ExpansionManager.touch(player);
+    }
+
+    private static String texture(Expansion.Familiar f, ExpansionState.Familiar mine) {
+        return f.texture(mine.skins.contains(mine.skin) ? f.skin(mine.skin) : null);
     }
 
     static boolean out(ServerPlayer player) {
@@ -190,11 +221,10 @@ public final class Familiars {
             return;
         }
         ServerLevel level = player.level();
-        Identifier biome = ExpansionManager.biome(level, player.blockPosition());
         for (ExpansionState.Familiar o : p.familiars.values()) {
             Expansion.Familiar of = ExpansionManager.defs().familiar(o.id);
             if (of != null) {
-                unlockSkins(player, of, o, o == mine ? biome : null);
+                unlockSkins(player, of, o);
             }
         }
         if (c == null || c.isRemoved() || c.level() != level || !c.kind.equals(f.id())) {
@@ -210,11 +240,11 @@ public final class Familiars {
             c.snapTo(player.getX() + 1, player.getY() + (c.flying() ? 1.5 : 0), player.getZ() + 1, player.getYRot(), 0);
             c.setNoGravity(c.flying());
             c.setCustomName(Component.translatable(f.name()));
-            c.look("familier_" + f.id(), "familier_" + f.id() + "_" + f.skin(mine.skin).id());
+            c.look("familier_" + f.id(), texture(f, mine));
             level.addFreshEntity(c);
             LIVE.put(player.getUUID(), c);
         } else {
-            c.look("familier_" + f.id(), "familier_" + f.id() + "_" + f.skin(mine.skin).id());
+            c.look("familier_" + f.id(), texture(f, mine));
         }
     }
 
@@ -364,6 +394,9 @@ public final class Familiars {
             level.setBlock(pos, crop.getStateForAge(0), 2);
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 5, 0.3, 0.3, 0.3, 0);
             ExpansionManager.harvested(player, level, pos, st);
+            if (crop instanceof fr.terresbrisees.workshop.BrokenCrop) {
+                fr.terresbrisees.completion.AchievementProgress.count("harvest");
+            }
             if (++done >= 1 + mine.level / 4) {
                 break;
             }

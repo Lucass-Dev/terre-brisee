@@ -1,0 +1,15 @@
+{
+  "name": "achievement.terres_brisees.s_passage_beni",
+  "description": "achievement.terres_brisees.s_passage_beni.description",
+  "category": "challenge",
+  "icon": "terres_brisees:cle_relais",
+  "order": 319,
+  "type": "progress",
+  "count": 1,
+  "advancement": "terres_brisees:serveur/s_passage_beni",
+  "target": "services",
+  "targets": [
+    "relais_dimensions/x_paradis_beni",
+    "relais_dimensions/x_enfers_beni"
+  ]
+}

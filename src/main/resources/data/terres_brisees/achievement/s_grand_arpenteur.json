@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_grand_arpenteur",
+  "description": "achievement.terres_brisees.s_grand_arpenteur.description",
+  "category": "exploration",
+  "icon": "terres_brisees:carte_dessinee",
+  "order": 320,
+  "type": "progress",
+  "count": 25,
+  "advancement": "terres_brisees:serveur/s_grand_arpenteur",
+  "target": "structures"
+}

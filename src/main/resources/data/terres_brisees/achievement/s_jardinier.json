@@ -1,0 +1,23 @@
+{
+  "name": "achievement.terres_brisees.s_jardinier",
+  "description": "achievement.terres_brisees.s_jardinier.description",
+  "category": "challenge",
+  "icon": "terres_brisees:melon_dore",
+  "order": 339,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_jardinier",
+  "target": "discoveries",
+  "targets": [
+    "recolte|riz_azur",
+    "recolte|melon_dore",
+    "recolte|tomate_arcanique",
+    "recolte|safran_pale",
+    "recolte|lys_celeste",
+    "recolte|spore_abyssale",
+    "recolte|poivre_infernal",
+    "recolte|fruit_du_vide",
+    "recolte|algue_turquoise",
+    "recolte|lotus_celeste",
+    "recolte|corail_noir"
+  ]
+}

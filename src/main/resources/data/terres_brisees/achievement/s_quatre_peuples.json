@@ -1,0 +1,16 @@
+{
+  "name": "achievement.terres_brisees.s_quatre_peuples",
+  "description": "achievement.terres_brisees.s_quatre_peuples.description",
+  "category": "challenge",
+  "icon": "minecraft:yellow_banner",
+  "order": 354,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_quatre_peuples",
+  "target": "milestones",
+  "targets": [
+    "alliance_gardiens",
+    "alliance_moissonneurs",
+    "alliance_artisans",
+    "alliance_arpenteurs"
+  ]
+}

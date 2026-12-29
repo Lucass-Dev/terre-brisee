@@ -1,0 +1,16 @@
+{
+  "name": "achievement.terres_brisees.s_jardins_ciel",
+  "description": "achievement.terres_brisees.s_jardins_ciel.description",
+  "category": "exploration",
+  "icon": "terres_brisees:pierre_prairie",
+  "order": 316,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_jardins_ciel",
+  "target": "discoveries",
+  "targets": [
+    "biome|terres_brisees:sanctuaire_celeste",
+    "biome|terres_brisees:prairies_celestes",
+    "biome|terres_brisees:vergers_dores",
+    "biome|terres_brisees:nuees_d_argent"
+  ]
+}

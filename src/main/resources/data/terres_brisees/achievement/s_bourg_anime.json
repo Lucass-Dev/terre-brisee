@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_bourg_anime",
+  "description": "achievement.terres_brisees.s_bourg_anime.description",
+  "category": "monument",
+  "icon": "minecraft:scaffolding",
+  "order": 304,
+  "type": "progress",
+  "count": 10,
+  "advancement": "terres_brisees:serveur/s_bourg_anime",
+  "target": "buildings"
+}

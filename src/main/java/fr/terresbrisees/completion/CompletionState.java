@@ -23,7 +23,8 @@ public final class CompletionState {
             Codec.STRING.xmap(Finale::valueOf, Finale::name).optionalFieldOf("finale", Finale.LOCKED).forGetter(s -> s.finale),
             Codec.BOOL.optionalFieldOf("arena_built", false).forGetter(s -> s.arenaBuilt),
             Codec.BOOL.optionalFieldOf("secret_ending", false).forGetter(s -> s.secretEnding),
-            Codec.unboundedMap(UUIDUtil.STRING_CODEC, GlobalPos.CODEC).optionalFieldOf("returns", Map.of()).forGetter(s -> Map.copyOf(s.returns))
+            Codec.unboundedMap(UUIDUtil.STRING_CODEC, GlobalPos.CODEC).optionalFieldOf("returns", Map.of()).forGetter(s -> Map.copyOf(s.returns)),
+            Codec.STRING.listOf().optionalFieldOf("discoveries", List.of()).forGetter(s -> List.copyOf(s.discoveries))
     ).apply(i, CompletionState::new));
 
     public final Set<String> donations = new LinkedHashSet<>();
@@ -36,10 +37,14 @@ public final class CompletionState {
     /** Where each player stood before entering the arena. */
     public final Map<java.util.UUID, GlobalPos> returns = new HashMap<>();
 
+    /** Things seen, held, harvested or used at least once, as {@code group|member}. */
+    public final Set<String> discoveries = new LinkedHashSet<>();
+
     public CompletionState() {}
 
     private CompletionState(List<String> donations, List<Identifier> rooms, List<Identifier> achievements, Map<Identifier, Integer> kills,
-            Finale finale, boolean arenaBuilt, boolean secretEnding, Map<java.util.UUID, GlobalPos> returns) {
+            Finale finale, boolean arenaBuilt, boolean secretEnding, Map<java.util.UUID, GlobalPos> returns, List<String> discoveries) {
+        this.discoveries.addAll(discoveries);
         this.donations.addAll(donations);
         this.rooms.addAll(rooms);
         this.achievements.addAll(achievements);

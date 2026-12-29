@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_touche_a_tout",
+  "description": "achievement.terres_brisees.s_touche_a_tout.description",
+  "category": "challenge",
+  "icon": "minecraft:bundle",
+  "order": 351,
+  "type": "progress",
+  "count": 12,
+  "advancement": "terres_brisees:serveur/s_touche_a_tout",
+  "target": "vocations"
+}

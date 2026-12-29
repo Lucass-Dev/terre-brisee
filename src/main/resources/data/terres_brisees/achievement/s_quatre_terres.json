@@ -1,0 +1,16 @@
+{
+  "name": "achievement.terres_brisees.s_quatre_terres",
+  "description": "achievement.terres_brisees.s_quatre_terres.description",
+  "category": "challenge",
+  "icon": "terres_brisees:baie_braise",
+  "order": 340,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_quatre_terres",
+  "target": "discoveries",
+  "targets": [
+    "objet|terres_brisees:ble_cendres",
+    "objet|terres_brisees:baie_braise",
+    "objet|terres_brisees:fleur_petales",
+    "objet|terres_brisees:racine_givre"
+  ]
+}

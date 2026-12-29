@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_mecene",
+  "description": "achievement.terres_brisees.s_mecene.description",
+  "category": "challenge",
+  "icon": "minecraft:painting",
+  "order": 369,
+  "type": "progress",
+  "count": 100,
+  "advancement": "terres_brisees:serveur/s_mecene",
+  "target": "donations"
+}

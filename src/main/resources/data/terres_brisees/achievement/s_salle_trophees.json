@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_salle_trophees",
+  "description": "achievement.terres_brisees.s_salle_trophees.description",
+  "category": "challenge",
+  "icon": "terres_brisees:trophee_creeper",
+  "order": 368,
+  "type": "progress",
+  "count": 15,
+  "advancement": "terres_brisees:serveur/s_salle_trophees",
+  "target": "trophies"
+}

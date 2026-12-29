@@ -1,0 +1,14 @@
+{
+  "name": "achievement.terres_brisees.maitrise_gardien",
+  "description": "achievement.terres_brisees.maitrise_gardien.description",
+  "category": "mastery",
+  "icon": "minecraft:shield",
+  "order": 429,
+  "type": "progress",
+  "count": 8,
+  "advancement": "terres_brisees:serveur/maitrise_gardien",
+  "target": "mastery",
+  "targets": [
+    "terres_brisees:gardien"
+  ]
+}

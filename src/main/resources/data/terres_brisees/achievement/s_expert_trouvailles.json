@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_expert_trouvailles",
+  "description": "achievement.terres_brisees.s_expert_trouvailles.description",
+  "category": "challenge",
+  "icon": "terres_brisees:objet_inconnu",
+  "order": 370,
+  "type": "workshop",
+  "count": 20,
+  "advancement": "terres_brisees:serveur/s_expert_trouvailles",
+  "target": "identify"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "achievement.terres_brisees.s_annee_champs",
+  "description": "achievement.terres_brisees.s_annee_champs.description",
+  "category": "challenge",
+  "icon": "terres_brisees:bourgeon_floraison",
+  "order": 345,
+  "type": "progress",
+  "advancement": "terres_brisees:serveur/s_annee_champs",
+  "target": "milestones",
+  "targets": [
+    "produit_bourgeon_floraison",
+    "produit_lait_floraison",
+    "produit_fruit_ardeur",
+    "produit_laine_ardeur",
+    "produit_feuille_declin",
+    "produit_oeuf_declin",
+    "produit_baie_givre",
+    "produit_fourrure_givre"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "achievement.terres_brisees.maitrise_bucheron",
+  "description": "achievement.terres_brisees.maitrise_bucheron.description",
+  "category": "mastery",
+  "icon": "minecraft:iron_axe",
+  "order": 422,
+  "type": "progress",
+  "count": 8,
+  "advancement": "terres_brisees:serveur/maitrise_bucheron",
+  "target": "mastery",
+  "targets": [
+    "terres_brisees:bucheron"
+  ]
+}

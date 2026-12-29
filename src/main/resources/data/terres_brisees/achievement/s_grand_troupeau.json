@@ -1,0 +1,11 @@
+{
+  "name": "achievement.terres_brisees.s_grand_troupeau",
+  "description": "achievement.terres_brisees.s_grand_troupeau.description",
+  "category": "challenge",
+  "icon": "terres_brisees:mangeoire",
+  "order": 344,
+  "type": "workshop",
+  "count": 5,
+  "advancement": "terres_brisees:serveur/s_grand_troupeau",
+  "target": "s_troupeau"
+}

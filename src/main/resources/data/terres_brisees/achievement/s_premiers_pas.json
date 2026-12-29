@@ -1,0 +1,10 @@
+{
+  "name": "achievement.terres_brisees.s_premiers_pas",
+  "description": "achievement.terres_brisees.s_premiers_pas.description",
+  "category": "challenge",
+  "icon": "minecraft:book",
+  "order": 380,
+  "type": "quests",
+  "count": 10,
+  "advancement": "terres_brisees:serveur/s_premiers_pas"
+}
