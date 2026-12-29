@@ -27,6 +27,9 @@ public final class TerresBriseesClient {
     public static final KeyMapping TOGGLE_HUD = key("toggle_hud", GLFW.GLFW_KEY_H);
     public static final KeyMapping NEXT_SITE = key("next_site", GLFW.GLFW_KEY_J);
     public static final KeyMapping ROTATE = key("rotate", GLFW.GLFW_KEY_R);
+    public static final KeyMapping LAYER_MODE = key("layer_mode", GLFW.GLFW_KEY_K);
+    public static final KeyMapping LAYER_UP = key("layer_up", GLFW.GLFW_KEY_PAGE_UP);
+    public static final KeyMapping LAYER_DOWN = key("layer_down", GLFW.GLFW_KEY_PAGE_DOWN);
 
     private static KeyMapping key(String name, int code) {
         return new KeyMapping("key.terres_brisees." + name, KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, code, CATEGORY);
@@ -90,11 +93,15 @@ public final class TerresBriseesClient {
         event.register(TOGGLE_HUD);
         event.register(NEXT_SITE);
         event.register(ROTATE);
+        event.register(LAYER_MODE);
+        event.register(LAYER_UP);
+        event.register(LAYER_DOWN);
     }
 
     private static void layers(RegisterGuiLayersEvent event) {
         event.registerAboveAll(TerresBrisees.id("expansion"), ExpansionClient::hud);
         event.registerAboveAll(TerresBrisees.id("materials"), MaterialHud::render);
+        event.registerAboveAll(TerresBrisees.id("layers"), LayerHud::render);
     }
 
     private static void tick(ClientTickEvent.Post event) {
@@ -121,12 +128,28 @@ public final class TerresBriseesClient {
                 Placement.rotate();
             }
         }
+        while (LAYER_MODE.consumeClick()) {
+            if (!Placement.active()) {
+                LayerBrowse.toggle();
+            }
+        }
+        while (LAYER_UP.consumeClick()) {
+            if (LayerBrowse.active() && !Placement.active()) {
+                LayerBrowse.shift(1);
+            }
+        }
+        while (LAYER_DOWN.consumeClick()) {
+            if (LayerBrowse.active() && !Placement.active()) {
+                LayerBrowse.shift(-1);
+            }
+        }
         if (swallowed != null && !swallowed.isDown()) {
             swallowed = null;
         }
         if (Placement.active()) {
             Placement.update();
         }
+        LayerBrowse.tick();
         SchematicRenderer.tick();
         if (!choiceShown && mc.screen == null && !ClientState.activity.chosen() && !ClientState.activities.vocations().isEmpty()
                 && !mc.player.isSpectator()) {
@@ -167,6 +190,9 @@ public final class TerresBriseesClient {
         if (Placement.active() && mc.player != null && mc.screen == null && mc.player.isShiftKeyDown()) {
             Placement.shiftHeight(event.getScrollDeltaY() > 0 ? 1 : -1);
             event.setCanceled(true);
+        } else if (LayerBrowse.active() && mc.player != null && mc.screen == null && mc.player.isShiftKeyDown()) {
+            LayerBrowse.shift(event.getScrollDeltaY() > 0 ? 1 : -1);
+            event.setCanceled(true);
         }
     }
 
@@ -175,6 +201,7 @@ public final class TerresBriseesClient {
         choiceShown = false;
         ExpansionClient.clear();
         Placement.cancel();
+        LayerBrowse.clear();
         SchematicRenderer.clear();
     }
 }

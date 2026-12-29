@@ -48,7 +48,7 @@ public final class SchematicRenderer {
     private record Face(float x, float y, float z, BakedQuad quad, int color) {}
 
     private record Ghost(BlockPos origin, BoundingBox bounds, List<Face> faces, List<BlockPos> fallback,
-            List<BlockPos> wrong, int outline) {}
+            List<BlockPos> wrong, int outline, Integer layerY) {}
 
     private record Model(List<BakedQuad>[] culled, List<BakedQuad> free, int[] tints) {}
 
@@ -59,6 +59,7 @@ public final class SchematicRenderer {
     private static String previewKey = "";
     private static int tick;
     private static int lastRevision = -1;
+    private static int lastLayer = -1;
 
     private SchematicRenderer() {}
 
@@ -81,8 +82,9 @@ public final class SchematicRenderer {
             clear();
         }
         tick++;
-        if (tick % 5 == 0 || lastRevision != ClientState.revision) {
+        if (tick % 5 == 0 || lastRevision != ClientState.revision || lastLayer != LayerBrowse.revision()) {
             lastRevision = ClientState.revision;
+            lastLayer = LayerBrowse.revision();
             CACHE.clear();
             for (Payloads.SiteView s : ClientState.SITES.values()) {
                 if (s.completed() || s.dimension() != level.dimension()) {
@@ -120,13 +122,24 @@ public final class SchematicRenderer {
     private static Ghost build(ClientLevel level, BuildingDefinition def, BuildingDefinition.Level lv,
             BlockPos origin, Rotation rotation, boolean isPreview) {
         List<Schematic.Entry> entries = lv.schematic().blocks();
+        Integer layerY = isPreview ? null : LayerBrowse.filterY(def.id());
         List<BlockPos> positions = new ArrayList<>();
         List<BlockState> states = new ArrayList<>();
         List<BlockPos> wrong = new ArrayList<>();
         LongOpenHashSet opaque = new LongOpenHashSet();
+        int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
         for (Schematic.Entry e : entries) {
             BlockPos pos = origin.offset(Schematic.rotate(e.pos(), def.footprint(), rotation));
             BlockState state = e.state().rotate(rotation);
+            if (layerY != null) {
+                minX = Math.min(minX, pos.getX());
+                minZ = Math.min(minZ, pos.getZ());
+                maxX = Math.max(maxX, pos.getX());
+                maxZ = Math.max(maxZ, pos.getZ());
+                if (pos.getY() != layerY) {
+                    continue;
+                }
+            }
             if (!isPreview) {
                 BlockState actual = level.getBlockState(pos);
                 if (Schematic.matches(state, actual)) {
@@ -177,8 +190,11 @@ public final class SchematicRenderer {
             }
             faces = sample;
         }
-        return new Ghost(origin, Site.boundsOf(origin, def.footprint(), rotation), faces, fallback, wrong,
-                isPreview ? 0xFF7FE0FF : 0xFFE8C060);
+        BoundingBox bounds = layerY != null && minX != Integer.MAX_VALUE
+                ? new BoundingBox(minX, layerY, minZ, maxX, layerY, maxZ)
+                : Site.boundsOf(origin, def.footprint(), rotation);
+        return new Ghost(origin, bounds, faces, fallback, wrong,
+                isPreview ? 0xFF7FE0FF : layerY != null ? 0xFF7FE0FF : 0xFFE8C060, layerY);
     }
 
     private static int color(Model m, BakedQuad q, int tint) {
@@ -220,6 +236,8 @@ public final class SchematicRenderer {
 
     public static void extract(ExtractLevelRenderStateEvent event) {
         if (CACHE.isEmpty() && preview == null) {
+            // The level render state can be reused: clear the previous frame's ghosts.
+            event.getRenderState().setRenderData(KEY, List.of());
             return;
         }
         List<Ghost> ghosts = new ArrayList<>(CACHE.values());
@@ -266,7 +284,14 @@ public final class SchematicRenderer {
             }
             out.submitCustomGeometry(stack, RenderTypes.lines(), (pose, buffer) -> {
                 BoundingBox b = g.bounds();
-                outline(pose, buffer, b.getXSpan(), b.getYSpan(), b.getZSpan(), g.outline());
+                if (g.layerY() != null) {
+                    float x0 = b.minX() - g.origin().getX(), z0 = b.minZ() - g.origin().getZ();
+                    float x1 = b.maxX() + 1 - g.origin().getX(), z1 = b.maxZ() + 1 - g.origin().getZ();
+                    float y0 = g.layerY() - g.origin().getY(), y1 = y0 + 1;
+                    outline(pose, buffer, x0, y0, z0, x1, y1, z1, g.outline());
+                } else {
+                    outline(pose, buffer, b.getXSpan(), b.getYSpan(), b.getZSpan(), g.outline());
+                }
             });
             stack.popPose();
         }
@@ -290,17 +315,20 @@ public final class SchematicRenderer {
     }
 
     private static void outline(PoseStack.Pose pose, VertexConsumer v, float x, float y, float z, int c) {
-        for (int i = 0; i < 2; i++) {
-            float h = i * y;
-            line(pose, v, c, 0, h, 0, x, h, 0);
-            line(pose, v, c, x, h, 0, x, h, z);
-            line(pose, v, c, x, h, z, 0, h, z);
-            line(pose, v, c, 0, h, z, 0, h, 0);
+        outline(pose, v, 0, 0, 0, x, y, z, c);
+    }
+
+    private static void outline(PoseStack.Pose pose, VertexConsumer v, float x0, float y0, float z0, float x1, float y1, float z1, int c) {
+        for (float h : new float[] {y0, y1}) {
+            line(pose, v, c, x0, h, z0, x1, h, z0);
+            line(pose, v, c, x1, h, z0, x1, h, z1);
+            line(pose, v, c, x1, h, z1, x0, h, z1);
+            line(pose, v, c, x0, h, z1, x0, h, z0);
         }
-        line(pose, v, c, 0, 0, 0, 0, y, 0);
-        line(pose, v, c, x, 0, 0, x, y, 0);
-        line(pose, v, c, x, 0, z, x, y, z);
-        line(pose, v, c, 0, 0, z, 0, y, z);
+        line(pose, v, c, x0, y0, z0, x0, y1, z0);
+        line(pose, v, c, x1, y0, z0, x1, y1, z0);
+        line(pose, v, c, x1, y0, z1, x1, y1, z1);
+        line(pose, v, c, x0, y0, z1, x0, y1, z1);
     }
 
     private static void line(PoseStack.Pose pose, VertexConsumer v, int c, float x0, float y0, float z0, float x1, float y1, float z1) {

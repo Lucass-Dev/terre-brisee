@@ -12,6 +12,7 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Conforts débloqués par une amélioration : retour au village avec le cartographe niveau 2 et inventaire préservé avec la tour d'alchimie niveau 2.
 - Schémas placés depuis le livre et visibles par tous les joueurs. Plusieurs bâtiments peuvent être en chantier en même temps.
 - HUD des matériaux restants. `H` l'affiche ou le masque, `J` change le chantier suivi. Le suivi se règle aussi chantier par chantier dans le livre.
+- Une fois un schéma posé, `K` affiche le chantier couche par couche. `Page haut`, `Page bas` et `Maj` avec la molette changent de hauteur. Le panneau indique où vous êtes et quels blocs de la couche affichée manquent encore. Hors de ce mode, le schéma entier reste visible comme avant.
 - Améliorations calculées par différence avec le niveau précédent. Seuls les emplacements modifiés sont ouverts.
 - Abandon d'un chantier par son poseur s'il est le seul contributeur, sinon par un vote à la majorité des joueurs connectés.
 - Registre des blocs posés par chaque joueur. Avec une salle des coffres, chacun récupère ses blocs ou les y envoie.
@@ -34,6 +35,7 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Livre d'aventure en 1.5.0 : chaque section s'ouvre avec le bâtiment qui lui correspond. Les sections encore fermées restent visibles et indiquent le bâtiment à terminer. L'atelier de taille, la maison des vocations et la tour des marées portent les sections qui n'avaient pas de bâtiment.
 - Mondes en 1.6.0 : six biomes nouveaux, douze créatures au modèle propre, donjons et gardiens reconnaissables, donjons d'éclat qui ne se dressent plus dans chaque parcelle, entrée scellée ouverte par une marque de gardien.
 - Matériaux en 1.7.0 : chaque niveau demande un peu plus que le précédent, avec des blocs accessibles à ce stade. Les blocs de biome, du Nether, de l'End et de l'océan n'entrent pas trop tôt.
+- Mode couche en 1.8.0 : un schéma posé se parcourt hauteur par hauteur, avec les blocs encore manquants de la couche affichée.
 - Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences, depuis le bouton Familiers du livre.
 - Agriculture avancée : aquaculture, champs irrigués, serres, cultures des dimensions, élevage saisonnier et transformation à la ferme, à la serre et à la taverne.
 - État sauvegardé avec le monde.
@@ -170,6 +172,10 @@ Les schémas sont gardés en mémoire sous leur forme compressée : une ressourc
 `tools/progress_materials.py` remet la palette d'avant la 1.4.0, puis replace les blocs de biome seulement sur les parties ajoutées à un stade où le joueur peut les récolter. Un niveau suivant garde le bloc déjà demandé sur chaque position déjà bâtie, escaliers et dalles compris. Le script relève aussi un coût de validation qui baissait d'un niveau au suivant. Relancez-le après `tools/generate_biome_blocks.py`, sinon les blocs de biome reviennent dès les premiers plans.
 
 `tools/repair_progression.py` retire ensuite les matériaux trop avancés pour le stade du village : pierre du Nether, de l'End, de l'océan ou des grandes profondeurs, quand le bâtiment s'ouvre plus tôt. Un escalier ou une dalle de remplacement garde son orientation.
+
+### Extension 1.8.0
+
+Le mode couche par couche est local au client. Il ne change ni les schémas, ni les coûts, ni la sauvegarde du monde. Hors de ce mode, le fantôme du chantier entier reste affiché comme avant.
 
 ## Commandes d'administration
 
