@@ -43,6 +43,8 @@ public class Companion extends PathfinderMob implements GeoEntity {
     public Companion(EntityType<? extends Companion> type, Level level) {
         super(type, level);
         setPersistenceRequired();
+        // Companions are invulnerable and follow their own path: they never get in the way of building.
+        blocksBuilding = false;
     }
 
     public static AttributeSupplier.Builder attributes() {

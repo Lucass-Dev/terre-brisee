@@ -281,6 +281,7 @@ public final class ActivityManager {
                 if (v == null) {
                     continue;
                 }
+                spot = fr.terresbrisees.building.SiteClearance.post(level, spot, v);
                 v.snapTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, yaw, 0);
                 v.setYHeadRot(yaw);
                 v.setYBodyRot(yaw);
@@ -304,7 +305,11 @@ public final class ActivityManager {
             for (int i = 1; i < found.size(); i++) {
                 found.get(i).discard();
             }
-            if (v.blockPosition().distSqr(spot) > 4) {
+            // Wait outside while a construction site covers the post.
+            spot = fr.terresbrisees.building.SiteClearance.post(level, spot, v);
+            // The tolerance must not leave the character inside the plan when the front grows by a block or two.
+            if (v.blockPosition().distSqr(spot) > 4 || (!v.blockPosition().equals(spot)
+                    && fr.terresbrisees.building.SiteClearance.intruding(site, v))) {
                 v.snapTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, yaw, 0);
                 v.setYHeadRot(yaw);
                 v.setYBodyRot(yaw);

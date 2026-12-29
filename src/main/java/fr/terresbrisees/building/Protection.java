@@ -48,7 +48,7 @@ public final class Protection {
     }
 
     /** Faction NPCs and village guards, including those saved by older versions. */
-    private static boolean villageCharacter(Entity entity) {
+    static boolean villageCharacter(Entity entity) {
         return entity.entityTags().stream()
                 .anyMatch(t -> t.startsWith(ActivityManager.NPC_TAG) || t.startsWith(WorkshopManager.GUARD_TAG));
     }

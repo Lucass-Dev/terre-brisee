@@ -92,6 +92,7 @@ public final class BuildingManager {
     private static void onStopped(ServerStoppedEvent event) {
         server = null;
         state = null;
+        SiteClearance.reset();
     }
 
     public static void onContentReloaded() {
@@ -231,6 +232,14 @@ public final class BuildingManager {
             }
         }
         if (ticks % 5 == 0) {
+            for (Site site : state.sites.values()) {
+                if (site.bound() && !site.completed) {
+                    ServerLevel level = server.getLevel(site.dimension);
+                    if (level != null) {
+                        SiteClearance.sweep(level, site);
+                    }
+                }
+            }
             List<Payloads.SiteView> changed = new ArrayList<>();
             for (Site site : state.sites.values()) {
                 if (site.dirty && site.bound()) {
@@ -397,6 +406,7 @@ public final class BuildingManager {
         }
         site.bind(def);
         recount(site, true);
+        SiteClearance.sweep(level, site);
         state.setDirty();
         sync(site);
         TerresBrisees.LOGGER.info("Chantier {} : {}", existing != null ? "déplacé" : "ouvert", describe(site));
@@ -482,6 +492,7 @@ public final class BuildingManager {
             tracking = true;
         }
         recount(site, true);
+        SiteClearance.sweep(level, site);
         state.setDirty();
         sync(site);
         TerresBrisees.LOGGER.info("Amélioration lancée : {} ({} ancien(s) bloc(s) mis de côté)", describe(site), site.snapshots.size());
@@ -771,6 +782,7 @@ public final class BuildingManager {
             site.clearWork();
             site.bind(site.definition);
             recount(site, true);
+            SiteClearance.rescue(level, site);
             sync(site);
             TerresBrisees.LOGGER.info("Amélioration annulée, niveau précédent restauré : {}", describe(site));
         } else {
@@ -1081,6 +1093,7 @@ public final class BuildingManager {
         site.rotation = rotation;
         site.bind(def);
         recount(site, true);
+        SiteClearance.rescue(level, site);
         state.setDirty();
         sync(site);
         TerresBrisees.LOGGER.info("Bâtiment déplacé par {} depuis {} pour {} x{} : {}", player.getScoreboardName(),
@@ -1158,6 +1171,7 @@ public final class BuildingManager {
             tracking = true;
         }
         recount(site, true);
+        SiteClearance.rescue(level, site);
         state.setDirty();
         sync(site);
         syncStorage();
@@ -1231,6 +1245,7 @@ public final class BuildingManager {
         }
         state.sites.put(def.id(), site);
         recount(site, true);
+        SiteClearance.rescue(level, site);
         state.setDirty();
         sync(site);
         syncStorage();
@@ -1259,6 +1274,7 @@ public final class BuildingManager {
         if (level == null || site.completed) {
             return 0;
         }
+        SiteClearance.clear(level, site);
         int n = 0;
         for (long key : site.removals.keySet().toLongArray()) {
             BlockPos pos = BlockPos.of(key);
@@ -1276,6 +1292,7 @@ public final class BuildingManager {
         site.started = true;
         state.setDirty();
         recount(site, true);
+        SiteClearance.rescue(level, site);
         sync(site);
         return n;
     }

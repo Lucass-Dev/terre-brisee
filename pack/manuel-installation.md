@@ -11,9 +11,11 @@ Les mods d’autres auteurs ne sont pas inclus dans ces fichiers. L’installati
 
 ## Nouveautés de la version 1.11.0
 
-L’onglet **Quêtes** du livre d’aventure range désormais les quêtes en trois groupes : **En cours**, **Terminées** et **À accepter**. Il s’ouvre sur **En cours** si une quête est en cours, sinon sur **À accepter**. Le détail est dans [nouveautes-1.11.0.md](../nouveautes-1.11.0.md).
+L’onglet **Quêtes** du livre d’aventure range désormais les quêtes en trois groupes : **En cours**, **Terminées** et **À accepter**. Il s’ouvre sur **En cours** si une quête est en cours, sinon sur **À accepter**.
 
-Les mondes créés de 1.0.0 à 1.10.0 restent jouables. Un bâtiment déjà terminé reste terminé. Suivez la section « Mettre à jour » côté serveur, puis faites importer le nouveau `.mrpack` à chaque joueur.
+Les villageois, les représentants de faction et les autres PNJ du village n’empêchent plus de construire. Quand l’un d’eux se trouve dans le volume d’un chantier, le jeu le déplace à côté, sain et sauf. Le détail est dans [nouveautes-1.11.0.md](../nouveautes-1.11.0.md).
+
+Les mondes créés de 1.0.0 à 1.10.0 restent jouables. Un bâtiment déjà terminé reste terminé, et un chantier déjà ouvert profite aussi de ce correctif. Suivez la section « Mettre à jour » côté serveur, puis faites importer le nouveau `.mrpack` à chaque joueur.
 
 ## Commandes de test des bâtiments
 

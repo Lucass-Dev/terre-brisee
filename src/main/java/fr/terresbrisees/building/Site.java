@@ -104,6 +104,8 @@ public final class Site {
     public final Long2ObjectOpenHashMap<BlockState> removals = new Long2ObjectOpenHashMap<>();
     public final LongOpenHashSet pendingRemovals = new LongOpenHashSet();
     public BoundingBox bounds = new BoundingBox(BlockPos.ZERO);
+    /** Box around the blocks of this level, computed on demand. */
+    BoundingBox volume;
     public int doneCount;
     public boolean dirty;
 
@@ -152,6 +154,7 @@ public final class Site {
         removals.clear();
         pendingRemovals.clear();
         doneCount = 0;
+        volume = null;
         if (levelDefinition == null) {
             positions = new BlockPos[0];
             expected = new BlockState[0];
