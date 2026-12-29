@@ -115,6 +115,7 @@ public final class TerresBrisees {
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener(ContentLoader::register);
         bus.addListener(ModCommands::register);
+        fr.terresbrisees.command.SpawnCommands.register(bus);
         BuildingManager.register(bus);
         Protection.register(bus);
         fr.terresbrisees.progression.ProgressionManager.register(bus);

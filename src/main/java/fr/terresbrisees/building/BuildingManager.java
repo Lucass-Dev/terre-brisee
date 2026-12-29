@@ -329,30 +329,38 @@ public final class BuildingManager {
     // ---------------------------------------------------------------- placement
 
     private static boolean checkLocation(ServerPlayer player, BuildingDefinition def, BlockPos origin, Rotation rotation, Site self) {
-        ServerLevel level = player.level();
         BoundingBox box = Site.boundsOf(origin, def.footprint(), rotation);
         if (box.getCenter().distSqr(player.blockPosition()) > MAX_PLACE_DISTANCE * MAX_PLACE_DISTANCE) {
             error(player, "too_far");
             return false;
         }
+        var problem = locationProblem(player.level(), def, origin, rotation, self);
+        if (problem != null) {
+            player.sendSystemMessage(problem.withStyle(ChatFormatting.RED));
+            return false;
+        }
+        return true;
+    }
+
+    /** Why a building cannot stand here, or null when the spot is free. */
+    public static net.minecraft.network.chat.MutableComponent locationProblem(ServerLevel level, BuildingDefinition def,
+            BlockPos origin, Rotation rotation, Site self) {
+        BoundingBox box = Site.boundsOf(origin, def.footprint(), rotation);
         if (box.minY() < level.getMinY() || box.maxY() > level.getMaxY()
                 || !level.getWorldBorder().isWithinBounds(origin)
                 || !level.getWorldBorder().isWithinBounds(new BlockPos(box.maxX(), box.maxY(), box.maxZ()))) {
-            error(player, "out_of_world");
-            return false;
+            return msg("out_of_world");
         }
         for (Site other : state.sites.values()) {
             if (other != self && other.bound() && other.dimension == level.dimension() && other.bounds.intersects(box)) {
-                error(player, "overlap", Component.translatable(other.definition.name()));
-                return false;
+                return msg("overlap", Component.translatable(other.definition.name()));
             }
         }
         var dungeon = fr.terresbrisees.shard.DungeonManager.intersecting(level.dimension(), box);
         if (dungeon != null) {
-            error(player, "overlap", Component.translatable(dungeon.dungeon().name()));
-            return false;
+            return msg("overlap", Component.translatable(dungeon.dungeon().name()));
         }
-        return true;
+        return null;
     }
 
     public static void place(ServerPlayer player, Identifier id, BlockPos origin, Rotation rotation) {
@@ -1157,6 +1165,93 @@ public final class BuildingManager {
         ProgressionManager.refresh();
         fr.terresbrisees.completion.CompletionManager.refresh();
         return true;
+    }
+
+    /**
+     * Testing: puts a building straight into its completed state at the given level, ignoring unlocks,
+     * requirements and costs. An existing site of the same building is rebuilt where it stands.
+     */
+    public static Site spawnCompleted(BuildingDefinition def, int target, ServerLevel level, BlockPos origin,
+            Rotation rotation, UUID placer, String placerName) {
+        Site site = state.sites.get(def.id());
+        boolean fresh = site == null;
+        if (fresh) {
+            site = new Site(def.id(), target, level.dimension(), origin.immutable(), rotation, placer, placerName, true, false, true);
+        } else {
+            level = server.getLevel(site.dimension);
+        }
+        closeMenus(level, Site.boundsOf(site.origin, def.footprint(), site.rotation));
+        tracking = false;
+        try {
+            BlockPos[] before = site.positions;
+            long[] removals = site.removals.keySet().toLongArray();
+            if (site.upgrading()) {
+                for (Site.Snapshot s : site.snapshots) {
+                    for (ItemStack c : BlockWrites.contents(level, s.pos(), s.state(), s.entity().orElse(null))) {
+                        net.minecraft.world.Containers.dropItemStack(level, s.pos().getX(), s.pos().getY(), s.pos().getZ(), c);
+                    }
+                }
+            }
+            site.clearWork();
+            site.level = target;
+            site.completed = true;
+            site.unlocked = false;
+            site.started = true;
+            site.bind(def);
+            for (BlockPos pos : before) {
+                if (site.index.get(pos.asLong()) < 0) {
+                    BlockWrites.clear(level, pos);
+                }
+            }
+            for (long key : removals) {
+                if (site.index.get(key) < 0) {
+                    BlockWrites.clear(level, BlockPos.of(key));
+                }
+            }
+            if (fresh && site.positions.length > 0) {
+                // Clear terrain and vegetation from the volume this level occupies.
+                BoundingBox used = occupied(def, target, site.rotation).moved(origin.getX(), origin.getY(), origin.getZ());
+                for (BlockPos p : BlockPos.betweenClosed(used.minX(), used.minY(), used.minZ(), used.maxX(), used.maxY(), used.maxZ())) {
+                    if (site.index.get(p.asLong()) < 0 && !level.getBlockState(p).isAir()) {
+                        BlockWrites.clear(level, p.immutable());
+                    }
+                }
+            }
+            for (int i = 0; i < site.positions.length; i++) {
+                BlockPos pos = site.positions[i];
+                if (!Schematic.matches(site.expected[i], level.getBlockState(pos))) {
+                    if (level.getBlockEntity(pos) != null) {
+                        BlockWrites.clear(level, pos);
+                    }
+                    BlockWrites.write(level, pos, site.expected[i], null);
+                }
+            }
+        } finally {
+            tracking = true;
+        }
+        state.sites.put(def.id(), site);
+        recount(site, true);
+        state.setDirty();
+        sync(site);
+        syncStorage();
+        TerresBrisees.LOGGER.info("Bâtiment posé par commande ({}) : {}", placerName, describe(site));
+        broadcast(msg("validated", placerName, name(site.building), site.level).withStyle(ChatFormatting.GREEN));
+        ProgressionManager.refresh();
+        fr.terresbrisees.completion.CompletionManager.refresh();
+        return site;
+    }
+
+    /** Box around the blocks of one level, relative to the origin after rotation. */
+    public static BoundingBox occupied(BuildingDefinition def, int target, Rotation rotation) {
+        Vec3i fp = def.footprint();
+        int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, z0 = Integer.MAX_VALUE;
+        int x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE, z1 = Integer.MIN_VALUE;
+        for (Schematic.Entry e : def.level(target).schematic().blocks()) {
+            BlockPos p = Schematic.rotate(e.pos(), fp, rotation);
+            x0 = Math.min(x0, p.getX()); y0 = Math.min(y0, p.getY()); z0 = Math.min(z0, p.getZ());
+            x1 = Math.max(x1, p.getX()); y1 = Math.max(y1, p.getY()); z1 = Math.max(z1, p.getZ());
+        }
+        return x0 > x1 ? Site.boundsOf(BlockPos.ZERO, fp, rotation) : new BoundingBox(x0, y0, z0, x1, y1, z1);
     }
 
     public static int fill(Site site) {

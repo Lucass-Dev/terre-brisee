@@ -1,19 +1,53 @@
-# Terres brisées 1.8.0 : manuel d’installation
+# Terres brisées 1.9.0 : manuel d’installation
 
 Terres brisées est un modpack pour **Minecraft Java 26.1.2** avec **NeoForge 26.1.2.130**.
 
 | Fichier | Pour qui |
 | --- | --- |
-| `terres-brisees-serveur-1.8.0.zip` | La personne qui héberge le serveur |
-| `terres-brisees-1.8.0.mrpack` | Chaque joueur, y compris l’hôte s’il joue |
+| `terres-brisees-serveur-1.9.0.zip` | La personne qui héberge le serveur |
+| `terres-brisees-1.9.0.mrpack` | Chaque joueur, y compris l’hôte s’il joue |
 
 Les mods d’autres auteurs ne sont pas inclus dans ces fichiers. L’installation les télécharge automatiquement depuis Modrinth, une connexion Internet est donc nécessaire.
 
-## Nouveautés de la version 1.8.0
+## Nouveautés de la version 1.9.0
 
-Une fois un schéma posé, le chantier se parcourt couche par couche. La touche `K` n’affiche plus que la hauteur choisie, `Page haut`, `Page bas` et `Maj` avec la molette changent de couche, et le panneau indique où vous êtes ainsi que les blocs encore manquants de cette couche. Hors de ce mode, le schéma entier reste visible comme avant. Le détail est dans [nouveautes-1.8.0.md](../nouveautes-1.8.0.md).
+Deux commandes de test, réservées aux opérateurs et aux joueurs en mode créatif, font apparaître un bâtiment déjà terminé au niveau choisi : `/terres_brisees poser <batiment> <niveau>` le pose et `/terres_brisees batiments` liste les bâtiments. La syntaxe complète est dans la section « Commandes de test des bâtiments » ci-dessous. Le détail est dans [nouveautes-1.9.0.md](../nouveautes-1.9.0.md).
 
 Les mondes créés de 1.0.0 à 1.8.0 restent jouables. Un bâtiment déjà terminé reste terminé. Suivez la section « Mettre à jour » côté serveur, puis faites importer le nouveau `.mrpack` à chaque joueur.
+
+## Commandes de test des bâtiments
+
+Ces commandes servent à tester le jeu. Elles sont réservées aux opérateurs (niveau de permission 2 ou plus, ou commandes autorisées en solo) et aux joueurs en mode créatif. Un joueur en survie qui n’est pas opérateur ne peut pas les utiliser.
+
+```
+/terres_brisees batiments
+/terres_brisees poser <batiment> <niveau>
+/terres_brisees poser <batiment> <niveau> <x> <y> <z>
+/terres_brisees poser <batiment> <niveau> <x> <y> <z> <orientation>
+```
+
+| Commande | Effet |
+| --- | --- |
+| `/terres_brisees batiments` | Liste les identifiants des bâtiments, leurs niveaux possibles et ceux déjà placés. |
+| `/terres_brisees poser <batiment> <niveau>` | Pose le bâtiment juste devant vous, à la hauteur de vos pieds, façade tournée vers vous. Si ce bâtiment est déjà placé, il est reconstruit sur place au niveau demandé. |
+| `/terres_brisees poser <batiment> <niveau> <x> <y> <z>` | Pose le bâtiment à ces coordonnées, façade vers le sud. |
+| `/terres_brisees poser <batiment> <niveau> <x> <y> <z> <orientation>` | Même chose, en choisissant le côté vers lequel regarde la façade : `nord`, `est`, `sud` ou `ouest`. |
+
+`<batiment>` est l’identifiant donné par `/terres_brisees batiments`, par exemple `mairie`, `forge` ou `salle_des_coffres`. La touche `Tab` complète les identifiants et les niveaux. `<x> <y> <z>` désigne le coin bas nord-ouest de l’emplacement réservé au bâtiment, celui qu’affiche `/terres_brisees etat`. Les coordonnées relatives comme `~ ~ ~` fonctionnent.
+
+Exemples :
+
+```
+/terres_brisees poser mairie 10
+/terres_brisees poser taverne 5 100 64 -40 est
+```
+
+- Le bâtiment apparaît tout de suite terminé et protégé. Aucun matériau ni coût de validation n’est demandé, et les déblocages et prérequis sont ignorés.
+- Il compte comme un bâtiment validé normalement : quêtes, conforts, sections du livre et complétion avancent en conséquence.
+- À la première pose, le terrain et la végétation présents dans le volume de ce niveau sont effacés. Le contenu des coffres effacés tombe au sol. Choisissez un endroit dégagé.
+- Chaque bâtiment n’existe qu’une fois par monde. Pour reconstruire sur place un bâtiment déjà placé, même en chantier, omettez les coordonnées.
+- L’emplacement réservé, prévu pour le niveau maximal, ne peut chevaucher ni un autre bâtiment ni un donjon.
+- Dans la console du serveur, retirez la barre oblique et indiquez les coordonnées d’un nouveau bâtiment.
 
 - [Partie serveur](#partie-serveur)
 - [Partie joueur](#partie-joueur)
@@ -51,14 +85,14 @@ Pour vérifier, ouvrez un terminal et tapez `java -version`. La réponse doit co
 
 ### 2. Extraire le paquet
 
-Créez un dossier réservé au serveur, par exemple `C:\Minecraft` sous Windows ou `~/minecraft` sous Linux, et extrayez-y `terres-brisees-serveur-1.8.0.zip`. Vous obtenez un dossier `terres-brisees-serveur`.
+Créez un dossier réservé au serveur, par exemple `C:\Minecraft` sous Windows ou `~/minecraft` sous Linux, et extrayez-y `terres-brisees-serveur-1.9.0.zip`. Vous obtenez un dossier `terres-brisees-serveur`.
 
 Sous Linux :
 
 ```sh
 mkdir -p ~/minecraft
 cd ~/minecraft
-unzip ~/Téléchargements/terres-brisees-serveur-1.8.0.zip
+unzip ~/Téléchargements/terres-brisees-serveur-1.9.0.zip
 cd terres-brisees-serveur
 ```
 
@@ -149,6 +183,8 @@ Une sauvegarde est alors faite toutes les heures et à chaque arrêt du serveur.
 | Commande | Effet |
 | --- | --- |
 | `terres_brisees etat` | Affiche les bâtiments |
+| `terres_brisees batiments` | Liste les bâtiments et leurs niveaux |
+| `terres_brisees poser <batiment> <niveau> <x> <y> <z>` | Pose un bâtiment terminé au niveau choisi |
 | `terres_brisees progression` | Affiche la progression |
 | `terres_brisees completion` | Affiche le pourcentage de complétion |
 | `spark tps` | Affiche la fluidité du serveur |
@@ -181,7 +217,7 @@ En jeu, faites précéder ces commandes d’une barre oblique `/`.
 
 - Un compte **Minecraft Java Edition**.
 - Un ordinateur avec au moins **8 Go de mémoire vive**.
-- Le fichier `terres-brisees-1.8.0.mrpack` envoyé par l’hôte du serveur.
+- Le fichier `terres-brisees-1.9.0.mrpack` envoyé par l’hôte du serveur.
 - L’adresse du serveur, donnée par l’hôte.
 
 Choisissez l’un des deux lanceurs ci-dessous. Ils installent eux-mêmes Minecraft, NeoForge, Java et les mods.
@@ -192,7 +228,7 @@ Choisissez l’un des deux lanceurs ci-dessous. Ils installent eux-mêmes Minecr
 2. Au premier lancement, connectez votre compte Microsoft.
 3. Cliquez sur **Ajouter une instance** (**Add Instance**).
 4. Choisissez **Importer** (**Import**) dans la colonne de gauche.
-5. Sélectionnez le fichier `terres-brisees-1.8.0.mrpack`, puis validez avec **OK**.
+5. Sélectionnez le fichier `terres-brisees-1.9.0.mrpack`, puis validez avec **OK**.
 6. Attendez la fin du téléchargement des mods.
 7. Sélectionnez l’instance **Terres brisées**, cliquez sur **Modifier** (**Edit**), ouvrez **Paramètres** (**Settings**), puis l’onglet **Java**. Cochez **Mémoire** et réglez l’allocation maximale sur **4096 Mio** ou plus.
 8. Cliquez sur **Lancer** (**Launch**).
@@ -202,7 +238,7 @@ Choisissez l’un des deux lanceurs ci-dessous. Ils installent eux-mêmes Minecr
 1. Téléchargez et installez la [Modrinth App](https://modrinth.com/app).
 2. Connectez votre compte Microsoft.
 3. Cliquez sur le bouton **+** pour créer une instance.
-4. Choisissez l’import depuis un fichier (**From file**) et sélectionnez `terres-brisees-1.8.0.mrpack`.
+4. Choisissez l’import depuis un fichier (**From file**) et sélectionnez `terres-brisees-1.9.0.mrpack`.
 5. Attendez la fin du téléchargement des mods.
 6. Dans les paramètres de l’instance, réglez la mémoire allouée sur **4 Go** ou plus.
 7. Cliquez sur **Jouer** (**Play**).
@@ -245,7 +281,7 @@ Importez le nouveau fichier `.mrpack` de la même façon, puis supprimez l’anc
 
 | Mod | Rôle | Serveur | Joueur |
 | --- | --- | --- | --- |
-| Terres brisées 1.8.0 | Le jeu | oui | oui |
+| Terres brisées 1.9.0 | Le jeu | oui | oui |
 | GeckoLib 5.5.3 | Animations des boss | oui | oui |
 | Lithostitched 1.8.1 | Biomes des éclats | oui | oui |
 | JEI 29.54.0.123 et MezzConfig 0.7.6 | Consultation des recettes | oui | oui |

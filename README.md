@@ -36,6 +36,7 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Mondes en 1.6.0 : six biomes nouveaux, douze créatures au modèle propre, donjons et gardiens reconnaissables, donjons d'éclat qui ne se dressent plus dans chaque parcelle, entrée scellée ouverte par une marque de gardien.
 - Matériaux en 1.7.0 : chaque niveau demande un peu plus que le précédent, avec des blocs accessibles à ce stade. Les blocs de biome, du Nether, de l'End et de l'océan n'entrent pas trop tôt.
 - Mode couche en 1.8.0 : un schéma posé se parcourt hauteur par hauteur, avec les blocs encore manquants de la couche affichée.
+- Commandes de test en 1.9.0 : `/terres_brisees poser <batiment> <niveau>` fait apparaître un bâtiment terminé au niveau choisi.
 - Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences, depuis le bouton Familiers du livre.
 - Agriculture avancée : aquaculture, champs irrigués, serres, cultures des dimensions, élevage saisonnier et transformation à la ferme, à la serre et à la taverne.
 - État sauvegardé avec le monde.
@@ -176,6 +177,44 @@ Les schémas sont gardés en mémoire sous leur forme compressée : une ressourc
 ### Extension 1.8.0
 
 Le mode couche par couche est local au client. Il ne change ni les schémas, ni les coûts, ni la sauvegarde du monde. Hors de ce mode, le fantôme du chantier entier reste affiché comme avant.
+
+### Extension 1.9.0
+
+`SpawnCommands` ajoute les commandes de test et `BuildingManager.spawnCompleted` enregistre un bâtiment terminé sans passer par les déblocages, les prérequis ni les coûts. Le format de sauvegarde ne change pas.
+
+## Commandes de test
+
+Ces commandes servent à tester le jeu. Elles sont réservées aux opérateurs (niveau de permission 2 ou plus, ou commandes autorisées en solo) et aux joueurs en mode créatif. Un joueur en survie qui n'est pas opérateur ne peut pas les utiliser.
+
+```
+/terres_brisees batiments
+/terres_brisees poser <batiment> <niveau>
+/terres_brisees poser <batiment> <niveau> <x> <y> <z>
+/terres_brisees poser <batiment> <niveau> <x> <y> <z> <orientation>
+```
+
+| Commande | Effet |
+| --- | --- |
+| `/terres_brisees batiments` | Liste les identifiants des bâtiments, leurs niveaux possibles et ceux déjà placés. |
+| `/terres_brisees poser <batiment> <niveau>` | Pose le bâtiment juste devant vous, à la hauteur de vos pieds, façade tournée vers vous. Si ce bâtiment est déjà placé, il est reconstruit sur place au niveau demandé. |
+| `/terres_brisees poser <batiment> <niveau> <x> <y> <z>` | Pose le bâtiment à ces coordonnées, façade vers le sud. |
+| `/terres_brisees poser <batiment> <niveau> <x> <y> <z> <orientation>` | Même chose, en choisissant le côté vers lequel regarde la façade : `nord`, `est`, `sud` ou `ouest`. |
+
+`<batiment>` est l'identifiant donné par `/terres_brisees batiments`, par exemple `mairie`, `forge` ou `salle_des_coffres`. La touche `Tab` complète les identifiants et les niveaux. `<x> <y> <z>` désigne le coin bas nord-ouest de l'emplacement réservé au bâtiment, celui qu'affiche `/terres_brisees etat`. Les coordonnées relatives comme `~ ~ ~` fonctionnent.
+
+Exemples :
+
+```
+/terres_brisees poser mairie 10
+/terres_brisees poser taverne 5 100 64 -40 est
+```
+
+- Le bâtiment apparaît tout de suite terminé et protégé. Aucun matériau ni coût de validation n'est demandé, et les déblocages et prérequis sont ignorés.
+- Il compte comme un bâtiment validé normalement : quêtes, conforts, sections du livre et complétion avancent en conséquence.
+- À la première pose, le terrain et la végétation présents dans le volume de ce niveau sont effacés. Le contenu des coffres effacés tombe au sol. Choisissez un endroit dégagé.
+- Chaque bâtiment n'existe qu'une fois par monde. Pour reconstruire sur place un bâtiment déjà placé, même en chantier, omettez les coordonnées.
+- L'emplacement réservé, prévu pour le niveau maximal, ne peut chevaucher ni un autre bâtiment ni un donjon.
+- Dans la console du serveur, retirez la barre oblique et indiquez les coordonnées d'un nouveau bâtiment.
 
 ## Commandes d'administration
 

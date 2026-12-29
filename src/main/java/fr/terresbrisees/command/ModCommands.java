@@ -22,7 +22,7 @@ public final class ModCommands {
     private ModCommands() {}
 
     public static void register(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("terres_brisees")
+        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("terres_brisees")
                 .then(Commands.literal("livre").executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
                     boolean given = BuildingManager.giveBook(player);
@@ -181,7 +181,9 @@ public final class ModCommands {
                     BuildingManager.remove(s);
                     reply(src, "removed", s.building.toString());
                     return 1;
-                })));
+                }));
+        SpawnCommands.attach(root);
+        event.getDispatcher().register(root);
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> admin(String name, BiFunction<CommandSourceStack, Site, Integer> action) {
