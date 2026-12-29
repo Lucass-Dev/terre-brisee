@@ -254,7 +254,8 @@ public final class ActivityManager {
             }
             var fp = site.definition.footprint();
             // Stand just in front of what is built so far.
-            int[] edge = EDGES.computeIfAbsent(site.levelDefinition, lv -> {
+            int[] edge = site.monument() ? new int[] {site.definition.monument().entrance().getX(), site.definition.monument().entrance().getZ()}
+                    : EDGES.computeIfAbsent(site.levelDefinition, lv -> {
                 int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = 0;
                 for (Schematic.Entry e : lv.schematic().blocks()) {
                     minX = Math.min(minX, e.pos().getX());
@@ -265,15 +266,16 @@ public final class ActivityManager {
             });
             int x = Math.clamp(edge[0] + f.npc().offset(), 0, fp.getX() - 1);
             int z = Math.max(1, edge[1]);
-            BlockPos front = site.origin.offset(Schematic.rotate(new BlockPos(x, 0, z), fp, site.rotation));
-            BlockPos inner = site.origin.offset(Schematic.rotate(new BlockPos(x, 0, z - 1), fp, site.rotation));
+            int y = site.monument() ? site.definition.monument().entrance().getY() : 0;
+            BlockPos front = site.origin.offset(Schematic.rotate(new BlockPos(x, y, z), fp, site.rotation));
+            BlockPos inner = site.origin.offset(Schematic.rotate(new BlockPos(x, y, z - 1), fp, site.rotation));
             BlockPos dir = front.subtract(inner);
-            BlockPos at = front.offset(dir.multiply(2));
+            BlockPos at = site.monument() ? front : front.offset(dir.multiply(2));
             if (!level.isLoaded(at) || !level.isPositionEntityTicking(at)) {
                 continue;
             }
             String tag = NPC_TAG + f.id().getPath();
-            List<Villager> found = level.getEntitiesOfClass(Villager.class, new AABB(at).inflate(96), v -> v.entityTags().contains(tag));
+            List<Villager> found = level.getEntitiesOfClass(Villager.class, site.monument() ? AABB.of(site.bounds).inflate(96) : new AABB(at).inflate(96), v -> v.entityTags().contains(tag));
             BlockPos spot = ProgressionManager.landing(level, at);
             float yaw = (float) Math.toDegrees(Math.atan2(-dir.getX(), dir.getZ()));
             if (found.isEmpty()) {
@@ -463,7 +465,7 @@ public final class ActivityManager {
         }
         for (Site site : BuildingManager.state().sites.values()) {
             if (site.dimension == level.dimension() && site.bound()
-                    && site.bounds.inflatedBy(b.villageDistance()).isInside(player.blockPosition())) {
+                    && site.area().inflatedBy(b.villageDistance()).isInside(player.blockPosition())) {
                 error(player, "boss_village", b.villageDistance());
                 return;
             }

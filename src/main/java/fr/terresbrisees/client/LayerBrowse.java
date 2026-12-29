@@ -29,6 +29,12 @@ public final class LayerBrowse {
     private static Identifier site;
     private static int layerY = Integer.MIN_VALUE;
     private static int revision;
+    private static View cached;
+    private static long cachedAt;
+    private static int cachedRevision = -1;
+    private static Schematic layersOf;
+    private static int layersBase;
+    private static List<Integer> layersCache = List.of();
 
     private LayerBrowse() {}
 
@@ -145,6 +151,11 @@ public final class LayerBrowse {
         if (schematic == null) {
             return new View(site, s.level(), 0, 0, layerY, playerY, false, 0, 0, 0, 0, List.of(), false);
         }
+        long now = mc.level.getGameTime();
+        if (cached != null && cachedRevision == revision && now >= cachedAt && now - cachedAt < 5
+                && cached.playerY() == playerY && cached.level() == s.level() && cached.building().equals(site)) {
+            return cached;
+        }
         List<Integer> ys = worldLayers(def, s, schematic);
         int index = Math.max(0, ys.indexOf(layerY));
         int done = 0, total = 0, wrong = 0;
@@ -168,8 +179,11 @@ public final class LayerBrowse {
         }
         List<Material> list = new ArrayList<>();
         remaining.forEach((item, count) -> list.add(new Material(item, count)));
-        return new View(site, s.level(), index + 1, ys.size(), layerY, playerY, playerY == layerY,
+        cachedAt = now;
+        cachedRevision = revision;
+        cached = new View(site, s.level(), index + 1, ys.size(), layerY, playerY, playerY == layerY,
                 done, total, total - done, wrong, List.copyOf(list), true);
+        return cached;
     }
 
     private static Identifier choose(Minecraft mc) {
@@ -195,6 +209,16 @@ public final class LayerBrowse {
                 continue;
             }
             double d = s.origin().distSqr(here);
+            BuildingDefinition def = ClientState.plan(id);
+            if (def != null && def.monument() != null) {
+                // The corner of a monument says little: measure to its nearest block.
+                Schematic work = ClientState.schematic(def, def.level(s.level()));
+                if (work != null) {
+                    for (Schematic.Entry e : work.blocks()) {
+                        d = Math.min(d, s.origin().offset(Schematic.rotate(e.pos(), def.footprint(), s.rotation())).distSqr(here));
+                    }
+                }
+            }
             if (d < bestDist) {
                 bestDist = d;
                 best = id;
@@ -252,11 +276,17 @@ public final class LayerBrowse {
     }
 
     static List<Integer> worldLayers(BuildingDefinition def, Payloads.SiteView s, Schematic schematic) {
+        if (layersOf == schematic && layersBase == s.origin().getY()) {
+            return layersCache;
+        }
         TreeSet<Integer> ys = new TreeSet<>();
         for (Schematic.Entry e : schematic.blocks()) {
             ys.add(s.origin().getY() + e.pos().getY());
         }
-        return List.copyOf(ys);
+        layersOf = schematic;
+        layersBase = s.origin().getY();
+        layersCache = List.copyOf(ys);
+        return layersCache;
     }
 
     private static int nearest(List<Integer> ys, int y) {

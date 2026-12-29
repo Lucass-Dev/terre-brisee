@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "terres_brisees:pierre_givre",
+    "B": "minecraft:diorite"
+  },
+  "pattern": [
+    "BBB",
+    "BCB",
+    "BBB"
+  ],
+  "result": {
+    "id": "terres_brisees:pierre_givre",
+    "count": 8
+  }
+}

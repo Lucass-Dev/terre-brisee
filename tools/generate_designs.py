@@ -9,6 +9,7 @@ facultatif règle le bâtiment :
   poste      [x, y, z] : emplacement imposé du poste de travail
   bloc_poste identifiant du bloc utilisé comme poste de travail
   budgets    {"famille": plafond}
+  monument   true : monument de cent niveaux, confié à tools/monuments.py
 
 Le script écrit data/terres_brisees/design/<bâtiment>.json et les différences de chaque
 niveau dans structure/design/<bâtiment>/. Les anciens plans restent en place pour les
@@ -1102,6 +1103,9 @@ def soften_early(A, B, own, stages):
 
 
 def write(building):
+    import monuments
+    if monuments.is_monument(building):
+        return monuments.write(building)
     out, size, station, cfg, info = build(building)
     folder = schematic_io.D / 'structure' / 'design' / building
     if folder.exists():

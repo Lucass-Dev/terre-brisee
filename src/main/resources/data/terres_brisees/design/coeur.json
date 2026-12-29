@@ -1,0 +1,434 @@
+{
+  "footprint": [100, 200, 100],
+  "sink": 1,
+  "monument": true,
+  "entrance": [49, 1, 66],
+  "lifts": [
+    {
+      "level": 40,
+      "from": [51, 2, 70],
+      "to": [48, 75, 87],
+      "name": "message.terres_brisees.lift_anneau"
+    },
+    {
+      "level": 40,
+      "from": [46, 76, 87],
+      "to": [49, 1, 72],
+      "name": "message.terres_brisees.lift_sol"
+    },
+    {
+      "level": 90,
+      "from": [52, 76, 87],
+      "to": [49, 151, 62],
+      "name": "message.terres_brisees.lift_salle"
+    },
+    {
+      "level": 90,
+      "from": [51, 152, 63],
+      "to": [50, 75, 87],
+      "name": "message.terres_brisees.lift_anneau"
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:design/coeur/niveau_1"
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:design/coeur/niveau_2"
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:design/coeur/niveau_3"
+    },
+    {
+      "level": 4,
+      "schematic": "terres_brisees:design/coeur/niveau_4"
+    },
+    {
+      "level": 5,
+      "schematic": "terres_brisees:design/coeur/niveau_5"
+    },
+    {
+      "level": 6,
+      "schematic": "terres_brisees:design/coeur/niveau_6"
+    },
+    {
+      "level": 7,
+      "schematic": "terres_brisees:design/coeur/niveau_7"
+    },
+    {
+      "level": 8,
+      "schematic": "terres_brisees:design/coeur/niveau_8"
+    },
+    {
+      "level": 9,
+      "schematic": "terres_brisees:design/coeur/niveau_9"
+    },
+    {
+      "level": 10,
+      "schematic": "terres_brisees:design/coeur/niveau_10"
+    },
+    {
+      "level": 11,
+      "schematic": "terres_brisees:design/coeur/niveau_11"
+    },
+    {
+      "level": 12,
+      "schematic": "terres_brisees:design/coeur/niveau_12"
+    },
+    {
+      "level": 13,
+      "schematic": "terres_brisees:design/coeur/niveau_13"
+    },
+    {
+      "level": 14,
+      "schematic": "terres_brisees:design/coeur/niveau_14"
+    },
+    {
+      "level": 15,
+      "schematic": "terres_brisees:design/coeur/niveau_15"
+    },
+    {
+      "level": 16,
+      "schematic": "terres_brisees:design/coeur/niveau_16"
+    },
+    {
+      "level": 17,
+      "schematic": "terres_brisees:design/coeur/niveau_17"
+    },
+    {
+      "level": 18,
+      "schematic": "terres_brisees:design/coeur/niveau_18"
+    },
+    {
+      "level": 19,
+      "schematic": "terres_brisees:design/coeur/niveau_19"
+    },
+    {
+      "level": 20,
+      "schematic": "terres_brisees:design/coeur/niveau_20"
+    },
+    {
+      "level": 21,
+      "schematic": "terres_brisees:design/coeur/niveau_21"
+    },
+    {
+      "level": 22,
+      "schematic": "terres_brisees:design/coeur/niveau_22"
+    },
+    {
+      "level": 23,
+      "schematic": "terres_brisees:design/coeur/niveau_23"
+    },
+    {
+      "level": 24,
+      "schematic": "terres_brisees:design/coeur/niveau_24"
+    },
+    {
+      "level": 25,
+      "schematic": "terres_brisees:design/coeur/niveau_25"
+    },
+    {
+      "level": 26,
+      "schematic": "terres_brisees:design/coeur/niveau_26"
+    },
+    {
+      "level": 27,
+      "schematic": "terres_brisees:design/coeur/niveau_27"
+    },
+    {
+      "level": 28,
+      "schematic": "terres_brisees:design/coeur/niveau_28"
+    },
+    {
+      "level": 29,
+      "schematic": "terres_brisees:design/coeur/niveau_29"
+    },
+    {
+      "level": 30,
+      "schematic": "terres_brisees:design/coeur/niveau_30"
+    },
+    {
+      "level": 31,
+      "schematic": "terres_brisees:design/coeur/niveau_31"
+    },
+    {
+      "level": 32,
+      "schematic": "terres_brisees:design/coeur/niveau_32"
+    },
+    {
+      "level": 33,
+      "schematic": "terres_brisees:design/coeur/niveau_33"
+    },
+    {
+      "level": 34,
+      "schematic": "terres_brisees:design/coeur/niveau_34"
+    },
+    {
+      "level": 35,
+      "schematic": "terres_brisees:design/coeur/niveau_35"
+    },
+    {
+      "level": 36,
+      "schematic": "terres_brisees:design/coeur/niveau_36"
+    },
+    {
+      "level": 37,
+      "schematic": "terres_brisees:design/coeur/niveau_37"
+    },
+    {
+      "level": 38,
+      "schematic": "terres_brisees:design/coeur/niveau_38"
+    },
+    {
+      "level": 39,
+      "schematic": "terres_brisees:design/coeur/niveau_39"
+    },
+    {
+      "level": 40,
+      "schematic": "terres_brisees:design/coeur/niveau_40"
+    },
+    {
+      "level": 41,
+      "schematic": "terres_brisees:design/coeur/niveau_41"
+    },
+    {
+      "level": 42,
+      "schematic": "terres_brisees:design/coeur/niveau_42"
+    },
+    {
+      "level": 43,
+      "schematic": "terres_brisees:design/coeur/niveau_43"
+    },
+    {
+      "level": 44,
+      "schematic": "terres_brisees:design/coeur/niveau_44"
+    },
+    {
+      "level": 45,
+      "schematic": "terres_brisees:design/coeur/niveau_45"
+    },
+    {
+      "level": 46,
+      "schematic": "terres_brisees:design/coeur/niveau_46"
+    },
+    {
+      "level": 47,
+      "schematic": "terres_brisees:design/coeur/niveau_47"
+    },
+    {
+      "level": 48,
+      "schematic": "terres_brisees:design/coeur/niveau_48"
+    },
+    {
+      "level": 49,
+      "schematic": "terres_brisees:design/coeur/niveau_49"
+    },
+    {
+      "level": 50,
+      "schematic": "terres_brisees:design/coeur/niveau_50"
+    },
+    {
+      "level": 51,
+      "schematic": "terres_brisees:design/coeur/niveau_51"
+    },
+    {
+      "level": 52,
+      "schematic": "terres_brisees:design/coeur/niveau_52"
+    },
+    {
+      "level": 53,
+      "schematic": "terres_brisees:design/coeur/niveau_53"
+    },
+    {
+      "level": 54,
+      "schematic": "terres_brisees:design/coeur/niveau_54"
+    },
+    {
+      "level": 55,
+      "schematic": "terres_brisees:design/coeur/niveau_55"
+    },
+    {
+      "level": 56,
+      "schematic": "terres_brisees:design/coeur/niveau_56"
+    },
+    {
+      "level": 57,
+      "schematic": "terres_brisees:design/coeur/niveau_57"
+    },
+    {
+      "level": 58,
+      "schematic": "terres_brisees:design/coeur/niveau_58"
+    },
+    {
+      "level": 59,
+      "schematic": "terres_brisees:design/coeur/niveau_59"
+    },
+    {
+      "level": 60,
+      "schematic": "terres_brisees:design/coeur/niveau_60"
+    },
+    {
+      "level": 61,
+      "schematic": "terres_brisees:design/coeur/niveau_61"
+    },
+    {
+      "level": 62,
+      "schematic": "terres_brisees:design/coeur/niveau_62"
+    },
+    {
+      "level": 63,
+      "schematic": "terres_brisees:design/coeur/niveau_63"
+    },
+    {
+      "level": 64,
+      "schematic": "terres_brisees:design/coeur/niveau_64"
+    },
+    {
+      "level": 65,
+      "schematic": "terres_brisees:design/coeur/niveau_65"
+    },
+    {
+      "level": 66,
+      "schematic": "terres_brisees:design/coeur/niveau_66"
+    },
+    {
+      "level": 67,
+      "schematic": "terres_brisees:design/coeur/niveau_67"
+    },
+    {
+      "level": 68,
+      "schematic": "terres_brisees:design/coeur/niveau_68"
+    },
+    {
+      "level": 69,
+      "schematic": "terres_brisees:design/coeur/niveau_69"
+    },
+    {
+      "level": 70,
+      "schematic": "terres_brisees:design/coeur/niveau_70"
+    },
+    {
+      "level": 71,
+      "schematic": "terres_brisees:design/coeur/niveau_71"
+    },
+    {
+      "level": 72,
+      "schematic": "terres_brisees:design/coeur/niveau_72"
+    },
+    {
+      "level": 73,
+      "schematic": "terres_brisees:design/coeur/niveau_73"
+    },
+    {
+      "level": 74,
+      "schematic": "terres_brisees:design/coeur/niveau_74"
+    },
+    {
+      "level": 75,
+      "schematic": "terres_brisees:design/coeur/niveau_75"
+    },
+    {
+      "level": 76,
+      "schematic": "terres_brisees:design/coeur/niveau_76"
+    },
+    {
+      "level": 77,
+      "schematic": "terres_brisees:design/coeur/niveau_77"
+    },
+    {
+      "level": 78,
+      "schematic": "terres_brisees:design/coeur/niveau_78"
+    },
+    {
+      "level": 79,
+      "schematic": "terres_brisees:design/coeur/niveau_79"
+    },
+    {
+      "level": 80,
+      "schematic": "terres_brisees:design/coeur/niveau_80"
+    },
+    {
+      "level": 81,
+      "schematic": "terres_brisees:design/coeur/niveau_81"
+    },
+    {
+      "level": 82,
+      "schematic": "terres_brisees:design/coeur/niveau_82"
+    },
+    {
+      "level": 83,
+      "schematic": "terres_brisees:design/coeur/niveau_83"
+    },
+    {
+      "level": 84,
+      "schematic": "terres_brisees:design/coeur/niveau_84"
+    },
+    {
+      "level": 85,
+      "schematic": "terres_brisees:design/coeur/niveau_85"
+    },
+    {
+      "level": 86,
+      "schematic": "terres_brisees:design/coeur/niveau_86"
+    },
+    {
+      "level": 87,
+      "schematic": "terres_brisees:design/coeur/niveau_87"
+    },
+    {
+      "level": 88,
+      "schematic": "terres_brisees:design/coeur/niveau_88"
+    },
+    {
+      "level": 89,
+      "schematic": "terres_brisees:design/coeur/niveau_89"
+    },
+    {
+      "level": 90,
+      "schematic": "terres_brisees:design/coeur/niveau_90"
+    },
+    {
+      "level": 91,
+      "schematic": "terres_brisees:design/coeur/niveau_91"
+    },
+    {
+      "level": 92,
+      "schematic": "terres_brisees:design/coeur/niveau_92"
+    },
+    {
+      "level": 93,
+      "schematic": "terres_brisees:design/coeur/niveau_93"
+    },
+    {
+      "level": 94,
+      "schematic": "terres_brisees:design/coeur/niveau_94"
+    },
+    {
+      "level": 95,
+      "schematic": "terres_brisees:design/coeur/niveau_95"
+    },
+    {
+      "level": 96,
+      "schematic": "terres_brisees:design/coeur/niveau_96"
+    },
+    {
+      "level": 97,
+      "schematic": "terres_brisees:design/coeur/niveau_97"
+    },
+    {
+      "level": 98,
+      "schematic": "terres_brisees:design/coeur/niveau_98"
+    },
+    {
+      "level": 99,
+      "schematic": "terres_brisees:design/coeur/niveau_99"
+    },
+    {
+      "level": 100,
+      "schematic": "terres_brisees:design/coeur/niveau_100"
+    }
+  ]
+}

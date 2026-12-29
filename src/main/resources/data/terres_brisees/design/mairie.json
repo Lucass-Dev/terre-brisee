@@ -1,0 +1,424 @@
+{
+  "footprint": [200, 100, 100],
+  "sink": 1,
+  "monument": true,
+  "entrance": [99, 1, 73],
+  "stages": {
+    "1": "stage.terres_brisees.mairie.design.1",
+    "11": "stage.terres_brisees.mairie.design.2",
+    "21": "stage.terres_brisees.mairie.design.3",
+    "31": "stage.terres_brisees.mairie.design.4",
+    "41": "stage.terres_brisees.mairie.design.5",
+    "51": "stage.terres_brisees.mairie.design.6",
+    "61": "stage.terres_brisees.mairie.design.7",
+    "71": "stage.terres_brisees.mairie.design.8",
+    "81": "stage.terres_brisees.mairie.design.9",
+    "91": "stage.terres_brisees.mairie.design.10"
+  },
+  "joints": {
+    "80": "vitraux des pavillons",
+    "90": "veine de cristal du Cœur"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:design/mairie/niveau_1"
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:design/mairie/niveau_2"
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:design/mairie/niveau_3"
+    },
+    {
+      "level": 4,
+      "schematic": "terres_brisees:design/mairie/niveau_4"
+    },
+    {
+      "level": 5,
+      "schematic": "terres_brisees:design/mairie/niveau_5"
+    },
+    {
+      "level": 6,
+      "schematic": "terres_brisees:design/mairie/niveau_6"
+    },
+    {
+      "level": 7,
+      "schematic": "terres_brisees:design/mairie/niveau_7"
+    },
+    {
+      "level": 8,
+      "schematic": "terres_brisees:design/mairie/niveau_8"
+    },
+    {
+      "level": 9,
+      "schematic": "terres_brisees:design/mairie/niveau_9"
+    },
+    {
+      "level": 10,
+      "schematic": "terres_brisees:design/mairie/niveau_10"
+    },
+    {
+      "level": 11,
+      "schematic": "terres_brisees:design/mairie/niveau_11"
+    },
+    {
+      "level": 12,
+      "schematic": "terres_brisees:design/mairie/niveau_12"
+    },
+    {
+      "level": 13,
+      "schematic": "terres_brisees:design/mairie/niveau_13"
+    },
+    {
+      "level": 14,
+      "schematic": "terres_brisees:design/mairie/niveau_14"
+    },
+    {
+      "level": 15,
+      "schematic": "terres_brisees:design/mairie/niveau_15"
+    },
+    {
+      "level": 16,
+      "schematic": "terres_brisees:design/mairie/niveau_16"
+    },
+    {
+      "level": 17,
+      "schematic": "terres_brisees:design/mairie/niveau_17"
+    },
+    {
+      "level": 18,
+      "schematic": "terres_brisees:design/mairie/niveau_18"
+    },
+    {
+      "level": 19,
+      "schematic": "terres_brisees:design/mairie/niveau_19"
+    },
+    {
+      "level": 20,
+      "schematic": "terres_brisees:design/mairie/niveau_20"
+    },
+    {
+      "level": 21,
+      "schematic": "terres_brisees:design/mairie/niveau_21"
+    },
+    {
+      "level": 22,
+      "schematic": "terres_brisees:design/mairie/niveau_22"
+    },
+    {
+      "level": 23,
+      "schematic": "terres_brisees:design/mairie/niveau_23"
+    },
+    {
+      "level": 24,
+      "schematic": "terres_brisees:design/mairie/niveau_24"
+    },
+    {
+      "level": 25,
+      "schematic": "terres_brisees:design/mairie/niveau_25"
+    },
+    {
+      "level": 26,
+      "schematic": "terres_brisees:design/mairie/niveau_26"
+    },
+    {
+      "level": 27,
+      "schematic": "terres_brisees:design/mairie/niveau_27"
+    },
+    {
+      "level": 28,
+      "schematic": "terres_brisees:design/mairie/niveau_28"
+    },
+    {
+      "level": 29,
+      "schematic": "terres_brisees:design/mairie/niveau_29"
+    },
+    {
+      "level": 30,
+      "schematic": "terres_brisees:design/mairie/niveau_30"
+    },
+    {
+      "level": 31,
+      "schematic": "terres_brisees:design/mairie/niveau_31"
+    },
+    {
+      "level": 32,
+      "schematic": "terres_brisees:design/mairie/niveau_32"
+    },
+    {
+      "level": 33,
+      "schematic": "terres_brisees:design/mairie/niveau_33"
+    },
+    {
+      "level": 34,
+      "schematic": "terres_brisees:design/mairie/niveau_34"
+    },
+    {
+      "level": 35,
+      "schematic": "terres_brisees:design/mairie/niveau_35"
+    },
+    {
+      "level": 36,
+      "schematic": "terres_brisees:design/mairie/niveau_36"
+    },
+    {
+      "level": 37,
+      "schematic": "terres_brisees:design/mairie/niveau_37"
+    },
+    {
+      "level": 38,
+      "schematic": "terres_brisees:design/mairie/niveau_38"
+    },
+    {
+      "level": 39,
+      "schematic": "terres_brisees:design/mairie/niveau_39"
+    },
+    {
+      "level": 40,
+      "schematic": "terres_brisees:design/mairie/niveau_40"
+    },
+    {
+      "level": 41,
+      "schematic": "terres_brisees:design/mairie/niveau_41"
+    },
+    {
+      "level": 42,
+      "schematic": "terres_brisees:design/mairie/niveau_42"
+    },
+    {
+      "level": 43,
+      "schematic": "terres_brisees:design/mairie/niveau_43"
+    },
+    {
+      "level": 44,
+      "schematic": "terres_brisees:design/mairie/niveau_44"
+    },
+    {
+      "level": 45,
+      "schematic": "terres_brisees:design/mairie/niveau_45"
+    },
+    {
+      "level": 46,
+      "schematic": "terres_brisees:design/mairie/niveau_46"
+    },
+    {
+      "level": 47,
+      "schematic": "terres_brisees:design/mairie/niveau_47"
+    },
+    {
+      "level": 48,
+      "schematic": "terres_brisees:design/mairie/niveau_48"
+    },
+    {
+      "level": 49,
+      "schematic": "terres_brisees:design/mairie/niveau_49"
+    },
+    {
+      "level": 50,
+      "schematic": "terres_brisees:design/mairie/niveau_50"
+    },
+    {
+      "level": 51,
+      "schematic": "terres_brisees:design/mairie/niveau_51"
+    },
+    {
+      "level": 52,
+      "schematic": "terres_brisees:design/mairie/niveau_52"
+    },
+    {
+      "level": 53,
+      "schematic": "terres_brisees:design/mairie/niveau_53"
+    },
+    {
+      "level": 54,
+      "schematic": "terres_brisees:design/mairie/niveau_54"
+    },
+    {
+      "level": 55,
+      "schematic": "terres_brisees:design/mairie/niveau_55"
+    },
+    {
+      "level": 56,
+      "schematic": "terres_brisees:design/mairie/niveau_56"
+    },
+    {
+      "level": 57,
+      "schematic": "terres_brisees:design/mairie/niveau_57"
+    },
+    {
+      "level": 58,
+      "schematic": "terres_brisees:design/mairie/niveau_58"
+    },
+    {
+      "level": 59,
+      "schematic": "terres_brisees:design/mairie/niveau_59"
+    },
+    {
+      "level": 60,
+      "schematic": "terres_brisees:design/mairie/niveau_60"
+    },
+    {
+      "level": 61,
+      "schematic": "terres_brisees:design/mairie/niveau_61"
+    },
+    {
+      "level": 62,
+      "schematic": "terres_brisees:design/mairie/niveau_62"
+    },
+    {
+      "level": 63,
+      "schematic": "terres_brisees:design/mairie/niveau_63"
+    },
+    {
+      "level": 64,
+      "schematic": "terres_brisees:design/mairie/niveau_64"
+    },
+    {
+      "level": 65,
+      "schematic": "terres_brisees:design/mairie/niveau_65"
+    },
+    {
+      "level": 66,
+      "schematic": "terres_brisees:design/mairie/niveau_66"
+    },
+    {
+      "level": 67,
+      "schematic": "terres_brisees:design/mairie/niveau_67"
+    },
+    {
+      "level": 68,
+      "schematic": "terres_brisees:design/mairie/niveau_68"
+    },
+    {
+      "level": 69,
+      "schematic": "terres_brisees:design/mairie/niveau_69"
+    },
+    {
+      "level": 70,
+      "schematic": "terres_brisees:design/mairie/niveau_70"
+    },
+    {
+      "level": 71,
+      "schematic": "terres_brisees:design/mairie/niveau_71"
+    },
+    {
+      "level": 72,
+      "schematic": "terres_brisees:design/mairie/niveau_72"
+    },
+    {
+      "level": 73,
+      "schematic": "terres_brisees:design/mairie/niveau_73"
+    },
+    {
+      "level": 74,
+      "schematic": "terres_brisees:design/mairie/niveau_74"
+    },
+    {
+      "level": 75,
+      "schematic": "terres_brisees:design/mairie/niveau_75"
+    },
+    {
+      "level": 76,
+      "schematic": "terres_brisees:design/mairie/niveau_76"
+    },
+    {
+      "level": 77,
+      "schematic": "terres_brisees:design/mairie/niveau_77"
+    },
+    {
+      "level": 78,
+      "schematic": "terres_brisees:design/mairie/niveau_78"
+    },
+    {
+      "level": 79,
+      "schematic": "terres_brisees:design/mairie/niveau_79"
+    },
+    {
+      "level": 80,
+      "schematic": "terres_brisees:design/mairie/niveau_80"
+    },
+    {
+      "level": 81,
+      "schematic": "terres_brisees:design/mairie/niveau_81"
+    },
+    {
+      "level": 82,
+      "schematic": "terres_brisees:design/mairie/niveau_82"
+    },
+    {
+      "level": 83,
+      "schematic": "terres_brisees:design/mairie/niveau_83"
+    },
+    {
+      "level": 84,
+      "schematic": "terres_brisees:design/mairie/niveau_84"
+    },
+    {
+      "level": 85,
+      "schematic": "terres_brisees:design/mairie/niveau_85"
+    },
+    {
+      "level": 86,
+      "schematic": "terres_brisees:design/mairie/niveau_86"
+    },
+    {
+      "level": 87,
+      "schematic": "terres_brisees:design/mairie/niveau_87"
+    },
+    {
+      "level": 88,
+      "schematic": "terres_brisees:design/mairie/niveau_88"
+    },
+    {
+      "level": 89,
+      "schematic": "terres_brisees:design/mairie/niveau_89"
+    },
+    {
+      "level": 90,
+      "schematic": "terres_brisees:design/mairie/niveau_90"
+    },
+    {
+      "level": 91,
+      "schematic": "terres_brisees:design/mairie/niveau_91"
+    },
+    {
+      "level": 92,
+      "schematic": "terres_brisees:design/mairie/niveau_92"
+    },
+    {
+      "level": 93,
+      "schematic": "terres_brisees:design/mairie/niveau_93"
+    },
+    {
+      "level": 94,
+      "schematic": "terres_brisees:design/mairie/niveau_94"
+    },
+    {
+      "level": 95,
+      "schematic": "terres_brisees:design/mairie/niveau_95"
+    },
+    {
+      "level": 96,
+      "schematic": "terres_brisees:design/mairie/niveau_96"
+    },
+    {
+      "level": 97,
+      "schematic": "terres_brisees:design/mairie/niveau_97"
+    },
+    {
+      "level": 98,
+      "schematic": "terres_brisees:design/mairie/niveau_98"
+    },
+    {
+      "level": 99,
+      "schematic": "terres_brisees:design/mairie/niveau_99"
+    },
+    {
+      "level": 100,
+      "schematic": "terres_brisees:design/mairie/niveau_100"
+    }
+  ]
+}

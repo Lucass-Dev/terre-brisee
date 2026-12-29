@@ -1210,7 +1210,7 @@ public final class ExpansionManager {
             return;
         }
         ServerLevel level = server().getLevel(v.dimension);
-        BlockPos c = v.bounds.getCenter();
+        BlockPos c = v.monument() ? v.entrance(0) : v.bounds.getCenter();
         if (level == null || !level.isLoaded(c)) {
             return;
         }
@@ -1607,7 +1607,7 @@ public final class ExpansionManager {
             }
             o.add("dungeons", marks(dungeons, dim));
             Site v = village();
-            o.add("village", marks(v == null ? List.of() : List.of(new ExpansionState.Mark(v.dimension.identifier(), "village", v.bounds.getCenter())), dim));
+            o.add("village", marks(v == null ? List.of() : List.of(new ExpansionState.Mark(v.dimension.identifier(), "village", v.monument() ? v.entrance(0) : v.bounds.getCenter())), dim));
         }
         return o;
     }

@@ -403,12 +403,17 @@ public class BookScreen extends BaseScreen {
         }
         cy = drawRequirements(g, next, dx, cy, dw);
         cy = drawTreasures(g, next, dx, cy, dw);
-        boolean renew = def.designed() && site.legacy();
+        boolean renew = def.renews() && site.legacy();
         if (renew) {
             cy = Theme.paragraph(g, font, t("design_renewal"), dx, cy, dw, Theme.GOOD) + 2;
         }
-        Schematic from = renew ? null : ClientState.schematic(def, lv), to = ClientState.schematic(def, next);
-        drawPlan(g, t("upgrade_materials"), (!renew && from == null) || to == null ? List.of() : plan(from, to),
+        // A legacy monument keeps its former plan; a monument's levels only carry what they add.
+        BuildingDefinition plan = site.legacy() && !renew ? def.plan(false) : def;
+        BuildingDefinition.Level target = plan.level(next.level());
+        boolean whole = renew || plan.monument() != null;
+        Schematic from = whole ? null : ClientState.schematic(plan, plan.level(lv.level()));
+        Schematic to = target == null ? null : ClientState.schematic(plan, target);
+        drawPlan(g, t("upgrade_materials"), (!whole && from == null) || to == null ? List.of() : plan(from, to),
                 next, dx, cy, dw, actionY);
         boolean ok = unlocked && next.requires().stream().allMatch(ClientState::met);
         button(g, dx + bw + 4, actionY, dw - bw - 4, 18, t("upgrade_to", next.level()), ok, () -> minecraft.setScreen(
@@ -822,6 +827,9 @@ public class BookScreen extends BaseScreen {
             return;
         }
         BuildingDefinition def = tracks.stream().filter(d -> d.id().equals(track)).findFirst().orElse(tracks.getFirst());
+        if (def.monument() != null) {
+            def = ClientState.plan(def.id());
+        }
         if (!def.id().equals(track)) {
             selectTrack(def, pr);
         }

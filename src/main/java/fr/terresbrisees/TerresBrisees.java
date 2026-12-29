@@ -117,6 +117,7 @@ public final class TerresBrisees {
         bus.addListener(ModCommands::register);
         fr.terresbrisees.command.SpawnCommands.register(bus);
         BuildingManager.register(bus);
+        fr.terresbrisees.building.Monuments.register(bus);
         Protection.register(bus);
         fr.terresbrisees.progression.ProgressionManager.register(bus);
         DungeonManager.register(bus);

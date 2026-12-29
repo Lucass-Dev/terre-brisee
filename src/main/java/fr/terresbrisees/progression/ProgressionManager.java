@@ -478,7 +478,7 @@ public final class ProgressionManager {
             var fp = site.definition.footprint();
             BlockPos front = site.origin.offset(Schematic.rotate(new BlockPos(fp.getX() / 2, site.definition.sink(), fp.getZ() - 1), fp, site.rotation));
             BlockPos inner = site.origin.offset(Schematic.rotate(new BlockPos(fp.getX() / 2, site.definition.sink(), fp.getZ() - 2), fp, site.rotation));
-            BlockPos out = front.offset(front.subtract(inner).multiply(2));
+            BlockPos out = site.monument() ? site.entrance(0) : front.offset(front.subtract(inner).multiply(2));
             level.getChunkAt(out);
             BlockPos spot = landing(level, out);
             player.teleportTo(level, spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, java.util.Set.of(), player.getYRot(), player.getXRot(), true);

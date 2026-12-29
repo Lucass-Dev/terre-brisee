@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "terres_brisees:pierre_abime",
+    "B": "minecraft:cobbled_deepslate"
+  },
+  "pattern": [
+    "BBB",
+    "BCB",
+    "BBB"
+  ],
+  "result": {
+    "id": "terres_brisees:brique_abime",
+    "count": 8
+  }
+}

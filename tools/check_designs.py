@@ -38,6 +38,9 @@ def plans(building):
 
 
 def check(building, catalog):
+    if schematic_io.rd(f'design/{building}').get('monument'):
+        import monuments
+        return monuments.check(building, catalog)
     doc, levels = plans(building)
     errors, rows = [], []
     expected = all_levels(catalog[building])

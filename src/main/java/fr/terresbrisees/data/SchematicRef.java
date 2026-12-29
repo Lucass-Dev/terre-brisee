@@ -14,12 +14,34 @@ public final class SchematicRef {
         }
     };
 
+    /** The few large schematics kept apart, so that they neither fill nor empty the main cache. */
+    private static final int LARGE_CACHE_SIZE = 6;
+    private static final Map<SchematicRef, Schematic> LARGE = new LinkedHashMap<>(8, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<SchematicRef, Schematic> eldest) {
+            return size() > LARGE_CACHE_SIZE;
+        }
+    };
+
     private final Supplier<Schematic> loader;
     private Schematic fixed;
+    /** What this level adds to the one before, when clients are only sent that. */
+    private Schematic additions;
 
     private SchematicRef(Supplier<Schematic> loader, Schematic fixed) {
         this.loader = loader;
         this.fixed = fixed;
+    }
+
+    public static SchematicRef large(Supplier<Schematic> loader, Schematic additions) {
+        SchematicRef ref = new SchematicRef(loader, null);
+        ref.additions = additions;
+        return ref;
+    }
+
+    /** The blocks a client needs for this level. */
+    public Schematic forClient() {
+        return additions != null ? additions : get();
     }
 
     public static SchematicRef lazy(Supplier<Schematic> loader) {
@@ -49,11 +71,12 @@ public final class SchematicRef {
         if (fixed != null || loader == null) {
             return fixed;
         }
-        synchronized (CACHE) {
-            Schematic s = CACHE.get(this);
+        Map<SchematicRef, Schematic> cache = additions != null ? LARGE : CACHE;
+        synchronized (cache) {
+            Schematic s = cache.get(this);
             if (s == null) {
                 s = loader.get();
-                CACHE.put(this, s);
+                cache.put(this, s);
             }
             return s;
         }
@@ -62,6 +85,9 @@ public final class SchematicRef {
     public static void clearCache() {
         synchronized (CACHE) {
             CACHE.clear();
+        }
+        synchronized (LARGE) {
+            LARGE.clear();
         }
     }
 

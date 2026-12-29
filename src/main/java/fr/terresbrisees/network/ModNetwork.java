@@ -14,7 +14,7 @@ public final class ModNetwork {
     private ModNetwork() {}
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar r = event.registrar("10");
+        PayloadRegistrar r = event.registrar("11");
         r.playToClient(Payloads.ExpansionView.TYPE, Payloads.ExpansionView.CODEC);
         toServer(r, Payloads.ExpansionAction.TYPE, Payloads.ExpansionAction.CODEC, fr.terresbrisees.expansion.ExpansionManager::handle);
         r.playToClient(Payloads.WorkshopContent.TYPE, Payloads.WorkshopContent.CODEC);

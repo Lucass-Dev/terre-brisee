@@ -89,7 +89,8 @@ public final class Placement {
         BuildingDefinition def = definition();
         Payloads.SiteView s = ClientState.SITES.get(building);
         BuildingDefinition.Level lv = moving && s != null ? def.level(s.level()) : null;
-        return lv == null ? def.first() : lv;
+        // Only the first level of a monument is known whole to clients.
+        return lv == null || def.monument() != null ? def.first() : lv;
     }
 
     public static int movePrice() {
@@ -118,6 +119,23 @@ public final class Placement {
         cancel();
     }
 
+    private static Schematic anchorOf;
+    private static BlockPos anchor = BlockPos.ZERO;
+
+    private static BlockPos anchor(BuildingDefinition def) {
+        Schematic first = ClientState.schematic(def, def.first());
+        BlockPos door = def.monument().entrance();
+        if (first == null || first.blocks().isEmpty()) {
+            return Schematic.rotate(door, def.footprint(), rotation);
+        }
+        if (anchorOf != first) {
+            int front = first.blocks().stream().mapToInt(e -> e.pos().getZ()).max().orElse(door.getZ());
+            anchor = new BlockPos(door.getX(), 0, front);
+            anchorOf = first;
+        }
+        return Schematic.rotate(anchor, def.footprint(), rotation);
+    }
+
     public static void update() {
         Minecraft mc = Minecraft.getInstance();
         BuildingDefinition def = definition();
@@ -143,6 +161,12 @@ public final class Placement {
             case EAST -> ox = 0;
             case WEST -> ox = -(size.getX() - 1);
             default -> {}
+        }
+        if (def.monument() != null) {
+            // A monument is held by the front of its first blocks, which lie deep inside its reserved land.
+            BlockPos door = anchor(def);
+            ox = -door.getX();
+            oz = -door.getZ();
         }
         origin = target.offset(ox, heightOffset - def.sink(), oz);
     }

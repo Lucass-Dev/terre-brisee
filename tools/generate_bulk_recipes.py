@@ -35,6 +35,15 @@ RECIPES = {
     'ochre_froglight': ('ochre_froglight', 'glass'),
     'pearlescent_froglight': ('pearlescent_froglight', 'glass'),
     'verdant_froglight': ('verdant_froglight', 'glass'),
+    'blue_terracotta': ('blue_terracotta', 'cobblestone'),
+    'terres_brisees:brique_givre': ('terres_brisees:pierre_givre', 'stone'),
+    'terres_brisees:pierre_givre': ('terres_brisees:pierre_givre', 'diorite'),
+    'terres_brisees:brique_azur': ('terres_brisees:pierre_azur', 'stone'),
+    'terres_brisees:brique_arcanique': ('terres_brisees:pierre_arcanique', 'stone'),
+    'terres_brisees:brique_turquoise': ('terres_brisees:vase_turquoise', 'stone'),
+    'terres_brisees:brique_vide': ('terres_brisees:pierre_vide', 'stone'),
+    'terres_brisees:brique_echo': ('terres_brisees:pierre_echo', 'stone'),
+    'terres_brisees:brique_abime': ('terres_brisees:pierre_abime', 'cobbled_deepslate'),
 }
 
 
@@ -42,7 +51,7 @@ def main():
     for old in (D / 'recipe').glob('chantier_*.json'):
         old.unlink()
     for out, (core, base) in RECIPES.items():
-        wr(f'recipe/chantier_{out}', {
+        wr(f"recipe/chantier_{out.split(':')[-1]}", {
             'type': 'minecraft:crafting_shaped', 'category': 'building',
             'key': {'C': mc(core), 'B': mc(base)},
             'pattern': ['BBB', 'BCB', 'BBB'],

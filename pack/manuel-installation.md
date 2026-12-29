@@ -1,19 +1,19 @@
-# Terres brisées 1.13.0 : manuel d’installation
+# Terres brisées 1.14.0 : manuel d’installation
 
 Terres brisées est un modpack pour **Minecraft Java 26.1.2** avec **NeoForge 26.1.2.130**.
 
 | Fichier | Pour qui |
 | --- | --- |
-| `terres-brisees-serveur-1.13.0.zip` | La personne qui héberge le serveur |
-| `terres-brisees-1.13.0.mrpack` | Chaque joueur, y compris l’hôte s’il joue |
+| `terres-brisees-serveur-1.14.0.zip` | La personne qui héberge le serveur |
+| `terres-brisees-1.14.0.mrpack` | Chaque joueur, y compris l’hôte s’il joue |
 
 Les mods d’autres auteurs ne sont pas inclus dans ces fichiers. L’installation les télécharge automatiquement depuis Modrinth, une connexion Internet est donc nécessaire.
 
-## Nouveautés de la version 1.13.0
+## Nouveautés de la version 1.14.0
 
-Le jeu gagne 98 succès, dont un par métier et par classe au rang maximum et un succès final quand tout est au maximum. Plusieurs succès existants sont corrigés. Chaque apparence de familier s’achète désormais, ou se gagne par une quête ou un succès. Le détail est dans [nouveautes-1.13.0.md](../nouveautes-1.13.0.md).
+La mairie et le Cœur du monde reçoivent de grands plans détaillés, toujours construits bloc par bloc sur cent niveaux. Un ascenseur de cristal mène à l’anneau du Cœur, puis à sa salle de commande. Le détail est dans [nouveautes-1.14.0.md](../nouveautes-1.14.0.md).
 
-Les mondes créés de 1.0.0 à 1.12.0 restent jouables. Les succès déjà obtenus et les apparences déjà débloquées sont conservés. Suivez la section « Mettre à jour » côté serveur, puis faites importer le nouveau `.mrpack` à chaque joueur.
+Les mondes créés de 1.0.0 à 1.13.0 restent jouables. Une mairie ou un Cœur déjà commencé garde son niveau et poursuit avec son ancien plan. Suivez la section « Mettre à jour » côté serveur, puis faites importer le nouveau `.mrpack` à chaque joueur.
 
 ## Commandes de test des bâtiments
 
@@ -87,14 +87,14 @@ Pour vérifier, ouvrez un terminal et tapez `java -version`. La réponse doit co
 
 ### 2. Extraire le paquet
 
-Créez un dossier réservé au serveur, par exemple `C:\Minecraft` sous Windows ou `~/minecraft` sous Linux, et extrayez-y `terres-brisees-serveur-1.13.0.zip`. Vous obtenez un dossier `terres-brisees-serveur`.
+Créez un dossier réservé au serveur, par exemple `C:\Minecraft` sous Windows ou `~/minecraft` sous Linux, et extrayez-y `terres-brisees-serveur-1.14.0.zip`. Vous obtenez un dossier `terres-brisees-serveur`.
 
 Sous Linux :
 
 ```sh
 mkdir -p ~/minecraft
 cd ~/minecraft
-unzip ~/Téléchargements/terres-brisees-serveur-1.13.0.zip
+unzip ~/Téléchargements/terres-brisees-serveur-1.14.0.zip
 cd terres-brisees-serveur
 ```
 
@@ -219,7 +219,7 @@ En jeu, faites précéder ces commandes d’une barre oblique `/`.
 
 - Un compte **Minecraft Java Edition**.
 - Un ordinateur avec au moins **8 Go de mémoire vive**.
-- Le fichier `terres-brisees-1.13.0.mrpack` envoyé par l’hôte du serveur.
+- Le fichier `terres-brisees-1.14.0.mrpack` envoyé par l’hôte du serveur.
 - L’adresse du serveur, donnée par l’hôte.
 
 Choisissez l’un des deux lanceurs ci-dessous. Ils installent eux-mêmes Minecraft, NeoForge, Java et les mods.
@@ -230,7 +230,7 @@ Choisissez l’un des deux lanceurs ci-dessous. Ils installent eux-mêmes Minecr
 2. Au premier lancement, connectez votre compte Microsoft.
 3. Cliquez sur **Ajouter une instance** (**Add Instance**).
 4. Choisissez **Importer** (**Import**) dans la colonne de gauche.
-5. Sélectionnez le fichier `terres-brisees-1.13.0.mrpack`, puis validez avec **OK**.
+5. Sélectionnez le fichier `terres-brisees-1.14.0.mrpack`, puis validez avec **OK**.
 6. Attendez la fin du téléchargement des mods.
 7. Sélectionnez l’instance **Terres brisées**, cliquez sur **Modifier** (**Edit**), ouvrez **Paramètres** (**Settings**), puis l’onglet **Java**. Cochez **Mémoire** et réglez l’allocation maximale sur **4096 Mio** ou plus.
 8. Cliquez sur **Lancer** (**Launch**).
@@ -240,7 +240,7 @@ Choisissez l’un des deux lanceurs ci-dessous. Ils installent eux-mêmes Minecr
 1. Téléchargez et installez la [Modrinth App](https://modrinth.com/app).
 2. Connectez votre compte Microsoft.
 3. Cliquez sur le bouton **+** pour créer une instance.
-4. Choisissez l’import depuis un fichier (**From file**) et sélectionnez `terres-brisees-1.13.0.mrpack`.
+4. Choisissez l’import depuis un fichier (**From file**) et sélectionnez `terres-brisees-1.14.0.mrpack`.
 5. Attendez la fin du téléchargement des mods.
 6. Dans les paramètres de l’instance, réglez la mémoire allouée sur **4 Go** ou plus.
 7. Cliquez sur **Jouer** (**Play**).
@@ -285,7 +285,7 @@ Importez le nouveau fichier `.mrpack` de la même façon, puis supprimez l’anc
 
 | Mod | Rôle | Serveur | Joueur |
 | --- | --- | --- | --- |
-| Terres brisées 1.13.0 | Le jeu | oui | oui |
+| Terres brisées 1.14.0 | Le jeu | oui | oui |
 | GeckoLib 5.5.3 | Animations des boss | oui | oui |
 | Lithostitched 1.8.1 | Biomes des éclats | oui | oui |
 | JEI 29.54.0.123 et MezzConfig 0.7.6 | Consultation des recettes | oui | oui |

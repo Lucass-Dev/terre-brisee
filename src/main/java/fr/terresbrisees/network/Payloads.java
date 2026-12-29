@@ -163,6 +163,10 @@ public final class Payloads {
             if (d.design().legacy() != null) {
                 writeBuilding(b, d.design().legacy());
             }
+            b.writeBoolean(d.monument() != null);
+            if (d.monument() != null) {
+                b.writeBlockPos(d.monument().entrance());
+            }
         }
     }
 
@@ -180,7 +184,9 @@ public final class Payloads {
         if (b.readBoolean()) {
             int sink = b.readVarInt();
             BlockPos station = b.readBoolean() ? b.readBlockPos() : null;
-            design = new BuildingDefinition.Design(sink, station, b.readBoolean() ? readBuilding(b) : null);
+            BuildingDefinition legacy = b.readBoolean() ? readBuilding(b) : null;
+            BuildingDefinition.Monument monument = b.readBoolean() ? new BuildingDefinition.Monument(b.readBlockPos(), List.of()) : null;
+            design = new BuildingDefinition.Design(sink, station, legacy, monument);
         }
         return new BuildingDefinition(id, name, desc, fp, order, max, stages, levels, design);
     }

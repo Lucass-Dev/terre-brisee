@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "terres_brisees:pierre_azur",
+    "B": "minecraft:stone"
+  },
+  "pattern": [
+    "BBB",
+    "BCB",
+    "BBB"
+  ],
+  "result": {
+    "id": "terres_brisees:brique_azur",
+    "count": 8
+  }
+}

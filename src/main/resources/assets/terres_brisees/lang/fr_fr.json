@@ -3816,5 +3816,22 @@
   "workshop.terres_brisees.musee.secours_noyau": "Reconstituer un noyau lourd",
   "workshop.terres_brisees.musee.secours_noyau.desc": "Le conservateur retrouve cette pièce rare pour compléter les ailes du musée.",
   "workshop.terres_brisees.musee.secours_oeuf": "Reconstituer l’œuf de dragon",
-  "workshop.terres_brisees.musee.secours_oeuf.desc": "Le conservateur retrouve cette pièce rare pour compléter les ailes du musée."
+  "workshop.terres_brisees.musee.secours_oeuf.desc": "Le conservateur retrouve cette pièce rare pour compléter les ailes du musée.",
+  "stage.terres_brisees.mairie.design.1": "Maison commune",
+  "stage.terres_brisees.mairie.design.2": "Hôtel de ville",
+  "stage.terres_brisees.mairie.design.3": "Ailes du conseil",
+  "stage.terres_brisees.mairie.design.4": "Tour de l'horloge",
+  "stage.terres_brisees.mairie.design.5": "Galerie des terres",
+  "stage.terres_brisees.mairie.design.6": "Rempart du village",
+  "stage.terres_brisees.mairie.design.7": "Lanternes de cuivre",
+  "stage.terres_brisees.mairie.design.8": "Salle haute",
+  "stage.terres_brisees.mairie.design.9": "Cicatrice refermée",
+  "stage.terres_brisees.mairie.design.10": "Capitale des Terres brisées",
+  "message.terres_brisees.lift_anneau": "L’ascenseur de cristal vous porte sur l’anneau.",
+  "message.terres_brisees.lift_sol": "L’ascenseur de cristal vous ramène au sol.",
+  "message.terres_brisees.lift_salle": "L’ascenseur de cristal vous porte dans la salle de commande.",
+  "message.terres_brisees.lift_blocked": "L’arrivée de l’ascenseur de cristal est obstruée.",
+  "message.terres_brisees.lift_open": "%s : un ascenseur de cristal s’éveille. Faites un clic droit sur le cristal posé sur son socle en %s.",
+  "message.terres_brisees.too_high": "%s monterait au-dessus de la limite du monde. Choisissez un terrain à la hauteur %s ou plus bas.",
+  "hud.terres_brisees.placing_monument": "Placement : %s · Terrain réservé : %s × %s"
 }

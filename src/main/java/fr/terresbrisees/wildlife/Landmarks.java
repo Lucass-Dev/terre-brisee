@@ -73,6 +73,11 @@ public final class Landmarks {
             return;
         }
         BlockPos o = new BlockPos(x, y, z);
+        for (var site : BuildingManager.state().sites.values()) {
+            if (site.monument() && site.dimension == level.dimension() && site.bounds.inflatedBy(4).isInside(o)) {
+                return;
+            }
+        }
         Block stone = Blocks.STONE_BRICKS;
         Block light = Blocks.LANTERN;
         for (int dx = -2; dx <= 2; dx++) {

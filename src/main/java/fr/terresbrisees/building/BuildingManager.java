@@ -127,11 +127,18 @@ public final class BuildingManager {
     }
 
     private static void recount(Site site, boolean loadChunks) {
+        recount(site, loadChunks, false);
+    }
+
+    private static void recount(Site site, boolean loadChunks, boolean workOnly) {
         ServerLevel level = server.getLevel(site.dimension);
         if (level == null) {
             return;
         }
         for (int i = 0; i < site.positions.length; i++) {
+            if (workOnly && site.kept[i] && site.done[i]) {
+                continue;
+            }
             BlockPos pos = site.positions[i];
             if (loadChunks || level.isLoaded(pos)) {
                 track(site, i, level.getBlockState(pos));
@@ -226,7 +233,8 @@ public final class BuildingManager {
         if (ticks % 100 == 0) {
             for (Site site : state.sites.values()) {
                 if (site.bound() && !site.completed) {
-                    recount(site, false);
+                    // Blocks carried over in a monument are protected and tracked; they are only rechecked now and then.
+                    recount(site, false, site.monument() && ticks % 1200 != 0);
                 }
             }
         }
@@ -337,7 +345,7 @@ public final class BuildingManager {
         def = def == null ? null : def.plan(!legacy);
         BuildingDefinition.Level lv = def == null ? null : def.level(level);
         if (lv != null) {
-            PacketDistributor.sendToPlayer(player, new Payloads.SchematicData(id, level, lv.schematic(), legacy));
+            PacketDistributor.sendToPlayer(player, new Payloads.SchematicData(id, level, lv.ref().forClient(), legacy));
         }
     }
 
@@ -356,7 +364,12 @@ public final class BuildingManager {
     private static boolean checkLocation(ServerPlayer player, BuildingDefinition def, BlockPos origin, Rotation rotation, Site self) {
         BoundingBox box = Site.boundsOf(origin, def.footprint(), rotation);
         int reach = MAX_PLACE_DISTANCE + (def.designed() ? Math.max(box.getXSpan(), box.getZSpan()) / 2 : 0);
-        if (box.getCenter().distSqr(player.blockPosition()) > reach * reach) {
+        BlockPos from = player.blockPosition();
+        // A monument is measured from its nearest edge at ground level: its center can be far and high.
+        double away = def.monument() != null
+                ? new BlockPos(Math.clamp(from.getX(), box.minX(), box.maxX()), box.minY(), Math.clamp(from.getZ(), box.minZ(), box.maxZ())).distSqr(from)
+                : box.getCenter().distSqr(from);
+        if (away > reach * reach) {
             error(player, "too_far");
             return false;
         }
@@ -375,6 +388,9 @@ public final class BuildingManager {
         if (box.minY() < level.getMinY() || box.maxY() > level.getMaxY()
                 || !level.getWorldBorder().isWithinBounds(origin)
                 || !level.getWorldBorder().isWithinBounds(new BlockPos(box.maxX(), box.maxY(), box.maxZ()))) {
+            if (def.monument() != null && box.maxY() > level.getMaxY()) {
+                return msg("too_high", Component.translatable(def.name()), level.getMaxY() - def.footprint().getY() + 1 + def.sink());
+            }
             return msg("out_of_world");
         }
         for (Site other : state.sites.values()) {
@@ -486,7 +502,7 @@ public final class BuildingManager {
         }
         BuildingDefinition current = ContentLoader.get().buildings().getOrDefault(site.building, site.definition);
         BlockPos moved = null;
-        if (!site.definition.designed() && current.designed()) {
+        if (!site.definition.designed() && current.renews()) {
             moved = DesignWork.findOrigin(level, site, current);
             if (moved == null) {
                 error(player, "no_room_for_design", name(site.building));
@@ -607,6 +623,14 @@ public final class BuildingManager {
         syncStorage();
         TerresBrisees.LOGGER.info("Bâtiment validé par {} : {}", player.getScoreboardName(), describe(site));
         broadcast(msg("validated", player.getScoreboardName(), name(site.building), site.level).withStyle(ChatFormatting.GREEN));
+        if (site.monument()) {
+            for (BuildingDefinition.Lift lift : site.definition.monument().lifts()) {
+                if (lift.level() == site.level) {
+                    broadcast(msg("lift_open", name(site.building), site.world(lift.from()).toShortString()).withStyle(ChatFormatting.LIGHT_PURPLE));
+                    break;
+                }
+            }
+        }
         ProgressionManager.refresh();
         fr.terresbrisees.completion.CompletionManager.refresh();
         if (!salvage.isEmpty()) {
@@ -1092,8 +1116,16 @@ public final class BuildingManager {
         }
         BoundingBox from = site.bounds;
         BoundingBox to = Site.boundsOf(origin, def.footprint(), rotation);
-        for (BlockPos p : BlockPos.betweenClosed(to.minX(), to.minY() + def.sink(), to.minZ(), to.maxX(), to.maxY(), to.maxZ())) {
-            if (from.isInside(p)) {
+        BoundingBox target = to;
+        BoundingBox source = from;
+        if (site.monument()) {
+            // Only the part of a monument built so far travels; the rest of its footprint is untouched land.
+            source = site.area();
+            target = occupied(def, site.level, rotation).moved(origin.getX(), origin.getY(), origin.getZ());
+        }
+        for (BlockPos p : BlockPos.betweenClosed(target.minX(), Math.max(target.minY(), to.minY() + def.sink()), target.minZ(),
+                target.maxX(), Math.max(target.maxY(), to.minY() + def.sink()), target.maxZ())) {
+            if (source.isInside(p)) {
                 continue;
             }
             BlockState s = level.getBlockState(p);
@@ -1129,6 +1161,9 @@ public final class BuildingManager {
                 for (int z = 0; z < fp.getZ(); z++) {
                     BlockPos local = new BlockPos(x, y, z);
                     BlockPos world = site.origin.offset(Schematic.rotate(local, fp, site.rotation));
+                    if (!source.isInside(world)) {
+                        continue;
+                    }
                     BlockState s = level.getBlockState(world);
                     if (y < def.sink() && site.index.get(world.asLong()) < 0) {
                         continue;
@@ -1139,7 +1174,7 @@ public final class BuildingManager {
                 }
             }
         }
-        List<Entity> entities = level.getEntities((Entity) null, AABB.of(from), e -> !e.isPassenger());
+        List<Entity> entities = level.getEntities((Entity) null, AABB.of(source), e -> !e.isPassenger());
         BlockPos oldOrigin = site.origin;
         Rotation oldRotation = site.rotation;
 
@@ -1149,7 +1184,8 @@ public final class BuildingManager {
                 BlockWrites.write(level, oldOrigin.offset(Schematic.rotate(c.local(), fp, oldRotation)),
                         (c.local().getY() < def.sink() ? Blocks.GRASS_BLOCK : Blocks.AIR).defaultBlockState(), null);
             }
-            for (BlockPos p : BlockPos.betweenClosed(to.minX(), to.minY() + def.sink(), to.minZ(), to.maxX(), to.maxY(), to.maxZ())) {
+            for (BlockPos p : BlockPos.betweenClosed(target.minX(), Math.max(target.minY(), to.minY() + def.sink()), target.minZ(),
+                    target.maxX(), Math.max(target.maxY(), to.minY() + def.sink()), target.maxZ())) {
                 if (!level.getBlockState(p).isAir()) {
                     BlockWrites.write(level, p.immutable(), Blocks.AIR.defaultBlockState(), null);
                 }

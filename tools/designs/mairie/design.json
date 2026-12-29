@@ -1,0 +1,20 @@
+{
+  "monument": true,
+  "entree": [99, 1, 73],
+  "etapes": [
+    "Maison commune",
+    "Hôtel de ville",
+    "Ailes du conseil",
+    "Tour de l'horloge",
+    "Galerie des terres",
+    "Rempart du village",
+    "Lanternes de cuivre",
+    "Salle haute",
+    "Cicatrice refermée",
+    "Capitale des Terres brisées"
+  ],
+  "raccords": {
+    "80": "vitraux des pavillons",
+    "90": "veine de cristal du Cœur"
+  }
+}

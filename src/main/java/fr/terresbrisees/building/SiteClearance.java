@@ -58,7 +58,12 @@ public final class SiteClearance {
         if (site.volume == null) {
             int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, z0 = Integer.MAX_VALUE;
             int x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE, z1 = Integer.MIN_VALUE;
-            List<BlockPos> all = new ArrayList<>(List.of(site.positions));
+            List<BlockPos> all = new ArrayList<>();
+            for (int i = 0; i < site.positions.length; i++) {
+                if (!site.monument() || !site.kept[i]) {
+                    all.add(site.positions[i]);
+                }
+            }
             for (long key : site.removals.keySet()) {
                 all.add(BlockPos.of(key));
             }
@@ -82,7 +87,8 @@ public final class SiteClearance {
             return null;
         }
         for (Site site : state.sites.values()) {
-            if (working(site) && site.dimension == level.dimension() && AABB.of(volume(site)).intersects(box)) {
+            if (working(site) && site.dimension == level.dimension() && AABB.of(volume(site)).intersects(box)
+                    && (!site.monument() || pending(site, box.inflate(1, 0, 1)))) {
                 return site;
             }
         }
@@ -97,13 +103,18 @@ public final class SiteClearance {
             return spot;
         }
         Vec3 from = Vec3.atBottomCenterOf(spot);
+        if (site.monument()) {
+            Vec3 near = aside(level, site, spot, self, body.move(-from.x, -from.y, -from.z), new AABB(spot).inflate(-0.4));
+            return near == null ? spot : BlockPos.containing(near.x, near.y + 0.01, near.z);
+        }
         Vec3 out = outside(level, volume(site), from, body.move(-from.x, -from.y, -from.z), self, false);
         return out == null ? spot : BlockPos.containing(out.x, out.y + 0.01, out.z);
     }
 
     /** Whether a character stands inside the blocks of this building rather than near its post. */
     public static boolean intruding(Site site, Entity e) {
-        return site.bound() && AABB.of(volume(site)).intersects(e.getBoundingBox());
+        return site.bound() && AABB.of(volume(site)).intersects(e.getBoundingBox())
+                && (!site.monument() || pending(site, e.getBoundingBox()));
     }
 
     /** Periodic sweep of a site that still needs work. */
@@ -129,7 +140,17 @@ public final class SiteClearance {
             if (periodic && retry != null && now < retry) {
                 continue;
             }
-            Vec3 out = outside(level, box, root.position(), shape(root), root);
+            Vec3 out;
+            if (site.monument()) {
+                // The work of one level may span a whole monument: only those in its way step aside.
+                AABB shape = shape(root);
+                if (!pending(site, shape.move(root.position()).inflate(1, 0, 1))) {
+                    continue;
+                }
+                out = aside(level, site, root, shape, root.getBoundingBox().deflate(0.25));
+            } else {
+                out = outside(level, box, root.position(), shape(root), root);
+            }
             if (out == null) {
                 RETRY.put(root.getUUID(), now + 200);
                 continue;
@@ -149,7 +170,8 @@ public final class SiteClearance {
             if (level.noBlockCollision(root, shape(root).move(root.position()).deflate(0.05))) {
                 continue;
             }
-            Vec3 out = outside(level, box, root.position(), shape(root), root);
+            Vec3 out = site.monument() ? aside(level, site, root, shape(root), root.getBoundingBox().deflate(0.25))
+                    : outside(level, box, root.position(), shape(root), root);
             if (out != null) {
                 move(site, root, out);
             }
@@ -173,7 +195,7 @@ public final class SiteClearance {
             }
             for (Entity root : groups(level, way)) {
                 AABB shape = shape(root);
-                Vec3 out = outside(level, volume(site), root.position(), shape, root);
+                Vec3 out = site.monument() ? null : outside(level, volume(site), root.position(), shape, root);
                 if (out == null) {
                     out = aside(level, site, root, shape, way);
                 }
@@ -316,7 +338,11 @@ public final class SiteClearance {
 
     /** When the site has no way out, a spot inside it clear of the work still to do. */
     private static Vec3 aside(ServerLevel level, Site site, Entity root, AABB shape, AABB way) {
-        BlockPos base = root.blockPosition();
+        return aside(level, site, root.blockPosition(), root, shape, way);
+    }
+
+    private static Vec3 aside(ServerLevel level, Site site, BlockPos base, Entity root, AABB shape, AABB way) {
+        double margin = site.monument() ? 1 : 0;
         for (int r = 1; r <= 8; r++) {
             for (int dx = -r; dx <= r; dx++) {
                 for (int dz = -r; dz <= r; dz++) {
@@ -325,7 +351,7 @@ public final class SiteClearance {
                     }
                     for (int dy = -2; dy <= 2; dy++) {
                         Vec3 at = stand(level, base.offset(dx, dy, dz), shape, root, way, false);
-                        if (at != null && !pending(site, shape.move(at))) {
+                        if (at != null && !pending(site, shape.move(at).inflate(margin, 0, margin))) {
                             return at;
                         }
                     }

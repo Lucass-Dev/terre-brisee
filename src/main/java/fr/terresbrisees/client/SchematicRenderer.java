@@ -44,6 +44,7 @@ public final class SchematicRenderer {
     private static final int MAX_PREVIEW_FACES = 6000;
     /** Beyond this many faces, only the blocks nearest to the player are drawn. */
     private static final int MAX_FACES = 12000;
+    private static final int MAX_BOXES = 800;
     private static final ContextKey<List<Ghost>> KEY = new ContextKey<>(TerresBrisees.id("ghosts"));
     private static final Direction[] DIRECTIONS = Direction.values();
 
@@ -133,7 +134,7 @@ public final class SchematicRenderer {
                 }
                 Built built = BUILT.get(s.building());
                 Ghost ghost = CACHE.get(s.building());
-                if (open > MAX_FACES / 12) {
+                if (open > MAX_FACES / 12 || def.monument() != null && slots.pos().length > MAX_BOXES) {
                     signature = signature * 31 + (here.getX() >> 3) * 961L + (here.getY() >> 3) * 31L + (here.getZ() >> 3);
                 }
                 if (ghost == null || built == null || built.slots() != slots || built.signature() != signature) {
@@ -252,11 +253,23 @@ public final class SchematicRenderer {
             }
             faces = sample;
         }
+        if (def.monument() != null && here != null) {
+            wrong = nearest(wrong, here);
+            fallback = nearest(fallback, here);
+        }
         BoundingBox bounds = layerY != null && minX != Integer.MAX_VALUE
                 ? new BoundingBox(minX, layerY, minZ, maxX, layerY, maxZ)
                 : Site.boundsOf(origin, def.footprint(), rotation);
         return new Ghost(origin, bounds, faces, fallback, wrong,
                 isPreview ? 0xFF7FE0FF : layerY != null ? 0xFF7FE0FF : 0xFFE8C060, layerY);
+    }
+
+    private static List<BlockPos> nearest(List<BlockPos> boxes, BlockPos here) {
+        if (boxes.size() <= MAX_BOXES) {
+            return boxes;
+        }
+        boxes.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(here)));
+        return new ArrayList<>(boxes.subList(0, MAX_BOXES));
     }
 
     private static int color(Model m, BakedQuad q, int tint) {

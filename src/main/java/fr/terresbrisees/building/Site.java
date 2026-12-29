@@ -126,6 +126,8 @@ public final class Site {
     public BoundingBox bounds = new BoundingBox(BlockPos.ZERO);
     /** Box around the blocks of this level, computed on demand. */
     BoundingBox volume;
+    /** Box around every block of this level, computed on demand. */
+    private BoundingBox built;
     public int doneCount;
     public boolean dirty;
 
@@ -203,6 +205,7 @@ public final class Site {
         pendingRemovals.clear();
         doneCount = 0;
         volume = null;
+        built = null;
         if (levelDefinition == null) {
             positions = new BlockPos[0];
             expected = new BlockState[0];
@@ -243,6 +246,38 @@ public final class Site {
         Vec3i size = Schematic.rotatedSize(footprint, rotation);
         return new BoundingBox(origin.getX(), origin.getY(), origin.getZ(),
                 origin.getX() + size.getX() - 1, origin.getY() + size.getY() - 1, origin.getZ() + size.getZ() - 1);
+    }
+
+    /** World position of a cell of the plan. */
+    public BlockPos world(BlockPos local) {
+        return origin.offset(Schematic.rotate(local, definition.footprint(), rotation));
+    }
+
+    public boolean monument() {
+        return bound() && definition.monument() != null;
+    }
+
+    /** The entrance of a monument, moved {@code offset} blocks sideways. */
+    public BlockPos entrance(int offset) {
+        BlockPos e = definition.monument().entrance();
+        return world(new BlockPos(Math.clamp(e.getX() + offset, 0, definition.footprint().getX() - 1), e.getY(), e.getZ()));
+    }
+
+    /** Area the village treats as this building: what is built of a monument, the whole footprint otherwise. */
+    public BoundingBox area() {
+        if (!monument() || positions.length == 0) {
+            return bounds;
+        }
+        if (built == null) {
+            int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, z0 = Integer.MAX_VALUE;
+            int x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE, z1 = Integer.MIN_VALUE;
+            for (BlockPos p : positions) {
+                x0 = Math.min(x0, p.getX()); y0 = Math.min(y0, p.getY()); z0 = Math.min(z0, p.getZ());
+                x1 = Math.max(x1, p.getX()); y1 = Math.max(y1, p.getY()); z1 = Math.max(z1, p.getZ());
+            }
+            built = new BoundingBox(x0, y0, z0, x1, y1, z1);
+        }
+        return built;
     }
 
     public boolean bound() {

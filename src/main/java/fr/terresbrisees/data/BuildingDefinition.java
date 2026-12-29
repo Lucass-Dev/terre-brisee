@@ -18,7 +18,25 @@ public record BuildingDefinition(Identifier id, String name, String description,
      * What a detailed design adds to a building. {@code sink} layers of the plan go into the ground, {@code station}
      * replaces the workshop's station, and {@code legacy} is the former plan that buildings started earlier still follow.
      */
-    public record Design(int sink, BlockPos station, BuildingDefinition legacy) {}
+    public record Design(int sink, BlockPos station, BuildingDefinition legacy, Monument monument) {}
+
+    /**
+     * Marks a very large design. {@code entrance} is the fixed spot in front of it where characters stand and
+     * travellers arrive. Clients only receive what each of its levels adds, and buildings started on the former plan keep it.
+     */
+    public record Monument(BlockPos entrance, List<Lift> lifts) {}
+
+    /** A crystal that carries whoever uses it to {@code to}, once the building has reached {@code level}. */
+    public record Lift(int level, BlockPos from, BlockPos to, String message) {}
+
+    public Monument monument() {
+        return design == null ? null : design.monument();
+    }
+
+    /** Whether an upgrade moves a building from its former plan to this one. */
+    public boolean renews() {
+        return design != null && design.monument() == null;
+    }
 
     public boolean designed() {
         return design != null;

@@ -747,6 +747,10 @@ public final class WorkshopManager {
     private static final Map<fr.terresbrisees.data.BuildingDefinition.Level, int[]> EDGES = new java.util.IdentityHashMap<>();
 
     public static BlockPos front(Site site, int offset) {
+        if (site.monument()) {
+            // Keep to the free ground beside the entrance.
+            return site.entrance(Math.clamp(offset, -2, 2));
+        }
         var fp = site.definition.footprint();
         int y = site.definition.sink();
         int cx = fp.getX() / 2, z = fp.getZ() - 1;
@@ -794,7 +798,7 @@ public final class WorkshopManager {
                 continue;
             }
             String tag = GUARD_TAG + i;
-            List<IronGolem> found = level.getEntitiesOfClass(IronGolem.class, new AABB(at).inflate(128), g -> g.entityTags().contains(tag));
+            List<IronGolem> found = level.getEntitiesOfClass(IronGolem.class, post.monument() ? AABB.of(post.bounds).inflate(128) : new AABB(at).inflate(128), g -> g.entityTags().contains(tag));
             if (!found.isEmpty()) {
                 for (int k = 1; k < found.size(); k++) {
                     found.get(k).discard();
@@ -835,7 +839,7 @@ public final class WorkshopManager {
             if (!s.bound() || s.effectiveLevel() <= 0 || s.dimension != home.dimension) {
                 continue;
             }
-            AABB box = AABB.of(s.bounds).inflate(radius);
+            AABB box = AABB.of(s.area()).inflate(radius);
             for (Mob m : level.getEntitiesOfClass(Mob.class, box, m -> m instanceof Enemy && !(m instanceof ShardBoss) && m.isAlive())) {
                 if (!seen.add(m)) {
                     continue;

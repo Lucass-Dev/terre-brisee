@@ -144,7 +144,9 @@ public final class MaterialHud {
                 color = Theme.BAD;
             }
         } else {
-            title = t("placing", Component.translatable(def.name()));
+            title = def.monument() != null
+                    ? t("placing_monument", Component.translatable(def.name()), def.footprint().getX(), def.footprint().getZ())
+                    : t("placing", Component.translatable(def.name()));
         }
         Component help = t("placing_help", TerresBriseesClient.ROTATE.getTranslatedKeyMessage());
         int w = Math.max(font.width(title), font.width(help)) + 16;

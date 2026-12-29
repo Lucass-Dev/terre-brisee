@@ -42,6 +42,7 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Chantiers dégagés en 1.11.0 : les villageois, les représentants de faction et les autres PNJ du village sont écartés du chantier et n'empêchent plus de construire.
 - Plans détaillés en 1.12.0 : les trente bâtiments secondaires reçoivent de grands plans détaillés, construits bloc par bloc sur vingt niveaux.
 - Succès et apparences en 1.13.0 : 98 nouveaux succès, dont la maîtrise de chaque métier et de chaque classe, et des apparences de familiers à acheter ou à gagner.
+- Monuments en 1.14.0 : la mairie et le Cœur du monde reçoivent à leur tour de grands plans détaillés sur cent niveaux, avec un ascenseur de cristal vers l'anneau et la salle de commande du Cœur.
 - Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences, depuis le bouton Familiers du livre.
 
 - Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences à acheter ou à gagner par une quête ou un succès, depuis le bouton Familiers du livre.
@@ -218,6 +219,12 @@ Le script écrit `data/terres_brisees/design/<bâtiment>.json` et, dans `structu
 `AchievementProgress` mesure l'avancement des succès de type `progress`. Les découvertes sont enregistrées dans le champ facultatif `discoveries` de la complétion, et les nouveaux compteurs dans ceux des ateliers sous le préfixe `s_`. Les trois premières caravanes viennent de biomes différents.
 
 Une apparence de familier a un `unlock` parmi `cost` (prix dans `cost`), `quest` et `achievement` (identifiant dans `target`). Tant qu'il n'en porte aucune, le familier garde un aspect terne. Les apparences déjà débloquées dans un monde sont conservées.
+
+### Extension 1.14.0
+
+`tools/monuments.py`, appelé par `tools/generate_designs.py`, adapte les maquettes de `tools/designs/mairie` et `tools/designs/coeur`. Ces dossiers portent `"monument": true` et contiennent une différence par étape de dix niveaux. Le script vide les volumes invisibles, remplace les matériaux trop coûteux, répartit chaque étape sur dix niveaux et vérifie que l'entrée et les ascenseurs restent accessibles.
+
+Un monument ajoute à `design/<bâtiment>.json` les champs `monument`, `entrance`, `stages` (noms d'étapes propres au nouveau plan) et `lifts`. `ContentLoader` garde les différences décodées et n'envoie aux clients que ce que chaque niveau ajoute. L'entrée sert de poste aux représentants et aux gardes, et d'arrivée aux téléportations. `Monuments` transporte le joueur qui utilise un cristal d'ascenseur. Dans un monument, `SiteClearance` n'écarte que les PNJ proches des blocs à poser. Une mairie ou un Cœur commencé sur l'ancien plan le conserve. Le protocole réseau passe en version 11 et la sauvegarde ne change pas.
 
 ## Commandes de test
 
