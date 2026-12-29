@@ -1,0 +1,9 @@
+{
+  "order": 20,
+  "title": "book.terres_brisees.pierre_fracture.title",
+  "text": "book.terres_brisees.pierre_fracture.text",
+  "requires": {
+    "building": "terres_brisees:mairie",
+    "level": 90
+  }
+}

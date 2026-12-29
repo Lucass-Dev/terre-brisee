@@ -37,6 +37,7 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Matériaux en 1.7.0 : chaque niveau demande un peu plus que le précédent, avec des blocs accessibles à ce stade. Les blocs de biome, du Nether, de l'End et de l'océan n'entrent pas trop tôt.
 - Mode couche en 1.8.0 : un schéma posé se parcourt hauteur par hauteur, avec les blocs encore manquants de la couche affichée.
 - Commandes de test en 1.9.0 : `/terres_brisees poser <batiment> <niveau>` fait apparaître un bâtiment terminé au niveau choisi.
+- Progression débloquée en 1.10.0 : pierre de fracture forgée dès la mairie 90, arène visitable après la victoire, créatures fidèles à leur espèce, puits d'encre et nuées d'argent plus fréquents.
 - Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences, depuis le bouton Familiers du livre.
 - Agriculture avancée : aquaculture, champs irrigués, serres, cultures des dimensions, élevage saisonnier et transformation à la ferme, à la serre et à la taverne.
 - État sauvegardé avec le monde.
@@ -181,6 +182,14 @@ Le mode couche par couche est local au client. Il ne change ni les schémas, ni 
 ### Extension 1.9.0
 
 `SpawnCommands` ajoute les commandes de test et `BuildingManager.spawnCompleted` enregistre un bâtiment terminé sans passer par les déblocages, les prérequis ni les coûts. Le format de sauvegarde ne change pas.
+
+### Extension 1.10.0
+
+`tools/audit_materials.py` vérifie que chaque matériau des plans et des coûts a une source en survie disponible à temps. Il lit la génération du monde, les recettes, les ateliers, les trouvailles et le butin, puis rejoue la progression d'un monde neuf. Il échoue si un bloc n'a aucune source ou si sa source arrive trop tard. `tools/progress_materials.py` (ou `tools/progress_materials.py --check` pour le seul contrôle) et `tools/repair_progression.py` le lancent à la fin.
+
+`tools/generate_deblocages.py` écrit le service de la forge qui produit la pierre de fracture, la répartition des puits d'encre et des nuées d'argent sur un bruit d'humidité propre, et les textes associés. Relancez-le après les générateurs plus anciens.
+
+`WildMob` déduit son espèce de son type d'entité, quelle que soit la façon dont il apparaît. `Wildlife` cherche un sol praticable dans l'arène. `CompletionManager` laisse revenir dans l'arène après la victoire, sans faire réapparaître le boss. Les plans et le format de sauvegarde ne changent pas.
 
 ## Commandes de test
 

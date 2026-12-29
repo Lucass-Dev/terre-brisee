@@ -1,11 +1,13 @@
 package fr.terresbrisees.wildlife;
 
 import fr.terresbrisees.TerresBrisees;
+import fr.terresbrisees.completion.CompletionManager;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -17,7 +19,9 @@ import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
@@ -50,6 +54,7 @@ public final class Wildlife {
     public static final List<DeferredItem<Item>> DROPS = new ArrayList<>();
     public static DeferredItem<Item> MARK;
 
+    private static final String ARENA = "terres_brisees:arene_finale";
     private static int ticks;
 
     private Wildlife() {}
@@ -80,12 +85,32 @@ public final class Wildlife {
     }
 
     public static void placements(RegisterSpawnPlacementsEvent event) {
-        for (var type : TYPES.values()) {
-            event.register(type.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    (entityType, level, reason, pos, random) -> level.getBlockState(pos.below()).blocksMotion()
-                            && level.getBlockState(pos).isAir() && level.getBlockState(pos.above()).isAir(),
+        for (Species s : SPECIES) {
+            event.register(TYPES.get(s.id()).get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    (entityType, level, reason, pos, random) -> {
+                        if (!level.getBlockState(pos.below()).blocksMotion()
+                                || !level.getBlockState(pos).isAir() || !level.getBlockState(pos.above()).isAir()) {
+                            return false;
+                        }
+                        if (reason != EntitySpawnReason.NATURAL) {
+                            return true;
+                        }
+                        if (s.dimension().equals(ARENA)) {
+                            BoundingBox floor = CompletionManager.arenaFloor();
+                            if (floor == null || !floor.isInside(pos)) {
+                                return false;
+                            }
+                        }
+                        // Several biomes list only this hostile creature: keep it to the same local limit as trySpawn.
+                        return !s.hostile() || level.getEntitiesOfClass(WildMob.class, new AABB(pos).inflate(48),
+                                m -> m.isAlive() && m.getType() == entityType).size() < cap(s);
+                    },
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
         }
+    }
+
+    private static int cap(Species s) {
+        return s.hostile() ? 3 : 4;
     }
 
     public static void listen(IEventBus bus) {
@@ -112,8 +137,7 @@ public final class Wildlife {
                 }
                 AABB area = player.getBoundingBox().inflate(48);
                 int near = level.getEntitiesOfClass(WildMob.class, area, m -> m.isAlive() && s.id().equals(m.kind())).size();
-                int cap = s.hostile() ? 3 : 4;
-                if (near >= cap) {
+                if (near >= cap(s)) {
                     continue;
                 }
                 if (level.getRandom().nextInt(s.hostile() ? 3 : 2) != 0) {
@@ -126,29 +150,35 @@ public final class Wildlife {
 
     private static void trySpawn(ServerLevel level, BlockPos around, Species s) {
         var random = level.getRandom();
-        for (int i = 0; i < 8; i++) {
-            int x = around.getX() + random.nextInt(33) - 16;
-            int z = around.getZ() + random.nextInt(33) - 16;
-            int y;
-            if (level.dimension() == Level.OVERWORLD || level.dimension().identifier().getPath().equals("paradis")) {
-                y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-            } else if (level.dimension().identifier().getPath().equals("arene_finale")) {
-                y = 65;
-                x = around.getX() + random.nextInt(17) - 8;
-                z = around.getZ() + random.nextInt(17) - 8;
+        EntityType<WildMob> type = TYPES.get(s.id()).get();
+        boolean arena = s.dimension().equals(ARENA);
+        BoundingBox floor = arena ? CompletionManager.arenaFloor() : null;
+        if (arena && floor == null) {
+            return;
+        }
+        for (int i = 0; i < (arena ? 16 : 8); i++) {
+            BlockPos pos;
+            if (arena) {
+                // Look near the player first, then anywhere on the platform.
+                int x = i < 8 ? around.getX() + random.nextInt(25) - 12 : floor.minX() + random.nextInt(floor.getXSpan());
+                int z = i < 8 ? around.getZ() + random.nextInt(25) - 12 : floor.minZ() + random.nextInt(floor.getZSpan());
+                pos = arenaSpot(level, floor, type, x, z);
+                if (pos == null) {
+                    continue;
+                }
             } else {
-                y = around.getY() + random.nextInt(9) - 4;
+                int x = around.getX() + random.nextInt(33) - 16;
+                int z = around.getZ() + random.nextInt(33) - 16;
+                boolean surface = level.dimension() == Level.OVERWORLD || level.dimension().identifier().getPath().equals("paradis");
+                int y = surface ? level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) : around.getY() + random.nextInt(9) - 4;
+                pos = new BlockPos(x, y, z);
+                if (!level.getBlockState(pos).isAir() || !level.getBlockState(pos.above()).isAir()) {
+                    continue;
+                }
+                if (!surface && level.getBlockState(pos.below()).isAir()) {
+                    continue;
+                }
             }
-            BlockPos pos = new BlockPos(x, y, z);
-            if (!level.getBlockState(pos).isAir() || !level.getBlockState(pos.above()).isAir()) {
-                continue;
-            }
-            if (level.dimension() != Level.OVERWORLD && !level.dimension().identifier().getPath().equals("paradis")
-                    && !level.dimension().identifier().getPath().equals("arene_finale")
-                    && level.getBlockState(pos.below()).isAir()) {
-                continue;
-            }
-            EntityType<WildMob> type = TYPES.get(s.id()).get();
             WildMob mob = type.create(level, EntitySpawnReason.NATURAL);
             if (mob == null) {
                 return;
@@ -159,6 +189,23 @@ public final class Wildlife {
             TerresBrisees.LOGGER.debug("Créature apparue : {} en {}", s.id(), pos.toShortString());
             return;
         }
+    }
+
+    /** Lowest standing spot of one column of the arena, on solid ground and with room for the whole creature. */
+    private static BlockPos arenaSpot(ServerLevel level, BoundingBox floor, EntityType<WildMob> type, int x, int z) {
+        for (int y = floor.minY(); y <= floor.maxY(); y++) {
+            BlockPos pos = new BlockPos(x, y, z);
+            if (!floor.isInside(pos)) {
+                return null;
+            }
+            BlockPos below = pos.below();
+            BlockState ground = level.getBlockState(below);
+            if (ground.isFaceSturdy(level, below, Direction.UP) && level.getFluidState(pos).isEmpty()
+                    && level.noCollision(type.getSpawnAABB(x + 0.5, y, z + 0.5))) {
+                return pos;
+            }
+        }
+        return null;
     }
 
     public static Identifier id(String path) {

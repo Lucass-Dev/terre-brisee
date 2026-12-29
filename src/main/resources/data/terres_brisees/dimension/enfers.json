@@ -13,7 +13,10 @@
               -2,
               -0.25
             ],
-            "humidity": 0,
+            "humidity": [
+              -2,
+              0.3
+            ],
             "continentalness": 0,
             "erosion": 0,
             "depth": 0,
@@ -28,7 +31,10 @@
               -0.25,
               0.2
             ],
-            "humidity": 0,
+            "humidity": [
+              -2,
+              0.3
+            ],
             "continentalness": 0,
             "erosion": 0,
             "depth": 0,
@@ -41,9 +47,12 @@
           "parameters": {
             "temperature": [
               0.2,
-              0.85
+              2
             ],
-            "humidity": 0,
+            "humidity": [
+              -2,
+              0.3
+            ],
             "continentalness": 0,
             "erosion": 0,
             "depth": 0,
@@ -55,10 +64,13 @@
           "biome": "terres_brisees:puits_d_encre",
           "parameters": {
             "temperature": [
-              0.85,
+              -2,
               2
             ],
-            "humidity": 0,
+            "humidity": [
+              0.3,
+              2
+            ],
             "continentalness": 0,
             "erosion": 0,
             "depth": 0,

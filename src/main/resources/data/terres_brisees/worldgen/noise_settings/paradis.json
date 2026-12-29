@@ -26,7 +26,7 @@
     "lava": 0.0,
     "preliminary_surface_level": 0.0,
     "ridges": 0.0,
-    "vegetation": 0.0,
+    "vegetation": "terres_brisees:paradis_parcelles",
     "vein_gap": 0.0,
     "vein_ridged": 0.0,
     "vein_toggle": 0.0,

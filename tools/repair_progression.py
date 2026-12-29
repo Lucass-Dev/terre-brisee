@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from audit_materials import check  # noqa: E402
 from progress_materials import carry_levels, carry_stages, mairie_required  # noqa: E402
 from schematic_io import D, read_nbt, write_nbt  # noqa: E402
 
@@ -196,6 +197,7 @@ def main():
         carry_levels(building, data)
         carry_stages(building, data)
     print(f'fichiers retouchés {files}, blocs remplacés {replaced}')
+    check(D)
 
 
 if __name__ == '__main__':

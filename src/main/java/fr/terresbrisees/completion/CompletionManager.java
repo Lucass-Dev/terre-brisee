@@ -501,10 +501,23 @@ public final class CompletionManager {
         return found.isEmpty() ? null : found.getFirst();
     }
 
+    /** Where creatures may stand in the arena: above its foundation, below its roof, inside its footprint. */
+    public static BoundingBox arenaFloor() {
+        Finale f = defs().finale();
+        CompletionState s = state();
+        if (f == null || s == null || !s.arenaBuilt) {
+            return null;
+        }
+        BoundingBox box = arena(f);
+        int walk = f.arenaOrigin().getY() + f.entrance().getY();
+        return new BoundingBox(box.minX(), Math.max(box.minY() + 1, walk - 1), box.minZ(), box.maxX(), walk + 2, box.maxZ());
+    }
+
     private static void enterArena(ServerPlayer player) {
         Finale f = defs().finale();
         CompletionState s = state();
-        if (f == null || s.finale != CompletionState.Finale.OPEN) {
+        // After the victory the arena stays open, without its boss, so that its creatures can still be found.
+        if (f == null || s.finale == CompletionState.Finale.LOCKED) {
             error(player, "finale_locked");
             return;
         }
@@ -513,7 +526,8 @@ public final class CompletionManager {
         if (level == null || template == null) {
             return;
         }
-        if (level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {
+        boolean won = s.finale == CompletionState.Finale.DONE;
+        if (!won && level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {
             error(player, "finale_peaceful");
             return;
         }
@@ -534,11 +548,27 @@ public final class CompletionManager {
         }
         world().setDirty();
         BlockPos at = f.arenaOrigin().offset(f.entrance());
+        if (won) {
+            at = safeEntrance(level, at);
+        }
         BlockPos bp = f.arenaOrigin().offset(f.bossSpawn());
         float yaw = (float) Math.toDegrees(Math.atan2(at.getX() - bp.getX(), bp.getZ() - at.getZ()));
         player.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.of(), yaw, 0, true);
         player.resetFallDistance();
-        TerresBrisees.LOGGER.info("{} entre dans l'arène finale", player.getScoreboardName());
+        TerresBrisees.LOGGER.info(won ? "{} revient dans l'arène finale" : "{} entre dans l'arène finale", player.getScoreboardName());
+    }
+
+    /** The arena is not protected: give a returning player ground to land on if the entrance was dug out. */
+    private static BlockPos safeEntrance(ServerLevel level, BlockPos at) {
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                BlockPos below = at.offset(dx, -1, dz);
+                if (level.getBlockState(below).getCollisionShape(level, below).isEmpty()) {
+                    level.setBlock(below, net.minecraft.world.level.block.Blocks.POLISHED_BLACKSTONE.defaultBlockState(), Block.UPDATE_ALL);
+                }
+            }
+        }
+        return ProgressionManager.landing(level, at);
     }
 
     private static void keepArena() {

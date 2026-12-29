@@ -52,6 +52,7 @@ UNLOCK['galeries_de_cendre'] = 66
 UNLOCK['fosses_ardentes'] = 70
 UNLOCK['puits_d_encre'] = 74
 UNLOCK['nuees_d_argent'] = 78
+# La pierre de fracture se forge dès la mairie 90 (tools/generate_deblocages.py).
 UNLOCK['arene_fracture'] = 90
 
 CATALOG = []
@@ -259,8 +260,11 @@ def stage_for(building, data, level):
     return max(req, 1)
 
 
+UNSOURCED = set()
+
+
 def allowed(stage):
-    return [item for item in CATALOG if UNLOCK[item[0]] <= stage]
+    return [item for item in CATALOG if UNLOCK[item[0]] <= stage and item[1] not in UNSOURCED and item[2] not in UNSOURCED]
 
 
 def want_count(stage):
@@ -361,7 +365,8 @@ def carry_levels(building, data):
 
 
 def ensure_used(used):
-    missing = [ident for _, raw, built, _ in CATALOG for ident in (raw, built) if used.get(ident, 0) == 0]
+    missing = [ident for _, raw, built, _ in CATALOG for ident in (raw, built)
+               if used.get(ident, 0) == 0 and ident not in UNSOURCED]
     if not missing:
         return
     # Place les blocs encore absents sur la dernière étape de la mairie, déjà au stade final.
@@ -373,7 +378,8 @@ def ensure_used(used):
         blocks[pos] = (f'{NS}:{ident}', ())
         used[ident] = used.get(ident, 0) + 1
     write_nbt(rel, blocks, size)
-    missing = [ident for _, raw, built, _ in CATALOG for ident in (raw, built) if used.get(ident, 0) == 0]
+    missing = [ident for _, raw, built, _ in CATALOG for ident in (raw, built)
+               if used.get(ident, 0) == 0 and ident not in UNSOURCED]
     if missing:
         raise SystemExit('blocs encore absents : ' + ', '.join(missing))
 
@@ -453,6 +459,16 @@ def raise_costs():
 
 
 def main():
+    from audit_materials import Audit, check
+    if '--check' in sys.argv:
+        check(D)
+        print('Audit des matériaux : tous les matériaux sont obtenables à temps.')
+        return
+    audit = Audit(D)
+    audit.read_sources()
+    UNSOURCED.update(i.split(':', 1)[1] for i in audit.unsourced(BIOME_IDS))
+    if UNSOURCED:
+        print('blocs sans source en survie, écartés des plans :', ', '.join(sorted(UNSOURCED)))
     posts = stations()
     used = {}
     for path in sorted((D / 'building').glob('*.json')):
@@ -477,6 +493,7 @@ def main():
     ensure_used(used)
     raise_costs()
     print('blocs de biome encore présents :', sum(used.values()))
+    check(D)
 
 
 if __name__ == '__main__':

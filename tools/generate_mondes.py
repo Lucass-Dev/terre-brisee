@@ -584,6 +584,9 @@ def main():
     write_museum()
     write_storage()
     redraw_existing()
+    import generate_deblocages
+    generate_deblocages.scatter_biomes()
+    generate_deblocages.texts()
     print('1.6.0 content written')
 
 

@@ -1,21 +1,23 @@
-# Terres brisées 1.9.0 : manuel d’installation
+# Terres brisées 1.10.0 : manuel d’installation
 
 Terres brisées est un modpack pour **Minecraft Java 26.1.2** avec **NeoForge 26.1.2.130**.
 
 | Fichier | Pour qui |
 | --- | --- |
-| `terres-brisees-serveur-1.9.0.zip` | La personne qui héberge le serveur |
-| `terres-brisees-1.9.0.mrpack` | Chaque joueur, y compris l’hôte s’il joue |
+| `terres-brisees-serveur-1.10.0.zip` | La personne qui héberge le serveur |
+| `terres-brisees-1.10.0.mrpack` | Chaque joueur, y compris l’hôte s’il joue |
 
 Les mods d’autres auteurs ne sont pas inclus dans ces fichiers. L’installation les télécharge automatiquement depuis Modrinth, une connexion Internet est donc nécessaire.
 
-## Nouveautés de la version 1.9.0
+## Nouveautés de la version 1.10.0
 
-Deux commandes de test, réservées aux opérateurs et aux joueurs en mode créatif, font apparaître un bâtiment déjà terminé au niveau choisi : `/terres_brisees poser <batiment> <niveau>` le pose et `/terres_brisees batiments` liste les bâtiments. La syntaxe complète est dans la section « Commandes de test des bâtiments » ci-dessous. Le détail est dans [nouveautes-1.9.0.md](../nouveautes-1.9.0.md).
+Cette version lève plusieurs blocages de progression. La pierre de fracture se forge à la forge dès la mairie niveau 90, l’arène finale reste visitable après la victoire et ses créatures y apparaissent, chaque créature laisse son propre objet, et les puits d’encre et les nuées d’argent sont plus faciles à trouver. Le détail est dans [nouveautes-1.10.0.md](../nouveautes-1.10.0.md).
 
-Les mondes créés de 1.0.0 à 1.8.0 restent jouables. Un bâtiment déjà terminé reste terminé. Suivez la section « Mettre à jour » côté serveur, puis faites importer le nouveau `.mrpack` à chaque joueur.
+Les mondes créés de 1.0.0 à 1.9.0 restent jouables. Un bâtiment déjà terminé reste terminé. Suivez la section « Mettre à jour » côté serveur, puis faites importer le nouveau `.mrpack` à chaque joueur.
 
 ## Commandes de test des bâtiments
+
+Deux commandes de test, ajoutées en 1.9.0, font apparaître un bâtiment déjà terminé au niveau choisi : `/terres_brisees poser <batiment> <niveau>` le pose et `/terres_brisees batiments` liste les bâtiments. Le détail est dans [nouveautes-1.9.0.md](../nouveautes-1.9.0.md).
 
 Ces commandes servent à tester le jeu. Elles sont réservées aux opérateurs (niveau de permission 2 ou plus, ou commandes autorisées en solo) et aux joueurs en mode créatif. Un joueur en survie qui n’est pas opérateur ne peut pas les utiliser.
 
@@ -85,14 +87,14 @@ Pour vérifier, ouvrez un terminal et tapez `java -version`. La réponse doit co
 
 ### 2. Extraire le paquet
 
-Créez un dossier réservé au serveur, par exemple `C:\Minecraft` sous Windows ou `~/minecraft` sous Linux, et extrayez-y `terres-brisees-serveur-1.9.0.zip`. Vous obtenez un dossier `terres-brisees-serveur`.
+Créez un dossier réservé au serveur, par exemple `C:\Minecraft` sous Windows ou `~/minecraft` sous Linux, et extrayez-y `terres-brisees-serveur-1.10.0.zip`. Vous obtenez un dossier `terres-brisees-serveur`.
 
 Sous Linux :
 
 ```sh
 mkdir -p ~/minecraft
 cd ~/minecraft
-unzip ~/Téléchargements/terres-brisees-serveur-1.9.0.zip
+unzip ~/Téléchargements/terres-brisees-serveur-1.10.0.zip
 cd terres-brisees-serveur
 ```
 
@@ -217,7 +219,7 @@ En jeu, faites précéder ces commandes d’une barre oblique `/`.
 
 - Un compte **Minecraft Java Edition**.
 - Un ordinateur avec au moins **8 Go de mémoire vive**.
-- Le fichier `terres-brisees-1.9.0.mrpack` envoyé par l’hôte du serveur.
+- Le fichier `terres-brisees-1.10.0.mrpack` envoyé par l’hôte du serveur.
 - L’adresse du serveur, donnée par l’hôte.
 
 Choisissez l’un des deux lanceurs ci-dessous. Ils installent eux-mêmes Minecraft, NeoForge, Java et les mods.
@@ -228,7 +230,7 @@ Choisissez l’un des deux lanceurs ci-dessous. Ils installent eux-mêmes Minecr
 2. Au premier lancement, connectez votre compte Microsoft.
 3. Cliquez sur **Ajouter une instance** (**Add Instance**).
 4. Choisissez **Importer** (**Import**) dans la colonne de gauche.
-5. Sélectionnez le fichier `terres-brisees-1.9.0.mrpack`, puis validez avec **OK**.
+5. Sélectionnez le fichier `terres-brisees-1.10.0.mrpack`, puis validez avec **OK**.
 6. Attendez la fin du téléchargement des mods.
 7. Sélectionnez l’instance **Terres brisées**, cliquez sur **Modifier** (**Edit**), ouvrez **Paramètres** (**Settings**), puis l’onglet **Java**. Cochez **Mémoire** et réglez l’allocation maximale sur **4096 Mio** ou plus.
 8. Cliquez sur **Lancer** (**Launch**).
@@ -238,7 +240,7 @@ Choisissez l’un des deux lanceurs ci-dessous. Ils installent eux-mêmes Minecr
 1. Téléchargez et installez la [Modrinth App](https://modrinth.com/app).
 2. Connectez votre compte Microsoft.
 3. Cliquez sur le bouton **+** pour créer une instance.
-4. Choisissez l’import depuis un fichier (**From file**) et sélectionnez `terres-brisees-1.9.0.mrpack`.
+4. Choisissez l’import depuis un fichier (**From file**) et sélectionnez `terres-brisees-1.10.0.mrpack`.
 5. Attendez la fin du téléchargement des mods.
 6. Dans les paramètres de l’instance, réglez la mémoire allouée sur **4 Go** ou plus.
 7. Cliquez sur **Jouer** (**Play**).
@@ -281,7 +283,7 @@ Importez le nouveau fichier `.mrpack` de la même façon, puis supprimez l’anc
 
 | Mod | Rôle | Serveur | Joueur |
 | --- | --- | --- | --- |
-| Terres brisées 1.9.0 | Le jeu | oui | oui |
+| Terres brisées 1.10.0 | Le jeu | oui | oui |
 | GeckoLib 5.5.3 | Animations des boss | oui | oui |
 | Lithostitched 1.8.1 | Biomes des éclats | oui | oui |
 | JEI 29.54.0.123 et MezzConfig 0.7.6 | Consultation des recettes | oui | oui |

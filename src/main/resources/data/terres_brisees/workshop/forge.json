@@ -27,6 +27,39 @@
       ]
     },
     {
+      "id": "pierre_fracture",
+      "type": "craft",
+      "name": "workshop.terres_brisees.forge.pierre_fracture",
+      "level": 5,
+      "description": "workshop.terres_brisees.forge.pierre_fracture.desc",
+      "cost": [
+        {
+          "item": "terres_brisees:encre_puits",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:marbre_nuee",
+          "count": 2
+        },
+        {
+          "item": "terres_brisees:cristal_du_coeur",
+          "count": 1
+        }
+      ],
+      "output": [
+        {
+          "item": "terres_brisees:pierre_fracture",
+          "count": 4
+        }
+      ],
+      "requires": [
+        {
+          "building": "terres_brisees:mairie",
+          "level": 90
+        }
+      ]
+    },
+    {
       "id": "affiner_or",
       "type": "craft",
       "name": "workshop.terres_brisees.forge.affiner_or",

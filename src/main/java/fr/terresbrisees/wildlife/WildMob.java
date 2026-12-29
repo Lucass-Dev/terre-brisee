@@ -43,10 +43,16 @@ public class WildMob extends PathfinderMob implements GeoEntity {
     private static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("attack");
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    private final Wildlife.Species own;
 
     public WildMob(EntityType<? extends WildMob> type, Level level) {
         super(type, level);
         xpReward = 4;
+        // Each species has its own entity type, so a creature spawned by any means knows what it is.
+        own = Wildlife.byId(BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath());
+        if (!level.isClientSide()) {
+            apply(own);
+        }
     }
 
     public static AttributeSupplier.Builder attributes() {
@@ -73,13 +79,18 @@ public class WildMob extends PathfinderMob implements GeoEntity {
             speed.setBaseValue(species.speed());
         }
         setHealth(getMaxHealth());
-        setCustomName(net.minecraft.network.chat.Component.translatable("entity.terres_brisees." + species.id()));
-        setCustomNameVisible(false);
+        if (!hasCustomName()) {
+            setCustomName(net.minecraft.network.chat.Component.translatable("entity.terres_brisees." + species.id()));
+            setCustomNameVisible(false);
+        }
     }
 
     public String kind() {
         String k = entityData.get(KIND);
-        return k == null || k.isEmpty() ? Wildlife.SPECIES.getFirst().id() : k;
+        if (k != null && !k.isEmpty()) {
+            return k;
+        }
+        return own != null ? own.id() : BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
     }
 
     public Wildlife.Species species() {
@@ -166,8 +177,11 @@ public class WildMob extends PathfinderMob implements GeoEntity {
     protected void readAdditionalSaveData(ValueInput in) {
         super.readAdditionalSaveData(in);
         String kind = in.getStringOr("Kind", "");
-        if (!kind.isEmpty()) {
+        if (kind.equals(own.id())) {
             entityData.set(KIND, kind);
+        } else {
+            // Saved before 1.10.0 without a species, or summoned with data: give back the stats of its own species.
+            apply(own);
         }
     }
 

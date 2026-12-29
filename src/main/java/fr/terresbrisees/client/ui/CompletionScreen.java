@@ -136,8 +136,8 @@ public class CompletionScreen extends BaseScreen {
                 send(CompletionKind.LEAVE_ARENA, f.id(), "");
                 minecraft.setScreen(null);
             });
-        } else if (v.finale() == CompletionState.Finale.OPEN) {
-            button(g, x + 8, by, 140, 16, t("enter_arena"), true, () -> {
+        } else if (v.finale() != CompletionState.Finale.LOCKED) {
+            button(g, x + 8, by, 140, 16, t(v.finale() == CompletionState.Finale.DONE ? "revisit_arena" : "enter_arena"), true, () -> {
                 send(CompletionKind.ENTER_ARENA, f.id(), "");
                 minecraft.setScreen(null);
             });
