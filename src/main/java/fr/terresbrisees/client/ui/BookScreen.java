@@ -164,6 +164,11 @@ public class BookScreen extends BaseScreen {
     }
 
     private void select(Tab next) {
+        if (next == Tab.QUESTS && tab != Tab.QUESTS) {
+            questGroup = null;
+            selectedQuest = null;
+            listScroll = 0;
+        }
         tab = next;
         lastTab = next;
         scroll = 0;
@@ -593,24 +598,98 @@ public class BookScreen extends BaseScreen {
         ClientPacketDistributor.sendToServer(new Payloads.Action(kind, id));
     }
 
+    /** Groups of the quest list, in display order. Each quest status belongs to exactly one group. */
+    private enum QuestGroup {
+        ACTIVE("active"),
+        DONE("done"),
+        OPEN("open");
+
+        final String key;
+
+        QuestGroup(String key) {
+            this.key = key;
+        }
+
+        static QuestGroup of(ProgressState.Status status) {
+            return switch (status) {
+                case ACTIVE -> ACTIVE;
+                case DONE -> DONE;
+                case OPEN -> OPEN;
+            };
+        }
+    }
+
+    /** Null until the quest list is shown: the default group is then chosen for this opening. */
+    private QuestGroup questGroup;
     private Identifier selectedQuest;
     private int listScroll;
+    private int questDetailLeft;
+
+    private void selectQuestGroup(QuestGroup next) {
+        if (next != questGroup) {
+            questGroup = next;
+            selectedQuest = null;
+            listScroll = 0;
+            scroll = 0;
+        }
+    }
 
     private void drawQuests(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         maxScroll = 0;
-        List<Payloads.QuestView> quests = ClientState.progress.quests().stream()
-                .filter(q -> ClientState.content.quests().containsKey(q.id()))
-                .sorted(Comparator.comparingInt((Payloads.QuestView q) -> q.status() == ProgressState.Status.DONE ? 1 : 0)
-                        .thenComparingInt(q -> ClientState.content.quests().get(q.id()).order()))
-                .toList();
-        if (quests.isEmpty()) {
+        Map<QuestGroup, List<Payloads.QuestView>> groups = new java.util.EnumMap<>(QuestGroup.class);
+        for (QuestGroup group : QuestGroup.values()) {
+            groups.put(group, new ArrayList<>());
+        }
+        boolean none = true;
+        for (Payloads.QuestView q : ClientState.progress.quests()) {
+            if (ClientState.content.quests().containsKey(q.id())) {
+                groups.get(QuestGroup.of(q.status())).add(q);
+                none = false;
+            }
+        }
+        if (none) {
             Theme.paragraph(g, font, t("no_quests"), x, y, w, Theme.MUTED);
             return;
         }
+        if (questGroup == null) {
+            questGroup = groups.get(QuestGroup.ACTIVE).isEmpty() ? QuestGroup.OPEN : QuestGroup.ACTIVE;
+        }
+        QuestGroup[] all = QuestGroup.values();
+        int room = w - 4 * (all.length - 1);
+        Component[] labels = new Component[all.length];
+        int needed = 0;
+        boolean tight = false;
+        for (int i = 0; i < all.length; i++) {
+            labels[i] = t("quest_group." + all[i].key, groups.get(all[i]).size());
+            needed += font.width(labels[i]) + 8;
+            tight |= font.width(labels[i]) + 8 > room / all.length;
+        }
+        int gx = x;
+        for (int i = 0; i < all.length; i++) {
+            QuestGroup group = all[i];
+            // On a narrow screen each tab gets the width its label needs.
+            int gw = tight ? room * (font.width(labels[i]) + 8) / needed : room / all.length;
+            if (i == all.length - 1) {
+                gw = x + w - gx;
+            }
+            tab(g, gx, y - 4, gw, 16, labels[i], group == questGroup, () -> selectQuestGroup(group));
+            gx += gw + 4;
+        }
+        y += 18;
+        h -= 18;
+        List<Payloads.QuestView> quests = groups.get(questGroup);
+        if (quests.isEmpty()) {
+            Theme.paragraph(g, font, t("quest_group_empty." + questGroup.key), x, y + 2, w, Theme.MUTED);
+            return;
+        }
+        quests.sort(Comparator.comparingInt(q -> ClientState.content.quests().get(q.id()).order()));
         Payloads.QuestView view = quests.stream().filter(q -> q.id().equals(selectedQuest)).findFirst().orElse(quests.getFirst());
-        selectedQuest = view.id();
+        if (!view.id().equals(selectedQuest)) {
+            selectedQuest = view.id();
+            scroll = 0;
+        }
         int lw = 140;
-        int rows = h / 26;
+        int rows = Math.max(1, (h + 2) / 26);
         listScroll = Math.clamp(listScroll, 0, Math.max(0, quests.size() - rows));
         for (int i = 0; i < rows && listScroll + i < quests.size(); i++) {
             Payloads.QuestView q = quests.get(listScroll + i);
@@ -634,7 +713,15 @@ public class BookScreen extends BaseScreen {
         }
         QuestDefinition def = ClientState.content.quests().get(view.id());
         int dx = x + lw + 10, dw = w - lw - 10;
-        int cy = Theme.paragraph(g, font, ProgressionManager.text(def.title()), dx, y, dw, Theme.ACCENT);
+        questDetailLeft = dx;
+        boolean accept = view.status() == ProgressState.Status.OPEN;
+        boolean deliver = view.status() == ProgressState.Status.ACTIVE
+                && def.objectives().stream().anyMatch(o -> o.kind() == QuestDefinition.ObjectiveKind.COLLECT);
+        // A long description scrolls above the action button instead of running under it.
+        int detailH = Math.max(1, accept || deliver ? h - 22 : h);
+        g.enableScissor(dx, y, dx + dw, y + detailH);
+        int top = y - scroll;
+        int cy = Theme.paragraph(g, font, ProgressionManager.text(def.title()), dx, top, dw, Theme.ACCENT);
         g.text(font, t("quest_category." + def.category()), dx, cy, Theme.MUTED, false);
         cy += 13;
         if (!def.description().key().isEmpty()) {
@@ -663,12 +750,20 @@ public class BookScreen extends BaseScreen {
             g.text(font, Theme.fit(font, reward(r).getString(), dw), dx, cy, Theme.TEXT, false);
             cy += 11;
         }
+        g.disableScissor();
+        maxScroll = Math.max(0, cy - top - detailH);
+        scroll = Math.min(scroll, maxScroll);
+        if (maxScroll > 0) {
+            int bar = Math.max(12, detailH * detailH / (detailH + maxScroll));
+            int barY = y + (detailH - bar) * scroll / maxScroll;
+            g.fill(dx + dw + 2, y, dx + dw + 5, y + detailH, Theme.PANEL);
+            g.fill(dx + dw + 2, barY, dx + dw + 5, barY + bar, Theme.ACCENT);
+        }
         int by = y + h - 18;
         Identifier id = def.id();
-        if (view.status() == ProgressState.Status.OPEN) {
+        if (accept) {
             button(g, dx, by, dw, 18, t("accept_quest"), true, () -> progressAction(Payloads.ProgressKind.ACCEPT, id));
-        } else if (view.status() == ProgressState.Status.ACTIVE
-                && def.objectives().stream().anyMatch(o -> o.kind() == QuestDefinition.ObjectiveKind.COLLECT)) {
+        } else if (deliver) {
             button(g, dx, by, dw, 18, t("deliver"), canDeliver, () -> progressAction(Payloads.ProgressKind.DELIVER, id));
         }
     }
@@ -1156,6 +1251,10 @@ public class BookScreen extends BaseScreen {
             return true;
         }
         if (tab == Tab.QUESTS) {
+            if (maxScroll > 0 && mx >= questDetailLeft) {
+                scroll = Math.clamp(scroll - (int) Math.signum(sy) * 11, 0, maxScroll);
+                return true;
+            }
             listScroll = Math.max(0, listScroll - (int) Math.signum(sy));
             return true;
         }

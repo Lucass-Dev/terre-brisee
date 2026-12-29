@@ -3598,5 +3598,11 @@
   "workshop.terres_brisees.forge.pierre_fracture.desc": "Un cristal du Cœur soude l’encre des Enfers au marbre du Paradis. Quatre pierres donnent quatre briques de fracture.",
   "book.terres_brisees.pierre_fracture.title": "La pierre de fracture",
   "book.terres_brisees.pierre_fracture.text": "À l’approche du réveil du Cœur, les derniers chantiers demandent une pierre capable de tenir face à la Fracture.\n\nAucun biome n’en produit. À la forge niveau 5, ouvrez les Ateliers et choisissez « Forger la pierre de fracture » : deux encres de puits, deux marbres de nuée et un cristal du Cœur donnent quatre pierres de fracture.\n\nL’encre de puits se trouve dans les puits d’encre des Enfers souterrains, le marbre de nuée dans les nuées d’argent du Paradis. Assemblez quatre pierres pour obtenir quatre briques de fracture.",
-  "gui.terres_brisees.completion.revisit_arena": "Retourner dans l’arène"
+  "gui.terres_brisees.completion.revisit_arena": "Retourner dans l’arène",
+  "gui.terres_brisees.quest_group.active": "En cours (%s)",
+  "gui.terres_brisees.quest_group.done": "Terminées (%s)",
+  "gui.terres_brisees.quest_group.open": "À accepter (%s)",
+  "gui.terres_brisees.quest_group_empty.active": "Aucune quête en cours. Ouvrez « À accepter » pour prendre une quête disponible.",
+  "gui.terres_brisees.quest_group_empty.done": "Aucune quête terminée pour l'instant.",
+  "gui.terres_brisees.quest_group_empty.open": "Aucune quête à accepter pour l'instant. Faites avancer le village pour en ouvrir d'autres."
 }

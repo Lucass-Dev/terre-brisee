@@ -38,6 +38,7 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Mode couche en 1.8.0 : un schéma posé se parcourt hauteur par hauteur, avec les blocs encore manquants de la couche affichée.
 - Commandes de test en 1.9.0 : `/terres_brisees poser <batiment> <niveau>` fait apparaître un bâtiment terminé au niveau choisi.
 - Progression débloquée en 1.10.0 : pierre de fracture forgée dès la mairie 90, arène visitable après la victoire, créatures fidèles à leur espèce, puits d'encre et nuées d'argent plus fréquents.
+- Tri des quêtes en 1.11.0 : l'onglet Quêtes du livre filtre la liste par groupe, En cours, Terminées ou À accepter.
 - Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences, depuis le bouton Familiers du livre.
 - Agriculture avancée : aquaculture, champs irrigués, serres, cultures des dimensions, élevage saisonnier et transformation à la ferme, à la serre et à la taverne.
 - État sauvegardé avec le monde.
@@ -190,6 +191,10 @@ Le mode couche par couche est local au client. Il ne change ni les schémas, ni 
 `tools/generate_deblocages.py` écrit le service de la forge qui produit la pierre de fracture, la répartition des puits d'encre et des nuées d'argent sur un bruit d'humidité propre, et les textes associés. Relancez-le après les générateurs plus anciens.
 
 `WildMob` déduit son espèce de son type d'entité, quelle que soit la façon dont il apparaît. `Wildlife` cherche un sol praticable dans l'arène. `CompletionManager` laisse revenir dans l'arène après la victoire, sans faire réapparaître le boss. Les plans et le format de sauvegarde ne changent pas.
+
+### Extension 1.11.0
+
+`BookScreen` répartit les quêtes en trois groupes d'après leur état déjà enregistré : `ACTIVE` dans En cours, `DONE` dans Terminées et `OPEN` dans À accepter. À chaque ouverture de l'onglet, le groupe affiché est En cours s'il contient une quête, sinon À accepter. Le tri est local au client. Les quêtes, le protocole réseau et le format de sauvegarde ne changent pas.
 
 ## Commandes de test
 
