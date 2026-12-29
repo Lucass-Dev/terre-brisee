@@ -1,0 +1,91 @@
+{
+  "footprint": [47, 33, 46],
+  "sink": 1,
+  "station": [23, 1, 23],
+  "joints": {
+    "10": "auvent provisoire remplacé par la salle",
+    "20": "raccord des façades"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:design/taverne/niveau_1"
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:design/taverne/niveau_2"
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:design/taverne/niveau_3"
+    },
+    {
+      "level": 4,
+      "schematic": "terres_brisees:design/taverne/niveau_4"
+    },
+    {
+      "level": 5,
+      "schematic": "terres_brisees:design/taverne/niveau_5"
+    },
+    {
+      "level": 6,
+      "schematic": "terres_brisees:design/taverne/niveau_6"
+    },
+    {
+      "level": 7,
+      "schematic": "terres_brisees:design/taverne/niveau_7"
+    },
+    {
+      "level": 8,
+      "schematic": "terres_brisees:design/taverne/niveau_8"
+    },
+    {
+      "level": 9,
+      "schematic": "terres_brisees:design/taverne/niveau_9"
+    },
+    {
+      "level": 10,
+      "schematic": "terres_brisees:design/taverne/niveau_10"
+    },
+    {
+      "level": 11,
+      "schematic": "terres_brisees:design/taverne/niveau_11"
+    },
+    {
+      "level": 12,
+      "schematic": "terres_brisees:design/taverne/niveau_12"
+    },
+    {
+      "level": 13,
+      "schematic": "terres_brisees:design/taverne/niveau_13"
+    },
+    {
+      "level": 14,
+      "schematic": "terres_brisees:design/taverne/niveau_14"
+    },
+    {
+      "level": 15,
+      "schematic": "terres_brisees:design/taverne/niveau_15"
+    },
+    {
+      "level": 16,
+      "schematic": "terres_brisees:design/taverne/niveau_16"
+    },
+    {
+      "level": 17,
+      "schematic": "terres_brisees:design/taverne/niveau_17"
+    },
+    {
+      "level": 18,
+      "schematic": "terres_brisees:design/taverne/niveau_18"
+    },
+    {
+      "level": 19,
+      "schematic": "terres_brisees:design/taverne/niveau_19"
+    },
+    {
+      "level": 20,
+      "schematic": "terres_brisees:design/taverne/niveau_20"
+    }
+  ]
+}

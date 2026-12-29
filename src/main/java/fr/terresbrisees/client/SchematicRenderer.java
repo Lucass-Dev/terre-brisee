@@ -42,6 +42,8 @@ import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 public final class SchematicRenderer {
     private static final int RANGE = 96;
     private static final int MAX_PREVIEW_FACES = 6000;
+    /** Beyond this many faces, only the blocks nearest to the player are drawn. */
+    private static final int MAX_FACES = 12000;
     private static final ContextKey<List<Ghost>> KEY = new ContextKey<>(TerresBrisees.id("ghosts"));
     private static final Direction[] DIRECTIONS = Direction.values();
 
@@ -52,7 +54,15 @@ public final class SchematicRenderer {
 
     private record Model(List<BakedQuad>[] culled, List<BakedQuad> free, int[] tints) {}
 
+    /** A level's blocks placed in the world, computed once. */
+    private record Slots(Schematic schematic, BlockPos origin, Rotation rotation, BlockPos[] pos, BlockState[] state,
+            LongOpenHashSet opaque) {}
+
+    private record Built(Slots slots, long signature) {}
+
     private static final Map<Identifier, Ghost> CACHE = new HashMap<>();
+    private static final Map<Identifier, Slots> SLOTS = new HashMap<>();
+    private static final Map<Identifier, Built> BUILT = new HashMap<>();
     private static final Map<BlockState, Model> MODELS = new IdentityHashMap<>();
     private static BlockStateModelSet modelSet;
     private static Ghost preview;
@@ -65,6 +75,8 @@ public final class SchematicRenderer {
 
     public static void clear() {
         CACHE.clear();
+        SLOTS.clear();
+        BUILT.clear();
         MODELS.clear();
         preview = null;
         previewKey = "";
@@ -85,7 +97,7 @@ public final class SchematicRenderer {
         if (tick % 5 == 0 || lastRevision != ClientState.revision || lastLayer != LayerBrowse.revision()) {
             lastRevision = ClientState.revision;
             lastLayer = LayerBrowse.revision();
-            CACHE.clear();
+            Map<Identifier, Ghost> shown = new HashMap<>();
             for (Payloads.SiteView s : ClientState.SITES.values()) {
                 if (s.completed() || s.dimension() != level.dimension()) {
                     continue;
@@ -93,25 +105,59 @@ public final class SchematicRenderer {
                 if (Placement.active() && Placement.definition() != null && Placement.definition().id().equals(s.building())) {
                     continue;
                 }
-                BuildingDefinition def = ClientState.building(s.building());
+                BuildingDefinition def = ClientState.plan(s.building());
                 if (def == null || def.level(s.level()) == null) {
                     continue;
                 }
-                if (s.origin().distSqr(mc.player.blockPosition()) > RANGE * RANGE) {
+                BlockPos here = mc.player.blockPosition();
+                if (!Site.boundsOf(s.origin(), def.footprint(), s.rotation()).inflatedBy(RANGE).isInside(here)) {
                     continue;
                 }
-                if (ClientState.schematic(def, def.level(s.level())) == null) {
+                Schematic schematic = ClientState.schematic(def, def.level(s.level()));
+                if (schematic == null) {
                     continue;
                 }
-                CACHE.put(s.building(), build(level, def, def.level(s.level()), s.origin(), s.rotation(), false));
+                Slots slots = SLOTS.get(s.building());
+                if (slots == null || slots.schematic() != schematic || !slots.origin().equals(s.origin()) || slots.rotation() != s.rotation()) {
+                    slots = slots(schematic, def, s.origin(), s.rotation());
+                    SLOTS.put(s.building(), slots);
+                }
+                Integer layerY = LayerBrowse.filterY(def.id());
+                long signature = layerY == null ? 17 : layerY;
+                int open = 0;
+                for (int i = 0; i < slots.pos().length; i++) {
+                    BlockState actual = level.getBlockState(slots.pos()[i]);
+                    int k = Schematic.matches(slots.state()[i], actual) ? 0 : actual.canBeReplaced() ? 1 : 2;
+                    signature = signature * 31 + k;
+                    open += k == 1 ? 1 : 0;
+                }
+                Built built = BUILT.get(s.building());
+                Ghost ghost = CACHE.get(s.building());
+                if (open > MAX_FACES / 12) {
+                    signature = signature * 31 + (here.getX() >> 3) * 961L + (here.getY() >> 3) * 31L + (here.getZ() >> 3);
+                }
+                if (ghost == null || built == null || built.slots() != slots || built.signature() != signature) {
+                    ghost = build(level, def, slots, s.origin(), false, here);
+                    BUILT.put(s.building(), new Built(slots, signature));
+                }
+                shown.put(s.building(), ghost);
             }
+            CACHE.clear();
+            CACHE.putAll(shown);
+            SLOTS.keySet().retainAll(shown.keySet());
+            BUILT.keySet().retainAll(shown.keySet());
         }
         BuildingDefinition def = Placement.definition();
         if (def != null && Placement.origin() != null && ClientState.schematic(def, Placement.level()) != null) {
-            String key = def.id() + "|" + Placement.level().level() + "|" + Placement.origin().asLong() + "|" + Placement.rotation();
+            String key = def.id() + "|" + def.designed() + "|" + Placement.level().level() + "|" + Placement.rotation();
+            BlockPos at = Placement.origin();
             if (!key.equals(previewKey)) {
                 previewKey = key;
-                preview = build(level, def, Placement.level(), Placement.origin(), Placement.rotation(), true);
+                preview = build(level, def, slots(Placement.level().schematic(), def, BlockPos.ZERO, Placement.rotation()),
+                        BlockPos.ZERO, true, null);
+            }
+            if (!preview.origin().equals(at)) {
+                preview = new Ghost(at, preview.bounds(), preview.faces(), preview.fallback(), preview.wrong(), preview.outline(), null);
             }
         } else {
             preview = null;
@@ -119,18 +165,31 @@ public final class SchematicRenderer {
         }
     }
 
-    private static Ghost build(ClientLevel level, BuildingDefinition def, BuildingDefinition.Level lv,
-            BlockPos origin, Rotation rotation, boolean isPreview) {
-        List<Schematic.Entry> entries = lv.schematic().blocks();
+    private static Slots slots(Schematic schematic, BuildingDefinition def, BlockPos origin, Rotation rotation) {
+        int n = schematic.blocks().size();
+        BlockPos[] pos = new BlockPos[n];
+        BlockState[] state = new BlockState[n];
+        LongOpenHashSet opaque = new LongOpenHashSet(n);
+        for (int i = 0; i < n; i++) {
+            Schematic.Entry e = schematic.blocks().get(i);
+            pos[i] = origin.offset(Schematic.rotate(e.pos(), def.footprint(), rotation));
+            state[i] = e.state().rotate(rotation);
+            if (state[i].isSolidRender()) {
+                opaque.add(pos[i].asLong());
+            }
+        }
+        return new Slots(schematic, origin, rotation, pos, state, opaque);
+    }
+
+    private static Ghost build(ClientLevel level, BuildingDefinition def, Slots slots, BlockPos origin, boolean isPreview, BlockPos here) {
+        Rotation rotation = slots.rotation();
         Integer layerY = isPreview ? null : LayerBrowse.filterY(def.id());
-        List<BlockPos> positions = new ArrayList<>();
-        List<BlockState> states = new ArrayList<>();
+        List<Integer> missing = new ArrayList<>();
         List<BlockPos> wrong = new ArrayList<>();
-        LongOpenHashSet opaque = new LongOpenHashSet();
         int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
-        for (Schematic.Entry e : entries) {
-            BlockPos pos = origin.offset(Schematic.rotate(e.pos(), def.footprint(), rotation));
-            BlockState state = e.state().rotate(rotation);
+        for (int i = 0; i < slots.pos().length; i++) {
+            BlockPos pos = slots.pos()[i];
+            BlockState state = slots.state()[i];
             if (layerY != null) {
                 minX = Math.min(minX, pos.getX());
                 minZ = Math.min(minZ, pos.getZ());
@@ -150,24 +209,27 @@ public final class SchematicRenderer {
                     continue;
                 }
             }
-            positions.add(pos);
-            states.add(state);
-            if (state.isSolidRender()) {
-                opaque.add(pos.asLong());
-            }
+            missing.add(i);
+        }
+        boolean capped = here != null && missing.size() > MAX_FACES / 12;
+        if (capped) {
+            missing.sort(java.util.Comparator.comparingDouble(i -> slots.pos()[i].distSqr(here)));
         }
         List<Face> faces = new ArrayList<>();
         List<BlockPos> fallback = new ArrayList<>();
         int tint = isPreview ? 0x88B8F0FF : 0x90FFFFFF;
-        for (int i = 0; i < positions.size(); i++) {
-            BlockPos pos = positions.get(i);
-            Model m = model(states.get(i));
+        for (int i : missing) {
+            if (capped && faces.size() >= MAX_FACES) {
+                break;
+            }
+            BlockPos pos = slots.pos()[i];
+            Model m = model(slots.state()[i]);
             float x = pos.getX() - origin.getX(), y = pos.getY() - origin.getY(), z = pos.getZ() - origin.getZ();
             boolean any = !m.free().isEmpty();
             for (Direction d : DIRECTIONS) {
                 List<BakedQuad> quads = m.culled()[d.ordinal()];
                 any |= !quads.isEmpty();
-                if (quads.isEmpty() || opaque.contains(pos.relative(d).asLong())) {
+                if (quads.isEmpty() || (layerY == null || d.getAxis() != Direction.Axis.Y) && slots.opaque().contains(pos.relative(d).asLong())) {
                     continue;
                 }
                 for (BakedQuad q : quads) {

@@ -25,7 +25,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 
 /** Shared server state, saved with the world. */
 public final class WorldState extends SavedData {
-    public static final int VERSION = 8;
+    public static final int VERSION = 9;
 
     public static final Codec<WorldState> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.INT.optionalFieldOf("version", VERSION).forGetter(s -> VERSION),

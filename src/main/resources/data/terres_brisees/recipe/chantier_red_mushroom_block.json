@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "minecraft:red_mushroom",
+    "B": "minecraft:oak_planks"
+  },
+  "pattern": [
+    "BBB",
+    "BCB",
+    "BBB"
+  ],
+  "result": {
+    "id": "minecraft:red_mushroom_block",
+    "count": 8
+  }
+}

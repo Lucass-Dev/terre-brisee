@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "minecraft:prismarine_shard",
+    "B": "minecraft:stone_bricks"
+  },
+  "pattern": [
+    "BBB",
+    "BCB",
+    "BBB"
+  ],
+  "result": {
+    "id": "minecraft:prismarine_bricks",
+    "count": 8
+  }
+}

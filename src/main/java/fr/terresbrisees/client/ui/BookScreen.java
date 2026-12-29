@@ -403,13 +403,17 @@ public class BookScreen extends BaseScreen {
         }
         cy = drawRequirements(g, next, dx, cy, dw);
         cy = drawTreasures(g, next, dx, cy, dw);
-        Schematic from = ClientState.schematic(def, lv), to = ClientState.schematic(def, next);
-        drawPlan(g, t("upgrade_materials"), from == null || to == null ? List.of() : plan(from, to),
+        boolean renew = def.designed() && site.legacy();
+        if (renew) {
+            cy = Theme.paragraph(g, font, t("design_renewal"), dx, cy, dw, Theme.GOOD) + 2;
+        }
+        Schematic from = renew ? null : ClientState.schematic(def, lv), to = ClientState.schematic(def, next);
+        drawPlan(g, t("upgrade_materials"), (!renew && from == null) || to == null ? List.of() : plan(from, to),
                 next, dx, cy, dw, actionY);
         boolean ok = unlocked && next.requires().stream().allMatch(ClientState::met);
         button(g, dx + bw + 4, actionY, dw - bw - 4, 18, t("upgrade_to", next.level()), ok, () -> minecraft.setScreen(
                 new ConfirmScreen(this, t("confirm_upgrade_title"),
-                        t("confirm_upgrade", Component.translatable(def.name()), next.level()), t("confirm"),
+                        t(renew ? "confirm_renewal" : "confirm_upgrade", Component.translatable(def.name()), next.level()), t("confirm"),
                         () -> act(Payloads.ActionKind.UPGRADE, id))));
     }
 

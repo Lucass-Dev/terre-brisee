@@ -177,6 +177,15 @@ public final class ModCommands {
                     reply(src, "filled", BuildingManager.fill(s));
                     return 1;
                 }))
+                .then(admin("verifier_plan", (src, s) -> {
+                    if (!s.completed) {
+                        return fail(src, "not_completed");
+                    }
+                    var problems = BuildingManager.unsupported(s);
+                    src.sendSuccess(() -> Component.literal(s.building + " niveau " + s.level + " : " + problems.size()
+                            + " bloc(s) impossible(s) à poser" + (problems.isEmpty() ? "" : " : " + String.join(" ; ", problems))), false);
+                    return 1;
+                }))
                 .then(admin("retirer", (src, s) -> {
                     BuildingManager.remove(s);
                     reply(src, "removed", s.building.toString());

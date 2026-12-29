@@ -744,11 +744,29 @@ public final class WorkshopManager {
         return true;
     }
 
+    private static final Map<fr.terresbrisees.data.BuildingDefinition.Level, int[]> EDGES = new java.util.IdentityHashMap<>();
+
     public static BlockPos front(Site site, int offset) {
         var fp = site.definition.footprint();
-        int x = Math.clamp(fp.getX() / 2 + offset, 0, fp.getX() - 1);
-        BlockPos f = site.origin.offset(Schematic.rotate(new BlockPos(x, 0, fp.getZ() - 1), fp, site.rotation));
-        BlockPos in = site.origin.offset(Schematic.rotate(new BlockPos(x, 0, fp.getZ() - 2), fp, site.rotation));
+        int y = site.definition.sink();
+        int cx = fp.getX() / 2, z = fp.getZ() - 1;
+        if (site.definition.designed()) {
+            // Stand in front of what is built so far.
+            int[] edge = EDGES.computeIfAbsent(site.levelDefinition, lv -> {
+                int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = 0;
+                for (Schematic.Entry e : lv.schematic().blocks()) {
+                    minX = Math.min(minX, e.pos().getX());
+                    maxX = Math.max(maxX, e.pos().getX());
+                    maxZ = Math.max(maxZ, e.pos().getZ());
+                }
+                return new int[] {(minX + maxX) / 2, Math.max(1, maxZ)};
+            });
+            cx = edge[0];
+            z = edge[1];
+        }
+        int x = Math.clamp(cx + offset, 0, fp.getX() - 1);
+        BlockPos f = site.origin.offset(Schematic.rotate(new BlockPos(x, y, z), fp, site.rotation));
+        BlockPos in = site.origin.offset(Schematic.rotate(new BlockPos(x, y, z - 1), fp, site.rotation));
         return f.offset(f.subtract(in).multiply(3));
     }
 
@@ -1316,7 +1334,7 @@ public final class WorkshopManager {
             if (w.station() == null || site == null || !site.bound() || site.effectiveLevel() <= 0 || site.dimension != player.level().dimension()) {
                 continue;
             }
-            BlockPos at = site.origin.offset(Schematic.rotate(w.station(), site.definition.footprint(), site.rotation));
+            BlockPos at = site.origin.offset(Schematic.rotate(site.definition.station(w.station()), site.definition.footprint(), site.rotation));
             if (at.equals(event.getPos())) {
                 event.setCancellationResult(InteractionResult.SUCCESS_SERVER);
                 event.setCanceled(true);

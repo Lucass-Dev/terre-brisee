@@ -1,0 +1,89 @@
+{
+  "footprint": [47, 40, 46],
+  "sink": 1,
+  "joints": {
+    "20": "passage de la passerelle"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:design/forge/niveau_1"
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:design/forge/niveau_2"
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:design/forge/niveau_3"
+    },
+    {
+      "level": 4,
+      "schematic": "terres_brisees:design/forge/niveau_4"
+    },
+    {
+      "level": 5,
+      "schematic": "terres_brisees:design/forge/niveau_5"
+    },
+    {
+      "level": 6,
+      "schematic": "terres_brisees:design/forge/niveau_6"
+    },
+    {
+      "level": 7,
+      "schematic": "terres_brisees:design/forge/niveau_7"
+    },
+    {
+      "level": 8,
+      "schematic": "terres_brisees:design/forge/niveau_8"
+    },
+    {
+      "level": 9,
+      "schematic": "terres_brisees:design/forge/niveau_9"
+    },
+    {
+      "level": 10,
+      "schematic": "terres_brisees:design/forge/niveau_10"
+    },
+    {
+      "level": 11,
+      "schematic": "terres_brisees:design/forge/niveau_11"
+    },
+    {
+      "level": 12,
+      "schematic": "terres_brisees:design/forge/niveau_12"
+    },
+    {
+      "level": 13,
+      "schematic": "terres_brisees:design/forge/niveau_13"
+    },
+    {
+      "level": 14,
+      "schematic": "terres_brisees:design/forge/niveau_14"
+    },
+    {
+      "level": 15,
+      "schematic": "terres_brisees:design/forge/niveau_15"
+    },
+    {
+      "level": 16,
+      "schematic": "terres_brisees:design/forge/niveau_16"
+    },
+    {
+      "level": 17,
+      "schematic": "terres_brisees:design/forge/niveau_17"
+    },
+    {
+      "level": 18,
+      "schematic": "terres_brisees:design/forge/niveau_18"
+    },
+    {
+      "level": 19,
+      "schematic": "terres_brisees:design/forge/niveau_19"
+    },
+    {
+      "level": 20,
+      "schematic": "terres_brisees:design/forge/niveau_20"
+    }
+  ]
+}

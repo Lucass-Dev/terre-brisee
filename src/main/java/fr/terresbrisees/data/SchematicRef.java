@@ -6,7 +6,7 @@ import java.util.function.Supplier;
 
 /** A schematic that is only loaded when something needs it. */
 public final class SchematicRef {
-    private static final int CACHE_SIZE = 24;
+    private static final int CACHE_SIZE = 48;
     private static final Map<SchematicRef, Schematic> CACHE = new LinkedHashMap<>(32, 0.75f, true) {
         @Override
         protected boolean removeEldestEntry(Map.Entry<SchematicRef, Schematic> eldest) {

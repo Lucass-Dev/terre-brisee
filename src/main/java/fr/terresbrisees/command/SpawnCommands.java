@@ -175,7 +175,9 @@ public final class SpawnCommands {
                 return fail(src, "bad_level", target);
             }
         } else {
-            if (origin == null) {
+            if (origin != null) {
+                origin = origin.below(def.sink());
+            } else {
                 if (player == null) {
                     return fail(src, "spawn_needs_position", shortName(def.id()), target);
                 }
@@ -186,7 +188,7 @@ public final class SpawnCommands {
                     case WEST -> Rotation.COUNTERCLOCKWISE_90;
                     default -> Rotation.NONE;
                 };
-                origin = inFront(BlockPos.containing(src.getPosition()), facing, BuildingManager.occupied(def, target, rotation));
+                origin = inFront(BlockPos.containing(src.getPosition()).below(def.sink()), facing, BuildingManager.occupied(def, target, rotation));
             }
             Component problem = BuildingManager.locationProblem(level, def, origin, rotation, null);
             if (problem != null) {

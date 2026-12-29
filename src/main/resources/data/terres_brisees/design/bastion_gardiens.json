@@ -1,0 +1,90 @@
+{
+  "footprint": [49, 40, 49],
+  "sink": 1,
+  "station": [27, 1, 38],
+  "joints": {
+    "20": "terrasse sur laquelle monte la tour"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_1"
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_2"
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_3"
+    },
+    {
+      "level": 4,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_4"
+    },
+    {
+      "level": 5,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_5"
+    },
+    {
+      "level": 6,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_6"
+    },
+    {
+      "level": 7,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_7"
+    },
+    {
+      "level": 8,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_8"
+    },
+    {
+      "level": 9,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_9"
+    },
+    {
+      "level": 10,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_10"
+    },
+    {
+      "level": 11,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_11"
+    },
+    {
+      "level": 12,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_12"
+    },
+    {
+      "level": 13,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_13"
+    },
+    {
+      "level": 14,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_14"
+    },
+    {
+      "level": 15,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_15"
+    },
+    {
+      "level": 16,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_16"
+    },
+    {
+      "level": 17,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_17"
+    },
+    {
+      "level": 18,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_18"
+    },
+    {
+      "level": 19,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_19"
+    },
+    {
+      "level": 20,
+      "schematic": "terres_brisees:design/bastion_gardiens/niveau_20"
+    }
+  ]
+}

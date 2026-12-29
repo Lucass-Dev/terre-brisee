@@ -3604,5 +3604,9 @@
   "gui.terres_brisees.quest_group.open": "À accepter (%s)",
   "gui.terres_brisees.quest_group_empty.active": "Aucune quête en cours. Ouvrez « À accepter » pour prendre une quête disponible.",
   "gui.terres_brisees.quest_group_empty.done": "Aucune quête terminée pour l'instant.",
-  "gui.terres_brisees.quest_group_empty.open": "Aucune quête à accepter pour l'instant. Faites avancer le village pour en ouvrir d'autres."
+  "gui.terres_brisees.quest_group_empty.open": "Aucune quête à accepter pour l'instant. Faites avancer le village pour en ouvrir d'autres.",
+  "message.terres_brisees.no_room_for_design": "Aucun emplacement libre à proximité pour le nouveau plan de %s. Déplacez le bâtiment vers un terrain plus dégagé.",
+  "message.terres_brisees.design_migration": "%s passe à son nouveau plan autour de %s. Blocs de l'ancien bâtiment réutilisés : %s.",
+  "gui.terres_brisees.design_renewal": "La prochaine amélioration adopte le nouveau plan détaillé. Les blocs de l'ancien bâtiment y sont réutilisés.",
+  "gui.terres_brisees.confirm_renewal": "« %s » va passer au niveau %s avec son nouveau plan, plus grand. L'ancien bâtiment est mis de côté et ses blocs sont réutilisés. Annuler le chantier le restaure."
 }

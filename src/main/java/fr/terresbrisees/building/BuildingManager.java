@@ -58,6 +58,7 @@ public final class BuildingManager {
     private static WorldState state;
     private static int ticks;
     private static boolean tracking = true;
+    private static final java.util.Set<Identifier> POURED = new java.util.HashSet<>();
 
     private BuildingManager() {}
 
@@ -211,6 +212,17 @@ public final class BuildingManager {
             return;
         }
         ticks++;
+        if (!POURED.isEmpty()) {
+            for (Identifier id : List.copyOf(POURED)) {
+                Site site = state.sites.get(id);
+                ServerLevel level = site == null ? null : server.getLevel(site.dimension);
+                if (level != null) {
+                    DesignWork.fillPools(level, site);
+                    recount(site, false);
+                }
+            }
+            POURED.clear();
+        }
         if (ticks % 100 == 0) {
             for (Site site : state.sites.values()) {
                 if (site.bound() && !site.completed) {
@@ -266,6 +278,9 @@ public final class BuildingManager {
             int i = site.index.get(key);
             if (i >= 0) {
                 track(site, i, now);
+                if (now.is(Blocks.WATER) && site.expected[i].is(Blocks.WATER) && site.definition.designed()) {
+                    POURED.add(site.building);
+                }
             } else if (site.removals.containsKey(key)) {
                 site.updateRemoval(key, now);
             }
@@ -317,11 +332,12 @@ public final class BuildingManager {
         return ProgressionManager.unlocked(def, def.first());
     }
 
-    public static void sendSchematic(ServerPlayer player, Identifier id, int level) {
+    public static void sendSchematic(ServerPlayer player, Identifier id, int level, boolean legacy) {
         BuildingDefinition def = ContentLoader.get().buildings().get(id);
+        def = def == null ? null : def.plan(!legacy);
         BuildingDefinition.Level lv = def == null ? null : def.level(level);
         if (lv != null) {
-            PacketDistributor.sendToPlayer(player, new Payloads.SchematicData(id, level, lv.schematic()));
+            PacketDistributor.sendToPlayer(player, new Payloads.SchematicData(id, level, lv.schematic(), legacy));
         }
     }
 
@@ -339,7 +355,8 @@ public final class BuildingManager {
 
     private static boolean checkLocation(ServerPlayer player, BuildingDefinition def, BlockPos origin, Rotation rotation, Site self) {
         BoundingBox box = Site.boundsOf(origin, def.footprint(), rotation);
-        if (box.getCenter().distSqr(player.blockPosition()) > MAX_PLACE_DISTANCE * MAX_PLACE_DISTANCE) {
+        int reach = MAX_PLACE_DISTANCE + (def.designed() ? Math.max(box.getXSpan(), box.getZSpan()) / 2 : 0);
+        if (box.getCenter().distSqr(player.blockPosition()) > reach * reach) {
             error(player, "too_far");
             return false;
         }
@@ -396,6 +413,10 @@ public final class BuildingManager {
         Site site;
         if (existing != null) {
             site = existing;
+            ServerLevel old = server.getLevel(site.dimension);
+            if (old != null) {
+                DesignWork.restoreGround(old, site);
+            }
             site.dimension = level.dimension();
             site.origin = origin.immutable();
             site.rotation = rotation;
@@ -404,7 +425,10 @@ public final class BuildingManager {
                     player.getUUID(), player.getScoreboardName(), false, false, false);
             state.sites.put(id, site);
         }
+        site.designed = def.designed();
         site.bind(def);
+        DesignWork.prepare(level, site);
+        DesignWork.fillPools(level, site);
         recount(site, true);
         SiteClearance.sweep(level, site);
         state.setDirty();
@@ -460,6 +484,15 @@ public final class BuildingManager {
         if (level == null) {
             return;
         }
+        BuildingDefinition current = ContentLoader.get().buildings().getOrDefault(site.building, site.definition);
+        BlockPos moved = null;
+        if (!site.definition.designed() && current.designed()) {
+            moved = DesignWork.findOrigin(level, site, current);
+            if (moved == null) {
+                error(player, "no_room_for_design", name(site.building));
+                return;
+            }
+        }
         closeMenus(level, site.bounds);
         int previous = site.level;
         LongOpenHashSet before = new LongOpenHashSet(site.index.keySet());
@@ -471,7 +504,12 @@ public final class BuildingManager {
         site.started = true;
         site.placer = player.getUUID();
         site.placerName = player.getScoreboardName();
-        site.bind(site.definition);
+        if (moved != null) {
+            site.legacyOrigin = site.origin;
+            site.origin = moved;
+            site.designed = true;
+        }
+        site.bind(current);
         // Replaced blocks of the previous level are held aside so that cancelling can restore them.
         tracking = false;
         try {
@@ -488,6 +526,11 @@ public final class BuildingManager {
                 site.snapshots.add(new Site.Snapshot(pos, old, Optional.ofNullable(BlockWrites.capture(level, pos))));
                 BlockWrites.write(level, pos, Blocks.AIR.defaultBlockState(), null);
             }
+            DesignWork.prepare(level, site);
+            if (moved != null) {
+                DesignWork.reuse(level, site);
+            }
+            DesignWork.fillPools(level, site);
         } finally {
             tracking = true;
         }
@@ -498,6 +541,12 @@ public final class BuildingManager {
         TerresBrisees.LOGGER.info("Amélioration lancée : {} ({} ancien(s) bloc(s) mis de côté)", describe(site), site.snapshots.size());
         TerresBrisees.LOGGER.info("Matériaux restants pour {} : {}", site.building, materialsText(site));
         broadcast(msg("upgrade_started", player.getScoreboardName(), name(site.building), site.level).withStyle(ChatFormatting.AQUA));
+        if (moved != null) {
+            TerresBrisees.LOGGER.info("Passage au nouveau plan pour {} : {} bloc(s) de l'ancien bâtiment réutilisé(s)",
+                    site.building, site.reused.size());
+            broadcast(msg("design_migration", name(site.building), site.bounds.getCenter().atY(moved.getY()).toShortString(),
+                    site.reused.size()).withStyle(ChatFormatting.AQUA));
+        }
     }
 
     private static void validate(ServerPlayer player, Site site) {
@@ -527,15 +576,26 @@ public final class BuildingManager {
         List<Refund.Line> salvage = new ArrayList<>();
         ServerLevel level = server.getLevel(site.dimension);
         if (site.upgrading() && level != null) {
+            Map<Item, Integer> used = DesignWork.reusedItems(site);
             for (Site.Snapshot s : site.snapshots) {
                 int n = Schematic.itemCount(s.state());
+                Item item = Schematic.item(s.state());
+                int spent = Math.min(n, used.getOrDefault(item, 0));
+                if (spent > 0) {
+                    used.merge(item, -spent, Integer::sum);
+                    n -= spent;
+                }
                 if (n > 0) {
-                    addLine(salvage, new ItemStack(s.state().getBlock().asItem()), n);
+                    addLine(salvage, new ItemStack(item), n);
                 }
                 for (ItemStack c : BlockWrites.contents(level, s.pos(), s.state(), s.entity().orElse(null))) {
                     addLine(salvage, c, c.getCount());
                 }
             }
+        }
+        if (level != null) {
+            DesignWork.backfill(level, site);
+            DesignWork.finish(level, site);
         }
         site.completed = true;
         site.unlocked = false;
@@ -749,7 +809,7 @@ public final class BuildingManager {
             int n = Schematic.itemCount(site.expected[i]);
             if (n > 0) {
                 owed.computeIfAbsent(e.getValue(), k -> new LinkedHashMap<>())
-                        .merge(site.expected[i].getBlock().asItem(), n, Integer::sum);
+                        .merge(Schematic.item(site.expected[i]), n, Integer::sum);
             }
         }
         Map<UUID, String> names = new HashMap<>(site.names);
@@ -760,9 +820,15 @@ public final class BuildingManager {
         try {
             for (int i = 0; i < site.positions.length; i++) {
                 if (site.done[i] && !site.kept[i]) {
+                    // Ground that was already there before the work began stays.
+                    long key = site.positions[i].asLong();
+                    if (site.sunk(site.positions[i]) && !site.contributions.containsKey(key) && !site.reused.contains(key)) {
+                        continue;
+                    }
                     BlockWrites.clear(level, site.positions[i]);
                 }
             }
+            DesignWork.restoreGround(level, site);
             if (upgrade) {
                 for (Site.Snapshot s : site.snapshots) {
                     BlockState now = level.getBlockState(s.pos());
@@ -777,8 +843,13 @@ public final class BuildingManager {
         }
 
         if (upgrade) {
+            boolean migrated = site.migrating();
             site.level = site.previousLevel;
             site.completed = true;
+            if (migrated) {
+                site.origin = site.legacyOrigin;
+                site.designed = false;
+            }
             site.clearWork();
             site.bind(site.definition);
             recount(site, true);
@@ -1021,12 +1092,23 @@ public final class BuildingManager {
         }
         BoundingBox from = site.bounds;
         BoundingBox to = Site.boundsOf(origin, def.footprint(), rotation);
-        for (BlockPos p : BlockPos.betweenClosed(to.minX(), to.minY(), to.minZ(), to.maxX(), to.maxY(), to.maxZ())) {
+        for (BlockPos p : BlockPos.betweenClosed(to.minX(), to.minY() + def.sink(), to.minZ(), to.maxX(), to.maxY(), to.maxZ())) {
             if (from.isInside(p)) {
                 continue;
             }
             BlockState s = level.getBlockState(p);
             if (!s.isAir() && !s.canBeReplaced()) {
+                error(player, "move_blocked", p.toShortString());
+                return;
+            }
+        }
+        for (Schematic.Entry e : site.levelDefinition.schematic().blocks()) {
+            if (e.pos().getY() >= def.sink()) {
+                continue;
+            }
+            BlockPos p = origin.offset(Schematic.rotate(e.pos(), def.footprint(), rotation));
+            BlockState s = level.getBlockState(p);
+            if (!from.isInside(p) && !s.canBeReplaced() && !DesignWork.natural(s) && !Schematic.matches(e.state(), s)) {
                 error(player, "move_blocked", p.toShortString());
                 return;
             }
@@ -1048,6 +1130,9 @@ public final class BuildingManager {
                     BlockPos local = new BlockPos(x, y, z);
                     BlockPos world = site.origin.offset(Schematic.rotate(local, fp, site.rotation));
                     BlockState s = level.getBlockState(world);
+                    if (y < def.sink() && site.index.get(world.asLong()) < 0) {
+                        continue;
+                    }
                     if (!s.isAir()) {
                         captured.add(new Captured(local, s, BlockWrites.capture(level, world)));
                     }
@@ -1061,9 +1146,10 @@ public final class BuildingManager {
         tracking = false;
         try {
             for (Captured c : captured) {
-                BlockWrites.write(level, oldOrigin.offset(Schematic.rotate(c.local(), fp, oldRotation)), Blocks.AIR.defaultBlockState(), null);
+                BlockWrites.write(level, oldOrigin.offset(Schematic.rotate(c.local(), fp, oldRotation)),
+                        (c.local().getY() < def.sink() ? Blocks.GRASS_BLOCK : Blocks.AIR).defaultBlockState(), null);
             }
-            for (BlockPos p : BlockPos.betweenClosed(to.minX(), to.minY(), to.minZ(), to.maxX(), to.maxY(), to.maxZ())) {
+            for (BlockPos p : BlockPos.betweenClosed(to.minX(), to.minY() + def.sink(), to.minZ(), to.maxX(), to.maxY(), to.maxZ())) {
                 if (!level.getBlockState(p).isAir()) {
                     BlockWrites.write(level, p.immutable(), Blocks.AIR.defaultBlockState(), null);
                 }
@@ -1158,7 +1244,7 @@ public final class BuildingManager {
         tracking = false;
         try {
             for (BlockPos pos : site.positions) {
-                BlockWrites.write(level, pos, Blocks.AIR.defaultBlockState(), null);
+                BlockWrites.write(level, pos, (site.sunk(pos) ? Blocks.GRASS_BLOCK : Blocks.AIR).defaultBlockState(), null);
             }
             site.clearWork();
             site.level = target;
@@ -1167,6 +1253,7 @@ public final class BuildingManager {
             for (int i = 0; i < site.positions.length; i++) {
                 BlockWrites.write(level, site.positions[i], site.expected[i], null);
             }
+            DesignWork.connect(level, site);
         } finally {
             tracking = true;
         }
@@ -1191,8 +1278,12 @@ public final class BuildingManager {
         boolean fresh = site == null;
         if (fresh) {
             site = new Site(def.id(), target, level.dimension(), origin.immutable(), rotation, placer, placerName, true, false, true);
+            site.designed = def.designed();
         } else {
             level = server.getLevel(site.dimension);
+            if (site.bound()) {
+                def = site.definition;
+            }
         }
         closeMenus(level, Site.boundsOf(site.origin, def.footprint(), site.rotation));
         tracking = false;
@@ -1225,7 +1316,8 @@ public final class BuildingManager {
             if (fresh && site.positions.length > 0) {
                 // Clear terrain and vegetation from the volume this level occupies.
                 BoundingBox used = occupied(def, target, site.rotation).moved(origin.getX(), origin.getY(), origin.getZ());
-                for (BlockPos p : BlockPos.betweenClosed(used.minX(), used.minY(), used.minZ(), used.maxX(), used.maxY(), used.maxZ())) {
+                for (BlockPos p : BlockPos.betweenClosed(used.minX(), Math.max(used.minY(), origin.getY() + def.sink()), used.minZ(),
+                        used.maxX(), Math.max(used.maxY(), origin.getY() + def.sink()), used.maxZ())) {
                     if (site.index.get(p.asLong()) < 0 && !level.getBlockState(p).isAir()) {
                         BlockWrites.clear(level, p.immutable());
                     }
@@ -1233,13 +1325,14 @@ public final class BuildingManager {
             }
             for (int i = 0; i < site.positions.length; i++) {
                 BlockPos pos = site.positions[i];
-                if (!Schematic.matches(site.expected[i], level.getBlockState(pos))) {
+                if (!DesignWork.inPlace(site, i, level.getBlockState(pos))) {
                     if (level.getBlockEntity(pos) != null) {
                         BlockWrites.clear(level, pos);
                     }
                     BlockWrites.write(level, pos, site.expected[i], null);
                 }
             }
+            DesignWork.connect(level, site);
         } finally {
             tracking = true;
         }
@@ -1284,17 +1377,24 @@ public final class BuildingManager {
             }
         }
         for (int i = 0; i < site.positions.length; i++) {
-            if (!Schematic.matches(site.expected[i], level.getBlockState(site.positions[i]))) {
+            if (!DesignWork.inPlace(site, i, level.getBlockState(site.positions[i]))) {
                 BlockWrites.write(level, site.positions[i], site.expected[i], null);
                 n++;
             }
         }
+        DesignWork.connect(level, site);
         site.started = true;
         state.setDirty();
         recount(site, true);
         SiteClearance.rescue(level, site);
         sync(site);
         return n;
+    }
+
+    /** Administration: lists the blocks of a finished design that could not be placed in survival. */
+    public static List<String> unsupported(Site site) {
+        ServerLevel level = server.getLevel(site.dimension);
+        return level == null ? List.of() : DesignWork.unsupported(level, site);
     }
 
     // ---------------------------------------------------------------- sync and text
@@ -1327,7 +1427,7 @@ public final class BuildingManager {
         }
         return new Payloads.SiteView(s.building, s.level, s.previousLevel, s.dimension, s.origin, s.rotation, s.placer,
                 s.placerName, s.completed, s.unlocked, s.started, s.progress(), s.total(), s.pendingRemovals.size(),
-                remaining, contributors, vote);
+                remaining, contributors, vote, !s.definition.designed());
     }
 
     public static String describe(Site s) {
@@ -1335,7 +1435,15 @@ public final class BuildingManager {
                 : !s.completed ? "chantier en cours" : s.unlocked ? "terminé, déverrouillé" : "terminé, verrouillé";
         return s.building + " niveau " + s.level + " [" + status + "] en " + s.origin.toShortString()
                 + " (" + s.rotation.getSerializedName() + "), posé par " + s.placerName
-                + ", " + s.progress() + "/" + s.total() + " blocs";
+                + ", " + s.progress() + "/" + s.total() + " blocs" + planText(s);
+    }
+
+    private static String planText(Site s) {
+        BuildingDefinition current = ContentLoader.get().buildings().get(s.building);
+        if (current == null || !current.designed() || !s.bound()) {
+            return "";
+        }
+        return s.definition.designed() ? ", nouveau plan" : ", ancien plan";
     }
 
     public static String materialsText(Site s) {

@@ -1,0 +1,87 @@
+{
+  "footprint": [46, 27, 46],
+  "sink": 1,
+  "station": [17, 1, 27],
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:design/alchimiste/niveau_1"
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:design/alchimiste/niveau_2"
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:design/alchimiste/niveau_3"
+    },
+    {
+      "level": 4,
+      "schematic": "terres_brisees:design/alchimiste/niveau_4"
+    },
+    {
+      "level": 5,
+      "schematic": "terres_brisees:design/alchimiste/niveau_5"
+    },
+    {
+      "level": 6,
+      "schematic": "terres_brisees:design/alchimiste/niveau_6"
+    },
+    {
+      "level": 7,
+      "schematic": "terres_brisees:design/alchimiste/niveau_7"
+    },
+    {
+      "level": 8,
+      "schematic": "terres_brisees:design/alchimiste/niveau_8"
+    },
+    {
+      "level": 9,
+      "schematic": "terres_brisees:design/alchimiste/niveau_9"
+    },
+    {
+      "level": 10,
+      "schematic": "terres_brisees:design/alchimiste/niveau_10"
+    },
+    {
+      "level": 11,
+      "schematic": "terres_brisees:design/alchimiste/niveau_11"
+    },
+    {
+      "level": 12,
+      "schematic": "terres_brisees:design/alchimiste/niveau_12"
+    },
+    {
+      "level": 13,
+      "schematic": "terres_brisees:design/alchimiste/niveau_13"
+    },
+    {
+      "level": 14,
+      "schematic": "terres_brisees:design/alchimiste/niveau_14"
+    },
+    {
+      "level": 15,
+      "schematic": "terres_brisees:design/alchimiste/niveau_15"
+    },
+    {
+      "level": 16,
+      "schematic": "terres_brisees:design/alchimiste/niveau_16"
+    },
+    {
+      "level": 17,
+      "schematic": "terres_brisees:design/alchimiste/niveau_17"
+    },
+    {
+      "level": 18,
+      "schematic": "terres_brisees:design/alchimiste/niveau_18"
+    },
+    {
+      "level": 19,
+      "schematic": "terres_brisees:design/alchimiste/niveau_19"
+    },
+    {
+      "level": 20,
+      "schematic": "terres_brisees:design/alchimiste/niveau_20"
+    }
+  ]
+}

@@ -56,6 +56,7 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
     public static final TagKey<Item> SHARDS = TagKey.create(Registries.ITEM, TerresBrisees.id("eclats"));
 
     private static final FileToIdConverter BUILDINGS = FileToIdConverter.json("building");
+    private static final FileToIdConverter DESIGNS = FileToIdConverter.json("design");
     private static final FileToIdConverter COSTS = FileToIdConverter.json("cost");
     private static final FileToIdConverter CURVES = FileToIdConverter.json("cost_curve");
     private static final FileToIdConverter BOOK = FileToIdConverter.json("book");
@@ -113,6 +114,13 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
 
         Map<Identifier, BuildingDefinition> loaded = load(BUILDINGS, manager, "Bâtiment",
                 (id, o) -> parseBuilding(id, o, costs, curves, manager));
+        loaded.putAll(load(DESIGNS, manager, "Plan détaillé", (id, o) -> {
+            BuildingDefinition base = loaded.get(id);
+            if (base == null) {
+                throw new IllegalArgumentException("bâtiment inconnu " + id);
+            }
+            return parseDesign(base, o, manager);
+        }));
         Map<Identifier, BuildingDefinition> buildings = new LinkedHashMap<>();
         loaded.values().stream().sorted(Comparator.comparingInt(BuildingDefinition::order).thenComparing(BuildingDefinition::id))
                 .forEach(d -> buildings.put(d.id(), d));
@@ -398,6 +406,78 @@ public final class ContentLoader extends SimplePreparableReloadListener<ContentL
     }
 
     private record Source(Identifier id, Supplier<Schematic> loader) {}
+
+    /**
+     * Lays a detailed design over a building. Each level's file holds only what changes from the level before,
+     * air marking a removal. Costs, unlocks and requirements stay those of the building.
+     */
+    private static BuildingDefinition parseDesign(BuildingDefinition base, JsonObject o, ResourceManager manager) throws IOException {
+        Vec3i footprint = vec(GsonHelper.getAsJsonArray(o, "footprint"));
+        if (footprint.getX() <= 0 || footprint.getY() <= 0 || footprint.getZ() <= 0) {
+            throw new IllegalArgumentException("emprise invalide");
+        }
+        TreeMap<Integer, Identifier> files = new TreeMap<>();
+        for (JsonElement el : GsonHelper.getAsJsonArray(o, "levels")) {
+            JsonObject l = el.getAsJsonObject();
+            files.put(GsonHelper.getAsInt(l, "level"), Identifier.parse(GsonHelper.getAsString(l, "schematic")));
+        }
+        List<byte[]> chain = new ArrayList<>();
+        List<BuildingDefinition.Level> levels = new ArrayList<>();
+        Map<BlockPos, Schematic.Entry> current = new LinkedHashMap<>();
+        for (BuildingDefinition.Level l : base.levels()) {
+            Identifier sid = files.get(l.level());
+            if (sid == null) {
+                throw new IllegalArgumentException("niveau " + l.level() + " sans plan");
+            }
+            Resource resource = manager.getResource(SCHEMATICS.idToFile(sid))
+                    .orElseThrow(() -> new IllegalArgumentException("schéma introuvable " + sid));
+            byte[] data;
+            try (InputStream in = resource.open()) {
+                data = in.readAllBytes();
+            }
+            applyDelta(current, data, sid, footprint);
+            if (current.isEmpty()) {
+                throw new IllegalArgumentException("schéma vide " + sid);
+            }
+            chain.add(data);
+            List<byte[]> upTo = List.copyOf(chain);
+            Supplier<Schematic> loader = () -> {
+                Map<BlockPos, Schematic.Entry> blocks = new LinkedHashMap<>();
+                try {
+                    for (byte[] d : upTo) {
+                        applyDelta(blocks, d, sid, footprint);
+                    }
+                } catch (IOException e) {
+                    throw new IllegalStateException("schéma illisible " + sid, e);
+                }
+                List<Schematic.Entry> sorted = new ArrayList<>(blocks.values());
+                sorted.sort(Comparator.comparingInt((Schematic.Entry e) -> e.pos().getY()));
+                return new Schematic(footprint, List.copyOf(sorted));
+            };
+            levels.add(new BuildingDefinition.Level(l.level(), sid, SchematicRef.lazy(loader), l.unlock(), l.requires(),
+                    l.cost(), l.opensQuests()));
+        }
+        BlockPos station = o.has("station") ? new BlockPos(vec(GsonHelper.getAsJsonArray(o, "station"))) : null;
+        return new BuildingDefinition(base.id(), base.name(), base.description(), footprint, base.order(), base.maxLevel(),
+                base.stages(), List.copyOf(levels),
+                new BuildingDefinition.Design(Math.max(0, GsonHelper.getAsInt(o, "sink", 0)), station, base));
+    }
+
+    private static void applyDelta(Map<BlockPos, Schematic.Entry> blocks, byte[] data, Identifier id, Vec3i footprint) throws IOException {
+        Schematic delta = Schematic.fromNbt(NbtIo.readCompressed(new ByteArrayInputStream(data), NbtAccounter.unlimitedHeap()), true);
+        for (Schematic.Entry e : delta.blocks()) {
+            BlockPos p = e.pos();
+            if (p.getX() < 0 || p.getY() < 0 || p.getZ() < 0 || p.getX() >= footprint.getX() || p.getY() >= footprint.getY()
+                    || p.getZ() >= footprint.getZ()) {
+                throw new IllegalArgumentException("le schéma " + id + " dépasse l'emprise");
+            }
+            if (e.state().isAir()) {
+                blocks.remove(p);
+            } else {
+                blocks.put(p, e);
+            }
+        }
+    }
 
     private static BuildingDefinition parseBuilding(Identifier id, JsonObject o, Map<Identifier, List<Cost>> costs,
             Map<Identifier, List<Curves.CostSegment>> curves, ResourceManager manager) throws IOException {

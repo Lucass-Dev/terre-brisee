@@ -1,0 +1,91 @@
+{
+  "footprint": [47, 35, 47],
+  "sink": 1,
+  "station": [8, 1, 26],
+  "joints": {
+    "10": "abri provisoire remplacé par l'atelier",
+    "20": "verrière colorée du toit"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:design/verrerie/niveau_1"
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:design/verrerie/niveau_2"
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:design/verrerie/niveau_3"
+    },
+    {
+      "level": 4,
+      "schematic": "terres_brisees:design/verrerie/niveau_4"
+    },
+    {
+      "level": 5,
+      "schematic": "terres_brisees:design/verrerie/niveau_5"
+    },
+    {
+      "level": 6,
+      "schematic": "terres_brisees:design/verrerie/niveau_6"
+    },
+    {
+      "level": 7,
+      "schematic": "terres_brisees:design/verrerie/niveau_7"
+    },
+    {
+      "level": 8,
+      "schematic": "terres_brisees:design/verrerie/niveau_8"
+    },
+    {
+      "level": 9,
+      "schematic": "terres_brisees:design/verrerie/niveau_9"
+    },
+    {
+      "level": 10,
+      "schematic": "terres_brisees:design/verrerie/niveau_10"
+    },
+    {
+      "level": 11,
+      "schematic": "terres_brisees:design/verrerie/niveau_11"
+    },
+    {
+      "level": 12,
+      "schematic": "terres_brisees:design/verrerie/niveau_12"
+    },
+    {
+      "level": 13,
+      "schematic": "terres_brisees:design/verrerie/niveau_13"
+    },
+    {
+      "level": 14,
+      "schematic": "terres_brisees:design/verrerie/niveau_14"
+    },
+    {
+      "level": 15,
+      "schematic": "terres_brisees:design/verrerie/niveau_15"
+    },
+    {
+      "level": 16,
+      "schematic": "terres_brisees:design/verrerie/niveau_16"
+    },
+    {
+      "level": 17,
+      "schematic": "terres_brisees:design/verrerie/niveau_17"
+    },
+    {
+      "level": 18,
+      "schematic": "terres_brisees:design/verrerie/niveau_18"
+    },
+    {
+      "level": 19,
+      "schematic": "terres_brisees:design/verrerie/niveau_19"
+    },
+    {
+      "level": 20,
+      "schematic": "terres_brisees:design/verrerie/niveau_20"
+    }
+  ]
+}

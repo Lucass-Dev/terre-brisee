@@ -38,6 +38,17 @@ CREATIVE_ONLY = {'minecraft:' + n for n in (
     'structure_void')}
 
 
+def placed_with(block):
+    """Bloc que le joueur pose réellement dans un plan détaillé (voir Schematic.item)."""
+    if block in ('minecraft:farmland', 'minecraft:dirt_path', 'minecraft:grass_block', 'minecraft:podzol', 'minecraft:mycelium'):
+        return 'minecraft:dirt'
+    if block.startswith('minecraft:potted_'):
+        return 'minecraft:flower_pot'
+    if block.endswith('_cauldron'):
+        return 'minecraft:cauldron'
+    return block
+
+
 def path_of(ident):
     return ident.split(':', 1)[-1]
 
@@ -177,6 +188,11 @@ class Audit:
             for n, lv in over.items():
                 if 'schematic' in lv:
                     plans[n] = {s[0] for s in self.schematic(lv['schematic'], lv.get('offset', (0, 0, 0))).values()}
+            design = self.load(f'design/{b}')
+            if design:
+                # Les plans détaillés remplacent les anciens ; chaque fichier ne contient que les ajouts du niveau.
+                plans = {lv['level']: {placed_with(s[0]) for s in self.schematic(lv['schematic']).values()}
+                         for lv in design['levels']}
             last = None
             for n in sorted(plans):
                 lv = over.get(n, {})

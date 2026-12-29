@@ -40,6 +40,7 @@ Modpack Terres brisées pour Minecraft 26.1.2 et NeoForge 26.1.2.130 (Java 25).
 - Progression débloquée en 1.10.0 : pierre de fracture forgée dès la mairie 90, arène visitable après la victoire, créatures fidèles à leur espèce, puits d'encre et nuées d'argent plus fréquents.
 - Tri des quêtes en 1.11.0 : l'onglet Quêtes du livre filtre la liste par groupe, En cours, Terminées ou À accepter.
 - Chantiers dégagés en 1.11.0 : les villageois, les représentants de faction et les autres PNJ du village sont écartés du chantier et n'empêchent plus de construire.
+- Plans détaillés en 1.12.0 : les trente bâtiments secondaires reçoivent de grands plans détaillés, construits bloc par bloc sur vingt niveaux.
 - Cinq types de familiers à adopter à la ménagerie, chacun avec quatre apparences, depuis le bouton Familiers du livre.
 - Agriculture avancée : aquaculture, champs irrigués, serres, cultures des dimensions, élevage saisonnier et transformation à la ferme, à la serre et à la taverne.
 - État sauvegardé avec le monde.
@@ -199,6 +200,14 @@ Le mode couche par couche est local au client. Il ne change ni les schémas, ni 
 
 `SiteClearance` déplace les PNJ du village (villageois, marchands ambulants, golems de fer, représentants de faction et gardes) vers un emplacement sûr hors du volume d'un chantier, de préférence à l'écart des joueurs proches, tant qu'il reste des blocs à poser. Ce volume entoure les blocs du niveau en cours, qui peut être plus petit que l'emplacement réservé. `BlockItemMixin` écarte aussi un PNJ au moment où un joueur pose un bloc à sa place. `ActivityManager` ramène à son poste un représentant resté dans le plan et le fait attendre hors du chantier qui couvre ce poste. Les `Companion` ne bloquent plus la pose de blocs. Les joueurs ne sont jamais déplacés. Les plans et le format de sauvegarde ne changent pas.
 
+### Extension 1.12.0
+
+`tools/generate_designs.py` transforme les maquettes de `tools/designs/<bâtiment>/` en un plan par niveau. Chaque dossier contient au moins la première et la dernière maquette (`niveau_<N>.nbt`, même origine, façade au sud, couche `y = 0` dans le sol) et un `design.json` facultatif dont les réglages sont décrits en tête du script. Pour ajouter un bâtiment, créez son dossier puis lancez `python3 tools/generate_designs.py <bâtiment>`. Les formes, appuis, paliers et plafonds de matériaux sont dans `tools/design_blocks.py`.
+
+Le script écrit `data/terres_brisees/design/<bâtiment>.json` et, dans `structure/design/<bâtiment>/`, ce que chaque niveau change par rapport au précédent (l'air marque un retrait). `ContentLoader` superpose ce plan au bâtiment sans toucher aux coûts, déblocages et prérequis, et garde l'ancien plan de `building/` pour les mondes existants. `tools/check_designs.py` vérifie que les niveaux sont additifs hors raccords déclarés, que chacun agrandit visiblement le bâtiment, que les matériaux arrivent à temps et que le poste de travail reste accessible. `tools/generate_bulk_recipes.py` écrit les recettes de chantier `recipe/chantier_*.json`.
+
+`DesignWork` prépare le sol, oriente les blocs posés dans un chantier comme le plan l'attend (`BlockItemMixin`), remplit les bassins et raccorde clôtures et vitres. `Site` enregistre le plan suivi. Un bâtiment posé avant la 1.12.0 garde l'ancien plan jusqu'à sa prochaine amélioration, qui le fait passer au nouveau plan à l'emplacement libre le plus proche et réutilise ses blocs. `SchematicRenderer` garde en cache les positions et ne dessine que les faces les plus proches d'un très grand chantier. Le protocole réseau passe en version 10 et la sauvegarde en version 9.
+
 ## Commandes de test
 
 Ces commandes servent à tester le jeu. Elles sont réservées aux opérateurs (niveau de permission 2 ou plus, ou commandes autorisées en solo) et aux joueurs en mode créatif. Un joueur en survie qui n'est pas opérateur ne peut pas les utiliser.
@@ -217,7 +226,7 @@ Ces commandes servent à tester le jeu. Elles sont réservées aux opérateurs (
 | `/terres_brisees poser <batiment> <niveau> <x> <y> <z>` | Pose le bâtiment à ces coordonnées, façade vers le sud. |
 | `/terres_brisees poser <batiment> <niveau> <x> <y> <z> <orientation>` | Même chose, en choisissant le côté vers lequel regarde la façade : `nord`, `est`, `sud` ou `ouest`. |
 
-`<batiment>` est l'identifiant donné par `/terres_brisees batiments`, par exemple `mairie`, `forge` ou `salle_des_coffres`. La touche `Tab` complète les identifiants et les niveaux. `<x> <y> <z>` désigne le coin bas nord-ouest de l'emplacement réservé au bâtiment, celui qu'affiche `/terres_brisees etat`. Les coordonnées relatives comme `~ ~ ~` fonctionnent.
+`<batiment>` est l'identifiant donné par `/terres_brisees batiments`, par exemple `mairie`, `forge` ou `salle_des_coffres`. La touche `Tab` complète les identifiants et les niveaux. `<x> <y> <z>` désigne le coin bas nord-ouest de l'emplacement réservé au bâtiment, celui qu'affiche `/terres_brisees etat`. Les coordonnées relatives comme `~ ~ ~` fonctionnent. Pour un plan détaillé, la première couche s'encastre sous cette hauteur, si bien que `/terres_brisees etat` affiche un `y` inférieur d'un bloc.
 
 Exemples :
 
@@ -249,4 +258,5 @@ Exemples :
 - `/terres_brisees deverrouiller <batiment>`
 - `/terres_brisees verrouiller <batiment>`
 - `/terres_brisees completer <batiment>`
+- `/terres_brisees verifier_plan <batiment>` (liste les blocs d'un bâtiment terminé qui ne tiendraient pas en survie)
 - `/terres_brisees retirer <batiment>`

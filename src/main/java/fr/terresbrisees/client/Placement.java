@@ -55,7 +55,7 @@ public final class Placement {
     }
 
     public static BuildingDefinition definition() {
-        return building == null ? null : ClientState.building(building);
+        return building == null ? null : moving ? ClientState.plan(building) : ClientState.building(building);
     }
 
     public static BlockPos origin() {
@@ -144,6 +144,6 @@ public final class Placement {
             case WEST -> ox = -(size.getX() - 1);
             default -> {}
         }
-        origin = target.offset(ox, heightOffset, oz);
+        origin = target.offset(ox, heightOffset - def.sink(), oz);
     }
 }

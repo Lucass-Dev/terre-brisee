@@ -152,6 +152,18 @@ public final class Payloads {
             writeList(buf, l.cost(), Payloads::writeCost);
             writeList(buf, l.opensQuests(), FriendlyByteBuf::writeIdentifier);
         });
+        b.writeBoolean(d.design() != null);
+        if (d.design() != null) {
+            b.writeVarInt(d.design().sink());
+            b.writeBoolean(d.design().station() != null);
+            if (d.design().station() != null) {
+                b.writeBlockPos(d.design().station());
+            }
+            b.writeBoolean(d.design().legacy() != null);
+            if (d.design().legacy() != null) {
+                writeBuilding(b, d.design().legacy());
+            }
+        }
     }
 
     private static BuildingDefinition readBuilding(FriendlyByteBuf b) {
@@ -164,7 +176,13 @@ public final class Payloads {
         List<BuildingDefinition.Level> levels = readList(b, buf -> new BuildingDefinition.Level(buf.readVarInt(),
                 buf.readIdentifier(), SchematicRef.remote(), readUnlock(buf), readList(buf, Payloads::readReq),
                 readList(buf, Payloads::readCost), readList(buf, FriendlyByteBuf::readIdentifier)));
-        return new BuildingDefinition(id, name, desc, fp, order, max, stages, levels);
+        BuildingDefinition.Design design = null;
+        if (b.readBoolean()) {
+            int sink = b.readVarInt();
+            BlockPos station = b.readBoolean() ? b.readBlockPos() : null;
+            design = new BuildingDefinition.Design(sink, station, b.readBoolean() ? readBuilding(b) : null);
+        }
+        return new BuildingDefinition(id, name, desc, fp, order, max, stages, levels, design);
     }
 
     private static void writePage(FriendlyByteBuf b, BookPage p) {
@@ -370,7 +388,7 @@ public final class Payloads {
 
     public record SiteView(Identifier building, int level, int previousLevel, ResourceKey<Level> dimension, BlockPos origin,
             Rotation rotation, UUID placer, String placerName, boolean completed, boolean unlocked, boolean started,
-            int done, int total, int removals, List<Material> remaining, List<Contributor> contributors, VoteView vote) {
+            int done, int total, int removals, List<Material> remaining, List<Contributor> contributors, VoteView vote, boolean legacy) {
 
         public boolean ready() {
             return !completed && total > 0 && done == total;
@@ -395,6 +413,7 @@ public final class Payloads {
             b.writeVarInt(s.done);
             b.writeVarInt(s.total);
             b.writeVarInt(s.removals);
+            b.writeBoolean(s.legacy);
             writeList(b, s.remaining, Material::write);
             writeList(b, s.contributors, (c, k) -> {
                 c.writeUUID(k.player());
@@ -425,6 +444,7 @@ public final class Payloads {
             String placerName = b.readUtf();
             boolean completed = b.readBoolean(), unlocked = b.readBoolean(), started = b.readBoolean();
             int done = b.readVarInt(), total = b.readVarInt(), removals = b.readVarInt();
+            boolean legacy = b.readBoolean();
             var remaining = readList(b, Material::read);
             var contributors = readList(b, c -> new Contributor(c.readUUID(), c.readUtf(), c.readVarInt()));
             VoteView vote = null;
@@ -439,7 +459,7 @@ public final class Payloads {
                 vote = new VoteView(initiator, yes, no, needed, left, ballots);
             }
             return new SiteView(building, level, prev, dim, origin, rot, placer, placerName, completed, unlocked,
-                    started, done, total, removals, remaining, contributors, vote);
+                    started, done, total, removals, remaining, contributors, vote, legacy);
         }
     }
 
@@ -644,12 +664,13 @@ public final class Payloads {
         }
     }
 
-    public record RequestSchematic(Identifier building, int level) implements CustomPacketPayload {
+    public record RequestSchematic(Identifier building, int level, boolean legacy) implements CustomPacketPayload {
         public static final Type<RequestSchematic> TYPE = Payloads.type("request_schematic");
         public static final StreamCodec<RegistryFriendlyByteBuf, RequestSchematic> CODEC = codec((b, p) -> {
             b.writeIdentifier(p.building);
             b.writeVarInt(p.level);
-        }, b -> new RequestSchematic(b.readIdentifier(), b.readVarInt()));
+            b.writeBoolean(p.legacy);
+        }, b -> new RequestSchematic(b.readIdentifier(), b.readVarInt(), b.readBoolean()));
 
         @Override
         public Type<RequestSchematic> type() {
@@ -658,11 +679,12 @@ public final class Payloads {
     }
 
     /** One level's blocks, sent only when a client needs them. */
-    public record SchematicData(Identifier building, int level, Schematic schematic) implements CustomPacketPayload {
+    public record SchematicData(Identifier building, int level, Schematic schematic, boolean legacy) implements CustomPacketPayload {
         public static final Type<SchematicData> TYPE = Payloads.type("schematic");
         public static final StreamCodec<RegistryFriendlyByteBuf, SchematicData> CODEC = codec((b, p) -> {
             b.writeIdentifier(p.building);
             b.writeVarInt(p.level);
+            b.writeBoolean(p.legacy);
             writeVec(b, p.schematic.size());
             writeList((FriendlyByteBuf) b, p.schematic.blocks(), (c, e) -> {
                 c.writeVarInt(e.pos().getX());
@@ -670,9 +692,14 @@ public final class Payloads {
                 c.writeVarInt(e.pos().getZ());
                 c.writeVarInt(Block.getId(e.state()));
             });
-        }, b -> new SchematicData(b.readIdentifier(), b.readVarInt(), new Schematic(readVec(b),
-                readList((FriendlyByteBuf) b, c -> new Schematic.Entry(new BlockPos(c.readVarInt(), c.readVarInt(), c.readVarInt()),
-                        Block.stateById(c.readVarInt()))))));
+        }, b -> {
+            Identifier id = b.readIdentifier();
+            int level = b.readVarInt();
+            boolean legacy = b.readBoolean();
+            return new SchematicData(id, level, new Schematic(readVec(b),
+                    readList((FriendlyByteBuf) b, c -> new Schematic.Entry(new BlockPos(c.readVarInt(), c.readVarInt(), c.readVarInt()),
+                            Block.stateById(c.readVarInt())))), legacy);
+        });
 
         @Override
         public Type<SchematicData> type() {

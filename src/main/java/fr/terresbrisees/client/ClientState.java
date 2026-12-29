@@ -77,6 +77,22 @@ public final class ClientState {
         return content.buildings().get(id);
     }
 
+    /** The plan a placed building follows. */
+    public static BuildingDefinition plan(Identifier id) {
+        BuildingDefinition d = building(id);
+        Payloads.SiteView s = SITES.get(id);
+        return d == null || s == null ? d : d.plan(!s.legacy());
+    }
+
+    private static boolean legacy(BuildingDefinition d) {
+        BuildingDefinition current = building(d.id());
+        return current != null && current.designed() && !d.designed();
+    }
+
+    private static String requestKey(Identifier id, int level, boolean legacy) {
+        return ProgressState.key(id, level) + (legacy ? "/ancien" : "");
+    }
+
     public static Component name(Identifier id) {
         BuildingDefinition d = building(id);
         return d == null ? Component.literal(id.toString()) : Component.translatable(d.name());
@@ -107,14 +123,15 @@ public final class ClientState {
     /** The level's schematic, requesting it from the server when it is not here yet. */
     public static Schematic schematic(BuildingDefinition d, BuildingDefinition.Level lv) {
         Schematic s = lv.schematic();
-        if (s == null && REQUESTED.add(ProgressState.key(d.id(), lv.level()))) {
-            ClientPacketDistributor.sendToServer(new Payloads.RequestSchematic(d.id(), lv.level()));
+        if (s == null && REQUESTED.add(requestKey(d.id(), lv.level(), legacy(d)))) {
+            ClientPacketDistributor.sendToServer(new Payloads.RequestSchematic(d.id(), lv.level(), legacy(d)));
         }
         return s;
     }
 
     public static void setSchematic(Payloads.SchematicData data) {
         BuildingDefinition d = building(data.building());
+        d = d == null ? null : d.plan(!data.legacy());
         BuildingDefinition.Level lv = d == null ? null : d.level(data.level());
         if (lv == null) {
             return;
@@ -126,7 +143,9 @@ public final class ClientState {
             old.ref().drop();
             for (BuildingDefinition b : content.buildings().values()) {
                 if (b.level(old.level()) == old) {
-                    REQUESTED.remove(ProgressState.key(b.id(), old.level()));
+                    REQUESTED.remove(requestKey(b.id(), old.level(), false));
+                } else if (b.plan(false).level(old.level()) == old) {
+                    REQUESTED.remove(requestKey(b.id(), old.level(), true));
                 }
             }
         }

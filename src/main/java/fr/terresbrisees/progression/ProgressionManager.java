@@ -476,8 +476,8 @@ public final class ProgressionManager {
                 return;
             }
             var fp = site.definition.footprint();
-            BlockPos front = site.origin.offset(Schematic.rotate(new BlockPos(fp.getX() / 2, 0, fp.getZ() - 1), fp, site.rotation));
-            BlockPos inner = site.origin.offset(Schematic.rotate(new BlockPos(fp.getX() / 2, 0, fp.getZ() - 2), fp, site.rotation));
+            BlockPos front = site.origin.offset(Schematic.rotate(new BlockPos(fp.getX() / 2, site.definition.sink(), fp.getZ() - 1), fp, site.rotation));
+            BlockPos inner = site.origin.offset(Schematic.rotate(new BlockPos(fp.getX() / 2, site.definition.sink(), fp.getZ() - 2), fp, site.rotation));
             BlockPos out = front.offset(front.subtract(inner).multiply(2));
             level.getChunkAt(out);
             BlockPos spot = landing(level, out);

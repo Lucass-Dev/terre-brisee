@@ -1,0 +1,90 @@
+{
+  "footprint": [47, 32, 46],
+  "sink": 1,
+  "station": [37, 1, 27],
+  "joints": {
+    "20": "base du clocheton"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_1"
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_2"
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_3"
+    },
+    {
+      "level": 4,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_4"
+    },
+    {
+      "level": 5,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_5"
+    },
+    {
+      "level": 6,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_6"
+    },
+    {
+      "level": 7,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_7"
+    },
+    {
+      "level": 8,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_8"
+    },
+    {
+      "level": 9,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_9"
+    },
+    {
+      "level": 10,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_10"
+    },
+    {
+      "level": 11,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_11"
+    },
+    {
+      "level": 12,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_12"
+    },
+    {
+      "level": 13,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_13"
+    },
+    {
+      "level": 14,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_14"
+    },
+    {
+      "level": 15,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_15"
+    },
+    {
+      "level": 16,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_16"
+    },
+    {
+      "level": 17,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_17"
+    },
+    {
+      "level": 18,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_18"
+    },
+    {
+      "level": 19,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_19"
+    },
+    {
+      "level": 20,
+      "schematic": "terres_brisees:design/grange_moissonneurs/niveau_20"
+    }
+  ]
+}

@@ -45,6 +45,17 @@ public final class Site {
         ).apply(i, Snapshot::new));
     }
 
+    /** Which plan the site follows, and what moving to the detailed design set aside. */
+    private record Plan(boolean designed, Optional<BlockPos> legacyOrigin, List<Snapshot> ground, List<BlockPos> reused) {
+        static final Plan NONE = new Plan(false, Optional.empty(), List.of(), List.of());
+        static final Codec<Plan> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.BOOL.optionalFieldOf("designed", false).forGetter(Plan::designed),
+                BlockPos.CODEC.optionalFieldOf("legacy_origin").forGetter(Plan::legacyOrigin),
+                Snapshot.CODEC.listOf().optionalFieldOf("ground", List.of()).forGetter(Plan::ground),
+                BlockPos.CODEC.listOf().optionalFieldOf("reused", List.of()).forGetter(Plan::reused)
+        ).apply(i, Plan::new));
+    }
+
     private record Work(int previousLevel, List<Contribution> contributions, List<Snapshot> snapshots,
             Map<String, String> names, Optional<Vote> vote) {
         static final Codec<Work> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -67,7 +78,8 @@ public final class Site {
             Codec.BOOL.fieldOf("completed").forGetter(s -> s.completed),
             Codec.BOOL.optionalFieldOf("unlocked", false).forGetter(s -> s.unlocked),
             Codec.BOOL.optionalFieldOf("started", false).forGetter(s -> s.started),
-            Work.CODEC.optionalFieldOf("work", new Work(0, List.of(), List.of(), Map.of(), Optional.empty())).forGetter(Site::work)
+            Work.CODEC.optionalFieldOf("work", new Work(0, List.of(), List.of(), Map.of(), Optional.empty())).forGetter(Site::work),
+            Plan.CODEC.optionalFieldOf("plan", Plan.NONE).forGetter(Site::plan)
     ).apply(i, Site::new));
 
     public final Identifier building;
@@ -90,6 +102,14 @@ public final class Site {
     public final Map<UUID, String> names = new HashMap<>();
     public final List<Snapshot> snapshots = new ArrayList<>();
     public Vote vote;
+    /** True when the site follows the detailed design. Sites saved before 1.12.0 follow the former plan. */
+    public boolean designed;
+    /** Origin of the former building while an upgrade moves it to the detailed design. */
+    public BlockPos legacyOrigin;
+    /** Natural ground cleared for this work, put back if it is cancelled. */
+    public final List<Snapshot> ground = new ArrayList<>();
+    /** Slots filled with blocks taken from the former building. */
+    public final LongOpenHashSet reused = new LongOpenHashSet();
 
     // Runtime state, rebuilt from the data files and the world.
     public BuildingDefinition definition;
@@ -112,11 +132,17 @@ public final class Site {
     public Site(Identifier building, int level, ResourceKey<Level> dimension, BlockPos origin, Rotation rotation,
             UUID placer, String placerName, boolean completed, boolean unlocked, boolean started) {
         this(building, level, dimension, origin, rotation, placer, placerName, completed, unlocked, started,
-                new Work(0, List.of(), List.of(), Map.of(), Optional.empty()));
+                new Work(0, List.of(), List.of(), Map.of(), Optional.empty()), Plan.NONE);
     }
 
     private Site(Identifier building, int level, ResourceKey<Level> dimension, BlockPos origin, Rotation rotation,
-            UUID placer, String placerName, boolean completed, boolean unlocked, boolean started, Work work) {
+            UUID placer, String placerName, boolean completed, boolean unlocked, boolean started, Work work, Plan plan) {
+        this.designed = plan.designed();
+        this.legacyOrigin = plan.legacyOrigin().orElse(null);
+        ground.addAll(plan.ground());
+        for (BlockPos p : plan.reused()) {
+            reused.add(p.asLong());
+        }
         this.building = building;
         this.level = level;
         this.dimension = dimension;
@@ -147,7 +173,29 @@ public final class Site {
         return new Work(previousLevel, list, List.copyOf(snapshots), n, Optional.ofNullable(vote));
     }
 
+    private Plan plan() {
+        List<BlockPos> list = new ArrayList<>();
+        for (long k : reused) {
+            list.add(BlockPos.of(k));
+        }
+        return new Plan(designed, Optional.ofNullable(legacyOrigin), List.copyOf(ground), list);
+    }
+
+    /** Whether this upgrade moves the building from its former plan to the detailed design. */
+    public boolean migrating() {
+        return upgrading() && legacyOrigin != null && definition != null && definition.designed()
+                && definition.design().legacy() != null;
+    }
+
+    /** Whether a slot lies in the layers sunk into the ground. */
+    public boolean sunk(BlockPos pos) {
+        return definition != null && pos.getY() < origin.getY() + definition.sink();
+    }
+
     public boolean bind(BuildingDefinition def) {
+        if (def != null) {
+            def = def.plan(designed);
+        }
         definition = def;
         levelDefinition = def == null ? null : def.level(level);
         index.clear();
@@ -175,7 +223,7 @@ public final class Site {
             expected[i] = e.state().rotate(rotation);
             index.put(positions[i].asLong(), i);
         }
-        BuildingDefinition.Level prev = upgrading() ? def.level(previousLevel) : null;
+        BuildingDefinition.Level prev = upgrading() && !migrating() ? def.level(previousLevel) : null;
         if (prev != null) {
             for (Schematic.Entry e : prev.schematic().blocks()) {
                 long key = origin.offset(Schematic.rotate(e.pos(), fp, rotation)).asLong();
@@ -220,7 +268,7 @@ public final class Site {
             return null;
         }
         int i = index.get(pos.asLong());
-        if (i < 0 || (!completed && !kept[i])) {
+        if (i < 0 || (!completed && !kept[i] && !reused.contains(pos.asLong()))) {
             return null;
         }
         return expected[i];
@@ -259,10 +307,7 @@ public final class Site {
         Map<Item, Integer> result = new LinkedHashMap<>();
         for (int i = 0; i < positions.length; i++) {
             if (!done[i]) {
-                int n = Schematic.itemCount(expected[i]);
-                if (n > 0) {
-                    result.merge(expected[i].getBlock().asItem(), n, Integer::sum);
-                }
+                Schematic.addMaterial(result, expected[i]);
             }
         }
         return result;
@@ -274,5 +319,8 @@ public final class Site {
         names.clear();
         snapshots.clear();
         vote = null;
+        legacyOrigin = null;
+        ground.clear();
+        reused.clear();
     }
 }

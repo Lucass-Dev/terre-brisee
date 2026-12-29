@@ -136,7 +136,7 @@ public final class LayerBrowse {
             return null;
         }
         Payloads.SiteView s = ClientState.SITES.get(site);
-        BuildingDefinition def = s == null ? null : ClientState.building(site);
+        BuildingDefinition def = s == null ? null : ClientState.plan(site);
         if (s == null || def == null || def.level(s.level()) == null) {
             return null;
         }
@@ -150,10 +150,10 @@ public final class LayerBrowse {
         int done = 0, total = 0, wrong = 0;
         Map<Item, Integer> remaining = new LinkedHashMap<>();
         for (Schematic.Entry e : schematic.blocks()) {
-            BlockPos pos = s.origin().offset(Schematic.rotate(e.pos(), def.footprint(), s.rotation()));
-            if (pos.getY() != layerY) {
+            if (s.origin().getY() + e.pos().getY() != layerY) {
                 continue;
             }
+            BlockPos pos = s.origin().offset(Schematic.rotate(e.pos(), def.footprint(), s.rotation()));
             total++;
             BlockState expected = e.state().rotate(s.rotation());
             BlockState actual = mc.level.getBlockState(pos);
@@ -164,10 +164,7 @@ public final class LayerBrowse {
             if (!actual.canBeReplaced()) {
                 wrong++;
             }
-            int n = Schematic.itemCount(expected);
-            if (n > 0) {
-                remaining.merge(expected.getBlock().asItem(), n, Integer::sum);
-            }
+            Schematic.addMaterial(remaining, expected);
         }
         List<Material> list = new ArrayList<>();
         remaining.forEach((item, count) -> list.add(new Material(item, count)));
@@ -228,15 +225,15 @@ public final class LayerBrowse {
 
     private static int missingOn(Minecraft mc, int y) {
         Payloads.SiteView s = ClientState.SITES.get(site);
-        BuildingDefinition def = s == null ? null : ClientState.building(site);
+        BuildingDefinition def = s == null ? null : ClientState.plan(site);
         Schematic schematic = def == null || s == null ? null : ClientState.schematic(def, def.level(s.level()));
         if (schematic == null || mc.level == null) {
             return 1;
         }
         int missing = 0;
         for (Schematic.Entry e : schematic.blocks()) {
-            BlockPos pos = s.origin().offset(Schematic.rotate(e.pos(), def.footprint(), s.rotation()));
-            if (pos.getY() == y && !Schematic.matches(e.state().rotate(s.rotation()), mc.level.getBlockState(pos))) {
+            if (s.origin().getY() + e.pos().getY() == y && !Schematic.matches(e.state().rotate(s.rotation()),
+                    mc.level.getBlockState(s.origin().offset(Schematic.rotate(e.pos(), def.footprint(), s.rotation()))))) {
                 missing++;
             }
         }
@@ -248,7 +245,7 @@ public final class LayerBrowse {
             return List.of();
         }
         Payloads.SiteView s = ClientState.SITES.get(site);
-        BuildingDefinition def = s == null ? null : ClientState.building(site);
+        BuildingDefinition def = s == null ? null : ClientState.plan(site);
         Schematic schematic = def == null || s == null || def.level(s.level()) == null
                 ? null : ClientState.schematic(def, def.level(s.level()));
         return schematic == null ? List.of() : worldLayers(def, s, schematic);
@@ -257,7 +254,7 @@ public final class LayerBrowse {
     static List<Integer> worldLayers(BuildingDefinition def, Payloads.SiteView s, Schematic schematic) {
         TreeSet<Integer> ys = new TreeSet<>();
         for (Schematic.Entry e : schematic.blocks()) {
-            ys.add(s.origin().offset(Schematic.rotate(e.pos(), def.footprint(), s.rotation())).getY());
+            ys.add(s.origin().getY() + e.pos().getY());
         }
         return List.copyOf(ys);
     }

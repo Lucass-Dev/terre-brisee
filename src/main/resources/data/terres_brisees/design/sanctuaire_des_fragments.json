@@ -1,0 +1,91 @@
+{
+  "footprint": [47, 43, 48],
+  "sink": 1,
+  "station": [22, 1, 31],
+  "joints": {
+    "10": "autel agrandi",
+    "20": "autel et cristal agrandis"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_1"
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_2"
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_3"
+    },
+    {
+      "level": 4,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_4"
+    },
+    {
+      "level": 5,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_5"
+    },
+    {
+      "level": 6,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_6"
+    },
+    {
+      "level": 7,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_7"
+    },
+    {
+      "level": 8,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_8"
+    },
+    {
+      "level": 9,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_9"
+    },
+    {
+      "level": 10,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_10"
+    },
+    {
+      "level": 11,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_11"
+    },
+    {
+      "level": 12,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_12"
+    },
+    {
+      "level": 13,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_13"
+    },
+    {
+      "level": 14,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_14"
+    },
+    {
+      "level": 15,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_15"
+    },
+    {
+      "level": 16,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_16"
+    },
+    {
+      "level": 17,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_17"
+    },
+    {
+      "level": 18,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_18"
+    },
+    {
+      "level": 19,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_19"
+    },
+    {
+      "level": 20,
+      "schematic": "terres_brisees:design/sanctuaire_des_fragments/niveau_20"
+    }
+  ]
+}

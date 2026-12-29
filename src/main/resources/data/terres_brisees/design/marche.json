@@ -1,0 +1,90 @@
+{
+  "footprint": [47, 38, 45],
+  "sink": 1,
+  "station": [13, 1, 18],
+  "joints": {
+    "20": "toit central remplacé par un étage"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "schematic": "terres_brisees:design/marche/niveau_1"
+    },
+    {
+      "level": 2,
+      "schematic": "terres_brisees:design/marche/niveau_2"
+    },
+    {
+      "level": 3,
+      "schematic": "terres_brisees:design/marche/niveau_3"
+    },
+    {
+      "level": 4,
+      "schematic": "terres_brisees:design/marche/niveau_4"
+    },
+    {
+      "level": 5,
+      "schematic": "terres_brisees:design/marche/niveau_5"
+    },
+    {
+      "level": 6,
+      "schematic": "terres_brisees:design/marche/niveau_6"
+    },
+    {
+      "level": 7,
+      "schematic": "terres_brisees:design/marche/niveau_7"
+    },
+    {
+      "level": 8,
+      "schematic": "terres_brisees:design/marche/niveau_8"
+    },
+    {
+      "level": 9,
+      "schematic": "terres_brisees:design/marche/niveau_9"
+    },
+    {
+      "level": 10,
+      "schematic": "terres_brisees:design/marche/niveau_10"
+    },
+    {
+      "level": 11,
+      "schematic": "terres_brisees:design/marche/niveau_11"
+    },
+    {
+      "level": 12,
+      "schematic": "terres_brisees:design/marche/niveau_12"
+    },
+    {
+      "level": 13,
+      "schematic": "terres_brisees:design/marche/niveau_13"
+    },
+    {
+      "level": 14,
+      "schematic": "terres_brisees:design/marche/niveau_14"
+    },
+    {
+      "level": 15,
+      "schematic": "terres_brisees:design/marche/niveau_15"
+    },
+    {
+      "level": 16,
+      "schematic": "terres_brisees:design/marche/niveau_16"
+    },
+    {
+      "level": 17,
+      "schematic": "terres_brisees:design/marche/niveau_17"
+    },
+    {
+      "level": 18,
+      "schematic": "terres_brisees:design/marche/niveau_18"
+    },
+    {
+      "level": 19,
+      "schematic": "terres_brisees:design/marche/niveau_19"
+    },
+    {
+      "level": 20,
+      "schematic": "terres_brisees:design/marche/niveau_20"
+    }
+  ]
+}
